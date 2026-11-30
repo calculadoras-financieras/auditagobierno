@@ -30,6 +30,10 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-022 | 30-11-2026 | Aprobada | Identificación de cliente sin la palabra "Bot" | El INE bloquea (403) los agentes con "Bot"; se mantiene la identificación honesta con nombre y URL del proyecto | Simular un navegador (descartado: no es honesto) |
 | T-023 | 30-11-2026 | Aprobada | Pruebas de conectores con respuestas reales grabadas + prueba en vivo aparte | Pruebas automáticas sin depender de Internet; la prueba en vivo detecta cambios de API | Solo datos simulados |
 | T-024 | 30-11-2026 | Aprobada | Los conectores no escriben en la base de datos hasta que cada indicador tenga ficha aprobada (Fase 10) | Regla "ninguna estadística sin ficha metodológica" | Capturar sin ficha |
+| T-025 | 30-11-2026 | Aprobada | Los scripts acceden a D1 mediante Wrangler (sesión del ordenador o CLOUDFLARE_API_TOKEN en Actions) | Un único mecanismo para local, pruebas y producción, sin nuevas claves por ahora | API REST de D1 con token propio |
+| T-026 | 30-11-2026 | Aprobada | Cambiar una ficha aprobada anula su aprobación (disparador) | Lo publicado siempre corresponde a una ficha revisada por una persona | Avisar sin anular |
+| T-027 | 30-11-2026 | Aprobada | Valor vigente = último eslabón de la cadena de revisiones | Evita ambigüedad si dos capturas coinciden en el tiempo | Solo la hora de captura |
+| T-028 | 30-11-2026 | Aprobada | IPC/IPCA sin enlace de series: se usan las series nuevas con histórico desde 2018 | El INE mantuvo las tasas anuales (comprobado en 2025) | Combinar serie antigua y nueva |
 
 ## Metodológicas (requieren aprobación del propietario)
 

@@ -1,0 +1,75 @@
+// Acceso a la base de datos desde scripts de Node, mediante Wrangler (usa la sesión de Cloudflare
+// del ordenador, o CLOUDFLARE_API_TOKEN en GitHub Actions). La configuración es apps/web/wrangler.jsonc.
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export interface Db {
+  /** Consulta de lectura. */
+  query<T = Record<string, unknown>>(sql: string): Promise<T[]>;
+  /** Ejecuta varias sentencias de escritura. */
+  exec(statements: string[]): Promise<void>;
+  readonly label: string;
+}
+
+export type Target = 'local' | 'staging' | 'production';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const WEB_DIR = join(ROOT, 'apps', 'web');
+
+/** Ruta del ejecutable de la versión de Wrangler fijada en apps/web (sin depender de npx ni de la consola). */
+function wranglerBin(): string {
+  const require = createRequire(join(WEB_DIR, 'package.json'));
+  const pkgPath = require.resolve('wrangler/package.json');
+  const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as { bin?: string | Record<string, string> };
+  const bin = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin?.['wrangler'];
+  if (!bin) throw new Error('No se encuentra el ejecutable de Wrangler');
+  return join(dirname(pkgPath), bin);
+}
+
+export class WranglerDb implements Db {
+  readonly label: string;
+  private readonly target: Target;
+
+  constructor(target: Target) {
+    this.target = target;
+    this.label = target === 'local' ? 'D1 local' : `D1 remota (${target})`;
+  }
+
+  private run(extra: string[]): unknown {
+    const targetArgs = this.target === 'local' ? ['--local'] : ['--remote', '--env', this.target];
+    const res = spawnSync(process.execPath, [wranglerBin(), 'd1', 'execute', 'DB', ...targetArgs, '--json', ...extra], {
+      cwd: WEB_DIR,
+      encoding: 'utf8',
+      env: { ...process.env, CI: 'true', WRANGLER_SEND_METRICS: 'false' },
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    const out = res.stdout ?? '';
+    const start = out.indexOf('[');
+    if (res.status !== 0 || start === -1) {
+      const msg = (out + '\n' + (res.stderr ?? '')).match(/"text":\s*"([^"]+)"/)?.[1] ?? (res.stderr || out).trim().slice(-600);
+      throw new Error(`Error de base de datos (${this.label}): ${msg}`);
+    }
+    return JSON.parse(out.slice(start));
+  }
+
+  async query<T>(sql: string): Promise<T[]> {
+    const json = this.run(['--command', sql]) as Array<{ results?: T[] }>;
+    return json[0]?.results ?? [];
+  }
+
+  async exec(statements: string[]): Promise<void> {
+    if (statements.length === 0) return;
+    const dir = mkdtempSync(join(tmpdir(), 'ag-sql-'));
+    try {
+      const file = join(dir, 'batch.sql');
+      writeFileSync(file, statements.join('\n') + '\n', 'utf8');
+      this.run(['--file', file]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+}

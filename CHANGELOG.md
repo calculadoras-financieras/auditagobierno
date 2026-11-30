@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 30-11-2026 — Fase 10 (motor de indicadores)
+- Fichas metodológicas de los 6 indicadores (definición en lenguaje claro, metodología, limitaciones, enlaces oficiales comprobados) — `docs/fichas/indicadores.md`.
+- Migración 0008: sin ficha aprobada no se capturan datos; cambiar una ficha aprobada anula su aprobación; el valor vigente sigue la cadena de revisiones.
+- Paquete `packages/indicators`: sincronización de fichas, captura con detección de revisiones, aprobación con auditoría, alta de usuarios.
+- Motor de evaluación determinista (`progressPct`, `linearReference`) sin IA.
+- 101 pruebas superadas. Prueba real en D1 local: 422 observaciones, sin duplicados en la segunda captura.
+- Fichas aprobadas por el propietario; en la base de pruebas: migración 0008, usuario propietario, 6 indicadores publicados y 422 observaciones oficiales (2018–2026).
+
 ## 30-11-2026 — Fase 9: conectores INE, Eurostat y BOE
 - Nuevo paquete `packages/connectors`: conectores INE (Tempus3), Eurostat (JSON-stat 2.0) y BOE (sumario diario) con validación de formato, reintentos, huella SHA-256 e identificación honesta.
 - Catálogo de 6 series oficiales verificadas en vivo (IPC, EPA, PIB, paro mensual, IPCA, deuda pública).

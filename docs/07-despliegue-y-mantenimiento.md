@@ -16,7 +16,7 @@
 | Recurso | Nombre | Detalle |
 |---|---|---|
 | Repositorio GitHub (público) | `calculadoras-financieras/auditagobierno` | https://github.com/calculadoras-financieras/auditagobierno |
-| D1 pruebas | `auditagobierno-staging` | Región Europa occidental (WEUR); migraciones 0001–0007 aplicadas |
+| D1 pruebas | `auditagobierno-staging` | Región Europa occidental (WEUR); migraciones 0001–0008; 6 indicadores aprobados y 422 observaciones |
 | D1 producción | `auditagobierno-prod` | Región WEUR; migraciones 0001–0007 aplicadas; **sin datos publicados** |
 | Worker de pruebas | `auditagobierno-staging` | https://auditagobierno-staging.ag-web.workers.dev (aviso "versión de desarrollo", `noindex`) |
 | Worker de producción | `auditagobierno` | **No desplegado** (Fase 18) |

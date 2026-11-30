@@ -237,10 +237,29 @@ describe('Observaciones estadísticas (históricos inmutables)', () => {
   let db;
   beforeEach(() => {
     db = freshDb();
-    run(db, `INSERT INTO indicators (id, name, definition, organism, connector, unit, periodicity)
-             VALUES ('ind', 'Indicador de prueba', 'Def', 'INE', 'ine', '%', 'mensual')`);
+    seedUsers(db);
+    run(db, `INSERT INTO indicators (id, name, definition, organism, connector, unit, periodicity, approved_by, approved_at)
+             VALUES ('ind', 'Indicador de prueba', 'Def', 'INE', 'ine', '%', 'mensual', 'u-editor', '2026-11-30')`);
     run(db, `INSERT INTO observations (id, indicator_id, period, period_start, period_end, value_original, value_numeric, unit, data_status, source_series_code)
              VALUES ('o1', 'ind', '2026-10', '2026-10-01', '2026-10-31', '1,0', 1.0, '%', 'provisional', 'SERIE-TEST')`);
+  });
+
+  test('no se capturan datos de un indicador sin ficha aprobada', () => {
+    run(db, `INSERT INTO indicators (id, name, definition, organism, connector, unit, periodicity)
+             VALUES ('sin-ficha', 'Sin aprobar', 'Def', 'INE', 'ine', '%', 'mensual')`);
+    rejects(() => run(db, `INSERT INTO observations (id, indicator_id, period, period_start, period_end, value_original, unit, source_series_code)
+                          VALUES ('x', 'sin-ficha', '2026-10', '2026-10-01', '2026-10-31', '1', '%', 'S')`), /sin ficha aprobada/);
+  });
+
+  test('si cambia una ficha aprobada, hay que anular su aprobación en el mismo cambio', () => {
+    rejects(() => run(db, `UPDATE indicators SET definition = 'Otra definición' WHERE id = 'ind'`), /volver a aprobarla/);
+    run(db, `UPDATE indicators SET definition = 'Otra definición', approved_by = NULL, approved_at = NULL, published_at = NULL WHERE id = 'ind'`);
+    assert.equal(get(db, `SELECT approved_at FROM indicators WHERE id = 'ind'`).approved_at, null);
+  });
+
+  test('activar/desactivar o anotar la próxima publicación no anula la aprobación', () => {
+    run(db, `UPDATE indicators SET active = 0, next_expected_release = '2026-12-12' WHERE id = 'ind'`);
+    assert.equal(get(db, `SELECT approved_by FROM indicators WHERE id = 'ind'`).approved_by, 'u-editor');
   });
 
   test('no se pueden modificar ni borrar', () => {
@@ -255,6 +274,12 @@ describe('Observaciones estadísticas (históricos inmutables)', () => {
     assert.equal(cur.id, 'o2');
     assert.equal(cur.revision_count, 2);
     assert.equal(get(db, 'SELECT COUNT(*) AS n FROM observations').n, 2);
+  });
+
+  test('la revisión es el valor vigente aunque se capture en el mismo instante', () => {
+    run(db, `INSERT INTO observations (id, indicator_id, period, period_start, period_end, value_original, value_numeric, unit, data_status, source_series_code, revision_of, captured_at)
+             VALUES ('a-revision', 'ind', '2026-10', '2026-10-01', '2026-10-31', '1,5', 1.5, '%', 'definitivo', 'SERIE-TEST', 'o1', (SELECT captured_at FROM observations WHERE id = 'o1'))`);
+    assert.equal(get(db, `SELECT id FROM v_observations_current WHERE period = '2026-10'`).id, 'a-revision');
   });
 
   test('una revisión debe ser del mismo indicador y periodo', () => {
