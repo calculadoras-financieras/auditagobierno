@@ -1,8 +1,15 @@
 // Configuración de Cloudflare Workers para la web de AuditaGobierno.
-// No contiene secretos. Las claves se guardan con `wrangler secret put`, nunca aquí.
+// No contiene secretos (los identificadores de base de datos no lo son).
+// Las claves se guardan con `wrangler secret put`, nunca aquí.
+//
+// Entornos:
+//   (sin entorno)  → desarrollo local: `npm run dev` con una D1 simulada en el ordenador.
+//   staging        → web de pruebas en *.workers.dev con la D1 "auditagobierno-staging".
+//   production     → web pública (Fase 18, requiere autorización) con la D1 "auditagobierno-prod".
+// Con Astro 7 se compila una vez por entorno: CLOUDFLARE_ENV=staging astro build && wrangler deploy
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "auditagobierno",
+  "name": "auditagobierno-dev",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -16,9 +23,37 @@
     {
       "binding": "DB",
       "database_name": "auditagobierno-dev",
-      // Marcador para desarrollo local. Se sustituirá por el id real al crear la base en Cloudflare.
+      // Marcador solo para desarrollo local: no corresponde a ninguna base real.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "../../packages/db/migrations"
     }
-  ]
+  ],
+  "env": {
+    "staging": {
+      "name": "auditagobierno-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "auditagobierno-staging",
+          "database_id": "2286fc00-67a4-4ea7-9341-3f6b5e859715",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ]
+    },
+    "production": {
+      "name": "auditagobierno",
+      "workers_dev": false,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "auditagobierno-prod",
+          "database_id": "c986cc19-742c-446d-81a4-ad82bf169efb",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ]
+    }
+  }
 }

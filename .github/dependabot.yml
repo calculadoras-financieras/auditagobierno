@@ -1,12 +1,27 @@
-# Revisión semanal de dependencias desactualizadas o vulnerables.
+# Revisión de dependencias desactualizadas o vulnerables.
+# Política del proyecto (T-013): solo versiones publicadas hace al menos 14 días.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    groups:
+      dependencias-menores:
+        update-types: [minor, patch]
+    ignore:
+      # astro check no admite TypeScript 7 (T-014; la CI lo confirmó el 30-11-2026).
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Los tipos de Node deben coincidir con la versión de Node usada (24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14

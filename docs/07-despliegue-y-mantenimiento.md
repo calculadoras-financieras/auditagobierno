@@ -11,6 +11,27 @@
 | Google Cloud (solo clave de YouTube Data API) | Leer metadatos de canales oficiales | 13 |
 | Anthropic Console (opcional, de pago por uso) | IA para extraer candidatos | 13, solo con autorización |
 
+## 1.1 Recursos creados (30-11-2026, autorizados por el propietario)
+
+| Recurso | Nombre | Detalle |
+|---|---|---|
+| Repositorio GitHub (público) | `calculadoras-financieras/auditagobierno` | https://github.com/calculadoras-financieras/auditagobierno |
+| D1 pruebas | `auditagobierno-staging` | Región Europa occidental (WEUR); migraciones 0001–0007 aplicadas |
+| D1 producción | `auditagobierno-prod` | Región WEUR; migraciones 0001–0007 aplicadas; **sin datos publicados** |
+| Worker de pruebas | `auditagobierno-staging` | https://auditagobierno-staging.ag-web.workers.dev (aviso "versión de desarrollo", `noindex`) |
+| Worker de producción | `auditagobierno` | **No desplegado** (Fase 18) |
+
+## 1.2 Comandos (los ejecuta Claude Code desde `apps/web`)
+
+```bash
+# Migraciones en remoto
+npx wrangler d1 migrations apply DB --remote --env staging
+npx wrangler d1 migrations apply DB --remote --env production   # solo con autorización
+
+# Desplegar la web de pruebas (Astro 7 compila una vez por entorno)
+CLOUDFLARE_ENV=staging npx astro build && npx wrangler deploy
+```
+
 ## 2. Flujo de despliegue
 
 1. Cambio de código → pruebas automáticas en GitHub Actions.

@@ -6,15 +6,19 @@
 - [ ] Más adelante: constituir una asociación sin ánimo de lucro como titular (M-010).
 - [x] Autorizar la Fase 3.
 - [x] Autorizar la Fase 4.
-- [ ] Crear cuentas de GitHub y Cloudflare siguiendo `docs/guias/01-cuentas-github-cloudflare.md` y enviar el correo "noreply" de GitHub.
-- [ ] Autorizar: crear el repositorio público y subir el código; crear las bases de datos D1 en Cloudflare.
+- [x] Cuentas de GitHub y Cloudflare conectadas; correo noreply configurado.
+- [x] Autorizadas y hechas: corrección de autor, repositorio público, D1 staging/prod, web de pruebas.
+- [ ] Validar la Fase 4 abriendo la web de pruebas: https://auditagobierno-staging.ag-web.workers.dev
+- [ ] Elegir la siguiente fase (propuesta: Fase 9 conectores INE/Eurostat/BOE para empezar a capturar datos antes de la toma de posesión, o Fase 5 diseño visual).
+- [ ] (Opcional) Cambiar el subdominio "ag-web" de workers.dev en el panel de Cloudflare → Workers → Subdominio.
 
 ## Técnico (siguiente fase)
-- [ ] Antes de hacer público el repositorio (M-011): el commit 8a33559 tiene como autor el correo personal configurado en Git → reescribir el autor con el correo noreply (requiere autorización) y revisar que no haya otros datos personales.
+- [x] Revisión de datos personales antes de publicar el repositorio (M-011): autor reescrito y sin correo personal en el historial.
 - [ ] Fase 5: incluir el aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
 - [x] Fase 4 (parte local): monorepo, Astro + Cloudflare, D1 local, Vitest, comprobación de tipos, CI y Dependabot. Probado.
-- [ ] Fase 4 (parte remota): iniciar sesión `gh` y `wrangler`; sustituir el autor de los commits por el correo noreply de GitHub; crear repositorio público y comprobar que la CI pasa en GitHub; crear D1 `auditagobierno-staging` y `auditagobierno-prod` y poner sus ids en `apps/web/wrangler.jsonc` (entornos).
+- [x] Fase 4 (parte remota): sesiones `gh`/`wrangler`, autor noreply, repositorio público, CI verde en GitHub, D1 staging/prod con migraciones, web de pruebas desplegada y comprobada.
+- [ ] Gestionar las 5 propuestas de Dependabot abiertas (#1–#5): no fusionar #2 (TypeScript 7, rompe `astro check`) ni #4 (@types/node 26); las demás, según la política de 14 días.
 - [ ] Cargar la legislatura XVI cuando el BOE publique la proclamación de electos (estado `hipotesis` hasta entonces).
 - [ ] Localizar las URL oficiales de los programas electorales 2026 de PP y Vox.
 - [ ] Lista definitiva de 10–15 indicadores del MVP con sus códigos de serie verificados.

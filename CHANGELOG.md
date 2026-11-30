@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 30-11-2026 — Fase 4 (remota)
+- Conexión de GitHub (`calculadoras-financieras`) y Cloudflare.
+- Autor de los commits cambiado al correo privado de GitHub (historial reescrito antes de publicar).
+- Repositorio público: https://github.com/calculadoras-financieras/auditagobierno — CI en verde.
+- Bases D1 `auditagobierno-staging` y `auditagobierno-prod` (región WEUR) con las 7 migraciones.
+- Web de pruebas desplegada: https://auditagobierno-staging.ag-web.workers.dev (noindex).
+- Dependabot: espera de 14 días, agrupación de actualizaciones menores, se ignoran TypeScript 7 y @types/node mayores.
+
 ## 30-11-2026 — Fase 4 (parte local)
 - Monorepo con npm workspaces: `apps/web`, `packages/core`, `packages/db`.
 - `apps/web`: Astro 7 + adaptador Cloudflare 14, D1 enlazada como `DB`, página de inicio provisional con estados vacíos y API `/api/v1/estado`.

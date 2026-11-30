@@ -1,28 +1,26 @@
 # Estado del proyecto
 
 **Última actualización:** 30-11-2026
-**Fase actual:** Fase 4 (estructura de la aplicación) — **parte local terminada y probada**; parte remota (cuentas, GitHub, Cloudflare) pendiente del propietario.
+**Fase actual:** Fase 4 completada y probada — **pendiente de validación del propietario** antes de empezar la siguiente.
 
 ## Terminado y probado
 - **Fase 0** — Auditoría del entorno.
-- **Fases 1 y 2** — Especificaciones, metodología v0.2 y arquitectura aprobadas; todas las decisiones abiertas resueltas (`DECISIONS.md`).
+- **Fases 1 y 2** — Especificaciones, metodología v0.2 y arquitectura aprobadas; decisiones resueltas (`DECISIONS.md`).
 - **Fase 3** — Base de datos: 7 migraciones (38 tablas, 7 vistas, 46 disparadores), datos base reales.
-- **Fase 4 (local)**:
-  - Monorepo `apps/web` + `packages/core` + `packages/db`.
-  - Web Astro 7 sobre el motor de Cloudflare (workerd), conectada a una D1 local con las migraciones aplicadas.
-  - Página de inicio provisional y API `/api/v1/estado`: leen la base de datos y muestran **estados vacíos** sin cifras inventadas. Comprobado en el navegador (escritorio y móvil).
-  - 56 pruebas automáticas superadas (44 de reglas de base de datos + 12 de coherencia entre código y base de datos).
-  - Comprobación de tipos: 0 errores. Compilación: correcta. `npm audit`: 0 vulnerabilidades.
-  - Simulación local de la integración continua (`npm ci` limpio + pruebas + tipos + compilación + auditoría): correcta.
+- **Fase 4** — Estructura de la aplicación:
+  - Monorepo `apps/web` + `packages/core` + `packages/db`; Astro 7 sobre Cloudflare Workers.
+  - 56 pruebas automáticas, comprobación de tipos y compilación correctas, en local y en GitHub Actions.
+  - Repositorio público: https://github.com/calculadoras-financieras/auditagobierno (historial sin correo personal).
+  - D1 `auditagobierno-staging` y `auditagobierno-prod` en Cloudflare (Europa occidental), con las migraciones y los 46 disparadores verificados.
+  - Web de pruebas: https://auditagobierno-staging.ag-web.workers.dev — responde por HTTPS, `noindex`, lee la D1 de pruebas y muestra estados vacíos.
 
 ## Preparado pero no probado todavía
-- Integración continua en GitHub Actions y Dependabot: solo se pueden probar cuando el código esté en GitHub.
+- Nueva configuración de Dependabot (espera de 14 días, agrupación): se aplicará cuando se suba a GitHub.
 
 ## No hecho
-- Cuentas de GitHub y Cloudflare; sesiones de `gh` y `wrangler`.
-- Repositorio en GitHub; bases de datos D1 reales; despliegue de preproducción.
-- Diseño visual definitivo (Fase 5), panel de administración (Fase 6), conectores (Fase 9).
+- Web de producción (Fase 18). La D1 de producción existe pero está vacía y sin web conectada.
+- Diseño visual (Fase 5), panel de administración (Fase 6), conectores (Fase 9) y fases posteriores.
 
 ## Avisos
-- El commit `8a33559` tiene como autor el correo personal configurado en Git. Antes de publicar el repositorio debe sustituirse por el correo privado de GitHub (requiere autorización).
-- La web local muestra "Versión de desarrollo, sin datos publicados" y `noindex`: no debe indexarse.
+- Hay 5 propuestas automáticas de Dependabot abiertas en GitHub. **No fusionar** #2 (TypeScript 7: la CI demostró que rompe `astro check`) ni #4 (@types/node 26). Claude las gestionará.
+- El subdominio de workers.dev es `ag-web` (asignado a la cuenta de Cloudflare); se puede cambiar en el panel.

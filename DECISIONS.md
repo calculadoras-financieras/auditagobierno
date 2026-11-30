@@ -24,6 +24,9 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-016 | 30-11-2026 | Aprobada | Imágenes sin procesar (`imageService: 'passthrough'`) | El servicio de imágenes de Cloudflare no es necesario | Cloudflare Images |
 | T-017 | 30-11-2026 | Aprobada | Acciones de GitHub fijadas por huella (SHA) + Dependabot | Protección frente a cambios maliciosos en dependencias de terceros | Etiquetas de versión |
 | T-018 | 30-11-2026 | Aprobada | Bindings de Cloudflare con `import { env } from 'cloudflare:workers'` | Método actual recomendado por Astro 6+ | `Astro.locals.runtime` (eliminado) |
+| T-019 | 30-11-2026 | Aprobada | Bases D1 en la región Europa occidental (WEUR) | Datos y usuarios en España; menor latencia | Ubicación automática |
+| T-020 | 30-11-2026 | Aprobada | Tres entornos en `apps/web/wrangler.jsonc`: local (sin entorno), `staging` (*.workers.dev) y `production` (sin desplegar) | Probar antes de publicar; producción sin datos ficticios | Un solo entorno |
+| T-021 | 30-11-2026 | Aprobada | Autor de los commits: correo privado `noreply` de GitHub; historial local reescrito antes de publicar | Evitar exponer el correo personal en un repositorio público | Correo personal |
 
 ## Metodológicas (requieren aprobación del propietario)
 
