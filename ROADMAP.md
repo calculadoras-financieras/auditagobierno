@@ -1,0 +1,27 @@
+# Hoja de ruta
+
+Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
+
+| Fase | Nombre | Estado |
+|---|---|---|
+| 0 | Auditoría del entorno y preparación | ✅ Completada (30-11-2026) |
+| 1 | Especificaciones funcionales y metodología | ✅ Aprobada (30-11-2026), con puntos abiertos en TODO |
+| 2 | Arquitectura técnica | ✅ Aprobada (30-11-2026) |
+| 3 | Diseño de base de datos (migraciones) | ✅ Completada y probada (30-11-2026) |
+| 4 | Estructura inicial de la aplicación | ⏳ Pendiente |
+| 5 | Diseño visual del portal | ⏳ Pendiente |
+| 6 | Panel privado de administración | ⏳ Pendiente |
+| 7 | Sistema de compromisos | ⏳ Pendiente |
+| 8 | Evidencias y documentación | ⏳ Pendiente |
+| 9 | Conectores INE, Eurostat y BOE | ⏳ Pendiente (adelantar si es posible) |
+| 10 | Motor de indicadores y estadísticas | ⏳ Pendiente |
+| 11 | Gráficas e históricos | ⏳ Pendiente |
+| — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |
+| 12 | Comparador PP y Vox | ⏳ Pendiente |
+| 13 | Investigador automático de compromisos | ⏳ Pendiente |
+| 14 | Bandeja de revisión humana | ⏳ Pendiente |
+| 15 | Buzón ciudadano | ⏳ Pendiente |
+| 16 | Automatizaciones programadas | ⏳ Pendiente |
+| 17 | Seguridad y pruebas integrales | ⏳ Pendiente |
+| 18 | Despliegue público | ⏳ Pendiente (requiere autorización) |
+| 19 | Monitorización y mantenimiento | ⏳ Pendiente |

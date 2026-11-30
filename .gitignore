@@ -1,0 +1,27 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.astro/
+.wrangler/
+coverage/
+
+# Secretos (NUNCA subir)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+secrets/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# Datos locales y descargas temporales
+data/raw/
+*.sqlite
+*.sqlite3
