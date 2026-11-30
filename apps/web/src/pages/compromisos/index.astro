@@ -1,0 +1,85 @@
+---
+// Catálogo público de compromisos con filtros (partido, área, estado, tipo). Funciona sin JavaScript.
+import { env } from 'cloudflare:workers';
+import { EVALUATION_STATUS_INFO, EVALUATION_STATUSES, COMMITMENT_TYPES } from '@ag/core';
+import Base from '../../layouts/Base.astro';
+import { cleanFilters, filterOptions, listCommitments, ORIGIN_LABEL, TYPE_LABEL } from '../../lib/commitments.ts';
+
+const filters = cleanFilters(Astro.url.searchParams);
+const [items, options] = await Promise.all([listCommitments(env.DB, filters), filterOptions(env.DB)]);
+const anyFilter = Object.values(filters).some(Boolean);
+const statusLabel = (s: string) => EVALUATION_STATUS_INFO[s as keyof typeof EVALUATION_STATUS_INFO]?.label ?? s;
+---
+<Base title="Compromisos · AuditaGobierno" current="compromisos">
+  <h1>Compromisos políticos</h1>
+  <p class="lead">
+    Qué prometieron los partidos, con la cita literal y la fuente original. Un compromiso se publica solo cuando una persona ha
+    comprobado la fuente y aprobado la ficha.
+  </p>
+
+  <form class="filters" method="get" action="/compromisos">
+    <label>Partido
+      <select name="partido">
+        <option value="">Todos</option>
+        {options.parties.map((p) => <option value={p.id} selected={filters.partido === p.id}>{p.acronym} ({p.n})</option>)}
+      </select>
+    </label>
+    <label>Área
+      <select name="categoria">
+        <option value="">Todas</option>
+        {options.categories.map((c) => <option value={c.id} selected={filters.categoria === c.id}>{c.name} ({c.n})</option>)}
+      </select>
+    </label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        {EVALUATION_STATUSES.map((s) => <option value={s} selected={filters.estado === s}>{statusLabel(s)}</option>)}
+      </select>
+    </label>
+    <label>Tipo
+      <select name="tipo">
+        <option value="">Todos</option>
+        {COMMITMENT_TYPES.map((t) => <option value={t} selected={filters.tipo === t}>{TYPE_LABEL[t]}</option>)}
+      </select>
+    </label>
+    <button type="submit">Filtrar</button>
+    {anyFilter && <a href="/compromisos">Quitar filtros</a>}
+  </form>
+
+  {items.length === 0 ? (
+    <p class="empty">
+      {anyFilter ? 'Ningún compromiso publicado cumple estos filtros.' : 'Todavía no hay compromisos publicados. Están en preparación a partir de los programas electorales oficiales y se publicarán tras su revisión humana.'}
+    </p>
+  ) : (
+    <>
+      <p class="count">{items.length} compromiso{items.length === 1 ? '' : 's'}</p>
+      <ul class="list">
+        {items.map((c) => (
+          <li>
+            <a href={`/compromisos/${c.public_code}`} class="item">
+              <span class="item-top"><span class="badge">{c.parties}</span> <span class="code">{c.public_code}</span> · {c.category_name} · {TYPE_LABEL[c.commitment_type]}</span>
+              <span class="item-text">{c.normalized_text}</span>
+              <span class="item-bottom">Estado: <strong>{statusLabel(c.evaluation_status)}</strong>{c.deadline_text ? ` · Plazo: ${c.deadline_text}` : ''} · {ORIGIN_LABEL[c.origin]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>
+
+<style>
+  .lead { font-size: 1.05rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0; }
+  .filters label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 4px; }
+  .filters select, .filters button { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); max-width: 100%; }
+  .filters button { cursor: pointer; }
+  .list { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
+  .item:hover, .item:focus-visible { background: color-mix(in srgb, var(--line) 35%, transparent); }
+  .item-top, .item-bottom, .count { font-size: 0.85rem; color: var(--muted); }
+  .item-text { font-weight: 600; color: var(--accent); }
+  .badge { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-weight: 600; }
+  .code { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); }
+</style>

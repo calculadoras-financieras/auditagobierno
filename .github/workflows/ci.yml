@@ -31,6 +31,8 @@ jobs:
         run: npm ci
       - name: Pruebas
         run: npm test
+      - name: Validar fichas de compromisos y evidencias
+        run: npm run validate -w @ag/commitments
       - name: Comprobación de tipos
         run: npm run typecheck
       - name: Compilación

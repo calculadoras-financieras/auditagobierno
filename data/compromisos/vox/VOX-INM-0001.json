@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-INM-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Prohibir las regularizaciones masivas de inmigrantes",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Prohibición de las regularizaciones masivas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Prohibición de las regularizaciones masivas. Quien entra de forma ilegal jamás podrá regularizar su situación.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 9)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
+}

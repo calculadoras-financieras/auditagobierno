@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-VIV-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aprobar una ley para que el propietario recupere su vivienda ocupada en 48 horas",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Recuperación de la vivienda ocupada en 48 horas por orden judicial",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "EL OCUPA SALDRÁ EN 48 HORAS POR ORDEN JUDICIAL. Aprobaremos una ley para que el propietario pueda recuperar su vivienda en 48 horas desde el primer día.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 157)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 55,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
+}

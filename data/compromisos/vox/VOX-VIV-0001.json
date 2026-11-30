@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-VIV-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Desalojo de la vivienda okupada en menos de 24 horas",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Recuperación de la posesión de la vivienda okupada en menos de 24 horas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Desalojo de la vivienda okupada en menos de 24 horas y recuperación inmediata de la posesión por su legítimo titular, el propietario.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 31)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
+}

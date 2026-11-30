@@ -38,6 +38,9 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-030 | 30-11-2026 | Aprobada | Colores de serie por organismo (azul/naranja de la paleta validada), nunca por partido | Neutralidad; accesibilidad comprobada con el validador | Colores de partido |
 | T-031 | 30-11-2026 | Aprobada | Dos versiones de cada gráfica (ancha y estrecha) | Textos legibles en móvil sin desplazamiento horizontal | Escalar una sola versión |
 | T-032 | 30-11-2026 | Aprobada | Si los rótulos finales chocan, se omiten | Guía de visualización: no apilar ni separar rótulos de su línea | Desplazar rótulos |
+| T-033 | 30-11-2026 | Aprobada | Compromisos y evidencias como archivos JSON en `data/`, importados a la base de datos | Historial público en Git; funciona antes de tener panel | Solo base de datos |
+| T-034 | 30-11-2026 | Aprobada | Un compromiso publicado solo cambia con corrección pública registrada (disparador) | Transparencia: no se ocultan errores | Edición libre con historial |
+| T-035 | 30-11-2026 | Aprobada | Pruebas de las consultas SQL de la web con un adaptador D1 sobre SQLite | Detectar errores SQL antes del despliegue | Solo prueba manual |
 
 ## Metodológicas (requieren aprobación del propietario)
 
@@ -58,3 +61,5 @@ Aprobación general del propietario: 30-11-2026. Todas las decisiones abiertas s
 | M-010 | 30-11-2026 | Aprobada | Titularidad: el propietario como persona física al inicio; asociación sin ánimo de lucro más adelante |
 | M-011 | 30-11-2026 | Aprobada | Repositorio de GitHub público (código y metodología auditables; las claves nunca están en el código) |
 | M-012 | 30-11-2026 | Aprobada | Se mantiene el nombre "AuditaGobierno" con aviso visible "Iniciativa independiente y no gubernamental" en cabecera y pie |
+| M-013 | 30-11-2026 | Aprobada | Lote 1 de compromisos aprobado; eliminar el calendario de cierre nuclear se registra como compromiso compartido PP–VOX (el plazo de 100 días se evalúa solo al PP) |
+| M-014 | 30-11-2026 | Aprobada | Las medidas de un programa electoral cuentan como compromiso aunque estén redactadas como enunciado ("Derogación de…"); las ambiguas ("superación de…") no se registran |

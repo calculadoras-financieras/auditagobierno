@@ -14,11 +14,23 @@
 - [x] 6 fichas aprobadas por el propietario (30-11-2026); figura como "Propietario de AuditaGobierno".
 - [ ] Fase 6: sustituir el correo provisional del usuario `u-propietario` (noreply de GitHub) por el correo con el que entrarás al panel.
 - [x] Fase 10 validada; Fase 11 hecha.
-- [ ] Validar la Fase 11 en https://auditagobierno-staging.ag-web.workers.dev/indicadores (también en el móvil) y elegir la siguiente fase.
+- [x] Fase 11 hecha; el propietario eligió continuar con las Fases 7–8.
+- [x] Descarga autorizada; programas de PP y VOX descargados (fuera del repositorio), con huella y copia archivada.
+- [x] Lote 1 aprobado (30-11-2026), con las nucleares como compromiso compartido; publicado en la web de pruebas.
+- [ ] Validar las Fases 7–8 en https://auditagobierno-staging.ag-web.workers.dev/compromisos y elegir la siguiente fase.
 - [ ] Revisar los textos de comparación INE/Eurostat añadidos a las fichas (`docs/fichas/indicadores.md`).
 - [ ] (Opcional) Cambiar el subdominio "ag-web" de workers.dev en el panel de Cloudflare → Workers → Subdominio.
 
 ## Técnico (siguiente fase)
+- [x] Fases 7–8 (sistema): fichas JSON validadas, importación en revisión, aprobación con auditoría, migración 0009, herramientas de evidencias, páginas públicas, 131 pruebas.
+- [x] Fases 7–8 (contenido): 2 evidencias (programas PP y VOX) y lote 1 de 20 compromisos, citas verificadas literalmente contra el PDF; importados en revisión en la base local.
+- [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
+- [ ] Añadir indicador de viviendas (iniciadas/terminadas, MIVAU) para PP-VIV-0001.
+- [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
+- [ ] Metodologías de evaluación de los 20 compromisos (requieren aprobación) para pasar de "No evaluable" a su estado.
+- [ ] Lote 2 de compromisos (resto de medidas de ambos programas; entrevistas, debates y Diario de Sesiones más adelante).
+- [ ] Flujo de corrección pública de compromisos ya publicados (script o panel).
+- [ ] Fase 6 (panel): sustituir los scripts de aprobación por pantallas.
 - [x] Revisión de datos personales antes de publicar el repositorio (M-011): autor reescrito y sin correo personal en el historial.
 - [ ] Fase 5: incluir el aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).

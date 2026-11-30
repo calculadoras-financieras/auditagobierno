@@ -1,5 +1,21 @@
 # Registro de cambios
 
+## 30-11-2026 — Lote 1 de compromisos (en revisión)
+- Descargados (con autorización, fuera del repositorio) los programas oficiales de PP (pp.es) y VOX (votasentidocomun.es); huellas SHA-256 y copias en Internet Archive registradas.
+- Autoría comprobada por el contenido; el número impreso de cada página coincide con la página del PDF.
+- 20 compromisos (9 PP, 9 VOX, 2 compartidos) con 22 citas verificadas palabra por palabra contra el PDF; la verificación detectó y corrigió una página errónea y una cita que continúa en la página siguiente.
+- Importados "en revisión" solo en la base local; documento `docs/revision/compromisos.md` para el propietario.
+- La CI valida también las fichas de `data/`.
+- **Lote 1 aprobado por el propietario** y publicado en la web de pruebas: 20 compromisos (PP 11, VOX 11 contando los 2 compartidos), todos "No evaluable" hasta tener metodología aprobada.
+
+## 30-11-2026 — Fases 7–8 (sistema de compromisos y evidencias)
+- Fichas de compromiso y evidencia en `data/` (JSON validado con reglas de atribución, cita literal, página/minuto y huella).
+- Paquete `packages/commitments`: validación, importación en revisión (nunca aprueba), aprobación con auditoría, huella SHA-256, comprobación de enlaces y búsqueda de copias archivadas.
+- Migración 0009: página de la cita, evidencia aprobada para publicar, cambios en compromisos publicados solo con corrección pública.
+- Páginas públicas `/compromisos` (filtros sin JavaScript) y `/compromisos/{CÓDIGO}`; enlace en el menú y recuento por partido en la portada.
+- Pruebas de las consultas SQL de la web contra la base real (detectaron un fallo en el filtro por partido).
+- 131 pruebas superadas; migración 0009 y nueva versión en la web de pruebas.
+
 ## 30-11-2026 — Fase 11: gráficas e históricos
 - Páginas públicas `/indicadores` y `/indicadores/{id}`: último dato, gráfica, periodos, comparación entre organismos, ficha metodológica y tabla de datos.
 - Gráfica SVG propia generada en el servidor (sin librerías), accesible, con versión móvil, recuadro de lectura por ratón, dedo o teclado y colores validados para daltonismo.

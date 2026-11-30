@@ -1,0 +1,57 @@
+{
+  "codigo": "PPVOX-VIV-0001",
+  "origen": "compartido",
+  "partidos": [
+    "pp",
+    "vox"
+  ],
+  "texto_normalizado": "Derogar la Ley de Vivienda",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Derogación de la Ley 12/2023, por el derecho a la vivienda",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "pp",
+      "partido": "pp",
+      "persona": null,
+      "cita": "DEROGAREMOS LA LEY DE VIVIENDA. Recuperaremos la seguridad jurídica que necesitan propietarios e inquilinos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 145)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 53,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    },
+    {
+      "id": "vox",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Derogación de la Ley de Vivienda.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 30)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Equivalencia propuesta: ambos programas prometen por separado la derogación de la Ley de Vivienda; confirmar al aprobar. Identificación de la ley (Ley 12/2023) por contexto: ninguno de los dos textos cita su número."
+}

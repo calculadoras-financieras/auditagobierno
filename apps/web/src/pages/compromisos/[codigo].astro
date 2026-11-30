@@ -1,0 +1,117 @@
+---
+// Ficha pública de un compromiso: qué se prometió, quién, dónde y cuándo, con su evidencia; estado y su explicación; historial.
+import { env } from 'cloudflare:workers';
+import { EVALUATION_STATUS_INFO } from '@ag/core';
+import Base from '../../layouts/Base.astro';
+import {
+  ADMIN_LABEL, changedFields, EVIDENCE_KIND_LABEL, getCommitment, ORIGIN_LABEL, RESPONSIBILITY_LABEL, STATEMENT_KIND_LABEL, TYPE_LABEL,
+} from '../../lib/commitments.ts';
+import { formatDate } from '../../lib/format.ts';
+
+const code = Astro.params.codigo ?? '';
+const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.DB, code) : null;
+if (!data) {
+  return new Response('Compromiso no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}
+const { commitment: c, statements, indicators, history, evaluation } = data;
+const status = EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUATION_STATUS_INFO];
+const minute = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const changes = history
+  .map((h) => ({ date: h.changed_at, fields: changedFields(h.snapshot_before, h.snapshot_after) }))
+  .filter((h) => h.fields.length > 0);
+---
+<Base title={`${c.public_code} · ${c.normalized_text} · AuditaGobierno`} description={c.normalized_text} current="compromisos">
+  <nav class="crumbs" aria-label="Ruta"><a href="/compromisos">Compromisos</a> › {c.category_name}</nav>
+  <p class="code"><span class="badge">{c.parties}</span> {c.public_code} · {ORIGIN_LABEL[c.origin]}</p>
+  <h1>{c.normalized_text}</h1>
+
+  <section class="status">
+    <span class="status-label">Estado de cumplimiento</span>
+    <strong class="status-value">{status?.label ?? c.evaluation_status}</strong>
+    <span class="status-desc">{status?.description}</span>
+    {evaluation ? (
+      <span class="status-desc">Última evaluación: {formatDate(evaluation.evaluated_at)}. {evaluation.justification}</span>
+    ) : (
+      <span class="status-desc">Todavía no se ha evaluado: la evaluación exige una metodología aprobada y datos oficiales. No significa que esté incumplido.</span>
+    )}
+  </section>
+
+  <h2>Qué se comprometió</h2>
+  <dl class="ficha">
+    <dt>Tipo</dt><dd>{TYPE_LABEL[c.commitment_type]}</dd>
+    {c.objective && (<><dt>Objetivo</dt><dd>{c.objective}</dd></>)}
+    <dt>Plazo</dt><dd>{c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_date) : 'No se fijó plazo: se evaluará al final de la legislatura')}</dd>
+    {c.condition_text && (<><dt>Condición</dt><dd>{c.condition_text}</dd></>)}
+    <dt>Ámbito</dt><dd>{c.territorial_scope}</dd>
+    <dt>Administración competente</dt><dd>{ADMIN_LABEL[c.competent_administration]}</dd>
+    <dt>Responsabilidad</dt><dd>{RESPONSIBILITY_LABEL[c.responsibility]}</dd>
+  </dl>
+
+  <h2>Declaraciones y evidencias</h2>
+  {statements.map((s) => (
+    <article class="statement">
+      <blockquote>«{s.quote_text}»</blockquote>
+      <p class="st-meta">
+        <strong>{s.party_acronym}</strong>{s.statement_date ? ` · ${formatDate(s.statement_date)}` : ''} · {STATEMENT_KIND_LABEL[s.statement_kind]}
+        {s.condition_text && <> · Condición: {s.condition_text}</>}
+      </p>
+      <p class="st-source">
+        Fuente: {EVIDENCE_KIND_LABEL[s.ev_kind]} «{s.ev_title}» ({s.ev_author}, {s.ev_outlet}{s.ev_published ? `, ${formatDate(s.ev_published)}` : ''})
+        {s.page_number && <> · página {s.page_number}</>}
+        {s.time_start_seconds !== null && <> · minuto {minute(s.time_start_seconds)}</>}
+        <br />
+        {s.ev_link_status === 'no_disponible' ? (
+          <span>Enlace original ya no disponible ({s.ev_url}).{s.ev_archived && <> <a href={s.ev_archived} rel="noopener" target="_blank">Ver copia archivada</a></>}</span>
+        ) : (
+          <a href={s.ev_url} rel="noopener" target="_blank">Ver documento original</a>
+        )}
+        {s.ev_archived && s.ev_link_status !== 'no_disponible' && <> · <a href={s.ev_archived} rel="noopener" target="_blank">copia archivada</a></>}
+      </p>
+      <details class="st-tech">
+        <summary>Datos de verificación</summary>
+        <ul>
+          <li>Verificación: {s.verification_status === 'verificado' ? 'cita comprobada en la fuente original' : 'fuente secundaria (aprobada expresamente por el editor)'}</li>
+          <li>Consultado el {formatDate(s.ev_accessed)}{s.ev_sha256 && <> · huella SHA-256 del documento: <code>{s.ev_sha256}</code></>}</li>
+          <li>Localizada por: {s.extracted_by === 'ia' ? 'asistente de IA, revisada y aprobada por una persona' : s.extracted_by === 'regla' ? 'búsqueda automática, revisada y aprobada por una persona' : 'una persona'}</li>
+          {s.ev_license && <li>Uso de la cita: {s.ev_license}</li>}
+        </ul>
+      </details>
+    </article>
+  ))}
+
+  {indicators.length > 0 && (
+    <>
+      <h2>Indicadores relacionados</h2>
+      <ul>
+        {indicators.map((i) => <li><a href={`/indicadores/${i.id}`}>{i.name}</a> ({i.organism}) · relación {i.relation === 'directa' ? 'directa' : 'de contexto'}{i.note ? `: ${i.note}` : ''}</li>)}
+      </ul>
+      <p class="note">La evolución de un indicador no demuestra por sí sola que el Gobierno sea responsable del resultado.</p>
+    </>
+  )}
+
+  <h2>Historial</h2>
+  <ul class="history">
+    <li>Publicado el {formatDate(c.published_at)} tras revisión humana (aprobado el {formatDate(c.approved_at)}).</li>
+    {changes.filter((h) => !(h.fields.length === 1 && h.fields[0] === 'estado de publicación')).map((h) => <li>{formatDate(h.date)}: cambio de {h.fields.join(', ')}.</li>)}
+  </ul>
+</Base>
+
+<style>
+  .crumbs { font-size: 0.9rem; color: var(--muted); margin-top: 16px; }
+  .code { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+  .badge { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-weight: 600; }
+  .status { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+  .status-label, .status-desc { font-size: 0.9rem; color: var(--muted); }
+  .status-value { font-size: 1.4rem; }
+  .ficha { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  .ficha dt { font-weight: 600; }
+  .ficha dd { margin: 0; }
+  @media (max-width: 560px) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom: 8px; } }
+  .statement { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; margin: 16px 0; }
+  blockquote { margin: 0; font-size: 1.05rem; }
+  .st-meta, .st-source { font-size: 0.9rem; color: var(--muted); margin: 6px 0; overflow-wrap: anywhere; }
+  .st-tech { font-size: 0.85rem; color: var(--muted); }
+  .st-tech code { overflow-wrap: anywhere; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .history { color: var(--muted); }
+</style>

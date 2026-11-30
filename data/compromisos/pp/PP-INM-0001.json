@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Fijar cupos anuales de trabajadores extranjeros por sectores",
+  "categoria": "inmigracion",
+  "tipo": "administrativo",
+  "objetivo": "Cupos anuales de inmigración laboral por sectores, revisados cada año",
+  "plazo_fecha": null,
+  "plazo_texto": "Cada año",
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fijaremos cupos anuales que determinen cuántos trabajadores pueden venir y para qué sectores.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 41)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 22,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
+}

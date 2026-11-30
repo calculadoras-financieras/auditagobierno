@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-EMP-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Cuota de autónomos de cero euros si los ingresos no llegan al SMI y progresiva desde 50 euros por encima",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Cuota cero bajo el SMI; cuota progresiva desde 50 € por encima",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Cuota de cero euros si los ingresos no llegan al Salario Mínimo Interprofesional y, superado dicho umbral, una cuota progresiva desde los 50 euros en función de sus ingresos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 2)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 7,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. La cuota se refiere a los trabajadores autónomos (apartado «Apoyo a los trabajadores autónomos» de la medida 2)."
+}

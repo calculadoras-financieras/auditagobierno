@@ -11,8 +11,8 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 4 | Estructura inicial de la aplicación | ✅ Completada y probada (30-11-2026): local, CI en GitHub, D1 remotas y web de pruebas |
 | 5 | Diseño visual del portal | ⏳ Pendiente |
 | 6 | Panel privado de administración | ⏳ Pendiente |
-| 7 | Sistema de compromisos | ⏳ Pendiente |
-| 8 | Evidencias y documentación | ⏳ Pendiente |
+| 7 | Sistema de compromisos | ✅ Completada y probada (30-11-2026): lote 1 de 20 compromisos aprobado por el propietario y publicado en la web de pruebas |
+| 8 | Evidencias y documentación | ✅ Completada y probada (30-11-2026): 2 evidencias aprobadas (programas oficiales con huella y copia archivada) |
 | 9 | Conectores INE, Eurostat y BOE | ✅ Completada y probada (30-11-2026): 3 conectores, 6 series verificadas, pruebas con datos reales y prueba en vivo · aún no escriben en la base de datos (Fase 10) |
 | 10 | Motor de indicadores y estadísticas | ✅ Completada y probada (30-11-2026): 6 fichas aprobadas, 422 datos oficiales en la base de pruebas · la captura aún es manual (se automatiza en la Fase 16) |
 | 11 | Gráficas e históricos | ✅ Completada y probada (30-11-2026): páginas de indicadores con gráficas accesibles, comparación INE/Eurostat, versión móvil · publicada en la web de pruebas |

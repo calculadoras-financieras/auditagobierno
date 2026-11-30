@@ -1,0 +1,45 @@
+{
+  "codigo": "PP-PEN-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que las pensiones mantengan su poder adquisitivo y suban cada año con el IPC",
+  "categoria": "pensiones",
+  "tipo": "cuantitativo",
+  "objetivo": "Revalorización anual de las pensiones al menos igual al IPC",
+  "plazo_fecha": null,
+  "plazo_texto": "Cada año",
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aseguraremos que mantengan su poder adquisitivo y suban cada año con el IPC.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 108)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 42,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [
+    {
+      "id": "ine-ipc-variacion-anual",
+      "relacion": "directa",
+      "nota": "La fórmula legal de revalorización usa la media del IPC; la metodología de evaluación debe fijar qué dato del IPC se compara."
+    }
+  ],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. La cita se refiere a «las pensiones» (sujeto del párrafo de la medida 108). Empieza en la página 42 y termina en la 43."
+}

@@ -2,6 +2,7 @@
 // Página de inicio provisional (Fase 4): comprueba que la web lee la base de datos
 // y que los estados vacíos se muestran sin cifras inventadas. Diseño definitivo: Fase 5.
 import { env } from 'cloudflare:workers';
+import { EVALUATION_STATUS_INFO } from '@ag/core';
 import Base from '../layouts/Base.astro';
 import { getAuditStatus } from '../lib/status.ts';
 
@@ -26,9 +27,21 @@ const fmt = (iso: string | null) =>
       la fuente original y aprobado la ficha.
     </p>
   ) : (
-    <ul>
-      {status.countsByParty.map((c) => <li>{c.acronym}: {c.total} ({c.evaluation_status})</li>)}
-    </ul>
+    <>
+      <ul>
+        {[...new Set(status.countsByParty.map((c) => c.acronym))].map((acr) => {
+          const rows = status.countsByParty.filter((c) => c.acronym === acr);
+          const total = rows.reduce((n, c) => n + c.total, 0);
+          return (
+            <li>
+              <strong>{acr}</strong>: {total} compromiso{total === 1 ? '' : 's'} publicado{total === 1 ? '' : 's'}{' '}
+              ({rows.map((r) => `${r.total} ${(EVALUATION_STATUS_INFO[r.evaluation_status as keyof typeof EVALUATION_STATUS_INFO]?.label ?? r.evaluation_status).toLowerCase()}`).join(', ')})
+            </li>
+          );
+        })}
+      </ul>
+      <p><a href="/compromisos">Ver todos los compromisos</a></p>
+    </>
   )}
 
   <h2>Indicadores monitorizados</h2>

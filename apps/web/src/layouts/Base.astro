@@ -5,7 +5,7 @@ import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
 interface Props {
   title: string;
   description?: string;
-  current?: 'inicio' | 'indicadores';
+  current?: 'inicio' | 'compromisos' | 'indicadores';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
 ---
@@ -47,6 +47,7 @@ const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio'
           <a class="brand" href="/"><strong>AuditaGobierno</strong> · <span>{TAGLINE}</span></a>
           <nav class="site-nav" aria-label="Principal">
             <a href="/" aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
+            <a href="/compromisos" aria-current={current === 'compromisos' ? 'page' : undefined}>Compromisos</a>
             <a href="/indicadores" aria-current={current === 'indicadores' ? 'page' : undefined}>Indicadores</a>
           </nav>
         </div>

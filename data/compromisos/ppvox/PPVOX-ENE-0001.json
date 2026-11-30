@@ -1,0 +1,57 @@
+{
+  "codigo": "PPVOX-ENE-0001",
+  "origen": "compartido",
+  "partidos": [
+    "pp",
+    "vox"
+  ],
+  "texto_normalizado": "Eliminar el calendario de cierre de las centrales nucleares actuales",
+  "categoria": "energia",
+  "tipo": "administrativo",
+  "objetivo": "Que las centrales nucleares actuales sigan en funcionamiento sin calendario de cierre",
+  "plazo_fecha": null,
+  "plazo_texto": "PP: tramitar la extensión de su vida útil en los primeros cien días de Gobierno. VOX: sin plazo.",
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "pp",
+      "partido": "pp",
+      "persona": null,
+      "cita": "ELIMINAREMOS EL CALENDARIO DE CIERRE DE ALMARAZ, ASCÓ, VANDELLÓS, COFRENTES Y TRILLO. En los primeros cien días de Gobierno tramitaremos la extensión de su vida útil con el visto bueno del Consejo de Seguridad Nuclear, garantizando la seguridad de las instalaciones.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 228)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    },
+    {
+      "id": "vox",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Se garantizará la supervivencia de las centrales nucleares actuales, derogando el calendario de cierre.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 8)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 10,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. El núcleo es equivalente (eliminar el calendario de cierre); el plazo de cien días solo lo fija el PP y se evaluará solo para el PP. Confirmar si se prefiere registrar como dos compromisos individuales."
+}

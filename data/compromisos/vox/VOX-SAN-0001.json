@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-SAN-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Aprobar un plan nacional de reducción de listas de espera sanitarias",
+  "categoria": "sanidad",
+  "tipo": "administrativo",
+  "objetivo": "Plan nacional de reducción de listas de espera",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Plan nacional de reducción de listas de espera y mejora de la atención sanitaria.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 62)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 32,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. La gestión sanitaria es autonómica: el plan nacional depende de la coordinación con las Comunidades Autónomas."
+}

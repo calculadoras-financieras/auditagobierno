@@ -43,11 +43,11 @@ function newEvidence(db, id) {
            VALUES (?, 'programa_electoral', 'https://example.invalid/doc.pdf', '2026-11-30', 'u-revisor', 'u-editor', '2026-11-30')`, id);
 }
 
-function newStatement(db, id, commitmentId, party, { approved = true, verification = 'verificado', kind = 'promesa_explicita', evidence = 'ev-1' } = {}) {
+function newStatement(db, id, commitmentId, party, { approved = true, verification = 'verificado', kind = 'promesa_explicita', evidence = 'ev-1', page = 12 } = {}) {
   run(db, `INSERT INTO statements (id, commitment_id, party_id, quote_text, statement_kind, evidence_id, extracted_by,
-                                   verification_status, created_by, approved_by, approved_at)
-           VALUES (?, ?, ?, 'Cita de prueba', ?, ?, 'humano', ?, 'u-revisor', ?, ?)`,
-      id, commitmentId, party, kind, evidence, verification, approved ? 'u-editor' : null, approved ? '2026-11-30' : null);
+                                   verification_status, created_by, approved_by, approved_at, page_number)
+           VALUES (?, ?, ?, 'Cita de prueba', ?, ?, 'humano', ?, 'u-revisor', ?, ?, ?)`,
+      id, commitmentId, party, kind, evidence, verification, approved ? 'u-editor' : null, approved ? '2026-11-30' : null, page);
 }
 
 function approve(db, id) {
@@ -208,6 +208,35 @@ describe('Atribución por partido (PP y VOX independientes)', () => {
   test('un compromiso condicionado exige registrar la condición', () => {
     newCommitment(db, 'c1');
     rejects(() => newStatement(db, 's1', 'c1', 'pp', { kind: 'compromiso_condicionado' }), /CHECK/);
+  });
+});
+
+describe('Compromisos: localización de citas y cambios tras publicar (0009)', () => {
+  let db;
+  beforeEach(() => { db = freshDb(); seedUsers(db); newEvidence(db, 'ev-1'); });
+
+  test('una cita verificada de un programa electoral exige la página', () => {
+    newCommitment(db, 'c1');
+    rejects(() => newStatement(db, 's1', 'c1', 'pp', { page: null }), /indicar la página/);
+  });
+
+  test('no se publica si la evidencia de una declaración no está aprobada', () => {
+    run(db, `INSERT INTO evidences (id, kind, original_url, accessed_at, created_by) VALUES ('ev-sin', 'programa_electoral', 'https://example.invalid/b.pdf', '2026-11-30', 'u-revisor')`);
+    newCommitment(db, 'c1');
+    newStatement(db, 's1', 'c1', 'pp', { evidence: 'ev-sin' });
+    approve(db, 'c1');
+    rejects(() => publish(db, 'c1'), /evidencia no está aprobada/);
+  });
+
+  test('un compromiso publicado solo cambia con una corrección pública registrada', () => {
+    newCommitment(db, 'c1');
+    newStatement(db, 's1', 'c1', 'pp');
+    approve(db, 'c1');
+    publish(db, 'c1');
+    rejects(() => run(db, `UPDATE commitments SET normalized_text = 'Otro texto' WHERE id = 'c1'`), /corrección pública/);
+    run(db, `INSERT INTO corrections (id, entity, entity_id, what_was, what_is, reason, approved_by) VALUES ('k1', 'commitments', 'c1', 'Texto de prueba', 'Otro texto', 'Error de transcripción', 'u-editor')`);
+    run(db, `UPDATE commitments SET normalized_text = 'Otro texto', updated_by = 'u-editor' WHERE id = 'c1'`);
+    assert.equal(get(db, `SELECT normalized_text FROM commitments WHERE id = 'c1'`).normalized_text, 'Otro texto');
   });
 });
 

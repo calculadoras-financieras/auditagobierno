@@ -1,0 +1,45 @@
+{
+  "codigo": "PP-ECO-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reducir la deuda pública con objetivos para los próximos años conforme a las reglas europeas",
+  "categoria": "economia",
+  "tipo": "cualitativo",
+  "objetivo": "Reducción de la deuda pública",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "reduciremos la deuda con objetivos para los próximos años conforme a las reglas europeas.",
+      "tipo": "objetivo_general",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 4)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [
+    {
+      "id": "eurostat-deuda-publica-pib",
+      "relacion": "directa",
+      "nota": "La deuda incluye a todas las administraciones, no solo al Gobierno central."
+    }
+  ],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Objetivo sin cifra: se evaluará la dirección (reducción) con la metodología que se apruebe, nunca con un porcentaje."
+}

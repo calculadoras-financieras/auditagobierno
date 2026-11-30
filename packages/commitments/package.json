@@ -1,0 +1,24 @@
+{
+  "name": "@ag/commitments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compromisos y evidencias: fichas en data/, validación, importación a la base de datos y aprobación.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "validate": "node scripts/validate.ts",
+    "sync": "node scripts/sync.ts",
+    "approve": "node scripts/approve.ts",
+    "hash": "node scripts/hash.ts",
+    "check-links": "node scripts/check-links.ts",
+    "review-md": "node scripts/review-md.ts"
+  },
+  "dependencies": {
+    "@ag/core": "*",
+    "@ag/indicators": "*",
+    "zod": "4.6.7"
+  }
+}

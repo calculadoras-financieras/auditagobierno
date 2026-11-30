@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-SOC-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Acceso preferente de los españoles a vivienda pública, guarderías, ayudas, prestaciones y servicios sociales («prioridad nacional»)",
+  "categoria": "servicios-sociales",
+  "tipo": "legislativo",
+  "objetivo": "Prioridad de los españoles en el acceso a prestaciones y servicios públicos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Acceso preferente de los españoles a vivienda pública, plazas de guardería, bonos de comedor o transporte, ayudas, prestaciones y servicios sociales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 18)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 16,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Muchas de estas prestaciones son de competencia autonómica o local."
+}

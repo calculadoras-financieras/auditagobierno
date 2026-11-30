@@ -1,28 +1,31 @@
 # Estado del proyecto
 
 **Última actualización:** 30-11-2026
-**Fase actual:** Fase 11 (gráficas e históricos) completada, probada y publicada en la web de pruebas — **pendiente de validación del propietario**.
+**Fase actual:** Fases 7–8 (compromisos y evidencias) completadas — **lote 1 aprobado y publicado en la web de pruebas**; pendiente de validación del propietario.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
-- **Fase 9** — Conectores INE, Eurostat y BOE.
-- **Fase 10** — Motor de indicadores: 6 fichas aprobadas, 422 observaciones oficiales en la base de pruebas, motor de evaluación determinista.
-- **Fase 11** — Gráficas e históricos:
-  - https://auditagobierno-staging.ag-web.workers.dev/indicadores y una página por indicador.
-  - Gráficas accesibles (SVG del servidor, versión móvil, tabla de datos, recuadro de lectura con teclado), colores validados para daltonismo.
-  - Comparaciones INE↔Eurostat (paro e inflación) con su explicación.
-  - Aviso de causalidad en todas las páginas de indicadores; marcador del Gobierno solo con fecha oficial verificada.
-  - 110 pruebas automáticas superadas; comprobado en escritorio y móvil.
+- **Fases 9–11** — Conectores, motor de indicadores (6 fichas aprobadas, 422 datos oficiales), gráficas e históricos.
+- **Fases 7–8 (sistema)**:
+  - Fichas de compromiso y evidencia en `data/` con validación automática (cita literal, página/minuto, atribución por partido, huella).
+  - Importación siempre "en revisión"; aprobación y publicación solo por un editor, con auditoría.
+  - Migración 0009 (página obligatoria, evidencia aprobada para publicar, correcciones públicas obligatorias tras publicar) aplicada en local y staging.
+  - Herramientas de evidencias: huella SHA-256, comprobación de enlaces, búsqueda de copia archivada.
+  - Páginas `/compromisos` (con filtros) y `/compromisos/{CÓDIGO}`; probadas con datos ficticios solo en local (borrados después).
+  - 131 pruebas automáticas superadas.
+
+  - **Lote 1 publicado en la web de pruebas**: 20 compromisos (9 PP, 9 VOX, 2 compartidos) de los programas oficiales, 22 citas verificadas palabra por palabra contra el PDF, aprobados por el propietario. https://auditagobierno-staging.ag-web.workers.dev/compromisos
 
 ## Parcial
-- Diseño visual provisional (Fase 5 pendiente): la web es sobria pero aún sin identidad visual propia.
-- Captura de datos manual hasta la Fase 16.
-- Sin compromisos todavía (Fases 7–8), por lo que no hay objetivos políticos que dibujar en las gráficas.
+- Todos los compromisos están "No evaluable": faltan sus metodologías de evaluación (requieren aprobación).
+- En la base local el lote 1 está importado pero sin aprobar (la aprobación se registró en staging).
+- El flujo de corrección pública de compromisos ya publicados está garantizado por la base de datos, pero aún no tiene script ni pantalla.
+- Sin panel de administración (Fase 6): las aprobaciones se hacen con scripts tras la conformidad del propietario en la conversación.
 
-## No hecho
-- Fases 5–8, 12–19. Producción sin desplegar (base vacía en la migración 0007).
+## Pendiente del propietario
+- Validar las Fases 7–8 en la web de pruebas y elegir la siguiente fase.
 
 ## Avisos
-- Los textos de comparación INE/Eurostat se añadieron a las fichas después de su aprobación (no forman parte de los campos protegidos de la ficha); conviene que el propietario los revise.
-- Cambios de la Fase 11 aún no guardados en Git ni subidos a GitHub.
+- Cambios de las Fases 7–8 aún no guardados en Git ni subidos a GitHub.
+- Producción sigue sin tocar (migración 0007, sin datos).
 - 5 propuestas de Dependabot abiertas: no fusionar #2 (TypeScript 7) ni #4 (@types/node 26).

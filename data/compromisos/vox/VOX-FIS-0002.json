@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-FIS-0002",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "IVA del 0 % en la compra de la primera vivienda habitual de nueva construcción",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Tipo 0 % de IVA para la primera vivienda habitual de nueva construcción",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Tipo 0% de IVA para la compra de tu primera vivienda habitual",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 34)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "ia",
+      "confianza": 0.9
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. El texto continúa «-de nueva construcción-» (la extracción del PDF une ese inciso con la palabra siguiente, por lo que la cita se corta antes; comprobar visualmente en la página 20)."
+}
