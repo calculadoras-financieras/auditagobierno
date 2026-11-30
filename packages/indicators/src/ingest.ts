@@ -4,7 +4,7 @@ import type { Db } from './db.ts';
 import { planIngest, type CurrentObservation } from './plan.ts';
 import { sqlValue } from './sql.ts';
 import {
-  fichaColumns, finishFetchRunSql, insertIndicatorSql, insertObservationSql, startFetchRunSql, updateIndicatorSql,
+  fichaColumns, finishFetchRunSql, insertIndicatorSql, insertObservationSql, startFetchRunSql, updateIndicatorSql, upsertRelationSql,
   type FichaColumns,
 } from './statements.ts';
 
@@ -40,6 +40,13 @@ export async function syncFichas(db: Db, catalog: CatalogEntry[] = CATALOG): Pro
     const wasApproved = row.approved_at !== null;
     statements.push(updateIndicatorSql(e, wasApproved));
     (wasApproved ? report.approvalRevoked : report.updated).push(e.id);
+  }
+  // Comparaciones entre organismos (solo si ambos indicadores están en el catálogo sincronizado).
+  const ids = new Set(catalog.map((c) => c.id));
+  for (const e of catalog) {
+    if (e.comparesWith && ids.has(e.comparesWith.id)) {
+      statements.push(upsertRelationSql(e.id, e.comparesWith.id, e.comparesWith.note, e.methodologyUrl));
+    }
   }
   await db.exec(statements);
   return report;

@@ -25,6 +25,8 @@
 
 **Cómo se elabora y limitaciones.** Índice de Precios de Consumo elaborado por el INE a partir de los precios que recoge cada mes en todo el territorio. Desde enero de 2026 usa la clasificación ECOICOP versión 2 y base 2025; el INE ha mantenido las tasas anuales ya publicadas, por lo que la serie es comparable con años anteriores (comprobado para 2025). El último mes se publica primero como dato adelantado ("avance") y puede corregirse unas semanas después.
 
+**Comparación con otro organismo** (`eurostat-ipca-variacion-anual`). El IPC (INE) y el IPCA (Eurostat) miden la inflación con métodos distintos: el IPCA sigue reglas comunes de la UE para comparar países. Pueden diferir unas décimas; ninguna cifra es "la correcta".
+
 *Nota interna:* Tabla 76125. Serie anterior IPC251856 (base 2021) hasta dic-2025, con tasas idénticas en 2025.
 
 ## 2. Tasa de paro (EPA)
@@ -39,6 +41,8 @@
 **Qué mide.** Porcentaje de personas que quieren trabajar, están disponibles y buscan empleo, pero no lo tienen, sobre el total de personas activas (las que trabajan más las que buscan trabajo). Es la cifra oficial de paro en España.
 
 **Cómo se elabora y limitaciones.** Encuesta de Población Activa del INE, realizada cada trimestre a una muestra de hogares con criterios de la Organización Internacional del Trabajo. Es una estimación con margen de error. La serie elegida no está desestacionalizada: algunas subidas o bajadas se deben a la época del año (turismo, campañas). No es lo mismo que el "paro registrado" en las oficinas de empleo.
+
+**Comparación con otro organismo** (`eurostat-tasa-paro-mensual`). La EPA del INE es trimestral y sin desestacionalizar; Eurostat publica una estimación mensual desestacionalizada a partir de la EPA y otras fuentes. Por eso las cifras no coinciden exactamente; ninguna es "la correcta".
 
 *Nota interna:* Tabla 65334. Comparar con eurostat-tasa-paro-mensual (relación "misma magnitud, otra fuente").
 

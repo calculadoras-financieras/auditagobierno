@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 30-11-2026 — Fase 11: gráficas e históricos
+- Páginas públicas `/indicadores` y `/indicadores/{id}`: último dato, gráfica, periodos, comparación entre organismos, ficha metodológica y tabla de datos.
+- Gráfica SVG propia generada en el servidor (sin librerías), accesible, con versión móvil, recuadro de lectura por ratón, dedo o teclado y colores validados para daltonismo.
+- Comparaciones EPA↔Eurostat e IPC↔IPCA guardadas en `indicator_relations`.
+- Corregidos en pruebas: marcas del eje que dejaban un punto fuera, rótulos finales que se pisaban, recuadro que omitía la serie trimestral, gráfica ilegible en móvil.
+- 110 pruebas superadas. Desplegado en la web de pruebas.
+
 ## 30-11-2026 — Fase 10 (motor de indicadores)
 - Fichas metodológicas de los 6 indicadores (definición en lenguaje claro, metodología, limitaciones, enlaces oficiales comprobados) — `docs/fichas/indicadores.md`.
 - Migración 0008: sin ficha aprobada no se capturan datos; cambiar una ficha aprobada anula su aprobación; el valor vigente sigue la cadena de revisiones.

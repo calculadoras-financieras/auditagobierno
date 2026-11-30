@@ -15,7 +15,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 8 | Evidencias y documentación | ⏳ Pendiente |
 | 9 | Conectores INE, Eurostat y BOE | ✅ Completada y probada (30-11-2026): 3 conectores, 6 series verificadas, pruebas con datos reales y prueba en vivo · aún no escriben en la base de datos (Fase 10) |
 | 10 | Motor de indicadores y estadísticas | ✅ Completada y probada (30-11-2026): 6 fichas aprobadas, 422 datos oficiales en la base de pruebas · la captura aún es manual (se automatiza en la Fase 16) |
-| 11 | Gráficas e históricos | ⏳ Pendiente |
+| 11 | Gráficas e históricos | ✅ Completada y probada (30-11-2026): páginas de indicadores con gráficas accesibles, comparación INE/Eurostat, versión móvil · publicada en la web de pruebas |
 | — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |
 | 12 | Comparador PP y Vox | ⏳ Pendiente |
 | 13 | Investigador automático de compromisos | ⏳ Pendiente |

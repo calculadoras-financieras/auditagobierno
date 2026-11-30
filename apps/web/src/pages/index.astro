@@ -35,7 +35,7 @@ const fmt = (iso: string | null) =>
   {status.indicatorsPublished === 0 ? (
     <p data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
   ) : (
-    <p>{status.indicatorsPublished} indicadores publicados.</p>
+    <p>{status.indicatorsPublished} indicadores publicados. <a href="/indicadores">Ver los indicadores y su evolución</a></p>
   )}
 
   <h2>Actualizaciones</h2>

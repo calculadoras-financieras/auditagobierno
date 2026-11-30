@@ -1,0 +1,67 @@
+---
+// Listado público de indicadores oficiales con su último dato.
+import { env } from 'cloudflare:workers';
+import { CAUSALITY_NOTICE } from '@ag/core';
+import Base from '../../layouts/Base.astro';
+import { listIndicators } from '../../lib/indicators.ts';
+import { fmtNumber } from '../../lib/chart.ts';
+import { formatPeriod, isProvisional, PERIODICITY_LABEL, statusLabel } from '../../lib/format.ts';
+
+const indicators = await listIndicators(env.DB);
+const groups = new Map<string, typeof indicators>();
+for (const i of indicators) {
+  const k = i.category_name ?? 'Otros asuntos';
+  groups.set(k, [...(groups.get(k) ?? []), i]);
+}
+const short = (u: string) => (u.startsWith('%') ? ' %' : '');
+---
+<Base title="Indicadores oficiales · AuditaGobierno" current="indicadores">
+  <h1>Indicadores oficiales</h1>
+  <p class="lead">
+    Estadísticas publicadas por organismos oficiales (INE, Eurostat) para seguir la evolución de España.
+    Cada indicador tiene una ficha que explica qué mide, cómo se elabora y sus limitaciones.
+  </p>
+  <p class="notice">{CAUSALITY_NOTICE}</p>
+
+  {indicators.length === 0 ? (
+    <p class="empty">Todavía no hay indicadores publicados. Un indicador se publica cuando una persona ha revisado y aprobado su ficha metodológica.</p>
+  ) : (
+    [...groups].map(([cat, list]) => (
+      <section>
+        <h2>{cat}</h2>
+        <ul class="cards">
+          {list.map((i) => (
+            <li class="card">
+              <a href={`/indicadores/${i.id}`} class="card-link">
+                <span class="card-title">{i.name}</span>
+                <span class="card-meta">{i.organism} · {PERIODICITY_LABEL[i.periodicity] ?? i.periodicity}</span>
+                {i.last_value !== null && i.last_period ? (
+                  <span class="card-value">
+                    <strong>{fmtNumber(Number(i.last_value))}{short(i.unit)}</strong>
+                    <span class="card-period">{formatPeriod(i.last_period)}{isProvisional(i.last_status ?? '') ? ` · ${statusLabel(i.last_status!)}` : ''}</span>
+                  </span>
+                ) : (
+                  <span class="card-period">Sin datos capturados todavía</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
+</Base>
+
+<style>
+  .lead { font-size: 1.05rem; }
+  .notice { color: var(--muted); font-size: 0.95rem; border-left: 3px solid var(--line); padding-left: 12px; }
+  .cards { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 8px; }
+  .card-link { display: flex; flex-direction: column; gap: 6px; padding: 14px; color: inherit; text-decoration: none; height: 100%; box-sizing: border-box; }
+  .card-link:hover, .card-link:focus-visible { background: color-mix(in srgb, var(--line) 35%, transparent); }
+  .card-title { font-weight: 600; color: var(--accent); }
+  .card-meta, .card-period { font-size: 0.85rem; color: var(--muted); }
+  .card-value { display: flex; flex-direction: column; margin-top: auto; }
+  .card-value strong { font-size: 1.6rem; font-weight: 600; }
+  .empty { color: var(--muted); }
+</style>

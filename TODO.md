@@ -13,7 +13,9 @@
 - [x] Fase 9 validada; Fase 10 iniciada.
 - [x] 6 fichas aprobadas por el propietario (30-11-2026); figura como "Propietario de AuditaGobierno".
 - [ ] Fase 6: sustituir el correo provisional del usuario `u-propietario` (noreply de GitHub) por el correo con el que entrarás al panel.
-- [ ] Validar la Fase 10 y elegir la siguiente (propuesta: Fase 11, gráficas e históricos, o Fase 5, diseño visual).
+- [x] Fase 10 validada; Fase 11 hecha.
+- [ ] Validar la Fase 11 en https://auditagobierno-staging.ag-web.workers.dev/indicadores (también en el móvil) y elegir la siguiente fase.
+- [ ] Revisar los textos de comparación INE/Eurostat añadidos a las fichas (`docs/fichas/indicadores.md`).
 - [ ] (Opcional) Cambiar el subdominio "ag-web" de workers.dev en el panel de Cloudflare → Workers → Subdominio.
 
 ## Técnico (siguiente fase)

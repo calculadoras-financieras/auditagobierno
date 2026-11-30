@@ -34,6 +34,7 @@ CATALOG.forEach((c, i) => {
     '',
     `**Cómo se elabora y limitaciones.** ${c.methodology}`,
     '',
+    ...(c.comparesWith ? [`**Comparación con otro organismo** (\`${c.comparesWith.id}\`). ${c.comparesWith.note}`, ''] : []),
     `*Nota interna:* ${c.notes}`,
     '',
   );

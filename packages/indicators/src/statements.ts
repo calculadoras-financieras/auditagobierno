@@ -60,3 +60,8 @@ export function approveIndicatorSql(indicatorId: string, userId: string, publish
     insertSql('audit_log', { actor: userId, action: publish ? 'aprobar_y_publicar' : 'aprobar', entity: 'indicators', entity_id: indicatorId, note }),
   ];
 }
+
+/** Relación "misma magnitud, otra fuente" entre dos indicadores (se crea o actualiza su nota). */
+export function upsertRelationSql(a: string, b: string, note: string, sourceUrl: string | null): string {
+  return `INSERT INTO indicator_relations (indicator_a, indicator_b, relation, methodological_note, source_url) VALUES (${sqlValue(a)}, ${sqlValue(b)}, 'misma_magnitud_otra_fuente', ${sqlValue(note)}, ${sqlValue(sourceUrl)}) ON CONFLICT (indicator_a, indicator_b, relation) DO UPDATE SET methodological_note = excluded.methodological_note, source_url = excluded.source_url;`;
+}

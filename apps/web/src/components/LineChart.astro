@@ -1,0 +1,204 @@
+---
+// Gráfica de líneas accesible: SVG del servidor + leyenda (≥2 series) + tabla de datos + capa de lectura opcional.
+import { renderLineChart, type ChartSeries } from '../lib/chart.ts';
+import { formatPeriod } from '../lib/format.ts';
+
+interface Props {
+  title: string;
+  unit: string;
+  series: ChartSeries[];
+  marker?: { date: string; label: string } | undefined;
+  caption?: string;
+}
+const { title, unit, series, marker, caption } = Astro.props;
+// Dos versiones del mismo SVG: ancha (escritorio) y estrecha (móvil), para que los textos sean siempre legibles.
+const chart = renderLineChart(series, { title, unit, marker });
+const narrow = renderLineChart(series, { title, unit, marker, width: 360, height: 300 });
+const hoverJson = JSON.stringify(
+  chart.hover.map((h, i) => ({ ...h, xn: narrow.hover[i]?.x ?? h.x, rows: h.rows.map((r) => ({ ...r, period: formatPeriod(r.period) })) })),
+).replaceAll('<', '\\u003c');
+const hasProvisional = series.some((s) => s.points.some((p) => p.provisional && p.value !== null));
+---
+<figure class="chart-wrap">
+  {chart.empty ? (
+    <p class="empty">Todavía no hay datos capturados para este indicador.</p>
+  ) : (
+    <>
+      {series.length > 1 && (
+        <ul class="legend" aria-label="Leyenda">
+          {series.map((s) => <li><span class={`key ${s.key}`} aria-hidden="true"></span>{s.label}</li>)}
+        </ul>
+      )}
+      <div class="plot" tabindex="0" aria-label={`${title}. Use las flechas izquierda y derecha para recorrer los datos.`}>
+        <div class="v-wide"><Fragment set:html={chart.svg} /></div>
+        <div class="v-narrow"><Fragment set:html={narrow.svg} /></div>
+        <div class="tooltip" role="status" aria-live="polite" hidden></div>
+      </div>
+      <script type="application/json" class="chart-data" set:html={hoverJson} />
+      {(hasProvisional || caption) && (
+        <figcaption>
+          {hasProvisional && <span><span class="key-prov" aria-hidden="true"></span> Punto hueco: dato provisional o adelantado; el organismo puede corregirlo. </span>}
+          {caption}
+        </figcaption>
+      )}
+      <details class="table-view">
+        <summary>Ver los datos en una tabla</summary>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Periodo</th>{series.map((s) => <th scope="col">{s.label}</th>)}</tr></thead>
+            <tbody>
+              {chart.table.slice().reverse().map((h) => (
+                <tr>
+                  <th scope="row">{formatPeriod(h.rows[0]!.period)}</th>
+                  {series.map((s) => <td>{h.rows.find((r) => r.key === s.key)?.value ?? '—'}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </>
+  )}
+</figure>
+
+<script>
+  // Capa de lectura: línea vertical + recuadro con los valores de todas las series en esa fecha.
+  // Mejora progresiva: sin JavaScript, la tabla da acceso a todos los valores.
+  type Row = { key: string; label: string; period: string; value: string };
+  type Entry = { x: number; xn: number; date: string; rows: Row[] };
+  for (const wrap of document.querySelectorAll<HTMLElement>('.chart-wrap')) {
+    const dataEl = wrap.querySelector('.chart-data');
+    const plot = wrap.querySelector<HTMLElement>('.plot');
+    const svgs = [...wrap.querySelectorAll<SVGSVGElement>('svg.chart')];
+    const tip = wrap.querySelector<HTMLElement>('.tooltip');
+    if (!dataEl || !plot || svgs.length === 0 || !tip) continue;
+    const data: Entry[] = JSON.parse(dataEl.textContent || '[]');
+    if (!data.length) continue;
+    let index = data.length - 1;
+    // La versión visible depende del ancho de pantalla.
+    const active = () => {
+      const svg = svgs.find((s) => s.getBoundingClientRect().width > 0) ?? svgs[0]!;
+      return { svg, narrow: svg.closest('.v-narrow') !== null, vbWidth: svg.viewBox.baseVal.width, cross: svg.querySelector<SVGLineElement>('.crosshair') };
+    };
+
+    const show = (i: number) => {
+      index = Math.max(0, Math.min(data.length - 1, i));
+      const e = data[index]!;
+      const { narrow, vbWidth, cross } = active();
+      const ex = narrow ? e.xn : e.x;
+      cross?.setAttribute('x1', String(ex));
+      cross?.setAttribute('x2', String(ex));
+      cross?.setAttribute('visibility', 'visible');
+      tip.replaceChildren();
+      const head = document.createElement('div');
+      head.className = 'tip-head';
+      head.textContent = e.rows[0]?.period ?? '';
+      tip.appendChild(head);
+      for (const r of e.rows) {
+        const row = document.createElement('div');
+        row.className = 'tip-row';
+        const key = document.createElement('span');
+        key.className = `key ${r.key}`;
+        const val = document.createElement('strong');
+        val.textContent = r.value;
+        const lab = document.createElement('span');
+        lab.className = 'tip-label';
+        lab.textContent = r.period === e.rows[0]?.period ? r.label : `${r.label} · ${r.period}`;
+        row.appendChild(key);
+        row.appendChild(val);
+        row.appendChild(lab);
+        tip.appendChild(row);
+      }
+      tip.hidden = false;
+      const px = (ex / vbWidth) * plot.clientWidth;
+      const left = Math.min(Math.max(px + 12, 0), plot.clientWidth - tip.offsetWidth - 4);
+      tip.style.left = `${px + 12 + tip.offsetWidth > plot.clientWidth ? Math.max(px - tip.offsetWidth - 12, 0) : left}px`;
+    };
+    const hide = () => {
+      for (const s of svgs) s.querySelector('.crosshair')?.setAttribute('visibility', 'hidden');
+      tip.hidden = true;
+    };
+    const nearest = (clientX: number) => {
+      const { svg, narrow, vbWidth } = active();
+      const rect = svg.getBoundingClientRect();
+      const vx = ((clientX - rect.left) / rect.width) * vbWidth;
+      const xOf = (d: Entry) => (narrow ? d.xn : d.x);
+      let best = 0;
+      for (let i = 1; i < data.length; i++) if (Math.abs(xOf(data[i]!) - vx) < Math.abs(xOf(data[best]!) - vx)) best = i;
+      return best;
+    };
+    for (const svg of svgs) {
+      svg.addEventListener('pointermove', (ev) => show(nearest(ev.clientX)));
+      svg.addEventListener('pointerleave', hide);
+    }
+    plot.addEventListener('focus', () => show(index));
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') { show(index - 1); ev.preventDefault(); }
+      if (ev.key === 'ArrowRight') { show(index + 1); ev.preventDefault(); }
+      if (ev.key === 'Home') { show(0); ev.preventDefault(); }
+      if (ev.key === 'End') { show(data.length - 1); ev.preventDefault(); }
+    });
+  }
+</script>
+
+<style>
+  .chart-wrap {
+    --surface-1: #fcfcfb; --ink-1: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --series-1: #2a78d6; --series-2: #eb6834;
+    margin: 16px 0; padding: 12px; background: var(--surface-1); border: 1px solid rgba(11, 11, 11, 0.1); border-radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chart-wrap {
+      --surface-1: #1a1a19; --ink-1: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --series-1: #3987e5; --series-2: #d95926;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+  .plot { position: relative; outline-offset: 4px; }
+  .v-narrow { display: none; }
+  @media (max-width: 560px) {
+    .v-wide { display: none; }
+    .v-narrow { display: block; }
+  }
+  .plot :global(svg.chart) { display: block; width: 100%; height: auto; overflow: visible; }
+  .plot :global(.grid) { stroke: var(--grid); stroke-width: 1; }
+  .plot :global(.grid.zero), .plot :global(.axis) { stroke: var(--axis); stroke-width: 1; }
+  .plot :global(.tick) { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .plot :global(.line) { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .plot :global(.line.series-1) { stroke: var(--series-1); }
+  .plot :global(.line.series-2) { stroke: var(--series-2); }
+  .plot :global(.end) { stroke: var(--surface-1); stroke-width: 2; }
+  .plot :global(.end.series-1) { fill: var(--series-1); }
+  .plot :global(.end.series-2) { fill: var(--series-2); }
+  .plot :global(.prov), .plot :global(.end.is-prov) { fill: var(--surface-1); stroke-width: 2; }
+  .plot :global(.prov.series-1), .plot :global(.end.is-prov.series-1) { stroke: var(--series-1); }
+  .plot :global(.prov.series-2), .plot :global(.end.is-prov.series-2) { stroke: var(--series-2); }
+  .plot :global(.end-label) { fill: var(--ink-1); font-size: 13px; font-weight: 600; }
+  .plot :global(.marker) { stroke: var(--ink-2); stroke-width: 1; }
+  .plot :global(.marker-label) { fill: var(--ink-2); font-size: 12px; }
+  .plot :global(.crosshair) { stroke: var(--ink-2); stroke-width: 1; pointer-events: none; }
+  .tooltip {
+    position: absolute; top: 8px; min-width: 160px; padding: 8px 10px; pointer-events: none;
+    background: var(--surface-1); color: var(--ink-1); border: 1px solid var(--axis); border-radius: 6px;
+    font-size: 13px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+  .tooltip :global(.tip-head) { color: var(--ink-2); margin-bottom: 4px; }
+  .tooltip :global(.tip-row) { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .tooltip :global(.tip-label) { color: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; padding: 0; margin: 0 0 8px; font-size: 14px; color: var(--ink-2); }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+  .key, .tooltip :global(.key) { display: inline-block; width: 16px; height: 2px; border-radius: 1px; flex: none; }
+  .key.series-1, .tooltip :global(.key.series-1) { background: var(--series-1); }
+  .key.series-2, .tooltip :global(.key.series-2) { background: var(--series-2); }
+  .key-prov { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--ink-2); vertical-align: middle; }
+  figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .empty { color: var(--ink-2); margin: 24px 0; }
+  .table-view { margin-top: 12px; font-size: 14px; }
+  .table-view summary { cursor: pointer; color: var(--ink-2); }
+  .table-scroll { max-height: 320px; overflow: auto; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+  th:first-child { text-align: left; font-weight: normal; }
+  thead th { position: sticky; top: 0; background: var(--surface-1); font-weight: 600; }
+</style>

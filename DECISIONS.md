@@ -34,6 +34,10 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-026 | 30-11-2026 | Aprobada | Cambiar una ficha aprobada anula su aprobación (disparador) | Lo publicado siempre corresponde a una ficha revisada por una persona | Avisar sin anular |
 | T-027 | 30-11-2026 | Aprobada | Valor vigente = último eslabón de la cadena de revisiones | Evita ambigüedad si dos capturas coinciden en el tiempo | Solo la hora de captura |
 | T-028 | 30-11-2026 | Aprobada | IPC/IPCA sin enlace de series: se usan las series nuevas con histórico desde 2018 | El INE mantuvo las tasas anuales (comprobado en 2025) | Combinar serie antigua y nueva |
+| T-029 | 30-11-2026 | Aprobada | Gráficas en SVG generado en el servidor, sin librería | Se ven sin JavaScript, cargan rápido, sin dependencias | Chart.js, Observable Plot |
+| T-030 | 30-11-2026 | Aprobada | Colores de serie por organismo (azul/naranja de la paleta validada), nunca por partido | Neutralidad; accesibilidad comprobada con el validador | Colores de partido |
+| T-031 | 30-11-2026 | Aprobada | Dos versiones de cada gráfica (ancha y estrecha) | Textos legibles en móvil sin desplazamiento horizontal | Escalar una sola versión |
+| T-032 | 30-11-2026 | Aprobada | Si los rótulos finales chocan, se omiten | Guía de visualización: no apilar ni separar rótulos de su línea | Desplazar rótulos |
 
 ## Metodológicas (requieren aprobación del propietario)
 

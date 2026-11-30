@@ -5,8 +5,9 @@ import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
 interface Props {
   title: string;
   description?: string;
+  current?: 'inicio' | 'indicadores';
 }
-const { title, description = `AuditaGobierno — ${TAGLINE}` } = Astro.props;
+const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -29,22 +30,34 @@ const { title, description = `AuditaGobierno — ${TAGLINE}` } = Astro.props;
       .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
       header.site, footer.site { border-bottom: 1px solid var(--line); padding: 12px 0; }
       footer.site { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
-      .notice { font-size: 0.85rem; color: var(--muted); }
+      .site-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .brand { color: inherit; text-decoration: none; }
+      .site-nav { display: flex; gap: 16px; }
+      .site-nav a { text-decoration: none; }
+      .site-nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+      .notice-top { font-size: 0.85rem; color: var(--muted); }
       a { color: var(--accent); }
+      h1 { line-height: 1.2; }
     </style>
   </head>
   <body>
     <header class="site">
       <div class="wrap">
-        <strong>AuditaGobierno</strong> · <span>{TAGLINE}</span>
-        <div class="notice">{INDEPENDENCE_NOTICE}. Versión de desarrollo, sin datos publicados.</div>
+        <div class="site-top">
+          <a class="brand" href="/"><strong>AuditaGobierno</strong> · <span>{TAGLINE}</span></a>
+          <nav class="site-nav" aria-label="Principal">
+            <a href="/" aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
+            <a href="/indicadores" aria-current={current === 'indicadores' ? 'page' : undefined}>Indicadores</a>
+          </nav>
+        </div>
+        <div class="notice-top">{INDEPENDENCE_NOTICE}. Versión de desarrollo.</div>
       </div>
     </header>
     <main class="wrap">
       <slot />
     </main>
     <footer class="site">
-      <div class="wrap">{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración.</div>
+      <div class="wrap">{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE y Eurostat, reutilizados citando la fuente.</div>
     </footer>
   </body>
 </html>

@@ -23,6 +23,8 @@ export interface CatalogEntry {
   /** Histórico que se carga la primera vez. */
   historyFrom: string; // AAAA-MM-DD
   notes: string; // notas internas para revisores
+  /** Misma magnitud medida por otro organismo: se muestran juntas, sin elegir una como "correcta". */
+  comparesWith?: { id: string; note: string };
 }
 
 export const CATALOG: CatalogEntry[] = [
@@ -44,6 +46,10 @@ export const CATALOG: CatalogEntry[] = [
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
     notes: 'Tabla 76125. Serie anterior IPC251856 (base 2021) hasta dic-2025, con tasas idénticas en 2025.',
+    comparesWith: {
+      id: 'eurostat-ipca-variacion-anual',
+      note: 'El IPC (INE) y el IPCA (Eurostat) miden la inflación con métodos distintos: el IPCA sigue reglas comunes de la UE para comparar países. Pueden diferir unas décimas; ninguna cifra es "la correcta".',
+    },
   },
   {
     id: 'ine-epa-tasa-paro',
@@ -63,6 +69,10 @@ export const CATALOG: CatalogEntry[] = [
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
     notes: 'Tabla 65334. Comparar con eurostat-tasa-paro-mensual (relación "misma magnitud, otra fuente").',
+    comparesWith: {
+      id: 'eurostat-tasa-paro-mensual',
+      note: 'La EPA del INE es trimestral y sin desestacionalizar; Eurostat publica una estimación mensual desestacionalizada a partir de la EPA y otras fuentes. Por eso las cifras no coinciden exactamente; ninguna es "la correcta".',
+    },
   },
   {
     id: 'ine-pib-variacion-anual',

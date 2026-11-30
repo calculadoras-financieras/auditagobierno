@@ -1,0 +1,136 @@
+---
+// Ficha pública de un indicador: último dato, gráfica, comparación entre organismos, ficha metodológica y datos.
+import { env } from 'cloudflare:workers';
+import { CAUSALITY_NOTICE } from '@ag/core';
+import Base from '../../layouts/Base.astro';
+import LineChart from '../../components/LineChart.astro';
+import { getIndicator, getRelations, getSeries, getVerifiedLegislatureStart, type ObservationPoint } from '../../lib/indicators.ts';
+import { fmtNumber, midDate, type ChartPoint } from '../../lib/chart.ts';
+import { formatDate, formatPeriod, isProvisional, PERIODICITY_LABEL, statusLabel } from '../../lib/format.ts';
+
+const id = Astro.params.id ?? '';
+const indicator = /^[a-z0-9-]{3,80}$/.test(id) ? await getIndicator(env.DB, id) : null;
+if (!indicator) {
+  return new Response('Indicador no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}
+
+// Rango temporal (presets): todo el histórico, últimos 5 años, últimos 2 años.
+const RANGES = [
+  { key: 'todo', label: 'Desde 2018', years: null },
+  { key: '5', label: 'Últimos 5 años', years: 5 },
+  { key: '2', label: 'Últimos 2 años', years: 2 },
+] as const;
+const rangeKey = RANGES.some((r) => r.key === Astro.url.searchParams.get('desde')) ? Astro.url.searchParams.get('desde')! : 'todo';
+const range = RANGES.find((r) => r.key === rangeKey)!;
+
+const [series, relations, legislature] = await Promise.all([
+  getSeries(env.DB, indicator.id),
+  getRelations(env.DB, indicator.id),
+  getVerifiedLegislatureStart(env.DB),
+]);
+
+const lastDate = series.at(-1)?.period_end;
+const cutoff = range.years && lastDate ? `${Number(lastDate.slice(0, 4)) - range.years}${lastDate.slice(4)}` : null;
+const toPoints = (rows: ObservationPoint[]): ChartPoint[] =>
+  rows
+    .filter((r) => !cutoff || r.period_end > cutoff)
+    .map((r) => ({ date: midDate(r.period_start, r.period_end), period: r.period, value: r.value_numeric, provisional: isProvisional(r.data_status), periodStart: r.period_start, periodEnd: r.period_end }));
+
+const last = [...series].reverse().find((r) => r.value_numeric !== null);
+const marker = legislature ? { date: legislature.start_date, label: 'Inicio del Gobierno' } : undefined;
+const revised = series.filter((r) => r.revision_count > 1).length;
+
+// Comparación con otro organismo: solo si mide la misma magnitud en la misma unidad (un solo eje).
+const comparisons = [];
+for (const rel of relations.filter((r) => r.relation === 'misma_magnitud_otra_fuente')) {
+  const other = await getIndicator(env.DB, rel.other_id);
+  if (!other || other.unit !== indicator.unit) continue;
+  const otherSeries = await getSeries(env.DB, other.id);
+  comparisons.push({ rel, other, points: toPoints(otherSeries) });
+}
+const short = indicator.unit.startsWith('%') ? ' %' : '';
+const withOrganism = (name: string, organism: string) => (name.includes(organism) ? name : `${name} (${organism})`);
+---
+<Base title={`${indicator.name} · AuditaGobierno`} description={indicator.definition} current="indicadores">
+  <nav class="crumbs" aria-label="Ruta"><a href="/indicadores">Indicadores</a> › {indicator.category_name}</nav>
+  <h1>{indicator.name}</h1>
+  <p class="meta">{indicator.organism} · {PERIODICITY_LABEL[indicator.periodicity] ?? indicator.periodicity} · {indicator.unit} · {indicator.territorial_coverage}</p>
+
+  <p class="definition"><strong>Qué mide.</strong> {indicator.definition}</p>
+
+  {last ? (
+    <div class="latest">
+      <span class="latest-label">Último dato · {formatPeriod(last.period)}</span>
+      <span class="latest-value">{fmtNumber(last.value_numeric!)}{short}</span>
+      <span class="latest-status">Dato {statusLabel(last.data_status)} · capturado el {formatDate(last.captured_at)}</span>
+    </div>
+  ) : (
+    <p class="empty">Todavía no hay datos capturados para este indicador.</p>
+  )}
+
+  <h2>Evolución</h2>
+  <nav class="ranges" aria-label="Periodo de la gráfica">
+    {RANGES.map((r) => (
+      <a href={r.key === 'todo' ? `/indicadores/${indicator.id}` : `/indicadores/${indicator.id}?desde=${r.key}`} aria-current={r.key === rangeKey ? 'true' : undefined}>{r.label}</a>
+    ))}
+  </nav>
+  <LineChart title={indicator.name} unit={indicator.unit} series={[{ key: 'series-1', label: `${indicator.organism}`, points: toPoints(series) }]} marker={marker} />
+  <p class="notice">{CAUSALITY_NOTICE}</p>
+  {!legislature && (
+    <p class="note">La fecha de inicio del nuevo Gobierno se marcará en la gráfica cuando se publique oficialmente en el BOE.</p>
+  )}
+
+  {comparisons.map((c) => (
+    <section>
+      <h2>Comparación: {indicator.organism} y {c.other.organism}</h2>
+      <p>{c.rel.methodological_note}</p>
+      <LineChart
+        title={`${indicator.name} y ${c.other.name}`}
+        unit={indicator.unit}
+        series={[
+          { key: 'series-1', label: withOrganism(indicator.name, indicator.organism), points: toPoints(series) },
+          { key: 'series-2', label: withOrganism(c.other.name, c.other.organism), points: c.points },
+        ]}
+        marker={marker}
+      />
+      <p><a href={`/indicadores/${c.other.id}`}>Ver la ficha de «{c.other.name}»</a></p>
+    </section>
+  ))}
+
+  <h2>Ficha metodológica</h2>
+  <dl class="ficha">
+    <dt>Cómo se elabora y limitaciones</dt>
+    <dd>{indicator.methodology_text}</dd>
+    <dt>Organismo</dt>
+    <dd>{indicator.organism} (código de serie: <code>{indicator.source_series_code}</code>)</dd>
+    <dt>Fuente oficial</dt>
+    <dd>{indicator.source_url ? <a href={indicator.source_url} rel="noopener" target="_blank">{indicator.source_url}</a> : '—'}</dd>
+    <dt>Metodología del organismo</dt>
+    <dd>{indicator.methodology_url ? <a href={indicator.methodology_url} rel="noopener" target="_blank">{indicator.methodology_url}</a> : '—'}</dd>
+    <dt>Revisiones</dt>
+    <dd>
+      {revised === 0
+        ? 'Ningún dato ha sido corregido por el organismo desde que AuditaGobierno empezó a capturarlo.'
+        : `${revised} periodo(s) corregido(s) por el organismo; AuditaGobierno conserva todas las versiones.`}
+    </dd>
+    <dt>Ficha aprobada</dt>
+    <dd>{formatDate(indicator.approved_at) ?? '—'}, tras revisión humana.</dd>
+  </dl>
+</Base>
+
+<style>
+  .crumbs { font-size: 0.9rem; color: var(--muted); margin-top: 16px; }
+  .meta { color: var(--muted); margin-top: -8px; }
+  .definition { font-size: 1.05rem; }
+  .latest { display: flex; flex-direction: column; gap: 2px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; width: fit-content; }
+  .latest-label, .latest-status { font-size: 0.9rem; color: var(--muted); }
+  .latest-value { font-size: 3rem; font-weight: 600; line-height: 1.1; }
+  .ranges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ranges a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.9rem; }
+  .ranges a[aria-current='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .notice { color: var(--muted); font-size: 0.95rem; border-left: 3px solid var(--line); padding-left: 12px; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .ficha dt { font-weight: 600; margin-top: 12px; }
+  .ficha dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+  .empty { color: var(--muted); }
+</style>
