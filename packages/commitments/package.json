@@ -14,7 +14,8 @@
     "approve": "node scripts/approve.ts",
     "hash": "node scripts/hash.ts",
     "check-links": "node scripts/check-links.ts",
-    "review-md": "node scripts/review-md.ts"
+    "review-md": "node scripts/review-md.ts",
+    "approve-methodology": "node scripts/approve-methodology.ts"
   },
   "dependencies": {
     "@ag/core": "*",

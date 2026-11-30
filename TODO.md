@@ -27,7 +27,12 @@
 - [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
 - [ ] Añadir indicador de viviendas (iniciadas/terminadas, MIVAU) para PP-VIV-0001.
 - [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
-- [ ] Metodologías de evaluación de los 20 compromisos (requieren aprobación) para pasar de "No evaluable" a su estado.
+- [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
+- [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
+- [ ] Añadir al catálogo el indicador de viviendas terminadas (Ministerio de Vivienda) para PP-VIV-0001.
+- [ ] Evaluaciones: empezarán cuando se publique en el BOE la toma de posesión del Gobierno (registrar la legislatura XVI como verificada).
+- [ ] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16).
+- [ ] Registrar como evidencias de partida: calendario de cierre nuclear vigente y mecanismo de contratación en origen vigente.
 - [ ] Lote 2 de compromisos (resto de medidas de ambos programas; entrevistas, debates y Diario de Sesiones más adelante).
 - [ ] Flujo de corrección pública de compromisos ya publicados (script o panel).
 - [ ] Fase 6 (panel): sustituir los scripts de aprobación por pantallas.

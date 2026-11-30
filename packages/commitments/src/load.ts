@@ -2,10 +2,12 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { CommitmentFileSchema, EvidenceFileSchema, type CommitmentFile, type EvidenceFile } from './schema.ts';
+import { MethodologyFileSchema, type MethodologyFile } from './methodology.ts';
 
 export interface LoadedData {
   commitments: { file: string; data: CommitmentFile }[];
   evidences: { file: string; data: EvidenceFile }[];
+  methodologies: { file: string; data: MethodologyFile }[];
   errors: string[];
 }
 
@@ -27,7 +29,7 @@ function jsonFiles(dir: string): string[] {
 
 /** Valida forma y coherencia interna (códigos únicos, evidencias existentes, nombre de archivo = código/id). */
 export function loadData(root: string): LoadedData {
-  const res: LoadedData = { commitments: [], evidences: [], errors: [] };
+  const res: LoadedData = { commitments: [], evidences: [], methodologies: [], errors: [] };
   const rel = (p: string) => relative(root, p).replaceAll('\\', '/');
 
   for (const f of jsonFiles(join(root, 'data', 'evidencias'))) {
@@ -46,6 +48,17 @@ export function loadData(root: string): LoadedData {
       if (!r.success) res.errors.push(`${rel(f)}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
       else if (!f.endsWith(`${r.data.codigo}.json`)) res.errors.push(`${rel(f)}: el nombre del archivo debe ser ${r.data.codigo}.json`);
       else res.commitments.push({ file: rel(f), data: r.data });
+    } catch (e) {
+      res.errors.push(`${rel(f)}: JSON no válido (${(e as Error).message})`);
+    }
+  }
+
+  for (const f of jsonFiles(join(root, 'data', 'metodologias'))) {
+    try {
+      const r = MethodologyFileSchema.safeParse(JSON.parse(readFileSync(f, 'utf8')));
+      if (!r.success) res.errors.push(`${rel(f)}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+      else if (!f.endsWith(`${r.data.codigo}.v${r.data.version}.json`)) res.errors.push(`${rel(f)}: el nombre del archivo debe ser ${r.data.codigo}.v${r.data.version}.json`);
+      else res.methodologies.push({ file: rel(f), data: r.data });
     } catch (e) {
       res.errors.push(`${rel(f)}: JSON no válido (${(e as Error).message})`);
     }
@@ -74,9 +87,15 @@ export function loadData(root: string): LoadedData {
       }
     }
   }
+  for (const m of res.methodologies) {
+    const c = res.commitments.find((x) => x.data.codigo === m.data.codigo)?.data;
+    if (!c) res.errors.push(`${m.file}: no existe la ficha del compromiso ${m.data.codigo}`);
+    else if (c.tipo !== m.data.tipo) res.errors.push(`${m.file}: el tipo (${m.data.tipo}) no coincide con el del compromiso (${c.tipo})`);
+    else if (c.plazo_fecha && m.data.periodo.fin !== 'plazo_propio') {
+      res.errors.push(`${m.file}: el compromiso tiene fecha límite (${c.plazo_fecha}); la metodología debe usar periodo.fin = plazo_propio`);
+    }
+  }
   return res;
 }
 
-/** Id interno de un compromiso y de sus declaraciones (estables entre importaciones). */
-export const commitmentId = (codigo: string) => codigo.toLowerCase();
-export const statementId = (codigo: string, sid: string) => `${codigo.toLowerCase()}--${sid}`;
+export { commitmentId, statementId } from './ids.ts';

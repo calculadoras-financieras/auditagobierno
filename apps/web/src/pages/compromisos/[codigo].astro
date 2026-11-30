@@ -13,7 +13,7 @@ const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.
 if (!data) {
   return new Response('Compromiso no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
-const { commitment: c, statements, indicators, history, evaluation } = data;
+const { commitment: c, statements, indicators, history, evaluation, methodology } = data;
 const status = EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUATION_STATUS_INFO];
 const minute = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const changes = history
@@ -79,6 +79,43 @@ const changes = history
     </article>
   ))}
 
+  <h2>Cómo se evaluará</h2>
+  {methodology ? (
+    <section class="method">
+      <p>{methodology.description_plain}</p>
+      {methodology.detail && (
+        <dl class="ficha">
+          <dt>Periodo</dt>
+          <dd>Desde la toma de posesión del nuevo Gobierno (fecha oficial del BOE) {methodology.detail.periodo.fin === 'plazo_propio' ? `hasta ${methodology.detail.periodo.plazo_propio_texto}` : 'hasta el final de la legislatura'}.</dd>
+          {methodology.detail.normas_afectadas.length > 0 && (<>
+            <dt>Normas afectadas</dt>
+            <dd>{methodology.detail.normas_afectadas.map((n, i) => <>{i > 0 && '; '}<a href={`https://www.boe.es/buscar/act.php?id=${n.boe_id}`} rel="noopener" target="_blank">{n.titulo}</a></>)}</dd>
+          </>)}
+          {methodology.detail.hitos.length > 0 && (<>
+            <dt>Pasos que se comprobarán</dt>
+            <dd><ol>{methodology.detail.hitos.map((h) => <li>{h}</li>)}</ol></dd>
+          </>)}
+          <dt>Fuentes</dt>
+          <dd>{methodology.detail.fuentes.map((f, i) => <>{i > 0 && ' · '}{f.url ? <a href={f.url} rel="noopener" target="_blank">{f.nombre}</a> : f.nombre}</>)}</dd>
+          {methodology.detail.comprobacion_automatica && (<><dt>Comprobación automática</dt><dd>{methodology.detail.comprobacion_automatica}</dd></>)}
+        </dl>
+      )}
+      {methodology.criteria && (
+        <details class="criteria">
+          <summary>Qué significa cada estado para este compromiso</summary>
+          <dl>
+            {Object.entries(methodology.criteria).map(([k, v]) => (
+              <><dt>{EVALUATION_STATUS_INFO[k as keyof typeof EVALUATION_STATUS_INFO]?.label ?? k}</dt><dd>{v}</dd></>
+            ))}
+          </dl>
+        </details>
+      )}
+      <p class="note">Metodología versión {methodology.version}, aprobada el {formatDate(methodology.approved_at)} antes de empezar a evaluar.</p>
+    </section>
+  ) : (
+    <p class="note">La metodología de evaluación de este compromiso está en preparación. Hasta que se apruebe, el compromiso figura como «No evaluable».</p>
+  )}
+
   {indicators.length > 0 && (
     <>
       <h2>Indicadores relacionados</h2>
@@ -114,4 +151,9 @@ const changes = history
   .st-tech code { overflow-wrap: anywhere; }
   .note { color: var(--muted); font-size: 0.9rem; }
   .history { color: var(--muted); }
+  .criteria { margin-top: 8px; }
+  .criteria summary { cursor: pointer; color: var(--accent); }
+  .criteria dt { font-weight: 600; margin-top: 8px; }
+  .criteria dd { margin: 2px 0 0; }
+  .method ol { margin: 0; padding-left: 20px; }
 </style>

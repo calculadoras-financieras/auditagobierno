@@ -1,7 +1,7 @@
 # Estado del proyecto
 
-**Última actualización:** 30-11-2026
-**Fase actual:** Fases 7–8 (compromisos y evidencias) completadas — **lote 1 aprobado y publicado en la web de pruebas**; pendiente de validación del propietario.
+**Última actualización:** 01-12-2026
+**Fase actual:** Metodologías de evaluación del lote 1 **aprobadas y publicadas en la web de pruebas** (01-12-2026). Las evaluaciones empezarán con la toma de posesión del Gobierno.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
@@ -16,16 +16,19 @@
 
   - **Lote 1 publicado en la web de pruebas**: 20 compromisos (9 PP, 9 VOX, 2 compartidos) de los programas oficiales, 22 citas verificadas palabra por palabra contra el PDF, aprobados por el propietario. https://auditagobierno-staging.ag-web.workers.dev/compromisos
 
+- **Metodologías (sistema)**: formato versionado, importación sin aprobar, aprobación con auditoría, migración 0010, sección «Cómo se evaluará» en la ficha pública; 135 pruebas.
+
 ## Parcial
-- Todos los compromisos están "No evaluable": faltan sus metodologías de evaluación (requieren aprobación).
-- En la base local el lote 1 está importado pero sin aprobar (la aprobación se registró en staging).
+- Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.
+- Aunque se aprueben, la evaluación empieza con la toma de posesión del Gobierno (aún no publicada en el BOE).
+- En la base local, PP-JUS-0001 y PP-PEN-0001 (y sus metodologías) están aprobados con el editor de prueba local solo para ver la página; no afecta a staging ni producción.
 - El flujo de corrección pública de compromisos ya publicados está garantizado por la base de datos, pero aún no tiene script ni pantalla.
 - Sin panel de administración (Fase 6): las aprobaciones se hacen con scripts tras la conformidad del propietario en la conversación.
 
 ## Pendiente del propietario
-- Validar las Fases 7–8 en la web de pruebas y elegir la siguiente fase.
+- Validar la sección «Cómo se evaluará» en la web de pruebas y elegir el siguiente paso.
 
 ## Avisos
-- Cambios de las Fases 7–8 aún no guardados en Git ni subidos a GitHub.
+- Cambios de las metodologías aún no guardados en Git ni subidos a GitHub.
 - Producción sigue sin tocar (migración 0007, sin datos).
 - 5 propuestas de Dependabot abiertas: no fusionar #2 (TypeScript 7) ni #4 (@types/node 26).

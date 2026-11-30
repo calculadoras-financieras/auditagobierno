@@ -109,7 +109,7 @@ export async function getCommitment(db: D1Database, code: string) {
     .bind(code)
     .first<CommitmentDetail>();
   if (!c) return null;
-  const [statements, indicators, history, evaluation] = await db.batch([
+  const [statements, indicators, history, evaluation, methodology] = await db.batch([
     db.prepare(
       `SELECT s.id, p.acronym AS party_acronym, s.quote_text, s.statement_kind, s.condition_text, s.statement_date, s.context, s.page_number,
               s.time_start_seconds, s.verification_status, s.extracted_by, s.evidence_id,
@@ -124,13 +124,16 @@ export async function getCommitment(db: D1Database, code: string) {
     ).bind(c.id),
     db.prepare(`SELECT changed_at, snapshot_before, snapshot_after FROM commitment_history WHERE commitment_id = ? ORDER BY id`).bind(c.id),
     db.prepare(`SELECT * FROM v_public_evaluations WHERE commitment_id = ? ORDER BY evaluated_at DESC LIMIT 1`).bind(c.id),
+    db.prepare(`SELECT version, description_plain, formula_json, criteria_json, approved_at FROM v_public_methodologies WHERE commitment_id = ? ORDER BY version DESC LIMIT 1`).bind(c.id),
   ]);
+  const m = (methodology?.results?.[0] ?? null) as { version: number; description_plain: string; formula_json: string; criteria_json: string; approved_at: string } | null;
   return {
     commitment: c,
     statements: (statements?.results ?? []) as PublicStatement[],
     indicators: (indicators?.results ?? []) as { id: string; name: string; organism: string; relation: string; note: string | null }[],
     history: (history?.results ?? []) as { changed_at: string; snapshot_before: string; snapshot_after: string }[],
     evaluation: (evaluation?.results?.[0] ?? null) as { evaluated_at: string; status: string; justification: string; progress_pct: number | null } | null,
+    methodology: m ? { ...m, detail: parseJson<MethodologyDetail>(m.formula_json), criteria: parseJson<Record<string, string>>(m.criteria_json) } : null,
   };
 }
 
@@ -174,5 +177,24 @@ export function changedFields(before: string, after: string): string[] {
     return Object.keys(PUBLIC_FIELDS).filter((k) => b[k] !== a[k]).map((k) => PUBLIC_FIELDS[k]!);
   } catch {
     return [];
+  }
+}
+
+export interface MethodologyDetail {
+  periodo: { inicio: string; fin: string; plazo_propio_texto: string | null };
+  fuentes: { nombre: string; url: string | null }[];
+  normas_afectadas: { boe_id: string; titulo: string }[];
+  indicadores: { id: string; uso: string }[];
+  hitos: string[];
+  formula: { tipo: string; descripcion: string };
+  comprobacion_automatica: string | null;
+}
+
+function parseJson<T>(s: string | null): T | null {
+  if (!s) return null;
+  try {
+    return JSON.parse(s) as T;
+  } catch {
+    return null;
   }
 }

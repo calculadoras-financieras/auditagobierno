@@ -1,0 +1,40 @@
+{
+  "codigo": "PP-VIV-0001",
+  "version": 1,
+  "tipo": "cuantitativo",
+  "descripcion": "Compromiso cuantitativo: se cuentan las viviendas terminadas en España desde la toma de posesión según la estadística oficial del Ministerio de Vivienda, y se comparan con el objetivo de un millón. La cifra incluye toda la vivienda terminada (pública y privada): no toda puede atribuirse a la acción del Gobierno. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Ministerio de Vivienda y Agenda Urbana (estadísticas de vivienda)",
+      "url": "https://www.mivau.gob.es"
+    },
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [],
+  "formula": {
+    "tipo": "progreso_hacia_objetivo",
+    "descripcion": "Progreso = viviendas terminadas acumuladas desde la toma de posesión ÷ 1.000.000 × 100. Se muestra también la referencia lineal (lo esperable si el ritmo fuera constante), que no es una predicción."
+  },
+  "criterios": {
+    "cumplido": "Al final de la legislatura, las viviendas terminadas acumuladas alcanzan o superan 1.000.000.",
+    "parcialmente_cumplido": "Al final de la legislatura se alcanza al menos el 50 % del objetivo (500.000 viviendas) sin llegar al millón.",
+    "en_ejecucion": "La legislatura no ha terminado; se muestra el progreso acumulado y la referencia lineal.",
+    "incumplido": "Al final de la legislatura no se alcanza el 50 % del objetivo.",
+    "sin_avances_acreditados": "No hay datos oficiales publicados del periodo todavía.",
+    "no_evaluable": "Mientras no esté aprobado y capturado el indicador oficial de viviendas terminadas.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no mantendrá el objetivo, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": "El cálculo del progreso se hará de forma automática y determinista cuando el indicador esté en el catálogo.",
+  "notas_revision": "Decidido por el propietario el 01-12-2026: se miden viviendas TERMINADAS (las iniciadas, como contexto) y «parcialmente cumplido» a partir del 50 %. El indicador del Ministerio de Vivienda aún no está en el catálogo: hasta entonces el compromiso seguirá «No evaluable»."
+}

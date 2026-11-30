@@ -3,7 +3,7 @@
 //  · Compromiso aún no aprobado → se actualiza a partir del archivo.
 //  · Compromiso aprobado o publicado con cambios → NO se toca: requiere una corrección pública (se informa).
 import { insertSql, sqlValue, type Db } from '@ag/indicators';
-import { commitmentId, statementId } from './load.ts';
+import { commitmentId, statementId } from './ids.ts';
 import type { CommitmentFile, EvidenceFile } from './schema.ts';
 
 export interface CommitmentSyncReport {

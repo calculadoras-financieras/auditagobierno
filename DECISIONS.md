@@ -41,6 +41,8 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-033 | 30-11-2026 | Aprobada | Compromisos y evidencias como archivos JSON en `data/`, importados a la base de datos | Historial público en Git; funciona antes de tener panel | Solo base de datos |
 | T-034 | 30-11-2026 | Aprobada | Un compromiso publicado solo cambia con corrección pública registrada (disparador) | Transparencia: no se ocultan errores | Edición libre con historial |
 | T-035 | 30-11-2026 | Aprobada | Pruebas de las consultas SQL de la web con un adaptador D1 sobre SQLite | Detectar errores SQL antes del despliegue | Solo prueba manual |
+| T-036 | 01-12-2026 | Aprobada | Metodologías como archivos versionados en `data/metodologias`; una aprobada no se edita, se crea versión nueva | Lo evaluado siempre corresponde a reglas fijadas antes y revisadas | Editar en sitio |
+| T-037 | 01-12-2026 | Aprobada | Las derogaciones se comprueban con la API de legislación consolidada del BOE; el sistema solo propone el estado | Comprobación objetiva y automatizable sin publicar sin revisión | Revisión manual |
 
 ## Metodológicas (requieren aprobación del propietario)
 
@@ -63,3 +65,4 @@ Aprobación general del propietario: 30-11-2026. Todas las decisiones abiertas s
 | M-012 | 30-11-2026 | Aprobada | Se mantiene el nombre "AuditaGobierno" con aviso visible "Iniciativa independiente y no gubernamental" en cabecera y pie |
 | M-013 | 30-11-2026 | Aprobada | Lote 1 de compromisos aprobado; eliminar el calendario de cierre nuclear se registra como compromiso compartido PP–VOX (el plazo de 100 días se evalúa solo al PP) |
 | M-014 | 30-11-2026 | Aprobada | Las medidas de un programa electoral cuentan como compromiso aunque estén redactadas como enunciado ("Derogación de…"); las ambiguas ("superación de…") no se registran |
+| M-015 | 01-12-2026 | Aprobada | Metodologías v1 del lote 1: viviendas = terminadas (iniciadas como contexto); pensiones comparadas con la inflación de la fórmula legal (en su defecto, media dic–nov); «parcialmente cumplido» = ≥ 50 % (viviendas) y mayoría de años (pensiones); la evaluación empieza con la toma de posesión publicada en el BOE |

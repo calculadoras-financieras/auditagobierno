@@ -1,0 +1,54 @@
+{
+  "codigo": "PP-PEN-0001",
+  "version": 1,
+  "tipo": "cuantitativo",
+  "descripcion": "Compromiso cuantitativo anual: cada año se compara la revalorización general de las pensiones publicada en el BOE con la inflación de referencia, para comprobar si las pensiones suben al menos lo mismo que el IPC. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "INE · IPC, variación anual (serie IPC290750)",
+      "url": "https://www.ine.es/consul/serie.do?s=IPC290750"
+    },
+    {
+      "nombre": "Seguridad Social",
+      "url": "https://www.seg-social.es"
+    }
+  ],
+  "normas_afectadas": [
+    {
+      "boe_id": "BOE-A-2015-11724",
+      "titulo": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social"
+    }
+  ],
+  "indicadores": [
+    {
+      "id": "ine-ipc-variacion-anual",
+      "uso": "Inflación de referencia para comparar con la revalorización de cada año."
+    }
+  ],
+  "hitos": [],
+  "formula": {
+    "tipo": "cumplimiento_anual",
+    "descripcion": "Para cada año: se cumple si revalorización general (%) ≥ inflación de referencia (%). La inflación de referencia es la que use la fórmula legal de revalorización vigente; si no la hubiera, la media de las tasas anuales del IPC de diciembre a noviembre anteriores."
+  },
+  "criterios": {
+    "cumplido": "En todos los años de la legislatura la revalorización general ha sido igual o superior a la inflación de referencia.",
+    "parcialmente_cumplido": "Se ha cumplido en la mayoría de los años, pero no en todos.",
+    "en_ejecucion": "Se ha cumplido en todos los años transcurridos y la legislatura no ha terminado.",
+    "incumplido": "No se ha cumplido en la mayoría de los años, o se suprime la vinculación de las pensiones al IPC.",
+    "sin_avances_acreditados": "Aún no se ha publicado ninguna revalorización dentro del periodo.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no mantendrá la subida con el IPC, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": "La comparación de cada año se calcula de forma determinista con los datos del INE una vez registrada la revalorización publicada en el BOE.",
+  "notas_revision": "Decidido por el propietario el 01-12-2026: referencia = inflación que fije la fórmula legal vigente (en su defecto, media de diciembre a noviembre); «parcialmente cumplido» si se cumple la mayoría de los años."
+}

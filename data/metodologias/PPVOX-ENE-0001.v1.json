@@ -1,0 +1,48 @@
+{
+  "codigo": "PPVOX-ENE-0001",
+  "version": 1,
+  "tipo": "administrativo",
+  "descripcion": "Compromiso compartido: se comprueba si las centrales nucleares de Almaraz, Ascó, Vandellós, Cofrentes y Trillo dejan de tener calendario de cierre. Para el PP se comprueba además su plazo propio: iniciar la tramitación de la extensión de su vida útil en los primeros cien días de Gobierno. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    },
+    {
+      "nombre": "Consejo de Seguridad Nuclear",
+      "url": "https://www.csn.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "El Gobierno inicia oficialmente la tramitación de la extensión de la vida útil (PP: dentro de los cien primeros días).",
+    "El Consejo de Seguridad Nuclear emite sus informes.",
+    "Se publica en el BOE la norma o resolución que deja sin efecto el calendario de cierre o renueva las autorizaciones de explotación."
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Consta en el BOE que el calendario de cierre ha quedado sin efecto o que las cinco centrales tienen autorización para seguir funcionando más allá de sus fechas de cierre previstas.",
+    "parcialmente_cumplido": "Se consigue para una parte de las cinco centrales. Para el PP también es «parcialmente cumplido» si se logra el resultado pero la tramitación no empezó en los cien primeros días.",
+    "en_ejecucion": "Consta oficialmente el inicio de la tramitación o informes del Consejo de Seguridad Nuclear, y el periodo no ha terminado.",
+    "incumplido": "Termina el periodo de evaluación sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ningún paso oficial y el periodo no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": "Fecha de cierre de cada central: se tomará de la norma vigente al inicio de la legislatura (pendiente de registrar como evidencia)."
+}

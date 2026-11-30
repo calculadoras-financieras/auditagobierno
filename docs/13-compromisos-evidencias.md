@@ -39,3 +39,9 @@ archivo JSON ──validate──▶ sync ──▶ base de datos "en revisión"
 - 131 pruebas automáticas (12 del sistema de compromisos, 6 de consultas de la web contra la base real, 3 nuevas de la migración 0009).
 - En el navegador, con compromisos **ficticios cargados solo en la base local** y borrados después: listado, filtros, ficha, portada.
 - Web de pruebas: `/compromisos` muestra el estado vacío; un código inexistente devuelve 404.
+
+## 7. Metodologías de evaluación (01-12-2026)
+- Archivo `data/metodologias/<CÓDIGO>.vN.json` por compromiso y versión. Obligatorio: descripción clara, periodo (desde la toma de posesión), fuentes, normas afectadas con su identificador del BOE, indicadores, pasos, fórmula y **qué significa cada uno de los 8 estados**.
+- `npm run sync` las importa sin aprobar; `npm run approve-methodology -w @ag/commitments -- --target … --user … --codes …|all --note "…"` registra la aprobación. Una metodología aprobada no se modifica: se crea la versión siguiente, que sustituye a la anterior al aprobarse.
+- La base de datos impide evaluar sin metodología aprobada (0005) y que la metodología sea de otro tipo que el compromiso (0010).
+- Revisión: `docs/revision/metodologias.md` (generado con `npm run review-md -w @ag/commitments`).

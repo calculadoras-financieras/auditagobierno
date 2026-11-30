@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 01-12-2026 — Metodologías de evaluación (lote 1, en revisión)
+- Formato de metodología en `data/metodologias/<CÓDIGO>.vN.json`: periodo, fuentes, normas afectadas (identificadores del BOE verificados en su API), indicadores, pasos, fórmula y criterios obligatorios para los 8 estados.
+- Versionado: una metodología aprobada no se modifica; la versión nueva sustituye a la anterior al aprobarse.
+- Migración 0010: vista pública de metodologías vigentes y prohibición de metodologías de distinto tipo que su compromiso.
+- La ficha pública de cada compromiso muestra «Cómo se evaluará» (pasos, normas con enlace al BOE, fuentes, criterios de cada estado y fecha de aprobación).
+- 20 metodologías redactadas para el lote 1 y documento `docs/revision/metodologias.md`. 135 pruebas superadas.
+- **Aprobadas por el propietario** (viviendas terminadas; IPC de la fórmula legal; «parcialmente cumplido» con el 50 % y con la mayoría de los años). Migración 0010 y nueva versión de la web en pruebas; las 20 fichas muestran «Cómo se evaluará».
+
 ## 30-11-2026 — Lote 1 de compromisos (en revisión)
 - Descargados (con autorización, fuera del repositorio) los programas oficiales de PP (pp.es) y VOX (votasentidocomun.es); huellas SHA-256 y copias en Internet Archive registradas.
 - Autoría comprobada por el contenido; el número impreso de cada página coincide con la página del PDF.

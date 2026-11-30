@@ -1,0 +1,43 @@
+{
+  "codigo": "VOX-SAN-0001",
+  "version": 1,
+  "tipo": "administrativo",
+  "descripcion": "Compromiso administrativo: se comprueba si se aprueba un plan nacional de reducción de listas de espera. La gestión sanitaria es autonómica, por lo que el plan exige coordinación con las Comunidades Autónomas. Se evalúa la aprobación del plan, no la evolución de las listas de espera. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "El Gobierno anuncia oficialmente el plan o lo lleva al Consejo Interterritorial del Sistema Nacional de Salud.",
+    "El plan se aprueba oficialmente (Consejo de Ministros, Consejo Interterritorial o BOE)."
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Consta la aprobación oficial de un plan nacional de reducción de listas de espera.",
+    "parcialmente_cumplido": "Se aprueban medidas parciales sobre listas de espera sin un plan nacional.",
+    "en_ejecucion": "Consta el anuncio oficial o su presentación en el Consejo Interterritorial y el periodo no ha terminado.",
+    "incumplido": "Termina el periodo de evaluación sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ningún paso oficial y el periodo no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": "Cuando haya un indicador oficial de listas de espera (Ministerio de Sanidad), se mostrará como contexto, sin atribuir su evolución al plan."
+}

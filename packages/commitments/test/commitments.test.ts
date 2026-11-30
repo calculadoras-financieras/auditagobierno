@@ -137,3 +137,58 @@ describe('Importación y aprobación', () => {
     expect(r.errors[0]).toContain('no pueden cambiar');
   });
 });
+
+// ───────────── Metodologías ─────────────
+import { approveMethodologySql, MethodologyFileSchema, methodologyId, syncMethodologies, type MethodologyFile } from '../src/index.ts';
+
+const crit = Object.fromEntries(['cumplido', 'parcialmente_cumplido', 'en_ejecucion', 'incumplido', 'sin_avances_acreditados', 'no_evaluable', 'suspendido_retirado', 'modificado']
+  .map((k) => [k, `Criterio de prueba para ${k}`])) as MethodologyFile['criterios'];
+const METHOD: MethodologyFile = {
+  codigo: 'PP-VIV-0001', version: 1, tipo: 'cuantitativo',
+  descripcion: 'Metodología ficticia de prueba con una descripción suficientemente larga para superar el mínimo exigido por el esquema.',
+  periodo: { inicio: 'toma_de_posesion', fin: 'fin_legislatura', plazo_propio_texto: null },
+  fuentes: [{ nombre: 'Fuente de prueba', url: null }], normas_afectadas: [], indicadores: [], hitos: [],
+  formula: { tipo: 'progreso_hacia_objetivo', descripcion: 'Fórmula ficticia de prueba' }, criterios: crit,
+  comprobacion_automatica: null, notas_revision: null,
+};
+
+describe('Metodologías', () => {
+  let db: SqliteDb;
+  beforeEach(async () => {
+    db = new SqliteDb();
+    await db.exec([insertSql('users', { id: 'u-ed', name: 'Editora de prueba', email: 'ed@test.invalid', role: 'editor' })]);
+    await syncCommitments(db, [commitment()], [EV]);
+  });
+
+  test('deben definir los 8 estados', () => {
+    const { modificado: _omit, ...sinUno } = crit;
+    expect(MethodologyFileSchema.safeParse({ ...METHOD, criterios: sinUno }).success).toBe(false);
+  });
+
+  test('no se acepta una metodología de otro tipo que el compromiso', async () => {
+    const r = await syncMethodologies(db, [{ ...METHOD, tipo: 'legislativo' }]);
+    expect(r.errors[0]).toContain('distinto del compromiso');
+  });
+
+  test('importar no aprueba; sin aprobación no se puede evaluar; aprobada se ve en la web', async () => {
+    expect((await syncMethodologies(db, [METHOD])).created).toEqual(['PP-VIV-0001']);
+    const evalSql = `INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES ('e1', 'pp-viv-0001', '${methodologyId('PP-VIV-0001', 1)}', 'en_ejecucion', 'prueba', 'system:motor')`;
+    await expect(db.exec([evalSql])).rejects.toThrow(/metodología aprobada/);
+    await db.exec(approveCommitmentSql('PP-VIV-0001', 'u-ed', true, 'prueba'));
+    expect(await db.query('SELECT * FROM v_public_methodologies')).toHaveLength(0);
+    await db.exec(approveMethodologySql('PP-VIV-0001', 1, 'u-ed', 'prueba'));
+    expect(await db.query('SELECT * FROM v_public_methodologies')).toHaveLength(1);
+    await db.exec([evalSql]);
+  });
+
+  test('una metodología aprobada no se modifica: hay que crear la versión 2, que sustituye a la 1', async () => {
+    await syncMethodologies(db, [METHOD]);
+    await db.exec(approveMethodologySql('PP-VIV-0001', 1, 'u-ed', 'prueba'));
+    const changed = { ...METHOD, descripcion: METHOD.descripcion + ' Texto cambiado.' };
+    expect((await syncMethodologies(db, [changed])).errors[0]).toContain('cree la versión 2');
+    expect((await syncMethodologies(db, [METHOD, { ...changed, version: 2 }])).created).toEqual(['PP-VIV-0001']);
+    await db.exec(approveMethodologySql('PP-VIV-0001', 2, 'u-ed', 'prueba'));
+    const rows = await db.query<{ id: string; superseded_by: string | null }>('SELECT id, superseded_by FROM methodologies ORDER BY version');
+    expect(rows).toEqual([{ id: 'pp-viv-0001--m1', superseded_by: 'pp-viv-0001--m2' }, { id: 'pp-viv-0001--m2', superseded_by: null }]);
+  });
+});

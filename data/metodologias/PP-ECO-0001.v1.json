@@ -1,0 +1,51 @@
+{
+  "codigo": "PP-ECO-0001",
+  "version": 1,
+  "tipo": "cualitativo",
+  "descripcion": "Compromiso sin cifra: se comprueba si el Gobierno fija objetivos de reducción de la deuda conforme a las reglas europeas y si la deuda pública (en % del PIB, Eurostat) es menor al final de la legislatura que al principio. La deuda incluye a todas las administraciones y depende también de la economía: su evolución no demuestra por sí sola el efecto de la política del Gobierno. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Eurostat · Deuda pública trimestral (gov_10q_ggdebt)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table"
+    },
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [
+    {
+      "id": "eurostat-deuda-publica-pib",
+      "uso": "Se compara el último trimestre publicado antes de la toma de posesión con el último publicado al final de la legislatura."
+    }
+  ],
+  "hitos": [
+    "El Gobierno aprueba oficialmente objetivos de deuda para los próximos años conforme a las reglas fiscales europeas."
+  ],
+  "formula": {
+    "tipo": "comparacion_inicio_fin",
+    "descripcion": "Diferencia = deuda (% PIB) al final − deuda (% PIB) al inicio. Sin porcentaje de cumplimiento: el compromiso no fija cifra."
+  },
+  "criterios": {
+    "cumplido": "El Gobierno ha aprobado objetivos de deuda y la deuda en % del PIB es menor al final de la legislatura que al inicio.",
+    "parcialmente_cumplido": "Se cumple solo una de las dos condiciones (objetivos aprobados o deuda menor).",
+    "en_ejecucion": "La legislatura no ha terminado y consta al menos una de las dos condiciones.",
+    "incumplido": "Al final de la legislatura la deuda en % del PIB es mayor o igual que al inicio y no se aprobaron objetivos.",
+    "sin_avances_acreditados": "La legislatura no ha terminado y no consta ninguna de las dos condiciones.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no reducirá la deuda, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": "La comparación de la deuda se calcula de forma determinista con los datos de Eurostat ya capturados.",
+  "notas_revision": "Los datos trimestrales de deuda se revisan; se usará el valor vigente en la fecha de la evaluación y se conservarán todas las versiones."
+}
