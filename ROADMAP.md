@@ -8,12 +8,12 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 1 | Especificaciones funcionales y metodología | ✅ Aprobada (30-11-2026), con puntos abiertos en TODO |
 | 2 | Arquitectura técnica | ✅ Aprobada (30-11-2026) |
 | 3 | Diseño de base de datos (migraciones) | ✅ Completada y probada (30-11-2026) |
-| 4 | Estructura inicial de la aplicación | ✅ Completada y probada (30-11-2026): local, CI en GitHub, D1 remotas y web de pruebas · pendiente de validación del propietario |
+| 4 | Estructura inicial de la aplicación | ✅ Completada y probada (30-11-2026): local, CI en GitHub, D1 remotas y web de pruebas |
 | 5 | Diseño visual del portal | ⏳ Pendiente |
 | 6 | Panel privado de administración | ⏳ Pendiente |
 | 7 | Sistema de compromisos | ⏳ Pendiente |
 | 8 | Evidencias y documentación | ⏳ Pendiente |
-| 9 | Conectores INE, Eurostat y BOE | ⏳ Pendiente (adelantar si es posible) |
+| 9 | Conectores INE, Eurostat y BOE | ✅ Completada y probada (30-11-2026): 3 conectores, 6 series verificadas, pruebas con datos reales y prueba en vivo · aún no escriben en la base de datos (Fase 10) |
 | 10 | Motor de indicadores y estadísticas | ⏳ Pendiente |
 | 11 | Gráficas e históricos | ⏳ Pendiente |
 | — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |

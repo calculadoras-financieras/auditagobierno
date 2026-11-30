@@ -1,0 +1,17 @@
+{
+  "name": "@ag/connectors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Conectores con fuentes oficiales (INE, Eurostat, BOE). Funcionan en Node y en Cloudflare Workers.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "smoke": "node scripts/smoke.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

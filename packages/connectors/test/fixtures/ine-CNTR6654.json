@@ -1,0 +1,11 @@
+{"COD":"CNTR6654", "Nombre":"Total Nacional. Datos ajustados de estacionalidad y calendario. Producto interior bruto a precios de mercado. Variación anual. Índices de volumen encadenados. ", "T3_Unidad":"Tasas", "T3_Escala":" ", "MetaData":[{"Id":16473, "T3_Variable":"Total Nacional", "Nombre":"Total Nacional", "Codigo":"00"}
+,{"Id":274530, "T3_Variable":"Corrección de efectos", "Nombre":"Datos ajustados de estacionalidad y calendario", "Codigo":"Y"}
+,{"Id":17134, "T3_Variable":"SALDOS CONTABLES", "Nombre":"Producto interior bruto a precios de mercado", "Codigo":"B1GQ"}
+,{"Id":17056, "T3_Variable":"Tipo de dato", "Nombre":"Variación anual", "Codigo":""}
+,{"Id":197, "T3_Variable":"Precios_SEC", "Nombre":"Índices de volumen encadenados", "Codigo":"L"}
+]
+, "Data":[{"Fecha":"2026-01-01T00:00:00.000+01:00", "T3_TipoDato":"Provisional", "T3_Periodo":"T1", "Anyo":2026, "Valor":2.6033}
+,{"Fecha":"2026-04-01T00:00:00.000+02:00", "T3_TipoDato":"Provisional", "T3_Periodo":"T2", "Anyo":2026, "Valor":2.5949}
+,{"Fecha":"2026-07-01T00:00:00.000+02:00", "T3_TipoDato":"Provisional", "T3_Periodo":"T3", "Anyo":2026, "Valor":2.6632}
+]
+}

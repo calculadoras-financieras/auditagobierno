@@ -27,6 +27,9 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-019 | 30-11-2026 | Aprobada | Bases D1 en la región Europa occidental (WEUR) | Datos y usuarios en España; menor latencia | Ubicación automática |
 | T-020 | 30-11-2026 | Aprobada | Tres entornos en `apps/web/wrangler.jsonc`: local (sin entorno), `staging` (*.workers.dev) y `production` (sin desplegar) | Probar antes de publicar; producción sin datos ficticios | Un solo entorno |
 | T-021 | 30-11-2026 | Aprobada | Autor de los commits: correo privado `noreply` de GitHub; historial local reescrito antes de publicar | Evitar exponer el correo personal en un repositorio público | Correo personal |
+| T-022 | 30-11-2026 | Aprobada | Identificación de cliente sin la palabra "Bot" | El INE bloquea (403) los agentes con "Bot"; se mantiene la identificación honesta con nombre y URL del proyecto | Simular un navegador (descartado: no es honesto) |
+| T-023 | 30-11-2026 | Aprobada | Pruebas de conectores con respuestas reales grabadas + prueba en vivo aparte | Pruebas automáticas sin depender de Internet; la prueba en vivo detecta cambios de API | Solo datos simulados |
+| T-024 | 30-11-2026 | Aprobada | Los conectores no escriben en la base de datos hasta que cada indicador tenga ficha aprobada (Fase 10) | Regla "ninguna estadística sin ficha metodológica" | Capturar sin ficha |
 
 ## Metodológicas (requieren aprobación del propietario)
 

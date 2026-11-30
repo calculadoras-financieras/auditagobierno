@@ -1,0 +1,170 @@
+// Pruebas de los conectores con respuestas REALES grabadas de las APIs oficiales el 30-11-2026
+// (carpeta fixtures/). No hacen llamadas a Internet.
+import { describe, expect, test, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  CATALOG, ConnectorError, eurostatSeriesCode, fetchBoeSumario, fetchCatalogEntry, fetchText, fromEurostat, fromIne,
+  parseBoeSumario, parseEurostat, parseIneSeries, USER_AGENT,
+} from '../src/index.ts';
+
+const fx = (name: string) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures', name), 'utf8');
+const json = (name: string) => JSON.parse(fx(name)) as unknown;
+const meta = { sourceUrl: 'https://test.invalid', fetchedAt: '2026-11-30T00:00:00Z', payloadSha256: 'x' };
+
+/** fetch simulado que devuelve respuestas en orden. */
+function fakeFetch(...responses: Array<{ status: number; body: string } | Error>) {
+  const queue = [...responses];
+  return vi.fn(async () => {
+    const next = queue.shift();
+    if (!next) throw new Error('sin más respuestas');
+    if (next instanceof Error) throw next;
+    return new Response(next.body, { status: next.status });
+  }) as unknown as typeof fetch;
+}
+const noSleep = async () => {};
+
+describe('Periodos', () => {
+  test('INE: meses, trimestres, semestres y años', () => {
+    expect(fromIne(2026, 'M02')).toEqual({ period: '2026-02', periodStart: '2026-02-01', periodEnd: '2026-02-28' });
+    expect(fromIne(2024, 'M02').periodEnd).toBe('2024-02-29'); // bisiesto
+    expect(fromIne(2026, 'T3')).toEqual({ period: '2026-Q3', periodStart: '2026-07-01', periodEnd: '2026-09-30' });
+    expect(fromIne(2026, 'S2').period).toBe('2026-S2');
+    expect(fromIne(2026, 'A').period).toBe('2026');
+  });
+  test('Eurostat: formatos de tiempo', () => {
+    expect(fromEurostat('2026-10').period).toBe('2026-10');
+    expect(fromEurostat('2026M10').period).toBe('2026-10');
+    expect(fromEurostat('2026-Q2').periodEnd).toBe('2026-06-30');
+    expect(fromEurostat('2025').period).toBe('2025');
+  });
+  test('un periodo desconocido es un error, nunca se adivina', () => {
+    expect(() => fromIne(2026, 'X9')).toThrow(/no reconocido/);
+    expect(() => fromIne(2026, 'M13')).toThrow();
+    expect(() => fromEurostat('2026-W40')).toThrow(/no reconocido/);
+  });
+});
+
+describe('INE', () => {
+  test('tasa de paro EPA (trimestral): periodos, valores y estado', () => {
+    const r = parseIneSeries(json('ine-EPA452434.json'), meta);
+    expect(r.sourceSeriesCode).toBe('EPA452434');
+    expect(r.seriesName).toContain('Tasa de paro');
+    expect(r.observations).toHaveLength(4);
+    const last = r.observations.at(-1)!;
+    expect(last).toMatchObject({ period: '2026-Q3', valueNumeric: 10.18, valueOriginal: '10.18', dataStatus: 'definitivo', unit: 'Tasas' });
+  });
+  test('IPC (mensual): el último dato se marca como "avance"', () => {
+    const r = parseIneSeries(json('ine-IPC290750.json'), meta);
+    const last = r.observations.at(-1)!;
+    expect(last.period).toBe('2026-11');
+    expect(last.dataStatus).toBe('avance');
+    expect(r.observations.every((o) => o.sourceSeriesCode === 'IPC290750')).toBe(true);
+  });
+  test('PIB (trimestral)', () => {
+    const r = parseIneSeries(json('ine-CNTR6654.json'), meta);
+    expect(r.observations.map((o) => o.period)).toEqual(['2026-Q1', '2026-Q2', '2026-Q3']);
+  });
+  test('un dato secreto no tiene valor numérico', () => {
+    const raw = { COD: 'X1', Nombre: 'Prueba', T3_Unidad: '%', Data: [{ T3_Periodo: 'M01', Anyo: 2026, Valor: 5, Secreto: true, T3_TipoDato: 'Definitivo' }] };
+    const o = parseIneSeries(raw, meta).observations[0]!;
+    expect(o.valueNumeric).toBeNull();
+    expect(o.dataStatus).toBe('confidencial');
+  });
+  test('un formato inesperado se rechaza con un error claro', () => {
+    expect(() => parseIneSeries({ foo: 1 }, meta)).toThrow(ConnectorError);
+  });
+});
+
+describe('Eurostat', () => {
+  test('paro mensual: el mes sin dato publicado NO se convierte en observación', () => {
+    const r = parseEurostat(json('eurostat-une_rt_m.json'), eurostatSeriesCode('une_rt_m', { geo: 'ES' }), meta);
+    // La respuesta grabada incluye 3 meses en el eje temporal pero solo 2 valores.
+    expect(r.observations.map((o) => o.period)).toEqual(['2026-08', '2026-09']);
+    expect(r.observations[1]!.valueNumeric).toBe(10.3);
+    expect(r.sourceUpdatedAt).toBe('2026-11-24T11:00:00+0100');
+  });
+  test('deuda pública: la marca "p" se traduce en provisional y se conserva', () => {
+    const r = parseEurostat(json('eurostat-gov_10q_ggdebt.json'), 'gov_10q_ggdebt?x', meta);
+    expect(r.observations).toHaveLength(2);
+    expect(r.observations[0]).toMatchObject({ period: '2026-Q1', dataStatus: 'provisional', sourceFlags: ['p'], valueNumeric: 101.4 });
+  });
+  test('IPCA con la nueva clasificación ECOICOP ver.2', () => {
+    const r = parseEurostat(json('eurostat-prc_hicp_minr.json'), 'prc_hicp_minr?x', meta);
+    expect(r.observations.map((o) => o.period)).toEqual(['2026-08', '2026-09', '2026-10']);
+    expect(r.observations.every((o) => o.dataStatus === 'desconocido' && o.sourceFlags.length === 0)).toBe(true);
+  });
+  test('una consulta que devuelve varias series se rechaza', () => {
+    const raw = json('eurostat-une_rt_m.json') as { size: number[] };
+    raw.size = [1, 2, 1, 1, 1, 1, 3];
+    expect(() => parseEurostat(raw, 'x', meta)).toThrow(/varias series/);
+  });
+  test('el código de serie es estable aunque cambie el orden de los filtros', () => {
+    expect(eurostatSeriesCode('d', { geo: 'ES', unit: 'PC' })).toBe(eurostatSeriesCode('d', { unit: 'PC', geo: 'ES' }));
+  });
+});
+
+describe('BOE', () => {
+  test('sumario real del 28-11-2026: todas las disposiciones con identificador y enlaces', () => {
+    const s = parseBoeSumario(json('boe-sumario-20261128.json'), meta);
+    expect(s.fecha).toBe('2026-11-28');
+    expect(s.items.length).toBeGreaterThan(50);
+    const ids = new Set(s.items.map((i) => i.identificador));
+    expect(ids.size).toBe(s.items.length); // sin duplicados
+    for (const i of s.items) {
+      expect(i.identificador).toMatch(/^BOE-[A-Z]-\d{4}-\d+$/);
+      expect(i.titulo.length).toBeGreaterThan(0);
+      expect(i.urlPdf).toMatch(/^https:\/\/www\.boe\.es\//);
+    }
+    const first = s.items.find((i) => i.identificador === 'BOE-A-2026-25020');
+    expect(first).toMatchObject({ seccionCodigo: '1', epigrafe: 'Medidas urgentes' });
+  });
+  test('un día sin BOE (404) devuelve null, no un error', async () => {
+    const f = fakeFetch({ status: 404, body: fx('boe-sumario-20261129-404.xml') });
+    await expect(fetchBoeSumario('2026-11-29', { fetchImpl: f })).resolves.toBeNull();
+  });
+  test('fecha no válida', () => {
+    expect(() => parseBoeSumario({ data: { sumario: { metadatos: { fecha_publicacion: '28-11' } } } }, meta)).toThrow();
+  });
+});
+
+describe('HTTP: identificación, reintentos y huella', () => {
+  test('se identifica sin la palabra "Bot" (el INE la bloquea) e incluye la URL del proyecto', () => {
+    expect(USER_AGENT).not.toMatch(/bot/i);
+    expect(USER_AGENT).toContain('github.com/calculadoras-financieras/auditagobierno');
+  });
+  test('reintenta ante error 503 y de red, y calcula la huella SHA-256', async () => {
+    const f = fakeFetch(new Error('ECONNRESET'), { status: 503, body: '' }, { status: 200, body: 'hola' });
+    const r = await fetchText('test', 'https://x.invalid', { fetchImpl: f, sleep: noSleep });
+    expect(f).toHaveBeenCalledTimes(3);
+    expect(r.sha256).toBe('b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79');
+  });
+  test('no reintenta un 403 (bloqueo): falla enseguida', async () => {
+    const f = fakeFetch({ status: 403, body: '' }, { status: 200, body: 'no debería llegar' });
+    await expect(fetchText('test', 'https://x.invalid', { fetchImpl: f, sleep: noSleep })).rejects.toThrow(/HTTP 403/);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  test('deja de reintentar tras el máximo configurado', async () => {
+    const f = fakeFetch({ status: 500, body: '' }, { status: 500, body: '' }, { status: 500, body: '' });
+    await expect(fetchText('test', 'https://x.invalid', { fetchImpl: f, sleep: noSleep, retries: 2 })).rejects.toThrow(/HTTP 500/);
+    expect(f).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('Catálogo', () => {
+  test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
+    expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
+    for (const c of CATALOG) {
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu)\//);
+      expect(c.notes.length).toBeGreaterThan(10);
+    }
+  });
+  test('cada entrada se descarga con su conector', async () => {
+    const ine = CATALOG.find((c) => c.connector === 'ine')!;
+    const f = fakeFetch({ status: 200, body: fx('ine-IPC290750.json') });
+    const r = await fetchCatalogEntry(ine, 3, f);
+    expect(r.connector).toBe('ine');
+    expect(String((f as unknown as { mock: { calls: unknown[][] } }).mock.calls[0]![0])).toContain('nult=3');
+  });
+});

@@ -45,11 +45,11 @@ Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar 
 Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron Triggers · Cloudflare Access · Turnstile · GitHub Actions para tareas pesadas · Zod · Vitest. Monorepo npm workspaces: `apps/web`, `packages/{core,db,connectors,research,ai}`, `workers/jobs`, `scripts`, `tests`, `config`.
 
 ## Comandos (desde la raíz)
-`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo).
+`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo) · `npm run smoke -w @ag/connectors` (prueba en vivo de conectores).
 Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación
-`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `SOURCES.md` (raíz).
+`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `guias/` · `SOURCES.md` (raíz).
 
 ## Contexto político
 Elecciones generales del 29-11-2026 según prensa; resultados oficiales, investidura y composición del Gobierno **no verificados**. Hipótesis de trabajo: Gobierno PP (principal) + Vox (socio). Guardar fechas con estado `hipótesis` hasta su publicación en el BOE.

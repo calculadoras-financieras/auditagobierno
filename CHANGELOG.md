@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 30-11-2026 — Fase 9: conectores INE, Eurostat y BOE
+- Nuevo paquete `packages/connectors`: conectores INE (Tempus3), Eurostat (JSON-stat 2.0) y BOE (sumario diario) con validación de formato, reintentos, huella SHA-256 e identificación honesta.
+- Catálogo de 6 series oficiales verificadas en vivo (IPC, EPA, PIB, paro mensual, IPCA, deuda pública).
+- Detectadas rupturas de serie: IPC del INE y IPCA de Eurostat cambian de clasificación/base en 2026.
+- 22 pruebas nuevas con respuestas reales grabadas (total: 78) y prueba en vivo correcta.
+- `erasableSyntaxOnly` activado para que el código TypeScript pueda ejecutarse directamente con Node.
+
 ## 30-11-2026 — Fase 4 (remota)
 - Conexión de GitHub (`calculadoras-financieras`) y Cloudflare.
 - Autor de los commits cambiado al correo privado de GitHub (historial reescrito antes de publicar).
