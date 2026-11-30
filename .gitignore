@@ -5,6 +5,9 @@ dist/
 .wrangler/
 coverage/
 
+# Tipos generados por `wrangler types` (se regeneran en cada compilación)
+worker-configuration.d.ts
+
 # Secretos (NUNCA subir)
 .env
 .env.*

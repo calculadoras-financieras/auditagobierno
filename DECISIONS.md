@@ -18,10 +18,16 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-010 | 30-11-2026 | Aprobada | `origin` genérico + partidos en `commitment_parties` | Sirve para cualquier partido sin cambiar la estructura | Códigos fijos A (PP) / B (Vox) |
 | T-011 | 30-11-2026 | Aprobada | Las reglas críticas se hacen cumplir en la base de datos (disparadores), no solo en la aplicación | Un fallo de la aplicación no puede publicar sin aprobación ni alterar históricos | Solo validación en código |
 | T-012 | 30-11-2026 | Aprobada | Pruebas de base de datos con `node:test` + `node:sqlite` (sin dependencias) | Funciona ya; en la Fase 4 se integrarán en Vitest | Esperar a la Fase 4 |
+| T-013 | 30-11-2026 | Aprobada | Dependencias con versión exacta, publicadas hace al menos 2 semanas (Astro 7.4.12, adaptador Cloudflare 14.4.8, Wrangler 4.162.0, Vitest 5.1.0, Zod 4.6.7) | Estabilidad y reproducibilidad | Últimas versiones del día |
+| T-014 | 30-11-2026 | Aprobada | TypeScript 6.0.3 (no 7) | `@astrojs/check` solo admite TypeScript 5 o 6 | TypeScript 7 |
+| T-015 | 30-11-2026 | Aprobada | Sesiones de Astro desactivadas (`session: false`) | Evita crear un almacén KV innecesario; el panel usará Cloudflare Access | Sesiones en KV |
+| T-016 | 30-11-2026 | Aprobada | Imágenes sin procesar (`imageService: 'passthrough'`) | El servicio de imágenes de Cloudflare no es necesario | Cloudflare Images |
+| T-017 | 30-11-2026 | Aprobada | Acciones de GitHub fijadas por huella (SHA) + Dependabot | Protección frente a cambios maliciosos en dependencias de terceros | Etiquetas de versión |
+| T-018 | 30-11-2026 | Aprobada | Bindings de Cloudflare con `import { env } from 'cloudflare:workers'` | Método actual recomendado por Astro 6+ | `Astro.locals.runtime` (eliminado) |
 
 ## Metodológicas (requieren aprobación del propietario)
 
-Aprobación general del propietario: 30-11-2026. Siguen pendientes M-005, M-006, M-009 y las decisiones de titularidad, repositorio y nombre (ver `TODO.md`).
+Aprobación general del propietario: 30-11-2026. Todas las decisiones abiertas se resolvieron el mismo día.
 
 
 | ID | Fecha | Estado | Decisión |
@@ -30,8 +36,11 @@ Aprobación general del propietario: 30-11-2026. Siguen pendientes M-005, M-006,
 | M-002 | 30-11-2026 | Aprobada | 8 tipos de declaración; solo promesa explícita, condicionada y objetivo verificable generan compromiso |
 | M-003 | 30-11-2026 | Aprobada | 8 estados de cumplimiento; estado inicial "Sin avances acreditados" o "No evaluable" |
 | M-004 | 30-11-2026 | Aprobada | Porcentaje solo con fórmula válida y datos completos; nunca 0 % por falta de datos |
-| M-005 | 30-11-2026 | Propuesta | Compromisos sin plazo se evalúan al final de la legislatura |
-| M-006 | 30-11-2026 | Propuesta | Cargos territoriales incluidos, marcados, sin generar compromisos nacionales por sí solos |
+| M-005 | 30-11-2026 | Aprobada | Compromisos sin plazo se evalúan al final de la legislatura |
+| M-006 | 30-11-2026 | Aprobada | Cargos territoriales incluidos, marcados, sin generar compromisos nacionales por sí solos |
 | M-007 | 30-11-2026 | Aprobada | Fuente secundaria (prensa) no se publica sin aprobación expresa y etiqueta visible |
 | M-008 | 30-11-2026 | Aprobada | Sin "probabilidad de cumplimiento" en el MVP; solo trayectoria lineal etiquetada |
-| M-009 | 30-11-2026 | Propuesta | Licencia de los datos propios: CC BY 4.0 |
+| M-009 | 30-11-2026 | Aprobada | Licencia de los datos propios: CC BY 4.0 |
+| M-010 | 30-11-2026 | Aprobada | Titularidad: el propietario como persona física al inicio; asociación sin ánimo de lucro más adelante |
+| M-011 | 30-11-2026 | Aprobada | Repositorio de GitHub público (código y metodología auditables; las claves nunca están en el código) |
+| M-012 | 30-11-2026 | Aprobada | Se mantiene el nombre "AuditaGobierno" con aviso visible "Iniciativa independiente y no gubernamental" en cabecera y pie |

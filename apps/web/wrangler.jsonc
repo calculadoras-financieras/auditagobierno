@@ -1,0 +1,24 @@
+// Configuración de Cloudflare Workers para la web de AuditaGobierno.
+// No contiene secretos. Las claves se guardan con `wrangler secret put`, nunca aquí.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "auditagobierno",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "auditagobierno-dev",
+      // Marcador para desarrollo local. Se sustituirá por el id real al crear la base en Cloudflare.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migrations"
+    }
+  ]
+}

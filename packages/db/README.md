@@ -12,7 +12,6 @@
   | `0006_vistas_publicas.sql` | Vistas que usa la web pública (solo contenido aprobado y publicado) |
   | `0007_datos_base.sql` | 26 categorías, PP y VOX, ajustes (IA desactivada, tope 0 €) |
 - `test/schema.test.mjs` — 44 pruebas de las reglas.
-- `wrangler.toml` — solo para probar las migraciones en un D1 simulado local.
 
 ## Reglas que garantiza la propia base de datos
 - Nada se publica sin aprobación de un editor/admin activo; el sistema o la IA no pueden aprobar.
@@ -24,11 +23,11 @@
 - No hay porcentaje de avance sin valor inicial, objetivo, valor actual, unidad y fecha.
 - Una legislatura o un gobierno solo pueden figurar como "verificado" con fuente oficial.
 
-## Cómo ejecutar las pruebas (lo hace Claude Code)
+## Cómo ejecutar las pruebas (lo hace Claude Code, desde la raíz del proyecto)
 ```powershell
-node --test --test-reporter=spec packages/db/test/schema.test.mjs
+npm test
 ```
-Comprobación en D1 simulado (sin cuenta de Cloudflare), desde `packages/db`:
+Aplicar las migraciones a la D1 local que usa la web (`apps/web/wrangler.jsonc`):
 ```powershell
-wrangler d1 migrations apply auditagobierno-dev --local
+npm run db:migrate:local
 ```

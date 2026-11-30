@@ -7,6 +7,18 @@ Plataforma independiente de auditoría de compromisos políticos en España. Lem
 2. Consultar `DECISIONS.md` antes de cambiar arquitectura o metodología.
 3. Al terminar: actualizar `PROJECT_STATUS.md`, `TODO.md`, `CHANGELOG.md` (y `DECISIONS.md` si se decidió algo).
 
+## Protocolo "fin de la sesión"
+Cuando el propietario escriba **"fin de la sesión"** (y solo entonces), antes de terminar:
+1. Actualizar `PROJECT_STATUS.md` con el estado real del proyecto.
+2. Actualizar `ROADMAP.md`.
+3. Registrar las decisiones importantes en `DECISIONS.md`.
+4. Registrar las tareas pendientes en `TODO.md`.
+5. Comprobar que no quedan errores pendientes sin documentar.
+6. Indicar qué funcionalidades están realmente terminadas y cuáles solo parcialmente implementadas.
+7. Indicar qué debe hacer el propietario y qué puede hacer Claude en la siguiente sesión.
+
+Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar a nuevas fases sin validar las anteriores.
+
 ## El propietario
 - No programa. Comunicación en **español**, sin tecnicismos innecesarios, instrucciones para **Windows** paso a paso (dónde entrar, qué pulsar, qué escribir, qué debe aparecer, qué hacer si falla).
 - Una fase pequeña cada vez. No avanzar sin comprobar que la anterior funciona.
@@ -31,6 +43,10 @@ Plataforma independiente de auditoría de compromisos políticos en España. Lem
 
 ## Stack (ver `docs/02-arquitectura.md`)
 Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron Triggers · Cloudflare Access · Turnstile · GitHub Actions para tareas pesadas · Zod · Vitest. Monorepo npm workspaces: `apps/web`, `packages/{core,db,connectors,research,ai}`, `workers/jobs`, `scripts`, `tests`, `config`.
+
+## Comandos (desde la raíz)
+`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo).
+Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación
 `docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `SOURCES.md` (raíz).

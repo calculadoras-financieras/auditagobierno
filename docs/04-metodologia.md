@@ -1,6 +1,6 @@
-# 04 · Metodología (borrador v0.1 — requiere aprobación del propietario)
+# 04 · Metodología (v0.2)
 
-> Estado: **BORRADOR**. Ningún punto de este documento se publicará en la web hasta que el propietario lo apruebe. Las decisiones pendientes están marcadas con **[DECIDIR]**.
+> Estado: **aprobada por el propietario el 30-11-2026** (ver `DECISIONS.md`). Queda pendiente para una versión futura la cuestión de la "probabilidad de cumplimiento" (§4.1).
 
 ## 1. ¿Qué es un compromiso?
 
@@ -39,7 +39,7 @@ Regla de prudencia: **ante la duda, no se convierte en compromiso**. "Estudiar",
 
 **Responsabilidad electoral vs. ejecutiva.** Un partido tiene responsabilidad *electoral* sobre lo que prometió; la responsabilidad *ejecutiva* depende de qué ministerio y qué administración tenga la competencia. Ejemplo: si una competencia es autonómica, el Gobierno central puede no tener capacidad de cumplirla; se indicará "competencia compartida/autonómica".
 
-**Portavocía.** Se consideran representantes del partido: presidente/a, secretario/a general, portavoces oficiales, candidatos/as en listas en campaña, y miembros del Gobierno. **[DECIDIR]** ¿Se incluyen cargos autonómicos o municipales cuando hablan de política nacional? Propuesta: sí, marcados como "cargo territorial", con menor peso y sin crear compromisos nacionales por sí solos.
+**Portavocía.** Se consideran representantes del partido: presidente/a, secretario/a general, portavoces oficiales, candidatos/as en listas en campaña, y miembros del Gobierno. **Cargos territoriales** (decidido 30-11-2026, M-006): las declaraciones de cargos autonómicos o municipales sobre política nacional se registran marcadas como "cargo territorial"; sirven de apoyo, pero no crean por sí solas un compromiso nacional del partido.
 
 ## 4. Tipos de compromiso y cómo se miden
 
@@ -57,7 +57,7 @@ Regla de prudencia: **ante la duda, no se convierte en compromiso**. "Estudiar",
 - Si el objetivo es una dirección sin cifra ("bajar el paro"), **no hay porcentaje**: se muestra la evolución del indicador y el estado cualitativo.
 - Si el organismo cambia la metodología o la base, se aplica el enlace oficial si existe; si no, se indica la ruptura de serie y se suspende el cálculo.
 - **Trayectoria de referencia lineal**: valor que tendría que observarse hoy si el avance fuese constante hasta el plazo. Se etiqueta "Referencia lineal (no es una predicción)".
-- No se publicarán "probabilidades de cumplimiento" en el MVP. **[DECIDIR]** en una versión posterior.
+- No se publicarán "probabilidades de cumplimiento" en el MVP (M-008). Se podrá reconsiderar en una versión posterior, con nueva aprobación del propietario.
 
 ## 5. Estados de cumplimiento
 
@@ -74,7 +74,7 @@ Regla de prudencia: **ante la duda, no se convierte en compromiso**. "Estudiar",
 
 Estado inicial de todo compromiso aprobado: **"Sin avances acreditados"** o **"No evaluable"**, nunca "Incumplido" ni 0 %.
 
-Compromisos **sin plazo**: se evalúan respecto al final de la legislatura. **[DECIDIR]** ¿Aceptar esta regla?
+Compromisos **sin plazo** (decidido 30-11-2026, M-005): se evalúan respecto al final de la legislatura. Durante el mandato pueden estar "En ejecución" o "Sin avances acreditados", pero solo pueden pasar a "Incumplido" cuando la legislatura termina.
 
 ## 6. Verificación de una declaración
 

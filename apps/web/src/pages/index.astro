@@ -1,0 +1,49 @@
+---
+// Página de inicio provisional (Fase 4): comprueba que la web lee la base de datos
+// y que los estados vacíos se muestran sin cifras inventadas. Diseño definitivo: Fase 5.
+import { env } from 'cloudflare:workers';
+import Base from '../layouts/Base.astro';
+import { getAuditStatus } from '../lib/status.ts';
+
+const status = await getAuditStatus(env.DB);
+const fmt = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+---
+<Base title="AuditaGobierno · Promesas. Datos. Resultados.">
+  <h1>Auditoría de compromisos políticos</h1>
+  <p>
+    Plataforma independiente que documenta qué prometieron los partidos, qué se ha hecho y qué dicen los datos oficiales.
+  </p>
+
+  {status.database === 'error' && (
+    <p role="alert"><strong>No se ha podido consultar la base de datos.</strong> Inténtelo más tarde.</p>
+  )}
+
+  <h2>Estado de la auditoría</h2>
+  {status.commitmentsPublished === 0 ? (
+    <p data-testid="empty-commitments">
+      Todavía no hay compromisos publicados. Cada compromiso se publica solo cuando una persona ha comprobado
+      la fuente original y aprobado la ficha.
+    </p>
+  ) : (
+    <ul>
+      {status.countsByParty.map((c) => <li>{c.acronym}: {c.total} ({c.evaluation_status})</li>)}
+    </ul>
+  )}
+
+  <h2>Indicadores monitorizados</h2>
+  {status.indicatorsPublished === 0 ? (
+    <p data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
+  ) : (
+    <p>{status.indicatorsPublished} indicadores publicados.</p>
+  )}
+
+  <h2>Actualizaciones</h2>
+  <ul>
+    <li>Última actualización de datos: {fmt(status.lastObservationCapturedAt) ?? 'ninguna todavía'}</li>
+    <li>Última revisión de fuentes: {fmt(status.lastSourceCheckAt) ?? 'ninguna todavía'}</li>
+  </ul>
+
+  <h2>Áreas temáticas</h2>
+  <p>{status.categories.map((c) => c.name).join(' · ')}</p>
+</Base>

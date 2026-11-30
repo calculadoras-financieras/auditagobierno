@@ -17,10 +17,10 @@
 
 | Documento | Necesario | Comentario |
 |---|---|---|
-| Aviso legal | Sí | LSSI-CE: identificación del titular. **[DECIDIR]** titularidad: persona física (sus datos serían públicos) o asociación sin ánimo de lucro (recomendable a medio plazo). |
+| Aviso legal | Sí | LSSI-CE: identificación del titular. **Decidido (30-11-2026):** el propietario como persona física al inicio; constitución posterior de una asociación sin ánimo de lucro. |
 | Política de privacidad | Sí | Por el buzón ciudadano (RGPD). |
 | Política de cookies | Solo si se usan cookies no técnicas | Diseño previsto sin cookies de seguimiento. |
-| Condiciones de uso | Recomendable | Licencia de reutilización de los datos propios (propuesta: CC BY 4.0). |
+| Condiciones de uso | Recomendable | Licencia de reutilización de los datos propios: **CC BY 4.0** (decidido 30-11-2026). |
 | Declaración de independencia | Sí | "Iniciativa independiente y no gubernamental. No tiene carácter oficial ni está vinculada a ningún partido ni administración." |
 | Política de correcciones / derecho de réplica | Sí | Canal para que partidos y personas aludidas soliciten correcciones. |
 
@@ -29,7 +29,7 @@
 | Riesgo | Mitigación |
 |---|---|
 | Atribuir a alguien una frase que no dijo | Fuente primaria obligatoria, minuto exacto, revisión humana. |
-| Confusión con un organismo oficial | Nombre "AuditaGobierno" + aviso visible de independencia; sin escudos ni estética institucional. **[DECIDIR]** el nombre contiene "Auditar", que puede sugerir carácter oficial; valorar el aviso o un nombre alternativo. |
+| Confusión con un organismo oficial | **Decidido (30-11-2026):** se mantiene "AuditaGobierno" con el aviso "Iniciativa independiente y no gubernamental" visible en cabecera y pie; sin escudos ni estética institucional. |
 | Uso indebido de marcas de partidos | No se usan logotipos; solo nombres y siglas. |
 | Incumplimiento de condiciones de uso de webs | Respetar robots.txt, agente identificado, frecuencias bajas, uso de APIs públicas. |
 | Normativa electoral (periodos de campaña) | La plataforma no publica encuestas ni pide el voto. Revisar con profesional si se publica en periodo electoral. |

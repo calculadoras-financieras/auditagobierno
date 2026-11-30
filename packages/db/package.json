@@ -1,0 +1,7 @@
+{
+  "name": "@ag/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Migraciones SQL de Cloudflare D1 y pruebas de las reglas de integridad."
+}

@@ -8,7 +8,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 1 | Especificaciones funcionales y metodología | ✅ Aprobada (30-11-2026), con puntos abiertos en TODO |
 | 2 | Arquitectura técnica | ✅ Aprobada (30-11-2026) |
 | 3 | Diseño de base de datos (migraciones) | ✅ Completada y probada (30-11-2026) |
-| 4 | Estructura inicial de la aplicación | ⏳ Pendiente |
+| 4 | Estructura inicial de la aplicación | 🔶 Parte local completada y probada (30-11-2026); faltan cuentas, repositorio en GitHub y base de datos en Cloudflare |
 | 5 | Diseño visual del portal | ⏳ Pendiente |
 | 6 | Panel privado de administración | ⏳ Pendiente |
 | 7 | Sistema de compromisos | ⏳ Pendiente |

@@ -1,8 +1,8 @@
 // Pruebas de las reglas de la base de datos.
-// Se ejecutan con:  node --test packages/db/test/
+// Se ejecutan con:  npm test   (Vitest)
 // Usan SQLite en memoria (motor equivalente a Cloudflare D1). Los datos de prueba solo existen aquí.
 
-import { test, describe, beforeEach } from 'node:test';
+import { test, describe, beforeEach } from 'vitest';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readdirSync, readFileSync } from 'node:fs';

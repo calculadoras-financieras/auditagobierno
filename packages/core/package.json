@@ -1,0 +1,13 @@
+{
+  "name": "@ag/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tipos y reglas de dominio de AuditaGobierno (sin red ni base de datos).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
