@@ -57,6 +57,7 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-049 | 01-12-2026 | Aprobada (propietario) | Comparador: tres columnas (partido A, «de los dos», partido B) en orden alfabético; solo los compartidos confirmados se agrupan; sin puntuación entre partidos; responsabilidad electoral visible y la ejecutiva solo con el BOE | Evita comparaciones forzadas (riesgo de la Fase 12) y cumple RF-9.1 y RF-9.2 | Agrupar por similitud automática; ranking de partidos |
 | T-050 | 01-12-2026 | Aprobada | En el panel, la tecla Intro no envía formularios de acción (primer botón desactivado y oculto); cada acción exige pulsar su botón | En una prueba local, Intro en el campo de nota aceptó un candidato por error | Confirmación en ventana emergente |
 | T-051 | 01-12-2026 | Aprobada | Candidatos: revisión definitiva (no se reescribe) y sin borrado; cualquier usuario activo puede revisarlos porque aceptar no publica nada | Trazabilidad de lo detectado y de lo descartado | Permitir deshacer |
+| T-052 | 01-12-2026 | Aprobada (propietario) | CSP con huellas generada por Astro + segunda política y cabeceras de seguridad en el middleware; scripts en línea propios en ficheros con huella calculada al compilar | Bloquea código inyectado y el uso de la web dentro de marcos ajenos sin romper nada (comprobado) | CSP con `unsafe-inline` para scripts |
 
 ## Metodológicas (requieren aprobación del propietario)
 

@@ -2,6 +2,7 @@
 // `astro dev` ejecuta la web en el mismo motor que producción (workerd) con una D1 local.
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import { inlineScriptHashes } from './src/inline/hashes.mjs';
 
 export default defineConfig({
   output: 'server',
@@ -12,4 +13,16 @@ export default defineConfig({
     // No usamos el servicio de imágenes de pago de Cloudflare: las imágenes se sirven tal cual.
     imageService: 'passthrough',
   }),
+  // Política de seguridad de contenidos (CSP, Fase 17): solo se ejecuta el código de la propia web.
+  // Astro calcula la huella de sus scripts y estilos; las de nuestros scripts en línea se añaden aquí.
+  // Los atributos style="…" (anchos de barras, colores de estado) necesitan 'unsafe-inline' solo para atributos.
+  // form-action admite el inicio de sesión de Cloudflare Access (si la sesión caduca al enviar un formulario del panel).
+  security: {
+    csp: {
+      algorithm: 'SHA-256',
+      directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' https://*.cloudflareaccess.com"],
+      scriptDirective: { resources: ["'self'"], hashes: inlineScriptHashes() },
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
 });

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 17 (primera parte): seguridad y prueba integral
+- CSP con huellas en todas las páginas (Astro `security.csp`): solo se ejecuta el código de la propia web; los scripts del modo claro/oscuro pasan a `src/inline/` con su huella calculada al compilar.
+- Cabeceras de seguridad en todas las respuestas: sin marcos de otras webs, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.
+- Prueba integral `npm run check-site`: 57 páginas y 8 descargas recorridas sin problemas; `/admin` no se abre sin acceso.
+- `docs/06-seguridad.md` corregido al estado real (consultas SQL, CSRF, panel). `npm audit`: 0 vulnerabilidades. 217 pruebas superadas.
+
 ## 01-12-2026 — Datos abiertos (RNF-6) y texto legal precisado
 - Página pública `/datos` y descargas `/datos/<conjunto>.csv|json` de compromisos, declaraciones, indicadores y datos de los indicadores.
 - Solo vistas públicas y columnas elegidas una a una (nunca usuarios, notas internas ni candidatos). CSV RFC 4180 con UTF-8 y protección contra fórmulas; JSON con metadatos (licencia, columnas, fecha). Licencias: CC BY 4.0 para los datos propios; citas breves con fines de análisis; estadísticas del organismo citando la fuente.

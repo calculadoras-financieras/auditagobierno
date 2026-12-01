@@ -1,0 +1,53 @@
+// Prueba integral de la web (Fase 17): recorre todas las páginas públicas siguiendo los enlaces internos y comprueba
+// que cargan, que llevan las cabeceras de seguridad y la CSP, que no hay enlaces rotos y que no aparecen restos de
+// errores de programación («undefined», «NaN», «[object Object]»). También prueba que /admin no se abre sin acceso.
+// Uso (con la web compilada en marcha):  npm run check-site -w @ag/web -- --url http://localhost:4322
+const args = process.argv.slice(2);
+const base = (args[args.indexOf('--url') + 1] ?? 'http://localhost:4322').replace(/\/$/, '');
+const START = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos'];
+const REQUIRED = ['x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'strict-transport-security'];
+const BAD_TEXT = /\b(undefined|NaN)\b|\[object Object\]/;
+
+const problems: string[] = [];
+const seen = new Set<string>();
+const queue = [...START];
+let pages = 0;
+let files = 0;
+
+while (queue.length) {
+  const path = queue.shift()!;
+  if (seen.has(path)) continue;
+  seen.add(path);
+  const res = await fetch(base + path, { redirect: 'manual' });
+  const type = res.headers.get('content-type') ?? '';
+  if (res.status !== 200) { problems.push(`${path}: estado ${res.status}`); continue; }
+  for (const h of REQUIRED) if (!res.headers.get(h)) problems.push(`${path}: falta la cabecera ${h}`);
+  const csp = res.headers.get('content-security-policy') ?? '';
+  if (!/frame-ancestors 'none'/.test(csp)) problems.push(`${path}: la CSP no prohíbe los marcos`);
+  if (!type.includes('text/html')) { files++; continue; }
+  pages++;
+  if (!/script-src 'self'/.test(csp)) problems.push(`${path}: falta la CSP de scripts`);
+  const html = await res.text();
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  if (BAD_TEXT.test(text)) problems.push(`${path}: aparece «${BAD_TEXT.exec(text)![0]}» en el texto`);
+  if (!/Iniciativa independiente y no gubernamental/.test(text)) problems.push(`${path}: falta el aviso de independencia`);
+  for (const m of html.matchAll(/href="([^"#]*)(#[^"]*)?"/g)) {
+    const href = m[1]!;
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/admin') || href.startsWith('/_astro/')) continue;
+    const clean = href.replace(/&amp;/g, '&');
+    if (!seen.has(clean)) queue.push(clean);
+  }
+}
+
+// El panel nunca debe abrirse sin identificación (en la versión compilada no existe el atajo de desarrollo).
+const admin = await fetch(`${base}/admin`, { redirect: 'manual' });
+if (admin.status === 200) problems.push('/admin: se abre sin identificación');
+
+console.log(`Recorridas ${pages} páginas y ${files} descargas en ${base}; /admin sin acceso → ${admin.status}.`);
+if (problems.length) {
+  console.log(`✘ ${problems.length} problema(s):`);
+  for (const p of problems) console.log(`  - ${p}`);
+  process.exitCode = 1;
+} else {
+  console.log('✔ Sin problemas: todas las páginas cargan, con cabeceras de seguridad, CSP, aviso de independencia y sin enlaces rotos.');
+}

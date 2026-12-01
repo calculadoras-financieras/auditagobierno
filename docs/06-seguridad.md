@@ -5,9 +5,9 @@
 | Acceso no autorizado al panel | Cloudflare Access delante de `/admin` (login por correo con código de un solo uso o proveedor de identidad). El Worker verifica además el token JWT de Access y el rol del usuario en la tabla `users`. |
 | Escalada de permisos | Roles: `revisor` (proponer), `editor` (aprobar/publicar), `admin` (usuarios y configuración). Comprobación en servidor en cada acción. |
 | Secretos expuestos | Claves solo en **Cloudflare Secrets** y **GitHub Secrets**. `.gitignore` bloquea `.env`, `.dev.vars`, `*.pem`. Escaneo de secretos de GitHub activado. |
-| Inyección SQL | Solo consultas parametrizadas (`prepare().bind()`), nunca concatenación. |
-| XSS | Astro escapa por defecto; prohibido `set:html` con datos externos; cabecera Content-Security-Policy estricta. |
-| CSRF en el panel | Cookies `SameSite=Strict` + comprobación de origen en peticiones de escritura. |
+| Inyección SQL | Consultas parametrizadas (`prepare().bind()`) en la web; en las acciones del panel y los scripts, valores escapados con `sqlValue()` (texto entrecomillado y escapado, números comprobados, sin caracteres de control) e identificadores validados con `sqlIdent()`. Nunca se concatena texto del usuario sin pasar por ellos. |
+| XSS | Astro escapa por defecto; `set:html` solo con contenido propio (SVG generado por el servidor, scripts propios); CSP con huellas: solo se ejecutan los scripts de la propia web (Fase 17). |
+| CSRF en el panel | La web no crea cookies propias; la sesión es la de Cloudflare Access. Toda acción de escritura comprueba que el formulario viene de la propia web (cabecera `Origin`). La tecla Intro no envía formularios de acción (T-050). |
 | Spam en el buzón | Turnstile + límite de envíos por IP (hash temporal) + longitud máxima + moderación manual. |
 | Contenido malicioso en documentos descargados | Se procesan como texto; nunca se ejecutan; tamaño máximo; tipos MIME permitidos. |
 | Dependencias vulnerables | `npm audit` en cada cambio; Dependabot semanal; versiones fijadas en `package-lock.json`. |
@@ -26,8 +26,20 @@
 ## Estado real (01-12-2026)
 - **Claves**: la única clave de servicio es `CLOUDFLARE_API_TOKEN` (permiso D1:Edit) como secreto de GitHub; nunca en el repositorio ni en la conversación. Riesgo conocido: D1:Edit alcanza las dos bases (pruebas y producción); las tareas solo usan pruebas y producción exige `--confirm-production`.
 - **Flujos de GitHub**: acciones fijadas por huella (SHA), permisos mínimos (`contents: read`; `write` solo para guardar el informe mensual), solo se ejecutan en el repositorio original (no en copias).
-- **Panel privado y Cloudflare Access**: pendientes (Fase 6). Hasta entonces, las aprobaciones se registran con scripts tras la conformidad del propietario.
+- **Panel privado y Cloudflare Access**: activos en la web de pruebas (Fase 6): Access delante de toda la web de pruebas, verificación propia del token y del usuario, roles y registro de cada acción.
 - **Copias**: Time Travel de D1 comprobado en la base de pruebas. Copia externa pendiente de decisión.
 - **Datos personales**: la base solo contiene el usuario del propietario con su correo privado de GitHub; el buzón (Fase 15) aún no existe.
 - **Panel (Fase 6, 01-12-2026)**: Cloudflare Access en el borde + verificación propia del token de Access (firma RS256 con las claves del equipo, AUD, emisor, caducidad) + usuario activo y rol en `users`. Sin Access configurado responde 503. Formularios POST con comprobación de origen. Respuestas del panel con `no-store` y `noindex`. Atajo de desarrollo (`ADMIN_DEV_EMAIL` en `.dev.vars`, no versionado) solo con `astro dev` y en `localhost`.
 - **Access activo (01-12-2026)**: Zero Trust Free; política «Cloudflare account»; sesión 24 h; toda la web de pruebas exige inicio de sesión. Facturación: solo planes gratuitos; el propietario usa una tarjeta virtual con saldo mínimo como protección adicional frente a cargos.
+- **Fase 17 (01-12-2026, autorizada y publicada en la web de pruebas)**:
+  - **CSP con huellas** (`security.csp` de Astro): cada página lleva la lista exacta de scripts y estilos permitidos;
+    nuestros dos scripts en línea (modo claro/oscuro) viven en `apps/web/src/inline/` y su huella se calcula al compilar.
+    Los atributos `style="…"` se permiten solo como atributos (anchos de barras y colores de estado).
+    Los formularios solo pueden enviarse a la propia web o al inicio de sesión de Cloudflare Access (por si la sesión caduca).
+  - **Cabeceras** en todas las respuestas (`apps/web/src/lib/security-headers.ts`): sin marcos de otras webs
+    (`frame-ancestors 'none'`, `X-Frame-Options: DENY`), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
+    `Permissions-Policy` (sin cámara, micrófono, ubicación, pagos ni USB), `Cross-Origin-Opener-Policy: same-origin` y HSTS de un año.
+  - **Prueba integral** `npm run check-site -w @ag/web -- --url <web compilada>`: recorre todas las páginas públicas y las
+    descargas siguiendo los enlaces y comprueba estado, cabeceras, CSP, aviso de independencia, enlaces rotos, restos de
+    errores («undefined», «NaN») y que `/admin` no se abre sin acceso. Resultado: 57 páginas y 8 descargas sin problemas.
+  - `npm audit` (dependencias de producción): 0 vulnerabilidades.

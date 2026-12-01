@@ -1,9 +1,6 @@
 ---
 // Se coloca en <head>: aplica el modo guardado antes de pintar la página (evita el parpadeo).
+// El código vive en src/inline/theme-init.js; su huella se autoriza en la CSP (astro.config.mjs).
+import code from '../inline/theme-init.js?raw';
 ---
-<script is:inline>
-  try {
-    var t = localStorage.getItem('ag-tema');
-    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-  } catch (e) {}
-</script>
+<script is:inline set:html={code} />

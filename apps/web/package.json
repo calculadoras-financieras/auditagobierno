@@ -9,7 +9,8 @@
     "build": "wrangler types && astro build",
     "preview": "astro preview",
     "typecheck": "wrangler types && astro check",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "check-site": "node scripts/check-site.ts"
   },
   "dependencies": {
     "@ag/commitments": "*",

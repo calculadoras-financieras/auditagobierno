@@ -27,6 +27,7 @@
 - **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
 
 ## Parcial
+- **Fase 17 (seguridad)**: CSP con huellas, cabeceras de seguridad y prueba integral de toda la web, probadas con la versión compilada y publicadas en la web de pruebas (autorizado). Falta comprobarlas con sesión iniciada en la web de pruebas.
 - **Fase 14 (bandeja de candidatos)**: `/admin/candidatos` publicada en pruebas con 933 candidatos pendientes (732 PP, 201 VOX). Falta revisarlos y preparar las fichas de lo aceptado. En la base local, un candidato de índice quedó «aceptado» por error durante la prueba de la tecla Intro (solo local; corregido el panel).
 - **Fase 13 (buscador por reglas)**: hecho y probado en local con los programas de 2026 (21 de 22 compromisos registrados reconocidos; unas 320 medidas para revisar). Falta la vigilancia de fuentes nuevas.
 - En la base local, los 20 compromisos están publicados con el editor de prueba local (copia de lo aprobado en pruebas) para revisar el diseño; no afecta a staging ni producción.

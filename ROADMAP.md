@@ -22,6 +22,6 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 14 | Bandeja de revisión humana | ✅ Hecha y publicada en pruebas (01-12-2026): `/admin/candidatos` con 933 candidatos pendientes; falta la revisión del propietario y preparar las fichas de lo aceptado |
 | 15 | Buzón ciudadano | ⏳ Pendiente |
 | 16 | Automatizaciones programadas | ✅ Completada y verificada en GitHub (01-12-2026): datos diarios y comprobaciones mensuales sobre la base de pruebas |
-| 17 | Seguridad y pruebas integrales | ⏳ Pendiente |
+| 17 | Seguridad y pruebas integrales | 🔶 Primera parte hecha en local (01-12-2026): CSP, cabeceras y prueba integral, publicadas en pruebas; falta la parte de pruebas del panel y de carga |
 | 18 | Despliegue público | ⏳ Pendiente (requiere autorización) |
 | 19 | Monitorización y mantenimiento | ⏳ Pendiente |
