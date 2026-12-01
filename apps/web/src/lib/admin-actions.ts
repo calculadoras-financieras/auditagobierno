@@ -12,7 +12,8 @@ export type ActionName =
   | 'aprobar_metodologia' | 'aprobar_indicador' | 'aprobar_y_publicar_indicador'
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
-  | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion';
+  | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia';
 
 export interface ActionInput {
   accion: string;
@@ -27,6 +28,8 @@ const now = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 const CODE = /^(PP|VOX|PPVOX|COAL|GOB)-[A-Z]{3}-\d{4}$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,79}$/;
 const CANDIDATE = /^cand-[a-z]{2,10}-[0-9a-f]{16}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const SUGGESTION_STATUS = ['en_revision', 'aceptada', 'rechazada', 'spam'];
 const audit = (u: AdminUser, action: string, entity: string, id: string, note: string) =>
   insertSql('audit_log', { actor: u.id, action, entity, entity_id: id, note: note.slice(0, 1000) || null });
 
@@ -147,6 +150,26 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
         }
         await run(db, [...statements, audit(user, accion, 'candidates', objetivo, `${nota} [${pending.length} frases]`.trim())]);
         return { ok: true, message };
+      }
+      case 'moderar_sugerencia': {
+        // Buzón ciudadano: cualquier usuario activo modera (moderar no publica nada).
+        if (!UUID.test(objetivo)) return { ok: false, message: 'Mensaje no válido.' };
+        const estado = input.extra['estado'] ?? '';
+        if (!SUGGESTION_STATUS.includes(estado)) return { ok: false, message: 'Estado no válido.' };
+        if ((estado === 'rechazada' || estado === 'spam') && nota.trim().length < 3) return { ok: false, message: 'Indica el motivo.' };
+        await run(db, [
+          `UPDATE suggestions SET status = ${sqlValue(estado)}, moderated_by = ${sqlValue(user.id)}, moderated_at = ${now}, moderation_note = ${sqlValue(nota.slice(0, 1000) || null)} WHERE id = ${sqlValue(objetivo)};`,
+          audit(user, `sugerencia_${estado}`, 'suggestions', objetivo, nota),
+        ]);
+        return { ok: true, message: `Mensaje marcado como ${estado.replace('_', ' ')}.` };
+      }
+      case 'borrar_datos_sugerencia': {
+        if (!UUID.test(objetivo)) return { ok: false, message: 'Mensaje no válido.' };
+        await run(db, [
+          `UPDATE suggestions SET contact_email = NULL, ip_hash = NULL WHERE id = ${sqlValue(objetivo)};`,
+          audit(user, 'borrar_datos_sugerencia', 'suggestions', objetivo, nota || 'Datos personales borrados'),
+        ]);
+        return { ok: true, message: 'Correo y huella de conexión borrados.' };
       }
       case 'separar_repeticion': {
         // La agrupación automática se equivocó: esta frase vuelve a ser una medida independiente.

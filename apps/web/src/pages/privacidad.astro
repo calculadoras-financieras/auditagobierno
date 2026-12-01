@@ -1,0 +1,65 @@
+---
+// Política de privacidad (RGPD / LOPDGDD). Borrador: datos del responsable pendientes (M-022) y revisión profesional.
+import Base from '../layouts/Base.astro';
+import { filled, LEGAL_DRAFT, OWNER } from '../lib/legal.ts';
+---
+<Base title="Privacidad · AuditaGobierno" description="Qué datos personales trata AuditaGobierno, para qué, durante cuánto tiempo y cómo ejercer sus derechos.">
+  <article class="legal">
+    <h1>Privacidad</h1>
+    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: faltan los datos del responsable y la revisión por un profesional antes de abrir la web al público.</p>}
+
+    <h2>En pocas palabras</h2>
+    <ul>
+      <li>Para leer la web <strong>no hace falta dar ningún dato</strong> y no usamos cookies de seguimiento.</li>
+      <li>Si escribe al <a href="/buzon">buzón</a>, su correo es <strong>opcional</strong> y solo sirve para responderle; se borra a los <strong>180 días</strong>.</li>
+      <li>Nunca publicamos los mensajes del buzón ni los datos de quien los envía.</li>
+    </ul>
+
+    <h2>Responsable</h2>
+    <p>{filled(OWNER.name, 'nombre y apellidos del responsable')} · contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.</p>
+
+    <h2>Qué datos tratamos y para qué</h2>
+    <dl class="rows">
+      <dt>Buzón ciudadano</dt>
+      <dd>
+        El texto y el enlace que envíe, para comprobar la información. Su correo, solo si lo deja y acepta que lo usemos para responderle
+        (base: su consentimiento, que puede retirar en cualquier momento). Una huella cifrada de su conexión, que no permite conocer su
+        dirección IP, para limitar los envíos automáticos (base: interés legítimo en proteger el servicio). El correo y la huella se borran
+        automáticamente a los 180 días, o antes si lo pide.
+      </dd>
+      <dt>Protección contra envíos automáticos</dt>
+      <dd>
+        El formulario usa Cloudflare Turnstile, que analiza señales técnicas del navegador para distinguir personas de programas.
+        Consulte la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">política de privacidad de Cloudflare</a>.
+      </dd>
+      <dt>Estadísticas de visitas</dt>
+      <dd>Recuento de visitas sin cookies ni seguimiento de personas (Cloudflare Web Analytics).</dd>
+      <dt>Declaraciones de cargos públicos</dt>
+      <dd>
+        Publicamos declaraciones públicas de partidos y cargos públicos realizadas en el ejercicio de su actividad política, con su fuente,
+        por interés público y libertad de información. Solo datos relacionados con esa actividad.
+      </dd>
+      <dt>Panel privado</dt>
+      <dd>El correo de las personas que revisan los contenidos, para su acceso (Cloudflare Access) y para registrar quién aprueba cada cambio.</dd>
+    </dl>
+
+    <h2>Quién más accede</h2>
+    <p>
+      La web se aloja en Cloudflare, que actúa como encargado del tratamiento. No cedemos datos a terceros ni los usamos con fines comerciales.
+      El código es abierto; los datos personales del buzón nunca se publican ni se incluyen en las copias de seguridad sin cifrar.
+    </p>
+
+    <h2>Sus derechos</h2>
+    <p>
+      Puede pedir el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento de sus datos escribiendo al correo de contacto.
+      Si cree que no se han respetado sus derechos, puede reclamar ante la <a href="https://www.aepd.es" rel="noopener" target="_blank">Agencia Española de Protección de Datos</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 760px; padding: 20px 0; }
+  .draft { border-color: var(--st-suspendido_retirado); }
+  .rows dt { font-weight: 600; margin-top: 12px; }
+  .rows dd { margin: 4px 0 0; }
+</style>

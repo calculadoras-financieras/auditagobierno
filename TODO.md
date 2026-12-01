@@ -83,3 +83,9 @@
 - [x] Sin sesión, toda la web de pruebas redirige al inicio de sesión de Access (comprobado, también formularios y tokens falsos).
 - [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
 - [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel y sugerencias (Fase 15). (La revisión de candidatos ya existe: Fase 14.)
+
+## Para abrir la web al público (Fase 18) — pendiente del propietario
+- [ ] Turnstile para el buzón (guía 05): enviar a Claude la clave pública y guardar la secreta en Cloudflare.
+- [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022).
+- [ ] Revisión de los textos legales por un profesional.
+- [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.

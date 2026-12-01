@@ -1,7 +1,7 @@
 // Consultas del panel privado (lectura). Aquí sí se leen las tablas completas: el panel ve también lo no publicado.
 
 export async function dashboard(db: D1Database) {
-  const [c, m, i, a, e, j, k] = await db.batch([
+  const [c, m, i, a, e, j, k, b] = await db.batch([
     db.prepare(`SELECT workflow_status AS k, COUNT(*) AS n FROM commitments GROUP BY workflow_status`),
     db.prepare(`SELECT (SELECT COUNT(*) FROM methodologies m WHERE NOT EXISTS (SELECT 1 FROM methodology_approvals a WHERE a.methodology_id = m.id)) AS pendientes,
                        (SELECT COUNT(*) FROM v_public_methodologies) AS vigentes`),
@@ -10,6 +10,7 @@ export async function dashboard(db: D1Database) {
     db.prepare(`SELECT COUNT(*) AS n FROM fetch_runs WHERE status = 'error' AND started_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-7 days')`),
     db.prepare(`SELECT f.job, f.started_at, f.status, f.error FROM fetch_runs f WHERE f.started_at = (SELECT MAX(started_at) FROM fetch_runs g WHERE g.job = f.job) ORDER BY f.job`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente'`),
+    db.prepare(`SELECT COUNT(*) AS n FROM suggestions WHERE status IN ('nueva', 'en_revision')`),
   ]);
   const byStatus = Object.fromEntries(((c?.results ?? []) as { k: string; n: number }[]).map((r) => [r.k, r.n]));
   return {
@@ -19,6 +20,7 @@ export async function dashboard(db: D1Database) {
     alerts: ((a?.results?.[0] as { n: number } | undefined)?.n ?? 0),
     errors7d: ((e?.results?.[0] as { n: number } | undefined)?.n ?? 0),
     candidates: ((k?.results?.[0] as { n: number } | undefined)?.n ?? 0),
+    suggestions: ((b?.results?.[0] as { n: number } | undefined)?.n ?? 0),
     jobs: (j?.results ?? []) as { job: string; started_at: string; status: string; error: string | null }[],
   };
 }

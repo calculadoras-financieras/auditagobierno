@@ -16,12 +16,13 @@ export default defineConfig({
   // Política de seguridad de contenidos (CSP, Fase 17): solo se ejecuta el código de la propia web.
   // Astro calcula la huella de sus scripts y estilos; las de nuestros scripts en línea se añaden aquí.
   // Los atributos style="…" (anchos de barras, colores de estado) necesitan 'unsafe-inline' solo para atributos.
+  // El buzón usa Cloudflare Turnstile (antispam): su script y su marco solo desde challenges.cloudflare.com.
   // form-action admite el inicio de sesión de Cloudflare Access (si la sesión caduca al enviar un formulario del panel).
   security: {
     csp: {
       algorithm: 'SHA-256',
-      directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' https://*.cloudflareaccess.com"],
-      scriptDirective: { resources: ["'self'"], hashes: inlineScriptHashes() },
+      directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' https://*.cloudflareaccess.com", "frame-src https://challenges.cloudflare.com"],
+      scriptDirective: { resources: ["'self'", 'https://challenges.cloudflare.com'], hashes: inlineScriptHashes() },
       styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
   },

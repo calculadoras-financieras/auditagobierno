@@ -1,0 +1,77 @@
+---
+// Buzón ciudadano (Fase 15, M-023): sugerir una promesa, otra declaración, una fuente o avisar de un error.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import { SUGGESTION_KINDS } from '../../lib/suggestions.ts';
+
+const vars = env as unknown as Record<string, string | undefined>;
+const siteKey = vars['TURNSTILE_SITE_KEY'];
+const available = Boolean(siteKey && vars['TURNSTILE_SECRET']);
+const q = Astro.url.searchParams;
+const ERRORS: Record<string, string> = {
+  humano: 'No se ha podido comprobar que el envío lo hace una persona. Inténtelo de nuevo.',
+  limite: 'Se ha alcanzado el máximo de envíos por hoy desde esta conexión. Inténtelo mañana.',
+  fallo: 'No se ha podido guardar el mensaje. Inténtelo más tarde.',
+  no_disponible: 'El buzón aún no está disponible.',
+};
+const sent = q.get('enviado') === '1';
+const errorCode = q.get('error') ?? '';
+const error = errorCode === 'datos' ? (q.get('motivo') ?? 'Revise los datos del formulario.').slice(0, 200) : ERRORS[errorCode];
+---
+<Base title="Buzón ciudadano · AuditaGobierno" current="buzon" description="Envíe una promesa que falta, otra declaración, una fuente o un error que haya que corregir.">
+  <div class="head">
+    <p class="kicker">Buzón ciudadano</p>
+    <h1>Ayúdenos a auditar</h1>
+    <p class="lead">
+      ¿Falta una promesa? ¿Un partido repitió un compromiso en otra entrevista? ¿Ha visto un error? Envíenoslo con la fuente:
+      una persona lo comprobará en el documento original antes de publicar nada.
+    </p>
+  </div>
+
+  {sent && <p class="panel ok" role="status">Gracias. Hemos recibido su mensaje; lo revisaremos con la fuente original.</p>}
+  {error && <p class="panel err" role="alert">{error}</p>}
+
+  {!available ? (
+    <p class="panel">El buzón estará disponible en cuanto se active la protección contra envíos automáticos.</p>
+  ) : (
+    <form id="formulario" class="panel form" method="post" action="/buzon/enviar">
+      <label>¿Qué quiere enviarnos?
+        <select name="tipo" required>
+          <option value="">Elija una opción</option>
+          {Object.entries(SUGGESTION_KINDS).map(([k, l]) => <option value={k}>{l}</option>)}
+        </select>
+      </label>
+      <label>Explíquelo (obligatorio)
+        <textarea name="texto" required minlength="20" maxlength="3000" rows="6" placeholder="Qué dijo, quién, cuándo y dónde; o qué dato está mal y por qué."></textarea>
+      </label>
+      <label>Enlace a la fuente (recomendado)
+        <input type="url" name="fuente" maxlength="2000" placeholder="https://…" />
+        <span class="hint">El documento, vídeo o diario de sesiones original. Sin fuente es difícil comprobarlo.</span>
+      </label>
+      <label>Su correo (opcional)
+        <input type="email" name="correo" maxlength="254" autocomplete="email" />
+        <span class="hint">Solo si quiere que le respondamos. Se borra automáticamente a los 180 días.</span>
+      </label>
+      <label class="check"><input type="checkbox" name="acepto" value="si" /> Si dejo mi correo, acepto que se use solo para responderme (ver <a href="/privacidad">privacidad</a>).</label>
+      <div class="trap" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="cf-turnstile" data-sitekey={siteKey} data-language="es"></div>
+      <button type="submit" class="btn-primary">Enviar</button>
+      <p class="hint">No publicamos su mensaje ni sus datos. Las promesas y correcciones aceptadas se publican con la fuente original, nunca con su nombre.</p>
+    </form>
+  )}
+  {available && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+
+<style>
+  .head { padding: 24px 0 8px; }
+  .lead { color: var(--muted); max-width: 70ch; margin: 0; }
+  .form { display: grid; gap: 14px; max-width: 720px; margin: 16px 0; }
+  .form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+  .form textarea, .form input[type='url'], .form input[type='email'], .form select { font: inherit; font-weight: 400; width: 100%; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; }
+  .check { display: flex !important; gap: 8px; align-items: flex-start; font-weight: 400 !important; }
+  .hint { font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .ok { border-color: var(--ok); }
+  .err { border-color: var(--err); }
+  button { justify-self: start; }
+</style>

@@ -13,7 +13,7 @@ const error = Astro.url.searchParams.get('error');
 const ROLE: Record<string, string> = { revisor: 'Revisor', editor: 'Editor', admin: 'Administrador' };
 const NAV = [
   ['resumen', '/admin', 'Resumen'], ['candidatos', '/admin/candidatos', 'Candidatos'], ['compromisos', '/admin/compromisos', 'Compromisos'], ['metodologias', '/admin/metodologias', 'Metodologías'],
-  ['indicadores', '/admin/indicadores', 'Indicadores'], ['alertas', '/admin/alertas', 'Alertas del BOE'], ['sistema', '/admin/sistema', 'Estado del sistema'],
+  ['indicadores', '/admin/indicadores', 'Indicadores'], ['alertas', '/admin/alertas', 'Alertas del BOE'], ['buzon', '/admin/buzon', 'Buzón'], ['sistema', '/admin/sistema', 'Estado del sistema'],
   ['historial', '/admin/historial', 'Historial'], ['usuarios', '/admin/usuarios', 'Usuarios'], ['configuracion', '/admin/configuracion', 'Configuración'],
 ] as const;
 ---

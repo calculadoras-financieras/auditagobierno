@@ -486,3 +486,28 @@ describe('Candidatos: repeticiones de una misma medida', () => {
     rejects(() => run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-c' WHERE id = 'c-b'`), /ya revisado/);
   });
 });
+
+// ── Buzón ciudadano (migración 0015) ──
+describe('Buzón ciudadano', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO suggestions (id, kind, body, source_url, contact_email, ip_hash, purge_after)
+             VALUES ('s1', 'nueva_promesa', 'Texto ficticio de una sugerencia de prueba', 'https://example.invalid/x', 'persona@test.invalid', 'hash', '2027-06-01')`);
+  });
+  test('el contenido no se modifica', () => {
+    rejects(() => run(db, `UPDATE suggestions SET body = 'Otro texto ficticio de prueba largo' WHERE id = 's1'`), /no se modifica/);
+  });
+  test('los datos personales solo se borran', () => {
+    rejects(() => run(db, `UPDATE suggestions SET contact_email = 'otra@test.invalid' WHERE id = 's1'`), /solo se pueden borrar/);
+    run(db, `UPDATE suggestions SET contact_email = NULL, ip_hash = NULL WHERE id = 's1'`);
+    assert.equal(get(db, `SELECT contact_email FROM suggestions WHERE id = 's1'`).contact_email, null);
+  });
+  test('moderar exige usuario activo; rechazar exige motivo; el plazo de borrado no se alarga', () => {
+    rejects(() => run(db, `UPDATE suggestions SET status = 'aceptada', moderated_by = 'u-inactivo', moderated_at = '2026-12-01' WHERE id = 's1'`), /usuario activo/);
+    rejects(() => run(db, `UPDATE suggestions SET status = 'spam', moderated_by = 'u-revisor', moderated_at = '2026-12-01' WHERE id = 's1'`), /motivo/);
+    run(db, `UPDATE suggestions SET status = 'spam', moderated_by = 'u-revisor', moderated_at = '2026-12-01', moderation_note = 'Publicidad' WHERE id = 's1'`);
+    rejects(() => run(db, `UPDATE suggestions SET purge_after = '2030-01-01' WHERE id = 's1'`), /no se puede alargar/);
+  });
+});

@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./approvals": "./src/approvals.ts",
-    "./candidates": "./src/candidates.ts"
+    "./candidates": "./src/candidates.ts",
+    "./purge": "./src/purge.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -23,7 +24,8 @@
     "report": "node scripts/report.ts",
     "candidates": "node scripts/candidates.ts",
     "candidates-load": "node scripts/candidates-load.ts",
-    "link-indicators": "node scripts/link-indicators.ts"
+    "link-indicators": "node scripts/link-indicators.ts",
+    "purge-suggestions": "node scripts/purge-suggestions.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

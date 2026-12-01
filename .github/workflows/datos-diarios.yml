@@ -42,3 +42,6 @@ jobs:
       - name: Vigilancia del BOE (últimos 3 días)
         if: always()
         run: npm run boe-daily -w @ag/commitments -- --target staging --days 3
+      - name: Borrado de datos personales caducados del buzón (180 días)
+        if: always()
+        run: npm run purge-suggestions -w @ag/commitments -- --target staging

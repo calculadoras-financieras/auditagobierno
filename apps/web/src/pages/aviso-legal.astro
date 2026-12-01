@@ -1,0 +1,58 @@
+---
+// Aviso legal (LSSI-CE). Borrador: datos del titular pendientes (M-022) y revisión profesional antes de la Fase 18.
+import { INDEPENDENCE_NOTICE } from '@ag/core';
+import Base from '../layouts/Base.astro';
+import { filled, LEGAL_DRAFT, OWNER } from '../lib/legal.ts';
+---
+<Base title="Aviso legal · AuditaGobierno" description="Titular, finalidad, condiciones de uso y reutilización de AuditaGobierno.">
+  <article class="legal">
+    <h1>Aviso legal</h1>
+    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: faltan los datos del titular y la revisión por un profesional antes de abrir la web al público.</p>}
+
+    <h2>Titular</h2>
+    <p>
+      AuditaGobierno es una iniciativa de {filled(OWNER.name, 'nombre y apellidos del titular')}, a título personal.
+      Contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.
+    </p>
+
+    <h2>Qué es y qué no es</h2>
+    <p>
+      {INDEPENDENCE_NOTICE}. No tiene carácter oficial, no forma parte de ninguna administración y no está vinculada a ningún partido.
+      Documenta qué prometieron los partidos, qué se ha hecho y qué dicen las estadísticas oficiales, con la fuente original de cada dato.
+      La <a href="/metodologia">metodología</a> explica cómo se decide qué es un compromiso y cómo se evalúa.
+    </p>
+
+    <h2>Fuentes y contenidos de terceros</h2>
+    <ul>
+      <li>Las citas de programas, entrevistas o documentos de los partidos son fragmentos breves con fines de análisis, con enlace al original. Sus derechos pertenecen a sus autores.</li>
+      <li>Las estadísticas proceden de organismos oficiales (INE, Eurostat, Ministerio de Vivienda, CIS…), se reutilizan citando la fuente según sus condiciones y no se modifican.</li>
+      <li>Las normas y actos oficiales (BOE) se enlazan a su publicación oficial.</li>
+    </ul>
+
+    <h2>Reutilización de los datos de AuditaGobierno</h2>
+    <p>
+      Los datos propios se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener" target="_blank">Creative Commons Reconocimiento 4.0 (CC BY 4.0)</a>:
+      pueden reutilizarse citando «AuditaGobierno» y el enlace. Descárguelos en <a href="/datos">datos abiertos</a>.
+      El código fuente es abierto y puede consultarse en GitHub.
+    </p>
+
+    <h2>Errores y derecho de réplica</h2>
+    <p>
+      Si cree que un dato o una cita son incorrectos, o desea ejercer el derecho de réplica, escríbanos por el <a href="/buzon">buzón</a>
+      o al correo de contacto. Las correcciones quedan a la vista en el <a href="/correcciones">historial de correcciones</a>.
+    </p>
+
+    <h2>Responsabilidad</h2>
+    <p>
+      La información se elabora con cuidado y siempre con su fuente, pero puede contener errores u omisiones y las estadísticas pueden ser revisadas
+      por sus organismos. La evolución de un indicador no demuestra por sí sola que el Gobierno sea responsable del resultado.
+    </p>
+
+    <p class="muted">Privacidad y datos personales: ver la <a href="/privacidad">política de privacidad</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 760px; padding: 20px 0; }
+  .draft { border-color: var(--st-suspendido_retirado); }
+</style>

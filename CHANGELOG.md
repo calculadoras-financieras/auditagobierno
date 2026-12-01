@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 15: buzón ciudadano y textos legales en borrador
+- Decisiones del propietario: dominio más adelante (M-021); aviso legal con su nombre y correo (M-022, se facilitarán antes de abrir la web); buzón con correo opcional, borrado a 180 días y Turnstile (M-023); estadísticas sin cookies (M-024).
+- Buzón `/buzon`: tipo, explicación obligatoria, fuente recomendada, correo opcional con aceptación expresa, campo trampa, Cloudflare Turnstile (comprobación en el servidor), límite de 5 envíos al día por conexión (huella cifrada con secreto y día; no guarda la IP). Cerrado mientras no haya claves de Turnstile.
+- Migración 0015: el contenido enviado no se modifica; los datos personales solo se pueden borrar; moderar exige usuario activo y motivo para rechazar o spam; el plazo de borrado no se alarga.
+- Panel `/admin/buzon` (moderar, borrar el correo al momento) y aviso en el resumen. Borrado automático diario de datos caducados (tarea «Datos diarios»).
+- Páginas `/aviso-legal` y `/privacidad` en BORRADOR, con huecos visibles para el titular y aviso de revisión profesional; enlazadas en el pie.
+- CSP: se permite solo el script y el marco de `challenges.cloudflare.com` (Turnstile). Comprobado con la versión compilada: carga sin errores. 246 pruebas; prueba integral de 66 páginas sin problemas. Guía 05 para activar el buzón.
+
 ## 01-12-2026 — Viviendas terminadas: datos cargados y enlace preparado
 - El propietario aprobó y publicó las fichas `mivau-viviendas-terminadas` y `mivau-viviendas-libres-iniciadas`. Datos cargados en pruebas: 102 meses (2018-01 a 2026-06). Comprobación: 2024 terminadas = 100.980 y libres iniciadas = 112.220 (+ 23.967 protegidas iniciadas de la nota oficial = 136.187, la cifra del Ministerio).
 - Leyenda de las gráficas: «punto hueco» incluye también los datos estimados.

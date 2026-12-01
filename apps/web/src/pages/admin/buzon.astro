@@ -1,0 +1,52 @@
+---
+// Panel: mensajes del buzón ciudadano (Fase 15). Moderar no publica nada; lo aceptado se incorpora a mano con su fuente.
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt } from '../../lib/admin-queries.ts';
+import { SUGGESTION_KINDS } from '../../lib/suggestions.ts';
+
+const STATUS: Record<string, string> = { nueva: 'Nuevos', en_revision: 'En revisión', aceptada: 'Aceptados', rechazada: 'Rechazados', spam: 'Spam' };
+const estado = STATUS[Astro.url.searchParams.get('estado') ?? ''] ? Astro.url.searchParams.get('estado')! : 'nueva';
+const { results } = await env.DB
+  .prepare(`SELECT id, kind, body, source_url, contact_email, status, moderated_by, moderated_at, moderation_note, purge_after, created_at
+              FROM suggestions WHERE status = ? ORDER BY created_at DESC LIMIT 200`)
+  .bind(estado)
+  .all<{ id: string; kind: string; body: string; source_url: string | null; contact_email: string | null; status: string; moderated_by: string | null; moderated_at: string | null; moderation_note: string | null; purge_after: string; created_at: string }>();
+const here = `/admin/buzon?estado=${estado}`;
+---
+<Admin title="Buzón ciudadano" section="buzon">
+  <p class="muted">
+    Mensajes enviados desde <a href="/buzon">/buzon</a>. Ninguno se publica: compruebe la fuente original y, si procede, prepare la ficha
+    o la corrección por el procedimiento habitual. El correo (opcional) y la huella de conexión se borran solos al llegar la fecha indicada.
+  </p>
+  <p>Ver: {Object.entries(STATUS).map(([k, l], i) => <>{i > 0 && ' · '}{k === estado ? <strong>{l}</strong> : <a href={`/admin/buzon?estado=${k}`}>{l}</a>}</>)}</p>
+  {results.length === 0 ? <p>No hay mensajes en este estado.</p> : results.map((s) => (
+    <article class="card msg" id={`m-${s.id}`}>
+      <p class="muted">{SUGGESTION_KINDS[s.kind] ?? s.kind} · recibido el {fmt(s.created_at)} · datos personales hasta el {fmt(s.purge_after)}</p>
+      <p class="body">{s.body}</p>
+      <p class="muted">
+        Fuente: {s.source_url ? <a href={s.source_url} rel="noopener nofollow ugc noreferrer" target="_blank">{s.source_url}</a> : 'no indicada'}
+        {' · '}Correo: {s.contact_email ? <a href={`mailto:${s.contact_email}`}>{s.contact_email}</a> : 'no dejó / ya borrado'}
+      </p>
+      {s.moderated_at && <p class="muted">{STATUS[s.status]} el {fmt(s.moderated_at)} por {s.moderated_by}{s.moderation_note ? ` · ${s.moderation_note}` : ''}</p>}
+      <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+        <input type="hidden" name="objetivo" value={s.id} />
+        <input type="hidden" name="volver" value={`${here}#m-${s.id}`} />
+        <input type="text" name="nota" placeholder="Nota (obligatoria para rechazar o spam)" size="36" />
+        <select name="estado" aria-label="Nuevo estado">
+          <option value="en_revision">En revisión</option>
+          <option value="aceptada">Aceptado</option>
+          <option value="rechazada">Rechazado</option>
+          <option value="spam">Spam</option>
+        </select>
+        <button name="accion" value="moderar_sugerencia">Guardar estado</button>
+        {s.contact_email && <button name="accion" value="borrar_datos_sugerencia" class="secondary">Borrar correo ya</button>}
+      </form>
+    </article>
+  ))}
+</Admin>
+
+<style>
+  .msg { margin-bottom: 12px; }
+  .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
