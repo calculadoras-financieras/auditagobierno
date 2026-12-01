@@ -27,7 +27,7 @@
 - [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
 - [x] Indicador de viviendas terminadas (MIVAU): conector y fichas preparados (01-12-2026).
 - [x] Fichas de vivienda aprobadas y publicadas por el propietario; datos cargados en pruebas (01-12-2026).
-- [ ] Enlazar los indicadores de vivienda con PP-VIV-0001 en pruebas (`npm run link-indicators`): preparado y probado en local; falta la aprobación del propietario.
+- [x] Indicadores de vivienda enlazados con PP-VIV-0001 en pruebas (aprobado por el propietario, 01-12-2026).
 - [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
 - [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
 - [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
