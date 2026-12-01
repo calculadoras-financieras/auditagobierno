@@ -57,6 +57,9 @@ const fmt = (iso: string | null) =>
     <li>Última revisión de fuentes: {fmt(status.lastSourceCheckAt) ?? 'ninguna todavía'}</li>
   </ul>
 
+  <h2>Transparencia</h2>
+  <p><a href="/metodologia">Metodología</a>: qué es un compromiso, cómo se verifica y cómo se mide. · <a href="/fuentes">Fuentes vigiladas</a> · <a href="/correcciones">Correcciones</a></p>
+
   <h2>Áreas temáticas</h2>
   <p>{status.categories.map((c) => c.name).join(' · ')}</p>
 </Base>

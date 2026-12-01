@@ -1,0 +1,56 @@
+# Comprobaciones mensuales (base de datos de PRUEBAS): derogaciones en la API del BOE, enlaces de las evidencias
+# e informe público docs/estado-datos.md, que se guarda en el repositorio (también evita que GitHub desactive
+# las tareas programadas por inactividad).
+name: Comprobaciones mensuales
+
+on:
+  schedule:
+    - cron: '0 8 1 * *' # día 1 de cada mes, 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # solo para guardar el informe docs/estado-datos.md
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  mensual:
+    if: github.repository == 'calculadoras-financieras/auditagobierno'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Comprobar que existen las claves
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Faltan los secretos CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID"; exit 1
+          fi
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Derogaciones de las normas vigiladas (API del BOE)
+        run: npm run boe-derogations -w @ag/commitments -- --target staging
+      - name: Enlaces de las evidencias
+        if: always()
+        run: npm run check-links -w @ag/commitments -- --target staging
+      - name: Informe público del estado de los datos
+        if: always()
+        run: npm run report -w @ag/commitments -- --target staging
+      - name: Guardar el informe en el repositorio
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/estado-datos.md
+          if git diff --cached --quiet; then echo "Sin cambios en el informe"; exit 0; fi
+          git commit -m "Informe mensual del estado de los datos"
+          git push

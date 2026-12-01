@@ -1,0 +1,1821 @@
+{
+    "status": {
+        "code": "200",
+        "text": "ok"
+    },
+    "data": {
+        "sumario": {
+            "metadatos": {
+                "publicacion": "BOE",
+                "fecha_publicacion": "20231117"
+            },
+            "diario": [
+                {
+                    "numero": "275",
+                    "sumario_diario": {
+                        "identificador": "BOE-S-2023-275",
+                        "url_pdf": {
+                            "szBytes": "311045",
+                            "szKBytes": "304",
+                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-S-2023-275.pdf"
+                        }
+                    },
+                    "seccion": [
+                        {
+                            "codigo": "2A",
+                            "nombre": "II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias",
+                            "departamento": [
+                                {
+                                    "codigo": "7723",
+                                    "nombre": "JEFATURA DEL ESTADO",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Nombramientos",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23302",
+                                                "control": "2023\/23651",
+                                                "titulo": "Real Decreto 828\/2023, de 16 de noviembre, por el que se nombra Presidente del Gobierno a don Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n.",
+                                                "url_pdf": {
+                                                    "szBytes": "111896",
+                                                    "szKBytes": "109",
+                                                    "pagina_inicial": "153070",
+                                                    "pagina_final": "153070",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23302.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23302",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23302"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "1820",
+                                    "nombre": "CONSEJO GENERAL DEL PODER JUDICIAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Situaciones",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23303",
+                                                "control": "2023\/20966",
+                                                "titulo": "Acuerdo de 22 de junio de 2023, de la Comisi\u00f3n Permanente del Consejo General del Poder Judicial, por el que se declara la jubilaci\u00f3n voluntaria de la Magistrada do\u00f1a Rafaela Rodr\u00edguez Olivas.",
+                                                "url_pdf": {
+                                                    "szBytes": "191279",
+                                                    "szKBytes": "187",
+                                                    "pagina_inicial": "153071",
+                                                    "pagina_final": "153071",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23303.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23303",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23303"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "6110",
+                                    "nombre": "MINISTERIO DE DEFENSA",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Ceses",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23304",
+                                                "control": "2023\/23537",
+                                                "titulo": "Orden DEF\/1232\/2023, de 14 de noviembre, por la que se dispone el cese del General de Brigada del Cuerpo General del Ej\u00e9rcito del Aire y del Espacio don Pedro Enrique Belmonte Gim\u00e9nez como Presidente de la Secci\u00f3n Espa\u00f1ola del Comit\u00e9 Permanente Hispano-Norteamericano.",
+                                                "url_pdf": {
+                                                    "szBytes": "191517",
+                                                    "szKBytes": "187",
+                                                    "pagina_inicial": "153072",
+                                                    "pagina_final": "153072",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23304.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23304",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23304"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9563",
+                                    "nombre": "MINISTERIO DE EDUCACI\u00d3N Y FORMACI\u00d3N PROFESIONAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Nombramientos",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23305",
+                                                "control": "2023\/23277",
+                                                "titulo": "Orden EFP\/1233\/2023, de 13 de noviembre, por la que, a propuesta del Departamento de Educaci\u00f3n, Ciencia y Universidades de la Comunidad Aut\u00f3noma de Arag\u00f3n, se nombra personal funcionario de carrera del Cuerpo de Profesores de Ense\u00f1anza Secundaria y Cuerpo de Profesores T\u00e9cnicos de Formaci\u00f3n Profesional, a los seleccionados en el procedimiento selectivo convocado por Orden ECD\/6\/2021.",
+                                                "url_pdf": {
+                                                    "szBytes": "209348",
+                                                    "szKBytes": "204",
+                                                    "pagina_inicial": "153073",
+                                                    "pagina_final": "153074",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23305.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23305",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23305"
+                                            }
+                                        },
+                                        {
+                                            "nombre": "Destinos",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23306",
+                                                "control": "2023\/23278",
+                                                "titulo": "Resoluci\u00f3n de 13 de noviembre de 2023, de la Subsecretar\u00eda, por la que se prorroga la permanencia en r\u00e9gimen de adscripci\u00f3n temporal en puestos docentes en Brasil.",
+                                                "url_pdf": {
+                                                    "szBytes": "209691",
+                                                    "szKBytes": "205",
+                                                    "pagina_inicial": "153075",
+                                                    "pagina_final": "153076",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23306.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23306",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23306"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9573",
+                                    "nombre": "MINISTERIO DE TRABAJO Y ECONOM\u00cdA SOCIAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Destinos",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23307",
+                                                "control": "2023\/23181",
+                                                "titulo": "Resoluci\u00f3n de 7 de noviembre de 2023, de la Subsecretar\u00eda, por la que se resuelve el concurso general, convocado por Resoluci\u00f3n de 12 de abril de 2023, en el Organismo Estatal Inspecci\u00f3n de Trabajo y Seguridad Social.",
+                                                "url_pdf": {
+                                                    "szBytes": "1504489",
+                                                    "szKBytes": "1469",
+                                                    "pagina_inicial": "153077",
+                                                    "pagina_final": "153126",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23307.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23307",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23307"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "310",
+                                    "nombre": "UNIVERSIDADES",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Nombramientos",
+                                            "item": [
+                                                {
+                                                    "identificador": "BOE-A-2023-23308",
+                                                    "control": "2023\/23068",
+                                                    "titulo": "Resoluci\u00f3n de 3 de noviembre de 2023, de la Universidad Miguel Hern\u00e1ndez de Elche, por la que se nombra Catedr\u00e1tico de Universidad a don Manuel Ferr\u00e1ndez-Villena Garc\u00eda.",
+                                                    "url_pdf": {
+                                                        "szBytes": "192358",
+                                                        "szKBytes": "188",
+                                                        "pagina_inicial": "153127",
+                                                        "pagina_final": "153127",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23308.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23308",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23308"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23309",
+                                                    "control": "2023\/22944",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universidad de Oviedo, por la que se nombra Catedr\u00e1tico de Universidad a don Iv\u00e1n Antonio Rodr\u00edguez Cardo.",
+                                                    "url_pdf": {
+                                                        "szBytes": "191988",
+                                                        "szKBytes": "187",
+                                                        "pagina_inicial": "153128",
+                                                        "pagina_final": "153128",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23309.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23309",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23309"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23310",
+                                                    "control": "2023\/23069",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universidad de Almer\u00eda, por la que se nombran Profesoras y Profesores Titulares de Universidad.",
+                                                    "url_pdf": {
+                                                        "szBytes": "208689",
+                                                        "szKBytes": "204",
+                                                        "pagina_inicial": "153129",
+                                                        "pagina_final": "153130",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23310.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23310",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23310"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23311",
+                                                    "control": "2023\/23070",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universidad de Ja\u00e9n, por la que se nombra Profesora Titular de Universidad a do\u00f1a Juana Mar\u00eda Morcillo Mart\u00ednez.",
+                                                    "url_pdf": {
+                                                        "szBytes": "191389",
+                                                        "szKBytes": "187",
+                                                        "pagina_inicial": "153131",
+                                                        "pagina_final": "153131",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23311.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23311",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23311"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23312",
+                                                    "control": "2023\/23071",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universidad de Oviedo, por la que se nombra Catedr\u00e1tico de Universidad a don V\u00edctor Manuel Garc\u00eda Su\u00e1rez.",
+                                                    "url_pdf": {
+                                                        "szBytes": "192129",
+                                                        "szKBytes": "188",
+                                                        "pagina_inicial": "153132",
+                                                        "pagina_final": "153132",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23312.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23312",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23312"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23313",
+                                                    "control": "2023\/23073",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universitat de Val\u00e8ncia, por la que se nombra Catedr\u00e1tica de Universidad a do\u00f1a Catalina Vidales Rodr\u00edguez.",
+                                                    "url_pdf": {
+                                                        "szBytes": "191257",
+                                                        "szKBytes": "187",
+                                                        "pagina_inicial": "153133",
+                                                        "pagina_final": "153133",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23313.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23313",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23313"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23314",
+                                                    "control": "2023\/23186",
+                                                    "titulo": "Resoluci\u00f3n de 6 de noviembre de 2023, de la Universidad de Oviedo, por la que se nombra Catedr\u00e1tica de Universidad a do\u00f1a Mar\u00eda de los \u00c1ngeles Fern\u00e1ndez Gonz\u00e1lez.",
+                                                    "url_pdf": {
+                                                        "szBytes": "192636",
+                                                        "szKBytes": "188",
+                                                        "pagina_inicial": "153134",
+                                                        "pagina_final": "153134",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23314.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23314",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23314"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "2B",
+                            "nombre": "II. Autoridades y personal. - B. Oposiciones y concursos",
+                            "departamento": [
+                                {
+                                    "codigo": "1820",
+                                    "nombre": "CONSEJO GENERAL DEL PODER JUDICIAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Funcionarios del Subgrupo A2",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23315",
+                                                "control": "2023\/23452",
+                                                "titulo": "Acuerdo de 8 de noviembre de 2023, de la Comisi\u00f3n Permanente del Consejo General del Poder Judicial, por el que se convoca concurso para la provisi\u00f3n de puestos de trabajo en la Escuela Judicial.",
+                                                "url_pdf": {
+                                                    "szBytes": "251884",
+                                                    "szKBytes": "246",
+                                                    "pagina_inicial": "153135",
+                                                    "pagina_final": "153144",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23315.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23315",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23315"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "4810",
+                                    "nombre": "MINISTERIO DE JUSTICIA",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Notar\u00edas",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23316",
+                                                "control": "2023\/23450",
+                                                "titulo": "Orden JUS\/1234\/2023, de 26 de octubre, por la que se corrigen errores de la Orden JUS\/569\/2023, de 31 de mayo, por la que se nombran los Tribunales calificadores de la oposici\u00f3n libre para obtener el t\u00edtulo de Notaria o Notario, convocada por Resoluci\u00f3n de 6 de febrero de 2023, de la Direcci\u00f3n General de Seguridad Jur\u00eddica y Fe P\u00fablica.",
+                                                "url_pdf": {
+                                                    "szBytes": "193294",
+                                                    "szKBytes": "189",
+                                                    "pagina_inicial": "153145",
+                                                    "pagina_final": "153145",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23316.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23316",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23316"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9579",
+                                    "nombre": "MINISTERIO DE INCLUSI\u00d3N, SEGURIDAD SOCIAL Y MIGRACIONES",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Cuerpo Administrativo de la Administraci\u00f3n de la Seguridad Social",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23317",
+                                                "control": "2023\/23306",
+                                                "titulo": "Resoluci\u00f3n de 10 de noviembre de 2023, de la Subsecretar\u00eda, por la que se actualiza el programa correspondiente al proceso selectivo para ingreso en el Cuerpo Administrativo de la Administraci\u00f3n de la Seguridad Social.",
+                                                "url_pdf": {
+                                                    "szBytes": "205838",
+                                                    "szKBytes": "201",
+                                                    "pagina_inicial": "153146",
+                                                    "pagina_final": "153148",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23317.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23317",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23317"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9525",
+                                    "nombre": "ADMINISTRACI\u00d3N LOCAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Personal funcionario y laboral",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23318",
+                                                "control": "2023\/23565",
+                                                "titulo": "Resoluci\u00f3n de 26 de octubre de 2023, del Ayuntamiento de Fuengirola (M\u00e1laga), referente a la convocatoria para proveer una plaza.",
+                                                "url_pdf": {
+                                                    "szBytes": "190867",
+                                                    "szKBytes": "186",
+                                                    "pagina_inicial": "153149",
+                                                    "pagina_final": "153149",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23318.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23318",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23318"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "310",
+                                    "nombre": "UNIVERSIDADES",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Cuerpos docentes universitarios",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23319",
+                                                "control": "2023\/23312",
+                                                "titulo": "Resoluci\u00f3n de 3 de noviembre de 2023, de la Universitat Polit\u00e8cnica de Val\u00e8ncia, por la que se declara concluido el procedimiento y desierta plaza de Profesor Titular de Universidad.",
+                                                "url_pdf": {
+                                                    "szBytes": "191172",
+                                                    "szKBytes": "187",
+                                                    "pagina_inicial": "153150",
+                                                    "pagina_final": "153150",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23319.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23319",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23319"
+                                            }
+                                        },
+                                        {
+                                            "nombre": "Personal de administraci\u00f3n y servicios",
+                                            "item": [
+                                                {
+                                                    "identificador": "BOE-A-2023-23320",
+                                                    "control": "2023\/23314",
+                                                    "titulo": "Resoluci\u00f3n de 7 de noviembre de 2023, de la Universidad de Alicante, referente a la convocatoria para proveer plaza de la Escala de Especialistas de Archivos, Bibliotecas y Centros de Documentaci\u00f3n (Subgrupo C1).",
+                                                    "url_pdf": {
+                                                        "szBytes": "192456",
+                                                        "szKBytes": "188",
+                                                        "pagina_inicial": "153151",
+                                                        "pagina_final": "153151",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23320.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23320",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23320"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23321",
+                                                    "control": "2023\/23318",
+                                                    "titulo": "Resoluci\u00f3n de 8 de noviembre de 2023, de la Universidad de Alicante, referente a la convocatoria para proveer plaza de la Escala de Oficiales Especialistas (Subgrupo C1).",
+                                                    "url_pdf": {
+                                                        "szBytes": "191474",
+                                                        "szKBytes": "187",
+                                                        "pagina_inicial": "153152",
+                                                        "pagina_final": "153152",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23321.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23321",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23321"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23322",
+                                                    "control": "2023\/23319",
+                                                    "titulo": "Resoluci\u00f3n de 8 de noviembre de 2023, de la Universidad de Alicante, referente a la convocatoria proveer plaza de la Escala de Analistas Programadores (Subgrupo A2).",
+                                                    "url_pdf": {
+                                                        "szBytes": "191025",
+                                                        "szKBytes": "187",
+                                                        "pagina_inicial": "153153",
+                                                        "pagina_final": "153153",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23322.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23322",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23322"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "3",
+                            "nombre": "III. Otras disposiciones",
+                            "departamento": [
+                                {
+                                    "codigo": "9279",
+                                    "nombre": "MINISTERIO DE HACIENDA Y FUNCI\u00d3N P\u00daBLICA",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "N\u00fameros de identificaci\u00f3n fiscal",
+                                            "item": [
+                                                {
+                                                    "identificador": "BOE-A-2023-23323",
+                                                    "control": "2023\/23506",
+                                                    "titulo": "Resoluci\u00f3n de 14 de noviembre de 2023, del Departamento de Gesti\u00f3n Tributaria de la Agencia Estatal de Administraci\u00f3n Tributaria, por la que se publica la rehabilitaci\u00f3n de n\u00fameros de identificaci\u00f3n fiscal.",
+                                                    "url_pdf": {
+                                                        "szBytes": "336359",
+                                                        "szKBytes": "328",
+                                                        "pagina_inicial": "153154",
+                                                        "pagina_final": "153159",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23323.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23323",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23323"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23324",
+                                                    "control": "2023\/23507",
+                                                    "titulo": "Resoluci\u00f3n de 14 de noviembre de 2023, del Departamento de Gesti\u00f3n Tributaria de la Agencia Estatal de Administraci\u00f3n Tributaria, por la que se publica la revocaci\u00f3n de n\u00fameros de identificaci\u00f3n fiscal.",
+                                                    "url_pdf": {
+                                                        "szBytes": "11611908",
+                                                        "szKBytes": "11340",
+                                                        "pagina_inicial": "153160",
+                                                        "pagina_final": "153431",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23324.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23324",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23324"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9572",
+                                    "nombre": "MINISTERIO DE TRANSPORTES, MOVILIDAD Y AGENDA URBANA",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Convenios",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23325",
+                                                "control": "2023\/23609",
+                                                "titulo": "Resoluci\u00f3n de 3 de noviembre de 2023, del Instituto Geogr\u00e1fico Nacional, por la que se publica la Adenda de pr\u00f3rroga del Convenio con la Sociedad Espa\u00f1ola de Estudios para la Comunicaci\u00f3n Fija a trav\u00e9s del Estrecho de Gibraltar, para la investigaci\u00f3n, desarrollo, formaci\u00f3n y difusi\u00f3n de conocimientos en el campo de las Ciencias de la Tierra.",
+                                                "url_pdf": {
+                                                    "szBytes": "200231",
+                                                    "szKBytes": "196",
+                                                    "pagina_inicial": "153432",
+                                                    "pagina_final": "153433",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23325.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23325",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23325"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9573",
+                                    "nombre": "MINISTERIO DE TRABAJO Y ECONOM\u00cdA SOCIAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Convenios colectivos de trabajo",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23326",
+                                                "control": "2023\/22562",
+                                                "titulo": "Resoluci\u00f3n de 19 de octubre de 2023, de la Direcci\u00f3n General de Trabajo, por la que se registra y publica el Acta de modificaci\u00f3n del anexo V del III Convenio colectivo de Evolutio Cloud Enabler, SAU.",
+                                                "url_pdf": {
+                                                    "szBytes": "237540",
+                                                    "szKBytes": "232",
+                                                    "pagina_inicial": "153434",
+                                                    "pagina_final": "153439",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23326.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23326",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23326"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "3120",
+                                    "nombre": "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACI\u00d3N",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Convenios",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23327",
+                                                "control": "2023\/23136",
+                                                "titulo": "Resoluci\u00f3n de 8 de noviembre de 2023, de la Secretar\u00eda General de Agricultura y Alimentaci\u00f3n, por la que se publica la primera Adenda de modificaci\u00f3n del Convenio con la Asociaci\u00f3n Espa\u00f1ola de Agricultura de Conservaci\u00f3n Suelos Vivos, para la promoci\u00f3n de la agricultura de conservaci\u00f3n en el marco del Plan Estrat\u00e9gico de la Pol\u00edtica Agr\u00edcola Com\u00fan 2023-2027 de Espa\u00f1a.",
+                                                "url_pdf": {
+                                                    "szBytes": "205062",
+                                                    "szKBytes": "200",
+                                                    "pagina_inicial": "153440",
+                                                    "pagina_final": "153442",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23327.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23327",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23327"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9575",
+                                    "nombre": "MINISTERIO PARA LA TRANSICI\u00d3N ECOL\u00d3GICA Y EL RETO DEMOGR\u00c1FICO",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Comunitat Valenciana. Convenio",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23328",
+                                                "control": "2023\/23614",
+                                                "titulo": "Resoluci\u00f3n de 13 de noviembre de 2023, de la Confederaci\u00f3n Hidrogr\u00e1fica del J\u00facar, O.A., por la que se publica el Convenio con la Universidad de Valencia, para el seguimiento de la calidad de aguas en embalses, lagos y otras masas de agua de la cuenca a partir de datos de sensores remotos de observaci\u00f3n de la Tierra.",
+                                                "url_pdf": {
+                                                    "szBytes": "255885",
+                                                    "szKBytes": "250",
+                                                    "pagina_inicial": "153443",
+                                                    "pagina_final": "153452",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23328.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23328",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23328"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9570",
+                                    "nombre": "MINISTERIO DE CULTURA Y DEPORTE",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Convenios",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23329",
+                                                "control": "2023\/23623",
+                                                "titulo": "Resoluci\u00f3n de 11 de noviembre de 2023, de la Direcci\u00f3n General de Patrimonio Cultural y Bellas Artes, por la que se publica el Convenio con la Asociaci\u00f3n Hazlo Accesible, para la adhesi\u00f3n de la Direcci\u00f3n General de Patrimonio Cultural y Bellas Artes al programa Acerca Cultura.",
+                                                "url_pdf": {
+                                                    "szBytes": "242544",
+                                                    "szKBytes": "237",
+                                                    "pagina_inicial": "153453",
+                                                    "pagina_final": "153461",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23329.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23329",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23329"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9577",
+                                    "nombre": "MINISTERIO DE DERECHOS SOCIALES Y AGENDA 2030",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Comunidad Aut\u00f3noma de Extremadura. Convenio",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23330",
+                                                "control": "2023\/23629",
+                                                "titulo": "Resoluci\u00f3n de 10 de noviembre de 2023, del Instituto de Mayores y Servicios Sociales, por la que se publica el Convenio con la Comunidad Aut\u00f3noma de Extremadura, para el desarrollo del Marco de Cooperaci\u00f3n Interadministrativa previsto en la Ley 39\/2006, de 14 de diciembre, de Promoci\u00f3n de la Autonom\u00eda Personal y Atenci\u00f3n a las Personas en situaci\u00f3n de dependencia y para el establecimiento y financiaci\u00f3n del nivel de protecci\u00f3n acordado para el ejercicio 2023.",
+                                                "url_pdf": {
+                                                    "szBytes": "337858",
+                                                    "szKBytes": "330",
+                                                    "pagina_inicial": "153462",
+                                                    "pagina_final": "153478",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23330.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23330",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23330"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "1310",
+                                    "nombre": "JUNTA ELECTORAL CENTRAL",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Elecciones locales. Resultados",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23331",
+                                                "control": "2023\/23631",
+                                                "titulo": "Resoluci\u00f3n de 5 de julio de 2023, de la Presidencia de la Junta Electoral Central, por la que se publica el resumen de los resultados de las elecciones locales convocadas por Real Decreto 207\/2023, de 3 de abril, y celebradas el 28 de mayo de 2023, seg\u00fan los datos que figuran en las actas de proclamaci\u00f3n remitidas por cada una de las Juntas Electorales de Zona. Entidades locales menores de las Comunidades Aut\u00f3nomas de Galicia, Comunidad de Madrid, Comunidad Foral de Navarra, Pa\u00eds Vasco, La Rioja y Comunitat Valenciana.",
+                                                "url_pdf": {
+                                                    "szBytes": "1355996",
+                                                    "szKBytes": "1324",
+                                                    "pagina_inicial": "153479",
+                                                    "pagina_final": "153629",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23331.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23331",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23331"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "1020",
+                                    "nombre": "BANCO DE ESPA\u00d1A",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Delegaci\u00f3n de competencias",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23332",
+                                                "control": "2023\/23521",
+                                                "titulo": "Resoluci\u00f3n de 8 de noviembre de 2023, de la Comisi\u00f3n Ejecutiva del Banco de Espa\u00f1a, por la que se modifica el Acuerdo de 10 de diciembre de 2019, de aprobaci\u00f3n del r\u00e9gimen de delegaci\u00f3n de competencias.",
+                                                "url_pdf": {
+                                                    "szBytes": "237982",
+                                                    "szKBytes": "232",
+                                                    "pagina_inicial": "153630",
+                                                    "pagina_final": "153636",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23332.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23332",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23332"
+                                            }
+                                        },
+                                        {
+                                            "nombre": "Mercado de divisas",
+                                            "item": {
+                                                "identificador": "BOE-A-2023-23333",
+                                                "control": "2023\/23633",
+                                                "titulo": "Resoluci\u00f3n de 16 de noviembre de 2023, del Banco de Espa\u00f1a, por la que se publican los cambios del euro correspondientes al d\u00eda 16 de noviembre de 2023, publicados por el Banco Central Europeo, que tendr\u00e1n la consideraci\u00f3n de cambios oficiales, de acuerdo con lo dispuesto en el art\u00edculo 36 de la Ley 46\/1998, de 17 de diciembre, sobre la Introducci\u00f3n del Euro.",
+                                                "url_pdf": {
+                                                    "szBytes": "217134",
+                                                    "szKBytes": "212",
+                                                    "pagina_inicial": "153637",
+                                                    "pagina_final": "153638",
+                                                    "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23333.pdf"
+                                                },
+                                                "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23333",
+                                                "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23333"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "8070",
+                                    "nombre": "COMUNIDAD AUT\u00d3NOMA DE CATALU\u00d1A",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Municipios. Mancomunidades",
+                                            "item": [
+                                                {
+                                                    "identificador": "BOE-A-2023-23334",
+                                                    "control": "2023\/23409",
+                                                    "titulo": "Resoluci\u00f3n PRE\/3339\/2023, de 27 de septiembre, de la Direcci\u00f3n General de Administraci\u00f3n Local, por la que se publica la aprobaci\u00f3n de la modificaci\u00f3n de los Estatutos de la Mancomunidad para abastecimiento de agua potable a la comarca de Les Garrigues.",
+                                                    "url_pdf": {
+                                                        "szBytes": "190708",
+                                                        "szKBytes": "186",
+                                                        "pagina_inicial": "153639",
+                                                        "pagina_final": "153639",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23334.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23334",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23334"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23335",
+                                                    "control": "2023\/23410",
+                                                    "titulo": "Resoluci\u00f3n PRE\/3465\/2023, de 10 de octubre, de la Direcci\u00f3n General de Administraci\u00f3n Local, por la que se publica la disoluci\u00f3n de la Mancomunidad La Gavarresa.",
+                                                    "url_pdf": {
+                                                        "szBytes": "190587",
+                                                        "szKBytes": "186",
+                                                        "pagina_inicial": "153640",
+                                                        "pagina_final": "153640",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23335.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23335",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23335"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "310",
+                                    "nombre": "UNIVERSIDADES",
+                                    "epigrafe": [
+                                        {
+                                            "nombre": "Planes de estudios",
+                                            "item": [
+                                                {
+                                                    "identificador": "BOE-A-2023-23336",
+                                                    "control": "2023\/23163",
+                                                    "titulo": "Resoluci\u00f3n de 30 de octubre de 2023, de la Universidad de Vigo, por la que se publica la modificaci\u00f3n del plan de estudios de M\u00e1ster Universitario en Abogac\u00eda y Procura.",
+                                                    "url_pdf": {
+                                                        "szBytes": "215758",
+                                                        "szKBytes": "211",
+                                                        "pagina_inicial": "153641",
+                                                        "pagina_final": "153642",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23336.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23336",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23336"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23337",
+                                                    "control": "2023\/23164",
+                                                    "titulo": "Resoluci\u00f3n de 30 de octubre de 2023, de la Universidad P\u00fablica de Navarra, por la que se publica el plan de estudios de M\u00e1ster Universitario en Historia y Memoria.",
+                                                    "url_pdf": {
+                                                        "szBytes": "209755",
+                                                        "szKBytes": "205",
+                                                        "pagina_inicial": "153643",
+                                                        "pagina_final": "153644",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23337.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23337",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23337"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23338",
+                                                    "control": "2023\/23167",
+                                                    "titulo": "Resoluci\u00f3n de 30 de octubre de 2023, de la Universidad P\u00fablica de Navarra, por la que se publica la modificaci\u00f3n del plan de estudios de M\u00e1ster Universitario en Investigaci\u00f3n en Ciencias de la Salud.",
+                                                    "url_pdf": {
+                                                        "szBytes": "206714",
+                                                        "szKBytes": "202",
+                                                        "pagina_inicial": "153645",
+                                                        "pagina_final": "153645",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23338.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23338",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23338"
+                                                },
+                                                {
+                                                    "identificador": "BOE-A-2023-23339",
+                                                    "control": "2023\/23168",
+                                                    "titulo": "Resoluci\u00f3n de 30 de octubre de 2023, de la Universidad P\u00fablica de Navarra, por la que se publica la modificaci\u00f3n del plan de estudios de M\u00e1ster Universitario en Tecnolog\u00eda y Sostenibilidad en la Industria Alimentaria.",
+                                                    "url_pdf": {
+                                                        "szBytes": "214345",
+                                                        "szKBytes": "209",
+                                                        "pagina_inicial": "153646",
+                                                        "pagina_final": "153647",
+                                                        "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-A-2023-23339.pdf"
+                                                    },
+                                                    "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-A-2023-23339",
+                                                    "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-A-2023-23339"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "5A",
+                            "nombre": "V. Anuncios. - A. Contrataci\u00f3n del Sector P\u00fablico",
+                            "departamento": [
+                                {
+                                    "codigo": "6110",
+                                    "nombre": "MINISTERIO DE DEFENSA",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33891",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n de Gesti\u00f3n Econ\u00f3mica de la Jefatura de Apoyo Log\u00edstico de la Armada. Objeto: Suministro de material sanitario de electromedicina. Expediente: 1710\/2023.",
+                                            "url_pdf": {
+                                                "szBytes": "159615",
+                                                "szKBytes": "156",
+                                                "pagina_inicial": "55226",
+                                                "pagina_final": "55227",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33891.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33891",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33891"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33892",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n de Adquisiciones del Mando de Apoyo Log\u00edstico del Ej\u00e9rcito del Aire. Objeto: 20232083 Repuestos de neum\u00e1ticos para las Aeronaves del E.A. Expediente: 2023\/EA02\/000000830E.",
+                                            "url_pdf": {
+                                                "szBytes": "173420",
+                                                "szKBytes": "169",
+                                                "pagina_inicial": "55228",
+                                                "pagina_final": "55230",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33892.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33892",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33892"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33893",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Intendencia de Madrid. Objeto: (02J) PAAS Suministro de material de fontaner\u00eda \u00e1mbito JESAT segundo semestre 2023. Expediente: 2023\/AR21U\/00002187E.",
+                                            "url_pdf": {
+                                                "szBytes": "156844",
+                                                "szKBytes": "153",
+                                                "pagina_inicial": "55231",
+                                                "pagina_final": "55232",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33893.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33893",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33893"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33894",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n Econ\u00f3mico Financiero de la Direcci\u00f3n General de Infraestructura. MDE. Objeto: Contrato Basado 1 en el LOTE 3 \"Capacidad en Contrapolar para Antenas en Banda X\". Expediente: 2023\/SP03032003\/00002591E.",
+                                            "url_pdf": {
+                                                "szBytes": "158993",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55233",
+                                                "pagina_final": "55234",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33894.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33894",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33894"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33895",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Jefatura de la Secci\u00f3n de Asuntos Econ\u00f3micos de la Unidad Militar de Emergencias. Objeto: Servicio de Transporte entre Pen\u00ednsula y Baleares. Expediente: 2023\/SP03038000\/00003331E.",
+                                            "url_pdf": {
+                                                "szBytes": "158702",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55235",
+                                                "pagina_final": "55236",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33895.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33895",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33895"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33896",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Jefatura de Asuntos Econ\u00f3micos del Estado Mayor de la Defensa. Objeto: 2023\/SP02002001\/00001956E - Adquisici\u00f3n de terminales para comunicaciones satelitales mediante red de \u00e1rea Global de Banda ancha (BGAN). Expediente: 2023\/SP02002001\/00001956E .",
+                                            "url_pdf": {
+                                                "szBytes": "160025",
+                                                "szKBytes": "156",
+                                                "pagina_inicial": "55237",
+                                                "pagina_final": "55238",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33896.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33896",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33896"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33897",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Intendencia de Madrid. Objeto: (02J) PAAS Adquisici\u00f3n de abatidores congeladores para las cocinas de la C\u00e1mara de Oficiales. Expediente: 2023\/AR21U\/00002143E.",
+                                            "url_pdf": {
+                                                "szBytes": "157002",
+                                                "szKBytes": "153",
+                                                "pagina_inicial": "55239",
+                                                "pagina_final": "55240",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33897.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33897",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33897"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33898",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n de Adquisiciones del Mando de Apoyo Log\u00edstico del Ej\u00e9rcito del Aire. Objeto: 20237152 PRTR Salamanca \/ Villagonzalo de Tormes \/ Rehabilitaci\u00f3n energ\u00e9tica del edificio 30, cuerpo de guardia (P.M.S.) \/ B.A. Salamanca (MDEF184 Lote 4). Expediente: 2023\/EA02\/00001525E.",
+                                            "url_pdf": {
+                                                "szBytes": "161342",
+                                                "szKBytes": "158",
+                                                "pagina_inicial": "55241",
+                                                "pagina_final": "55242",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33898.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33898",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33898"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33899",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n de Gesti\u00f3n Econ\u00f3mica de la Jefatura de Apoyo Log\u00edstico de la Armada. Objeto: Suministro abierto de pertrechos de emergencia y rescate de seguridad interior. Expediente: 4435\/2022.",
+                                            "url_pdf": {
+                                                "szBytes": "163386",
+                                                "szKBytes": "160",
+                                                "pagina_inicial": "55243",
+                                                "pagina_final": "55244",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33899.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33899",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33899"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33900",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Intendencia de Madrid. Objeto: Estaci\u00f3n Radio Santorcaz.- Instalaci\u00f3n sistema de seguridad perimetral de la Estaci\u00f3n. Expediente: 2023\/AR21U\/00001480E.",
+                                            "url_pdf": {
+                                                "szBytes": "155960",
+                                                "szKBytes": "152",
+                                                "pagina_inicial": "55245",
+                                                "pagina_final": "55246",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33900.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33900",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33900"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "7320",
+                                    "nombre": "MINISTERIO DEL INTERIOR",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33901",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Divisi\u00f3n Econ\u00f3mica y T\u00e9cnica (Cuerpo Nacional de Polic\u00eda). Objeto: Adquisici\u00f3n de un m\u00ednimo de 5 sistemas electro-hidr\u00e1ulicos de apertura para a D.G.P. Expediente: Z23AR011\/M20.",
+                                            "url_pdf": {
+                                                "szBytes": "159998",
+                                                "szKBytes": "156",
+                                                "pagina_inicial": "55247",
+                                                "pagina_final": "55248",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33901.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33901",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33901"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33902",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Subdirecci\u00f3n General de Planificaci\u00f3n y Gesti\u00f3n Econ\u00f3mica. Objeto: Servicio de transporte de personal al Centro Penitenciario de Madrid VII (Estremera). Expediente: 020120230095.",
+                                            "url_pdf": {
+                                                "szBytes": "160290",
+                                                "szKBytes": "157",
+                                                "pagina_inicial": "55249",
+                                                "pagina_final": "55250",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33902.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33902",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33902"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9572",
+                                    "nombre": "MINISTERIO DE TRANSPORTES, MOVILIDAD Y AGENDA URBANA",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33903",
+                                            "titulo": "Anuncio de licitaci\u00f3n de: Direcci\u00f3n General de Carreteras. Objeto: 30.793\/23; 14-M-14500; Autov\u00eda A-1, ampliaci\u00f3n del tercer carril por calzada y v\u00edas de servicio. Tramo: Enlace del Race - Enlace Norte de San Agust\u00edn de Guadalix. Provincia de Madrid. Expediente: B30232814500.",
+                                            "url_pdf": {
+                                                "szBytes": "163154",
+                                                "szKBytes": "159",
+                                                "pagina_inicial": "55251",
+                                                "pagina_final": "55253",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33903.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33903",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33903"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33904",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Presidencia de la Autoridad Portuaria de Huelva. Objeto: Obras relativas al \"Proyecto de ampliaci\u00f3n y renovaci\u00f3n de alumbrado de la terminal de graneles s\u00f3lidos en el Puerto Exterior de Huelva\". Expediente: ORD\/0120\/EX.",
+                                            "url_pdf": {
+                                                "szBytes": "158672",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55254",
+                                                "pagina_final": "55255",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33904.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33904",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33904"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "5250",
+                                    "nombre": "MINISTERIO DE INDUSTRIA, COMERCIO Y TURISMO",
+                                    "item": {
+                                        "identificador": "BOE-B-2023-33905",
+                                        "titulo": "Anuncio de licitaci\u00f3n de: Direcci\u00f3n del Centro Espa\u00f1ol de Metrolog\u00eda. Objeto: Suministro de una M\u00e1quina de Medici\u00f3n por Coordenadas multisensor (MMC) que permitan la medici\u00f3n tanto por palpado mec\u00e1nico como por m\u00e9todos \u00f3pticos por contraste. Expediente: 202300000102.",
+                                        "url_pdf": {
+                                            "szBytes": "168891",
+                                            "szKBytes": "165",
+                                            "pagina_inicial": "55256",
+                                            "pagina_final": "55258",
+                                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33905.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33905",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33905"
+                                    }
+                                },
+                                {
+                                    "codigo": "9523",
+                                    "nombre": "MINISTERIO DE POL\u00cdTICA TERRITORIAL",
+                                    "item": {
+                                        "identificador": "BOE-B-2023-33912",
+                                        "titulo": "Anuncio de licitaci\u00f3n de: Delegaci\u00f3n del Gobierno en Castilla y Le\u00f3n. Objeto: Servicio de limpieza de la Delegaci\u00f3n del Gobierno en Castilla y Le\u00f3n y Subdelegaci\u00f3n del Gobierno en Valladolid, desde el 1 de mayo de 2024 o desde su formalizaci\u00f3n por un a\u00f1o, con posibilidad de pr\u00f3rroga de otros dos a\u00f1os. Expediente: 20234700005.",
+                                        "url_pdf": {
+                                            "szBytes": "167737",
+                                            "szKBytes": "164",
+                                            "pagina_inicial": "55275",
+                                            "pagina_final": "55277",
+                                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33912.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33912",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33912"
+                                    }
+                                },
+                                {
+                                    "codigo": "9575",
+                                    "nombre": "MINISTERIO PARA LA TRANSICI\u00d3N ECOL\u00d3GICA Y EL RETO DEMOGR\u00c1FICO",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33906",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Comit\u00e9 Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de control y vigilancia de las obras correspondientes al proyecto de mejora del abastecimiento a Mula (MU\/MULA). Expediente: V-10\/22-22.",
+                                            "url_pdf": {
+                                                "szBytes": "163929",
+                                                "szKBytes": "160",
+                                                "pagina_inicial": "55259",
+                                                "pagina_final": "55260",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33906.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33906",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33906"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33907",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Direcci\u00f3n General del Agua. Objeto: Contrato de servicios para la redacci\u00f3n de la ampliaci\u00f3n y actualizaci\u00f3n del estudio de regulaci\u00f3n de la cuenca del rio \u00d3rbigo y afluentes (Le\u00f3n). Expediente: 02.803-0319\/0411.",
+                                            "url_pdf": {
+                                                "szBytes": "162344",
+                                                "szKBytes": "159",
+                                                "pagina_inicial": "55261",
+                                                "pagina_final": "55262",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33907.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33907",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33907"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33908",
+                                            "titulo": "Anuncio de licitaci\u00f3n de: Presidencia de la Confederaci\u00f3n Hidrogr\u00e1fica del Ebro. Objeto: Vigilancia y conservaci\u00f3n de las presas del Servicio 3\u00ba de la Confederaci\u00f3n Hidrogr\u00e1fica del Ebro. Expediente: 102\/23-S.",
+                                            "url_pdf": {
+                                                "szBytes": "171109",
+                                                "szKBytes": "167",
+                                                "pagina_inicial": "55263",
+                                                "pagina_final": "55265",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33908.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33908",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33908"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33909",
+                                            "titulo": "Anuncio de licitaci\u00f3n de: Presidencia de la Confederaci\u00f3n Hidrogr\u00e1fica del Ebro. Objeto: Conservaci\u00f3n y mantenimiento de los canales del Najerilla y sus acequias. Expediente: 103\/23-OB.",
+                                            "url_pdf": {
+                                                "szBytes": "168755",
+                                                "szKBytes": "165",
+                                                "pagina_inicial": "55266",
+                                                "pagina_final": "55268",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33909.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33909",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33909"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33910",
+                                            "titulo": "Anuncio de licitaci\u00f3n de: Presidencia de la Confederaci\u00f3n Hidrogr\u00e1fica del Ebro. Objeto: Acondicionamiento y refuerzo del firme de los caminos de servicio de la Acequia de Selgua y tramo III del Canal del Cinca. Huesca-Sangarr\u00e9n. Expediente: 106\/23-OB.",
+                                            "url_pdf": {
+                                                "szBytes": "168302",
+                                                "szKBytes": "164",
+                                                "pagina_inicial": "55269",
+                                                "pagina_final": "55271",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33910.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33910",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33910"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9570",
+                                    "nombre": "MINISTERIO DE CULTURA Y DEPORTE",
+                                    "item": {
+                                        "identificador": "BOE-B-2023-33911",
+                                        "titulo": "Anuncio de licitaci\u00f3n de: Direcci\u00f3n del Museo Nacional del Prado. Objeto: Suministro de Gas Natural para el edificio del Cas\u00f3n del Buen Retiro perteneciente al Campus del Museo Nacional del Prado. Expediente: 23AA0370.",
+                                        "url_pdf": {
+                                            "szBytes": "168605",
+                                            "szKBytes": "165",
+                                            "pagina_inicial": "55272",
+                                            "pagina_final": "55274",
+                                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33911.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33911",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33911"
+                                    }
+                                },
+                                {
+                                    "codigo": "4335",
+                                    "nombre": "MINISTERIO DE SANIDAD",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33913",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Gerencia de Atenci\u00f3n Sanitaria del Instituto Nacional de Gesti\u00f3n Sanitaria en Ceuta. Objeto: El suministro de los productos necesarios para dotar de material sanitario fungible y peque\u00f1o utillaje sanitario a los equipos de la Gerencia de Atenci\u00f3n Primaria de Ceuta. Expediente: PASA\/2023\/054\/GCE.",
+                                            "url_pdf": {
+                                                "szBytes": "171402",
+                                                "szKBytes": "167",
+                                                "pagina_inicial": "55278",
+                                                "pagina_final": "55280",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33913.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33913",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33913"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33914",
+                                            "titulo": "Anuncio de licitaci\u00f3n de: Gerencia de Atenci\u00f3n Sanitaria del Instituto Nacional de Gesti\u00f3n Sanitaria en Ceuta. Objeto: Servicio de tratamientos con radiaciones ionizantes mediante radioterapia a pacientes, a los que la Gerencia de Atenci\u00f3n Sanitaria de Ceuta tenga el deber de prestar asistencia sanitaria. Expediente: PA\/2023\/045\/GCE.",
+                                            "url_pdf": {
+                                                "szBytes": "150259",
+                                                "szKBytes": "147",
+                                                "pagina_inicial": "55281",
+                                                "pagina_final": "55281",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33914.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33914",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33914"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "4245",
+                                    "nombre": "MINISTERIO DE CIENCIA E INNOVACI\u00d3N",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33915",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Cient\u00edficas, M.P. Objeto: Suministro e instalaci\u00f3n de un armario analizador de gases producidos durante la de producci\u00f3n de H mediante el proceso c\u00edclico Ca_Cu, financiado por NextGenerationEU por el Mecanismo de Recuperaci\u00f3n y Resiliencia, proyecto: H2V2105007, con destino al Instituto de Carboqu\u00edmica. Expediente: 31427\/23.",
+                                            "url_pdf": {
+                                                "szBytes": "162970",
+                                                "szKBytes": "159",
+                                                "pagina_inicial": "55282",
+                                                "pagina_final": "55283",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33915.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33915",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33915"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33916",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Secretar\u00eda General del Centro de Investigaciones Energ\u00e9ticas, Medioambientales y Tecnol\u00f3gicas (CIEMAT). Objeto: Servicio para la realizaci\u00f3n de exploraciones oftalmol\u00f3gicas, ecogr\u00e1ficas, ginecol\u00f3gicas y citolog\u00edas ginecol\u00f3gicas en el CIEMAT. Expediente: 295343-44-45-46.",
+                                            "url_pdf": {
+                                                "szBytes": "158973",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55284",
+                                                "pagina_final": "55285",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33916.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33916",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33916"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9579",
+                                    "nombre": "MINISTERIO DE INCLUSI\u00d3N, SEGURIDAD SOCIAL Y MIGRACIONES",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33917",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Instituto Social de la Marina. Objeto: Servicio de vigilancia y seguridad de los edificios dependientes de los SSCC del ISM y de las DDPP del ISM en Sevilla, Ceuta y Melilla. Expediente: 602023PA9302.",
+                                            "url_pdf": {
+                                                "szBytes": "168536",
+                                                "szKBytes": "165",
+                                                "pagina_inicial": "55286",
+                                                "pagina_final": "55288",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33917.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33917",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33917"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33918",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: INSS-Direcci\u00f3n provincial de C\u00f3rdoba. Objeto: Servicios de traducci\u00f3n de documentos de cualquier idioma al castellano y viceversa para la Direcci\u00f3n Provincial del Instituto Nacional de Seguridad Social de C\u00f3rdoba para el a\u00f1o 2022. Expediente: 14_VC_0041_24.",
+                                            "url_pdf": {
+                                                "szBytes": "157254",
+                                                "szKBytes": "154",
+                                                "pagina_inicial": "55289",
+                                                "pagina_final": "55290",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33918.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33918",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33918"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "1840",
+                                    "nombre": "CONSEJO DE SEGURIDAD NUCLEAR",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33919",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Consejo de Seguridad Nuclear. Objeto: Suministro e instalaci\u00f3n de la infraestructura de Wifi, switches de planta y cableado del CSN. Expediente: 2023Cd800214.",
+                                            "url_pdf": {
+                                                "szBytes": "161704",
+                                                "szKBytes": "158",
+                                                "pagina_inicial": "55291",
+                                                "pagina_final": "55292",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33919.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33919",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33919"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33920",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Consejo de Seguridad Nuclear. Objeto: Renovaci\u00f3n de las suscripciones del programa LIFERAY. Expediente: 2023Cd800260.",
+                                            "url_pdf": {
+                                                "szBytes": "159577",
+                                                "szKBytes": "156",
+                                                "pagina_inicial": "55293",
+                                                "pagina_final": "55294",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33920.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33920",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33920"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33921",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Consejo de Seguridad Nuclear. Objeto: Contrataci\u00f3n de un servicio de dosimetr\u00eda personal interna para incorporaci\u00f3n a los medios de apoyo a la gesti\u00f3n de emergencias nucleares y radiol\u00f3gicas. Expediente: 2023Cd800162.",
+                                            "url_pdf": {
+                                                "szBytes": "158668",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55295",
+                                                "pagina_final": "55296",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33921.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33921",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33921"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33922",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Consejo de Seguridad Nuclear. Objeto: Renovaci\u00f3n y ampliaci\u00f3n de los sistemas de backup del CSN. Expediente: 2023Cd800158.",
+                                            "url_pdf": {
+                                                "szBytes": "158604",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55297",
+                                                "pagina_final": "55298",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33922.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33922",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33922"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33923",
+                                            "titulo": "Anuncio de formalizaci\u00f3n de contratos de: Consejo de Seguridad Nuclear. Objeto: Servicio de soporte t\u00e9cnico para la administraci\u00f3n y mantenimiento de bases de datos Oracle y servidores de aplicaciones web y de gesti\u00f3n documental del Consejo de Seguridad Nuclear. Expediente: 2023Cd800185.",
+                                            "url_pdf": {
+                                                "szBytes": "160615",
+                                                "szKBytes": "157",
+                                                "pagina_inicial": "55299",
+                                                "pagina_final": "55300",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33923.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33923",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33923"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "5B",
+                            "nombre": "V. Anuncios. - B. Otros anuncios oficiales",
+                            "departamento": [
+                                {
+                                    "codigo": "4810",
+                                    "nombre": "MINISTERIO DE JUSTICIA",
+                                    "item": {
+                                        "identificador": "BOE-B-2023-33924",
+                                        "titulo": "Anuncio de la Subsecretar\u00eda (Divisi\u00f3n de Derechos de Gracia y otros Derechos), sobre solicitud de sucesi\u00f3n por cesi\u00f3n como Conde de Villanueva.",
+                                        "url_pdf": {
+                                            "szBytes": "144110",
+                                            "szKBytes": "141",
+                                            "pagina_inicial": "55301",
+                                            "pagina_final": "55301",
+                                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33924.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33924",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33924"
+                                    }
+                                },
+                                {
+                                    "codigo": "9572",
+                                    "nombre": "MINISTERIO DE TRANSPORTES, MOVILIDAD Y AGENDA URBANA",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33925",
+                                            "titulo": "Anuncio del ADIF-Alta Velocidad por el que se somete a informaci\u00f3n p\u00fablica a efectos de declaraci\u00f3n de la necesidad de ocupaci\u00f3n el Proyecto \"PROYECTO DE ACONDICIONAMIENTO Y MEJORA DE DRENAJES ENTRE LOS PP.KK. 352+000 AL 367+000. EJE ESTE. TRAMO 6.a\".",
+                                            "url_pdf": {
+                                                "szBytes": "181908",
+                                                "szKBytes": "178",
+                                                "pagina_inicial": "55302",
+                                                "pagina_final": "55303",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33925.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33925",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33925"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33926",
+                                            "titulo": "Anuncio de 14 de noviembre por el que se inicia tr\u00e1mite de Informaci\u00f3n P\u00fablica de la Resoluci\u00f3n de la Subdirecci\u00f3n General de Aeropuertos y Navegaci\u00f3n A\u00e9rea de 25 de mayo, correspondiente al Expediente de Expropiaci\u00f3n Forzosa para la ejecuci\u00f3n del proyecto: Proyecto b\u00e1sico de expropiaci\u00f3n de la L\u00ednea a\u00e9rea de Alta Tensi\u00f3n nueva para alimentaci\u00f3n del DVOR\/DME \"MAR\", en el t\u00e9rmino municipal de Campillos (M\u00e1laga).",
+                                            "url_pdf": {
+                                                "szBytes": "189387",
+                                                "szKBytes": "185",
+                                                "pagina_inicial": "55304",
+                                                "pagina_final": "55306",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33926.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33926",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33926"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9523",
+                                    "nombre": "MINISTERIO DE POL\u00cdTICA TERRITORIAL",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33927",
+                                            "titulo": "Anuncio del \u00c1rea de Industria y Energ\u00eda de la Subdelegaci\u00f3n del Gobierno en Valladolid, por el que se somete a informaci\u00f3n p\u00fablica la solicitud de modificaci\u00f3n de autorizaci\u00f3n administrativa previa, autorizaci\u00f3n administrativa de construcci\u00f3n y reconocimiento, en concreto, de utilidad p\u00fablica, de la instalaci\u00f3n solar fotovoltaica \"PFV Valle 3\", de 149,8 MW de potencia instalada y 165,005 MW de potencia pico, y su infraestructura de evacuaci\u00f3n, en la provincia de Valladolid.",
+                                            "url_pdf": {
+                                                "szBytes": "392029",
+                                                "szKBytes": "383",
+                                                "pagina_inicial": "55307",
+                                                "pagina_final": "55314",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33927.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33927",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33927"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33928",
+                                            "titulo": "Anuncio del \u00c1rea de Industria y Energ\u00eda de la Subdelegaci\u00f3n del Gobierno en Valladolid, por el que se somete a informaci\u00f3n p\u00fablica la solicitud de modificaci\u00f3n de la autorizaci\u00f3n administrativa previa y autorizaci\u00f3n administrativa de construcci\u00f3n, de la instalaci\u00f3n solar fotovoltaica \"Sinfon\u00eda I\" de 51,725 MW de potencia instalada y sus infraestructuras de evacuaci\u00f3n en los t\u00e9rminos municipales de Ataquines, San Vicente del Palacio y Ramiro, en la provincia de Valladolid.",
+                                            "url_pdf": {
+                                                "szBytes": "166112",
+                                                "szKBytes": "162",
+                                                "pagina_inicial": "55315",
+                                                "pagina_final": "55318",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33928.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33928",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33928"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33929",
+                                            "titulo": "Anuncio del \u00c1rea de Industria y Energ\u00eda de la Subdelegaci\u00f3n del Gobierno en Valladolid, por el que se somete a informaci\u00f3n p\u00fablica la solicitud de modificaci\u00f3n de la autorizaci\u00f3n administrativa previa y autorizaci\u00f3n administrativa de construcci\u00f3n, de la instalaci\u00f3n solar fotovoltaica \"Adaja I\" de 51,725 MW de potencia instalada y sus infraestructuras de evacuaci\u00f3n en los t\u00e9rminos municipales de Medina del Campo y Ramiro, en la provincia de Valladolid.",
+                                            "url_pdf": {
+                                                "szBytes": "162125",
+                                                "szKBytes": "158",
+                                                "pagina_inicial": "55319",
+                                                "pagina_final": "55321",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33929.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33929",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33929"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9575",
+                                    "nombre": "MINISTERIO PARA LA TRANSICI\u00d3N ECOL\u00d3GICA Y EL RETO DEMOGR\u00c1FICO",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33930",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la concesi\u00f3n de un aprovechamiento de aguas subterr\u00e1neas para abastecimiento, en el t\u00e9rmino municipal de Valle de Valdelucio (Burgos).",
+                                            "url_pdf": {
+                                                "szBytes": "152169",
+                                                "szKBytes": "149",
+                                                "pagina_inicial": "55322",
+                                                "pagina_final": "55323",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33930.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33930",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33930"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33931",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la modificaci\u00f3n de caracter\u00edsticas de un aprovechamiento de aguas subterr\u00e1neas a partir de dos aprovechamientos de aguas ya autorizados, con destino a abastecimiento, en el t\u00e9rmino municipal de Hontoria de Valdearados (Burgos).",
+                                            "url_pdf": {
+                                                "szBytes": "153214",
+                                                "szKBytes": "150",
+                                                "pagina_inicial": "55324",
+                                                "pagina_final": "55325",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33931.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33931",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33931"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33932",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la modificaci\u00f3n de caracter\u00edsticas de la concesi\u00f3n de un aprovechamiento de aguas subterr\u00e1neas ya autorizado, con destino a riego, en el t\u00e9rmino municipal de Sotoba\u00f1ado y Priorato (Palencia).",
+                                            "url_pdf": {
+                                                "szBytes": "155394",
+                                                "szKBytes": "152",
+                                                "pagina_inicial": "55326",
+                                                "pagina_final": "55327",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33932.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33932",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33932"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33933",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Mi\u00f1o-Sil, O.A. de informaci\u00f3n p\u00fablica del expediente de autorizaci\u00f3n para la legalizaci\u00f3n de la tala de 80 chopos en el dominio p\u00fablico hidr\u00e1ulico y en la margen izquierda del r\u00edo de Centais, parcelas 637 y 639-pol\u00edgono 84 de la parroquia de Montefurado (San Miguel) del T.M. de Quiroga (Lugo).",
+                                            "url_pdf": {
+                                                "szBytes": "149192",
+                                                "szKBytes": "146",
+                                                "pagina_inicial": "55328",
+                                                "pagina_final": "55328",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33933.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33933",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33933"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33934",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la modificaci\u00f3n de caracter\u00edsticas de la concesi\u00f3n de un aprovechamiento de aguas subterr\u00e1neas, a partir de dos aprovechamientos ya autorizados, para riego y uso ganadero, en el t\u00e9rmino municipal de La B\u00f3veda de Toro (Zamora).",
+                                            "url_pdf": {
+                                                "szBytes": "157372",
+                                                "szKBytes": "154",
+                                                "pagina_inicial": "55329",
+                                                "pagina_final": "55330",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33934.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33934",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33934"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33935",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Guadiana de sometimiento a informaci\u00f3n p\u00fablica de solicitud de concesi\u00f3n de aguas subterr\u00e1neas en el t\u00e9rmino municipal de Fuente de Cantos (Badajoz).",
+                                            "url_pdf": {
+                                                "szBytes": "149515",
+                                                "szKBytes": "146",
+                                                "pagina_inicial": "55331",
+                                                "pagina_final": "55331",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33935.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33935",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33935"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33936",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Guadiana de sometimiento a informaci\u00f3n p\u00fablica de solicitud de concesi\u00f3n de aguas subterr\u00e1neas en el t\u00e9rmino municipal de Peraleda del Zaucejo (Badajoz).",
+                                            "url_pdf": {
+                                                "szBytes": "149675",
+                                                "szKBytes": "146",
+                                                "pagina_inicial": "55332",
+                                                "pagina_final": "55332",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33936.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33936",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33936"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33937",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la concesi\u00f3n de un aprovechamiento de aguas subterr\u00e1neas para abastecimiento poblacional, en el t\u00e9rmino municipal de Cerezal de Pe\u00f1ahorcada (Salamanca).",
+                                            "url_pdf": {
+                                                "szBytes": "158317",
+                                                "szKBytes": "155",
+                                                "pagina_inicial": "55333",
+                                                "pagina_final": "55334",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33937.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33937",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33937"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33938",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del Duero, O.A., de informaci\u00f3n p\u00fablica de la concesi\u00f3n de un aprovechamiento de aguas superficiales derivadas del R\u00edo Tormes para riego y uso ganadero, en el t\u00e9rmino municipal de Ledesma (Salamanca).",
+                                            "url_pdf": {
+                                                "szBytes": "152983",
+                                                "szKBytes": "149",
+                                                "pagina_inicial": "55335",
+                                                "pagina_final": "55336",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33938.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33938",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33938"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33939",
+                                            "titulo": "Anuncio de informaci\u00f3n p\u00fablica de la Confederaci\u00f3n Hidrogr\u00e1fica del Cant\u00e1brico sobre solicitud de autorizaci\u00f3n de obras en dominio p\u00fablico hidr\u00e1ulico.",
+                                            "url_pdf": {
+                                                "szBytes": "146417",
+                                                "szKBytes": "143",
+                                                "pagina_inicial": "55337",
+                                                "pagina_final": "55337",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33939.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33939",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33939"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33940",
+                                            "titulo": "Anuncio de la Confederaci\u00f3n Hidrogr\u00e1fica del J\u00facar, O.A. sobre informaci\u00f3n p\u00fablica de una concesi\u00f3n de aguas superficiales en el T.M. de Benifato (Alicante), para uso del agua en los TT.MM. de Benifato y Benimantell (Alicante).",
+                                            "url_pdf": {
+                                                "szBytes": "156217",
+                                                "szKBytes": "153",
+                                                "pagina_inicial": "55338",
+                                                "pagina_final": "55339",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33940.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33940",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33940"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33941",
+                                            "titulo": "Extracto de la Resoluci\u00f3n de 14 de noviembre de 2023 de la Secretar\u00eda de Estado de Energ\u00eda por la que se aprueba la convocatoria para la concesi\u00f3n de ayudas en 2024 a la prevenci\u00f3n de riesgos y seguridad minera en el \u00e1mbito de una miner\u00eda aut\u00f3ctona y sostenible.",
+                                            "url_pdf": {
+                                                "szBytes": "151888",
+                                                "szKBytes": "148",
+                                                "pagina_inicial": "55340",
+                                                "pagina_final": "55341",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33941.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33941",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33941"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33942",
+                                            "titulo": "Anuncio de la Secretar\u00eda de Estado de Medio Ambiente sobre la resoluci\u00f3n definitiva de concesi\u00f3n de la primera convocatoria de subvenciones (2022) en concurrencia competitiva de proyectos de mejora de la eficiencia del ciclo urbano del agua (PERYE digitalizaci\u00f3n del ciclo del agua), en el marco del Plan de Recuperaci\u00f3n, Transformaci\u00f3n y Resiliencia - Financiado por la Uni\u00f3n Europea- Next Generation EU.",
+                                            "url_pdf": {
+                                                "szBytes": "148495",
+                                                "szKBytes": "145",
+                                                "pagina_inicial": "55342",
+                                                "pagina_final": "55342",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33942.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33942",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33942"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9579",
+                                    "nombre": "MINISTERIO DE INCLUSI\u00d3N, SEGURIDAD SOCIAL Y MIGRACIONES",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33943",
+                                            "titulo": "Resoluci\u00f3n de la Direcci\u00f3n Provincial de la Tesorer\u00eda General de la Seguridad Social de Illes Balears por la que se anuncia subasta p\u00fablica de bienes inmuebles.",
+                                            "url_pdf": {
+                                                "szBytes": "153195",
+                                                "szKBytes": "150",
+                                                "pagina_inicial": "55343",
+                                                "pagina_final": "55344",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33943.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33943",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33943"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33944",
+                                            "titulo": "Resoluci\u00f3n de la Tesorer\u00eda General de la Seguridad Social, por la que se anuncia subasta p\u00fablica mediante procedimiento abierto para la enajenaci\u00f3n de un local comercial de su propiedad ubicado en la calle Progreso n\u00famero 59, planta baja, de Sanxenxo (Pontevedra).",
+                                            "url_pdf": {
+                                                "szBytes": "149507",
+                                                "szKBytes": "146",
+                                                "pagina_inicial": "55345",
+                                                "pagina_final": "55345",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33944.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33944",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33944"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9525",
+                                    "nombre": "ADMINISTRACI\u00d3N LOCAL",
+                                    "item": {
+                                        "identificador": "BOE-B-2023-33945",
+                                        "titulo": "Anuncio de aprobaci\u00f3n inicial por el pleno extraordinario del Ayuntamiento de Santa Pau (Girona), de fecha 31 de octubre de 2023, de la memoria de valoraci\u00f3n inicial de la red de abastecimiento de la urbanizaci\u00f3n de Can Blanc (Santa Pau).",
+                                        "url_pdf": {
+                                            "szBytes": "145442",
+                                            "szKBytes": "142",
+                                            "pagina_inicial": "55346",
+                                            "pagina_final": "55346",
+                                            "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33945.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33945",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33945"
+                                    }
+                                },
+                                {
+                                    "codigo": "310",
+                                    "nombre": "UNIVERSIDADES",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33946",
+                                            "titulo": "Anuncio de la Facultad de Derecho de la Universidad de Sevilla sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "142485",
+                                                "szKBytes": "139",
+                                                "pagina_inicial": "55347",
+                                                "pagina_final": "55347",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33946.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33946",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33946"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33947",
+                                            "titulo": "Anuncio de la Facultad de Ciencias del Trabajo de la Universidad de Murcia sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143408",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55348",
+                                                "pagina_final": "55348",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33947.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33947",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33947"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33948",
+                                            "titulo": "Anuncio de la Facultad de Ciencias de la Salud, de la Actividad F\u00edsica y del Deporte de la Universidad Cat\u00f3lica San Antonio sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143449",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55349",
+                                                "pagina_final": "55349",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33948.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33948",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33948"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33949",
+                                            "titulo": "Anuncio de la Facultad de Medicina y Ciencias de la Salud de la Universidad Cat\u00f3lica de Valencia San Vicente M\u00e1rtir sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143601",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55350",
+                                                "pagina_final": "55350",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33949.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33949",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33949"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33950",
+                                            "titulo": "Anuncio de la Facultad de Ciencias de la Salud, de la Actividad F\u00edsica y del Deporte de la Universidad Cat\u00f3lica San Antonio sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143445",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55351",
+                                                "pagina_final": "55351",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33950.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33950",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33950"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33951",
+                                            "titulo": "Anuncio de la Facultad de Ciencias Econ\u00f3micas y Empresariales de la Universidad Complutense de Madrid sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143121",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55352",
+                                                "pagina_final": "55352",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33951.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33951",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33951"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33952",
+                                            "titulo": "Anuncio de la Facultad de Ciencias de la Salud de la Universidad Cardenal Herrera CEU sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143368",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55353",
+                                                "pagina_final": "55353",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33952.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33952",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33952"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33953",
+                                            "titulo": "Anuncio de la Secretar\u00eda General de la Universidad de M\u00e1laga sobre extrav\u00edo de t\u00edtulo universitario.",
+                                            "url_pdf": {
+                                                "szBytes": "143104",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55354",
+                                                "pagina_final": "55354",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33953.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33953",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33953"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "5C",
+                            "nombre": "V. Anuncios. - C. Anuncios particulares",
+                            "departamento": [
+                                {
+                                    "codigo": "9202",
+                                    "nombre": "ANUNCIOS PARTICULARES",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33954",
+                                            "titulo": "COLECTIVIDAD DE REGANTES N\u00daMERO 17 DE LOS CANALES DE URGEL",
+                                            "url_pdf": {
+                                                "szBytes": "143551",
+                                                "szKBytes": "140",
+                                                "pagina_inicial": "55355",
+                                                "pagina_final": "55355",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33954.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33954",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33954"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33955",
+                                            "titulo": "COL\u00b7LECTIVITAT DE REGANTS N\u00ba 3 DELS CANALS D'URGELL.",
+                                            "url_pdf": {
+                                                "szBytes": "144163",
+                                                "szKBytes": "141",
+                                                "pagina_inicial": "55356",
+                                                "pagina_final": "55356",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33955.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33955",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33955"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "9583",
+                                    "nombre": "CONVOCATORIAS DE JUNTAS",
+                                    "item": [
+                                        {
+                                            "identificador": "BOE-B-2023-33956",
+                                            "titulo": "COMUNIDAD DE REGANTES DE PUERTO LUMBRERAS.",
+                                            "url_pdf": {
+                                                "szBytes": "148620",
+                                                "szKBytes": "145",
+                                                "pagina_inicial": "55357",
+                                                "pagina_final": "55358",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33956.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33956",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33956"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33957",
+                                            "titulo": "COMUNIDAD DE REGANTES DE RIOJA ALAVESA Y DE LA SONSIERRA RIOJANA.",
+                                            "url_pdf": {
+                                                "szBytes": "144695",
+                                                "szKBytes": "141",
+                                                "pagina_inicial": "55359",
+                                                "pagina_final": "55359",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33957.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33957",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33957"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33958",
+                                            "titulo": "COMUNIDAD DE REGANTES DE SAN ESTEBAN DE LITERA.",
+                                            "url_pdf": {
+                                                "szBytes": "144351",
+                                                "szKBytes": "141",
+                                                "pagina_inicial": "55360",
+                                                "pagina_final": "55360",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33958.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33958",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33958"
+                                        },
+                                        {
+                                            "identificador": "BOE-B-2023-33959",
+                                            "titulo": "COMUNIDAD DE REGANTES VIRGEN DE LAS NIEVES DE ASPE",
+                                            "url_pdf": {
+                                                "szBytes": "144667",
+                                                "szKBytes": "141",
+                                                "pagina_inicial": "55361",
+                                                "pagina_final": "55361",
+                                                "texto": "https:\/\/www.boe.es\/boe\/dias\/2023\/11\/17\/pdfs\/BOE-B-2023-33959.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_boe\/txt.php?id=BOE-B-2023-33959",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_boe\/xml.php?id=BOE-B-2023-33959"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,44 @@
+---
+// Catálogo público de fuentes vigiladas (Módulo 3 y 12): qué se consulta, cómo, cada cuánto y con qué resultado.
+import { env } from 'cloudflare:workers';
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/format.ts';
+import { listSources, METHOD_LABEL, RESULT_LABEL, SOURCE_TYPE_LABEL } from '../lib/transparency.ts';
+
+const sources = await listSources(env.DB);
+const FREQ: Record<string, string> = { diaria: 'Cada día', semanal: 'Cada semana', mensual: 'Cada mes', manual: 'Manual' };
+---
+<Base title="Fuentes · AuditaGobierno" current="fuentes" description="Catálogo de fuentes oficiales que vigila AuditaGobierno.">
+  <h1>Fuentes</h1>
+  <p class="lead">
+    AuditaGobierno solo usa fuentes oficiales y documentos originales. Esta es la lista de las que se consultan de forma periódica,
+    con la última comprobación y su resultado. Se respetan las condiciones de uso de cada fuente y no se eluden sus bloqueos.
+  </p>
+  {sources.length === 0 ? (
+    <p class="empty">Todavía no se ha registrado ninguna fuente vigilada.</p>
+  ) : (
+    <ul class="list">
+      {sources.map((s) => (
+        <li class="item">
+          <span class="top">{SOURCE_TYPE_LABEL[s.source_type] ?? s.source_type}{s.party_acronym ? ` · ${s.party_acronym}` : ''} · {METHOD_LABEL[s.access_method] ?? s.access_method} · {FREQ[s.frequency] ?? s.frequency}</span>
+          <strong>{s.name}</strong>
+          <span>{s.entity} · <a href={s.url} rel="noopener" target="_blank">{s.url}</a></span>
+          <span class="top">
+            Última comprobación: {s.last_checked_at ? `${formatDate(s.last_checked_at)} · ${RESULT_LABEL[s.last_result ?? ''] ?? s.last_result}` : 'todavía no comprobada'}
+            {s.consecutive_errors > 0 && ` · ${s.consecutive_errors} error(es) seguidos`}
+          </span>
+          {s.access_conditions && <span class="top">Condiciones de uso: {s.access_conditions}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+  <p>Cómo se usan estas fuentes: ver la <a href="/metodologia#actualizacion">metodología</a>.</p>
+</Base>
+
+<style>
+  .lead { font-size: 1.05rem; }
+  .list { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+  .top { font-size: 0.85rem; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>

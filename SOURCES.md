@@ -43,3 +43,6 @@ Leyenda de verificación: ✅ probado en vivo (30-11-2026) · 📄 documentado o
 | Banco de España | Reutilización citando la fuente. |
 | Webs de partidos | Contenido protegido: **enlace + cita breve**, no reproducción íntegra. |
 | YouTube | Enlace o inserción oficial; no descarga. |
+
+## 4. Catálogo vigilado (implementado 01-12-2026)
+El catálogo de fuentes que consultan las tareas automáticas está en `packages/indicators/src/sources.ts`, se sincroniza con la tabla `sources` y se publica en la web (`/fuentes`) con su última comprobación y resultado: API del INE, API de Eurostat, sumario del BOE, legislación consolidada del BOE y los programas electorales 2026 de PP (pp.es) y VOX (votasentidocomun.es). En uso también: API de legislación consolidada del BOE para comprobar derogaciones (Ley 12/2023, LO 1/2024).

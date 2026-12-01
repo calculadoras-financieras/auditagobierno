@@ -21,7 +21,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 13 | Investigador automático de compromisos | ⏳ Pendiente |
 | 14 | Bandeja de revisión humana | ⏳ Pendiente |
 | 15 | Buzón ciudadano | ⏳ Pendiente |
-| 16 | Automatizaciones programadas | ⏳ Pendiente |
+| 16 | Automatizaciones programadas | ✅ Implementada (01-12-2026): datos diarios y comprobaciones mensuales en GitHub Actions sobre la base de pruebas · verificación final en GitHub en curso |
 | 17 | Seguridad y pruebas integrales | ⏳ Pendiente |
 | 18 | Despliegue público | ⏳ Pendiente (requiere autorización) |
 | 19 | Monitorización y mantenimiento | ⏳ Pendiente |

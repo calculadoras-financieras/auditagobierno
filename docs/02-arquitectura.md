@@ -109,3 +109,27 @@ Solo un usuario con rol *editor* puede pasar a `publicado`. La base de datos imp
 | R2 | 10 GB |
 
 Consecuencia de diseño: páginas públicas **cacheadas** (los datos cambian pocas veces al día) para no agotar lecturas de D1.
+
+## 8. Estado real de la implementación (01-12-2026)
+
+Lo implementado difiere del diseño inicial en estos puntos (decisiones en `DECISIONS.md`):
+
+| Diseño inicial | Implementado | Motivo |
+|---|---|---|
+| Worker `jobs` con Cron Triggers para tareas ligeras | **Todas las tareas programadas en GitHub Actions** (`datos-diarios.yml`, `comprobaciones-mensuales.yml`) | Un solo mecanismo; el plan gratuito de Workers limita a 10 ms de CPU |
+| Gráficas con librería (Plot o Chart.js) | SVG propio generado en el servidor | Sin dependencias, funciona sin JavaScript (T-029) |
+| Copias de seguridad diarias en R2 | **Time Travel de D1** (restauración a un punto anterior, comprobado); copia externa pendiente de decisión | R2 y su configuración requieren autorización |
+| `packages/research`, `packages/ai` | Aún no existen (Fase 13) | — |
+| `packages/connectors`, `core`, `db` | Existen, más `packages/indicators` (motor de indicadores) y `packages/commitments` (compromisos, evidencias, metodologías, vigilancia del BOE) | — |
+
+Estructura actual: `apps/web` · `packages/{core,db,connectors,indicators,commitments}` · `data/{compromisos,evidencias,metodologias}` (fichas JSON) · `docs/` · `.github/workflows/`.
+
+### Dependencias (versiones exactas, publicadas hace ≥ 14 días al incorporarlas)
+| Paquete | Uso |
+|---|---|
+| astro 7.4.12 · @astrojs/cloudflare 14.4.8 · @astrojs/check 0.9.12 | Web y comprobación de tipos |
+| wrangler 4.162.0 | Cloudflare (D1, despliegue) |
+| zod 4.6.7 | Validación de datos externos y fichas |
+| typescript 6.0.3 · vitest 5.1.0 · @types/node 24 | Desarrollo y pruebas |
+| `node:sqlite` (incluido en Node 24) | Pruebas de base de datos sin dependencias |
+Herramientas externas solo para trabajo local: `pdftotext` (verificación de citas). Dependabot revisa las dependencias cada semana con 14 días de espera.

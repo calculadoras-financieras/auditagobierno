@@ -15,9 +15,13 @@
     "hash": "node scripts/hash.ts",
     "check-links": "node scripts/check-links.ts",
     "review-md": "node scripts/review-md.ts",
-    "approve-methodology": "node scripts/approve-methodology.ts"
+    "approve-methodology": "node scripts/approve-methodology.ts",
+    "boe-daily": "node scripts/boe-daily.ts",
+    "boe-derogations": "node scripts/boe-derogations.ts",
+    "report": "node scripts/report.ts"
   },
   "dependencies": {
+    "@ag/connectors": "*",
     "@ag/core": "*",
     "@ag/indicators": "*",
     "zod": "4.6.7"

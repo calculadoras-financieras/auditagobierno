@@ -26,7 +26,7 @@ export async function getAuditStatus(db: D1Database): Promise<AuditStatus> {
       db.prepare('SELECT COUNT(*) AS n FROM v_public_indicators'),
       db.prepare('SELECT id, name FROM categories ORDER BY position'),
       db.prepare('SELECT MAX(captured_at) AS at FROM observations'),
-      db.prepare('SELECT MAX(last_checked_at) AS at FROM sources'),
+      db.prepare('SELECT MAX(last_checked_at) AS at FROM v_public_sources'),
     ]);
     return {
       database: 'ok',

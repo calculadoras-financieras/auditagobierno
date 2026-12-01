@@ -43,6 +43,10 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-035 | 30-11-2026 | Aprobada | Pruebas de las consultas SQL de la web con un adaptador D1 sobre SQLite | Detectar errores SQL antes del despliegue | Solo prueba manual |
 | T-036 | 01-12-2026 | Aprobada | Metodologías como archivos versionados en `data/metodologias`; una aprobada no se edita, se crea versión nueva | Lo evaluado siempre corresponde a reglas fijadas antes y revisadas | Editar en sitio |
 | T-037 | 01-12-2026 | Aprobada | Las derogaciones se comprueban con la API de legislación consolidada del BOE; el sistema solo propone el estado | Comprobación objetiva y automatizable sin publicar sin revisión | Revisión manual |
+| T-038 | 01-12-2026 | Aprobada | Todas las tareas programadas en GitHub Actions (no en Cron de Workers) | Un solo mecanismo, sin límite de 10 ms de CPU, avisos por correo si fallan | Worker con Cron Triggers |
+| T-039 | 01-12-2026 | Aprobada | Clave de Cloudflare con un único permiso (D1:Edit), creada a nivel de cuenta y guardada solo como secreto de GitHub | Mínimo privilegio; la clave nunca pasa por la conversación ni por el repositorio | Clave amplia o en archivo |
+| T-040 | 01-12-2026 | Aprobada | La vigilancia del BOE y de derogaciones solo crea alertas (`boe_alerts`) con estado sugerido | Ninguna publicación ni evaluación sin revisión humana | Evaluar automáticamente |
+| T-041 | 01-12-2026 | Aprobada | Informe mensual público `docs/estado-datos.md` guardado por la automatización | Transparencia y evita la desactivación de tareas por inactividad (60 días) | Commit vacío de mantenimiento |
 
 ## Metodológicas (requieren aprobación del propietario)
 

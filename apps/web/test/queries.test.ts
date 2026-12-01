@@ -4,6 +4,7 @@ import { FakeD1 } from './d1-sqlite.ts';
 import { cleanFilters, filterOptions, getCommitment, listCommitments } from '../src/lib/commitments.ts';
 import { getIndicator, getRelations, getSeries, getVerifiedLegislatureStart, listIndicators } from '../src/lib/indicators.ts';
 import { getAuditStatus } from '../src/lib/status.ts';
+import { listCorrections, listSources } from '../src/lib/transparency.ts';
 
 const d1 = new FakeD1();
 const db = d1.asD1();
@@ -81,5 +82,25 @@ describe('Consultas de indicadores y portada', () => {
     const s = await getAuditStatus(db);
     expect(s).toMatchObject({ database: 'ok', commitmentsPublished: 2, indicatorsPublished: 2 });
     expect(s.countsByParty.map((c) => c.acronym)).toEqual(['PP', 'VOX']);
+  });
+});
+
+describe('Transparencia: fuentes y correcciones', () => {
+  test('fuentes activas con su última comprobación; las inactivas no se publican', async () => {
+    x(`INSERT INTO sources (id, name, entity, party_id, source_type, url, access_method, frequency, last_checked_at, last_result) VALUES
+       ('s1', 'Fuente de prueba', 'Organismo', NULL, 'estadistica', 'https://example.invalid/a', 'api', 'diaria', '2026-12-01T10:00:00Z', 'ok'),
+       ('s2', 'Programa de prueba', 'Partido', 'pp', 'programa_electoral', 'https://example.invalid/b', 'descarga', 'mensual', NULL, NULL)`);
+    x(`INSERT INTO sources (id, name, entity, source_type, url, access_method, frequency, active) VALUES ('s3', 'Inactiva', 'X', 'otro', 'https://example.invalid/c', 'manual', 'manual', 0)`);
+    const list = await listSources(db);
+    expect(list.map((s) => s.id).sort()).toEqual(['s1', 's2']);
+    expect(list.find((s) => s.id === 's2')?.party_acronym).toBe('PP');
+    expect((await getAuditStatus(db)).lastSourceCheckAt).toBe('2026-12-01T10:00:00Z');
+  });
+  test('correcciones públicas con el código del compromiso; la ficha avisa de la corrección', async () => {
+    expect(await listCorrections(db)).toEqual([]);
+    x(`INSERT INTO corrections (id, entity, entity_id, what_was, what_is, reason, approved_by) VALUES ('k', 'commitments', 'pp-viv-9001', 'Texto anterior', 'Texto nuevo', 'Errata', 'u')`);
+    const c = await listCorrections(db);
+    expect(c[0]).toMatchObject({ public_code: 'PP-VIV-9001', reason: 'Errata' });
+    expect((await getCommitment(db, 'PP-VIV-9001'))?.corrections).toHaveLength(1);
   });
 });

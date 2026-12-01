@@ -13,7 +13,7 @@ const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.
 if (!data) {
   return new Response('Compromiso no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
-const { commitment: c, statements, indicators, history, evaluation, methodology } = data;
+const { commitment: c, statements, indicators, history, evaluation, methodology, corrections } = data;
 const status = EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUATION_STATUS_INFO];
 const minute = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const changes = history
@@ -24,6 +24,9 @@ const changes = history
   <nav class="crumbs" aria-label="Ruta"><a href="/compromisos">Compromisos</a> › {c.category_name}</nav>
   <p class="code"><span class="badge">{c.parties}</span> {c.public_code} · {ORIGIN_LABEL[c.origin]}</p>
   <h1>{c.normalized_text}</h1>
+  {corrections.length > 0 && (
+    <p class="corrected">Corregido el {formatDate(corrections[0])}. <a href="/correcciones">Ver el historial de correcciones</a>.</p>
+  )}
 
   <section class="status">
     <span class="status-label">Estado de cumplimiento</span>
@@ -151,6 +154,7 @@ const changes = history
   .st-tech code { overflow-wrap: anywhere; }
   .note { color: var(--muted); font-size: 0.9rem; }
   .history { color: var(--muted); }
+  .corrected { padding: 8px 12px; border-left: 3px solid var(--accent); }
   .criteria { margin-top: 8px; }
   .criteria summary { cursor: pointer; color: var(--accent); }
   .criteria dt { font-weight: 600; margin-top: 8px; }

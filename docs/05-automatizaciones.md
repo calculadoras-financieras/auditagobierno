@@ -1,5 +1,7 @@
 # 05 · Automatizaciones
 
+> **Estado real (01-12-2026):** implementadas en GitHub Actions sobre la base de datos de **pruebas**. Ver §5. Las secciones 1–4 son el diseño inicial.
+
 Principio: **consultar cada fuente al ritmo al que publica**, no más. Ninguna automatización publica contenido; solo recoge datos, detecta candidatos y registra errores.
 
 ## 1. Dónde se ejecuta cada tarea
@@ -36,3 +38,16 @@ Cada indicador tiene `periodicidad` y, cuando existe, el **calendario oficial de
 - Tope mensual configurable (propuesta inicial: 10 €/mes) aplicado en el código **y** en la consola del proveedor.
 - Registro de cada llamada en `ai_runs` con tokens y coste.
 - Si se alcanza el tope, la extracción con IA se pausa y el resto del sistema sigue funcionando con reglas.
+
+## 5. Implementación (01-12-2026)
+
+| Flujo | Cuándo | Qué hace |
+|---|---|---|
+| `Datos diarios` (`.github/workflows/datos-diarios.yml`) | Cada día 10:20 UTC y a mano | Indicadores aprobados respetando la frecuencia (mensuales ≥ 20 h, trimestrales ≥ 70 h entre consultas); sumarios del BOE de los últimos 3 días → alertas de nombramientos del Presidente/ministros y de disposiciones que citan normas vigiladas |
+| `Comprobaciones mensuales` (`.github/workflows/comprobaciones-mensuales.yml`) | Día 1 de cada mes 08:00 UTC y a mano | Derogaciones en la API de legislación consolidada del BOE (alerta con «cumplido» sugerido); enlaces de evidencias; informe público `docs/estado-datos.md` guardado en el repositorio (evita la desactivación por inactividad) |
+| `Comprobaciones` (`ci.yml`) | Cada cambio | Pruebas, validación de fichas, tipos, compilación, vulnerabilidades |
+
+- Cada ejecución queda en `fetch_runs`; cada fuente anota su última comprobación y errores seguidos en `sources` (visible en `/fuentes`).
+- Si un flujo falla, GitHub envía un correo al propietario.
+- Secretos: `CLOUDFLARE_API_TOKEN` (permiso único D1:Edit) y `CLOUDFLARE_ACCOUNT_ID`, guardados como secretos del repositorio (guía 02).
+- Copias de seguridad: Time Travel de D1 (comprobado); la copia externa periódica queda pendiente de decisión del propietario.

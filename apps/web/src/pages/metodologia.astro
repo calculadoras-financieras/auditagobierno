@@ -1,0 +1,111 @@
+---
+// Metodología pública (Módulo 12). Texto basado en docs/04-metodologia.md, aprobado por el propietario el 30-11-2026.
+import { EVALUATION_STATUSES, EVALUATION_STATUS_INFO, CAUSALITY_NOTICE } from '@ag/core';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Metodología · AuditaGobierno" current="metodologia" description="Cómo decide AuditaGobierno qué es un compromiso, cómo lo verifica y cómo mide su cumplimiento.">
+  <h1>Metodología</h1>
+  <p class="lead">
+    Estas son las reglas que AuditaGobierno aplica a todos los partidos por igual. Se publicaron antes de evaluar ningún compromiso
+    y cualquier cambio quedará registrado.
+  </p>
+  <nav class="toc" aria-label="Contenido">
+    <a href="#compromiso">Qué es un compromiso</a> · <a href="#no-compromiso">Qué no lo es</a> · <a href="#atribucion">Atribución</a> ·
+    <a href="#verificacion">Verificación</a> · <a href="#medicion">Cómo se mide</a> · <a href="#estados">Estados</a> ·
+    <a href="#indicadores">Indicadores</a> · <a href="#revision">Revisión humana</a> · <a href="#actualizacion">Actualización</a> ·
+    <a href="#errores">Errores</a> · <a href="#ia">Inteligencia artificial</a> · <a href="#limitaciones">Limitaciones</a>
+  </nav>
+
+  <h2 id="compromiso">Qué se considera un compromiso</h2>
+  <p>Una declaración pública de un partido, o de un representante autorizado, en la que se afirma que se realizará una acción concreta o se alcanzará un resultado comprobable. Debe cumplir tres condiciones:</p>
+  <ol>
+    <li><strong>Atribuible</strong>: se sabe quién lo dijo y existe la fuente original.</li>
+    <li><strong>Comprometido</strong>: usa expresiones como «haremos», «aprobaremos», «bajaremos», o figura en un programa electoral, un acuerdo de coalición o un programa de gobierno.</li>
+    <li><strong>Verificable</strong>: es posible comprobar si se ha cumplido (una norma, una cifra, una institución, un plazo).</li>
+  </ol>
+
+  <h2 id="no-compromiso">Qué no se considera un compromiso</h2>
+  <ul>
+    <li>Las <strong>intenciones</strong> («nos gustaría», «estudiaremos», «impulsaremos»).</li>
+    <li>Las <strong>opiniones</strong> y las <strong>descripciones</strong> («la ley X es un error», «el paro ha subido»).</li>
+    <li>Las <strong>propuestas de terceros</strong> que el partido no asume expresamente, y las <strong>preguntas</strong> de un entrevistador.</li>
+    <li>Un <strong>objetivo general</strong> solo se registra si se puede comprobar; si no, se descarta.</li>
+  </ul>
+  <p><strong>Ante la duda, no se registra.</strong> Una misma promesa repetida en varios actos es un solo compromiso con varias declaraciones.</p>
+
+  <h2 id="atribucion">Cómo se atribuyen las responsabilidades</h2>
+  <ul>
+    <li>Cada partido tiene su propio registro: <strong>nunca se atribuye a un partido lo que dijo otro</strong>.</li>
+    <li>Un compromiso <strong>compartido</strong> exige que cada partido lo haya prometido por separado, con su propia fuente; la equivalencia la confirma una persona.</li>
+    <li>Se distinguen los compromisos de un partido, los compartidos, los de un acuerdo de coalición y las medidas anunciadas por el Gobierno.</li>
+    <li><strong>Responsabilidad electoral y ejecutiva</strong>: un partido responde de lo que prometió; lo que el Gobierno puede hacer depende de qué administración tenga la competencia. Cuando es autonómica o compartida, se indica.</li>
+    <li>Las declaraciones de cargos autonómicos o municipales sobre política nacional se marcan como tales y no crean por sí solas un compromiso del partido.</li>
+  </ul>
+
+  <h2 id="verificacion">Cómo se verifica una declaración</h2>
+  <ol>
+    <li>Se localiza la fuente original completa (documento, vídeo, diario de sesiones), no un recorte.</li>
+    <li>Se registra la cita literal y breve, la fecha, el autor, el contexto y la página o el minuto.</li>
+    <li>Se comprueba que la cita coincide palabra por palabra con la fuente.</li>
+    <li>Se calcula la huella digital (SHA-256) del documento y se enlaza una copia archivada cuando existe.</li>
+    <li>Una persona revisa la ficha y un editor aprueba su publicación.</li>
+  </ol>
+  <p>Una noticia de prensa sirve para localizar una declaración, pero no se publica sin la fuente original salvo aprobación expresa, y entonces se indica «fuente secundaria».</p>
+
+  <h2 id="medicion">Cómo se mide el cumplimiento</h2>
+  <p>Antes de evaluar un compromiso se aprueba su <strong>metodología propia</strong>: qué pasos o datos se comprobarán, con qué fuentes y qué significa cada estado para ese compromiso. Se puede consultar en la ficha de cada compromiso.</p>
+  <ul>
+    <li><strong>Legislativos</strong> (aprobar o derogar una ley): se siguen los pasos oficiales hasta la publicación en el BOE y la entrada en vigor.</li>
+    <li><strong>Cuantitativos</strong> (una cifra): progreso = (valor actual − valor inicial) ÷ (objetivo − valor inicial). Solo se calcula con todos los datos oficiales; sin datos <strong>no hay porcentaje</strong>, nunca un 0 %.</li>
+    <li><strong>Cualitativos, administrativos e institucionales</strong>: criterios concretos fijados de antemano.</li>
+    <li><strong>Presupuestarios</strong>: créditos aprobados y su ejecución real.</li>
+  </ul>
+  <p>Junto al progreso puede mostrarse una <strong>referencia lineal</strong>: lo que habría que observar si el avance fuera constante hasta el plazo. <strong>No es una predicción.</strong> La evaluación empieza con la toma de posesión del Gobierno publicada en el BOE. Los compromisos sin plazo se evalúan al final de la legislatura.</p>
+
+  <h2 id="estados">Qué significa cada estado</h2>
+  <dl class="states">
+    {EVALUATION_STATUSES.map((s) => (<><dt>{EVALUATION_STATUS_INFO[s].label}</dt><dd>{EVALUATION_STATUS_INFO[s].description}</dd></>))}
+  </dl>
+  <p>Un compromiso nuevo empieza como «No evaluable» o «Sin avances acreditados», nunca como «Incumplido».</p>
+
+  <h2 id="indicadores">Cómo se eligen los indicadores</h2>
+  <ul>
+    <li>Solo estadísticas de organismos oficiales (INE, Eurostat y, más adelante, Banco de España, Seguridad Social, IGAE…), con definición y metodología publicadas.</li>
+    <li>Cada indicador tiene una ficha aprobada por una persona antes de mostrar sus datos.</li>
+    <li>Se conserva el valor tal como lo publica el organismo, su estado (provisional, adelantado, definitivo) y todas sus revisiones.</li>
+    <li><strong>Cuando dos organismos dan cifras distintas</strong> para lo mismo (por ejemplo, el paro de la EPA y el de Eurostat) se muestran las dos con su explicación; ninguna se presenta como «la correcta».</li>
+    <li>{CAUSALITY_NOTICE}</li>
+  </ul>
+
+  <h2 id="revision">Cómo funciona la revisión humana</h2>
+  <p>Ningún compromiso, metodología, indicador ni evaluación se publica sin la aprobación de una persona con rol de editor. La base de datos lo impide técnicamente: lo que entra de forma automática queda «en revisión» y es invisible. Cada aprobación queda registrada con su autor y su fecha.</p>
+
+  <h2 id="actualizacion">Cómo se actualizan los datos</h2>
+  <ul>
+    <li><strong>Cada día</strong>: se consultan las estadísticas oficiales al ritmo de cada organismo (las mensuales a diario, las trimestrales cada tres días) y se revisa el BOE en busca de nombramientos del Gobierno y de normas relacionadas con los compromisos.</li>
+    <li><strong>Cada mes</strong>: se comprueba en el BOE si las leyes cuya derogación se ha prometido siguen vigentes, se revisan los enlaces de las fuentes y se publica un informe del estado de los datos.</li>
+    <li>Lo que encuentran estas tareas automáticas son <strong>alertas</strong> que revisa una persona: nunca cambian por sí solas el estado de un compromiso.</li>
+  </ul>
+  <p>Ver el <a href="/fuentes">catálogo de fuentes vigiladas</a>.</p>
+
+  <h2 id="errores">Cómo se gestionan los errores</h2>
+  <p>Los errores se corrigen de forma visible: la ficha afectada lo indica y la corrección aparece en el <a href="/correcciones">historial público de correcciones</a> (qué decía, qué dice ahora y por qué). La información publicada nunca se borra: se archiva y se explica.</p>
+
+  <h2 id="ia">Uso de inteligencia artificial</h2>
+  <p>La inteligencia artificial puede ayudar a localizar posibles compromisos en documentos largos, pero <strong>solo propone</strong>: una persona comprueba cada cita en la fuente original y aprueba la ficha. Los cálculos estadísticos se hacen siempre con fórmulas fijas, nunca con inteligencia artificial. Cada ficha indica si la cita la localizó una persona o un asistente automático.</p>
+
+  <h2 id="limitaciones">Limitaciones</h2>
+  <ul>
+    <li>No se puede garantizar que estén todas las declaraciones: no todo el material audiovisual tiene transcripción accesible legalmente.</li>
+    <li>Algunos organismos bloquean las consultas automáticas; se indica en el catálogo de fuentes.</li>
+    <li>Muchas estadísticas se publican con meses de retraso y se revisan después.</li>
+    <li>Los indicadores generales dependen de muchos factores (economía internacional, ciclo económico, comunidades autónomas): no miden por sí solos la acción de un Gobierno.</li>
+  </ul>
+</Base>
+
+<style>
+  .lead { font-size: 1.05rem; }
+  .toc { font-size: 0.9rem; color: var(--muted); line-height: 1.9; }
+  .states dt { font-weight: 600; margin-top: 10px; }
+  .states dd { margin: 2px 0 0; }
+</style>

@@ -54,3 +54,12 @@
 - [ ] BOE: decidir qué disposiciones guardar (tabla nueva) para vigilar compromisos legislativos (Fase 10/16).
 - [ ] Investigar acceso a datos abiertos del Congreso (descargas directas) y Seguridad Social.
 - [ ] Confirmar en Fase 13 las condiciones de la YouTube Data API sobre subtítulos.
+
+## Revisión frente al plan maestro (01-12-2026)
+- [x] Catálogo de fuentes vigiladas (Módulo 3) sincronizado y actualizado por las tareas; visible en `/fuentes`.
+- [x] Páginas públicas de metodología, fuentes y correcciones (Módulos 1 y 12); aviso «Corregido el…» en las fichas.
+- [x] Documentos técnicos actualizados (arquitectura, modelo de datos, automatizaciones, seguridad, fuentes).
+- [ ] Decidir copia de seguridad externa periódica (además de Time Travel de D1): R2 de Cloudflare (puede requerir activar R2) o exportación cifrada en GitHub.
+- [ ] Fusionar las actualizaciones de Dependabot #3, #5 y #6 cuando cumplan 14 días (02-12-2026).
+- [ ] Exportación pública de datos en CSV/JSON (requisito RNF-6), pendiente.
+- [ ] Revisar alertas del BOE pendientes (cuando existan) hasta que haya panel (Fase 6).

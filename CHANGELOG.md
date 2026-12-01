@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 16: automatizaciones + revisión frente al plan maestro
+- Flujos programados en GitHub Actions: **Datos diarios** (indicadores respetando la frecuencia de cada organismo; vigilancia del BOE) y **Comprobaciones mensuales** (derogaciones en la API del BOE, enlaces, informe público `docs/estado-datos.md`).
+- Migración 0011: alertas del BOE para revisión humana (nunca evalúan ni publican). Reglas comprobadas con sumarios reales del BOE (nombramientos de 2023).
+- Secretos de GitHub `CLOUDFLARE_API_TOKEN` (solo D1:Edit) y `CLOUDFLARE_ACCOUNT_ID`; guía 02.
+- Revisión frente al plan maestro; añadido lo que faltaba de fases ya completadas: catálogo de fuentes vigiladas sincronizado y actualizado por cada tarea; páginas públicas `/metodologia`, `/fuentes` y `/correcciones` (Módulos 1, 3 y 12); aviso «Corregido el…» en las fichas; migración 0012 (vistas públicas); documentos técnicos actualizados al estado real.
+- Copias de seguridad: comprobado el punto de restauración de D1 (Time Travel).
+- 147 pruebas superadas.
+
 ## 01-12-2026 — Metodologías de evaluación (lote 1, en revisión)
 - Formato de metodología en `data/metodologias/<CÓDIGO>.vN.json`: periodo, fuentes, normas afectadas (identificadores del BOE verificados en su API), indicadores, pasos, fórmula y criterios obligatorios para los 8 estados.
 - Versionado: una metodología aprobada no se modifica; la versión nueva sustituye a la anterior al aprobarse.

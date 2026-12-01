@@ -5,7 +5,7 @@ import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
 interface Props {
   title: string;
   description?: string;
-  current?: 'inicio' | 'compromisos' | 'indicadores';
+  current?: 'inicio' | 'compromisos' | 'indicadores' | 'metodologia' | 'fuentes' | 'correcciones';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
 ---
@@ -32,7 +32,8 @@ const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio'
       footer.site { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
       .site-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
       .brand { color: inherit; text-decoration: none; }
-      .site-nav { display: flex; gap: 16px; }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+      .foot-links { margin: 0 0 6px; }
       .site-nav a { text-decoration: none; }
       .site-nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
       .notice-top { font-size: 0.85rem; color: var(--muted); }
@@ -49,6 +50,7 @@ const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio'
             <a href="/" aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
             <a href="/compromisos" aria-current={current === 'compromisos' ? 'page' : undefined}>Compromisos</a>
             <a href="/indicadores" aria-current={current === 'indicadores' ? 'page' : undefined}>Indicadores</a>
+            <a href="/metodologia" aria-current={current === 'metodologia' ? 'page' : undefined}>Metodología</a>
           </nav>
         </div>
         <div class="notice-top">{INDEPENDENCE_NOTICE}. Versión de desarrollo.</div>
@@ -58,7 +60,10 @@ const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio'
       <slot />
     </main>
     <footer class="site">
-      <div class="wrap">{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE y Eurostat, reutilizados citando la fuente.</div>
+      <div class="wrap">
+        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
+        <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE y Eurostat, reutilizados citando la fuente.</p>
+      </div>
     </footer>
   </body>
 </html>

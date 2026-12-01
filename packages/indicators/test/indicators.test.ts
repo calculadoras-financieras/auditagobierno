@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG, parseIneSeries, type CatalogEntry } from '@ag/connectors';
 import {
-  approveIndicatorSql, ingestApproved, insertSql, planIngest, sqlValue, syncFichas, type Db,
+  approveIndicatorSql, ingestApproved, insertSql, markSourceSql, planIngest, SOURCES, sqlValue, syncFichas, syncSources, type Db,
 } from '../src/index.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -175,5 +175,37 @@ describe('SQL seguro', () => {
     expect(() => sqlValue(Number.NaN)).toThrow();
     expect(() => sqlValue('a\u0000b')).toThrow();
     expect(() => insertSql('x; DROP TABLE users', { a: 1 })).toThrow();
+  });
+});
+
+describe('Frecuencia de consulta (ejecuciones programadas)', () => {
+  test('una serie trimestral no se vuelve a consultar antes de 70 horas; una mensual sí al día siguiente', async () => {
+    const db = new SqliteDb();
+    await seedEditor(db);
+    const epa = CATALOG.find((c) => c.id === 'ine-epa-tasa-paro')!;
+    await syncFichas(db, [ipc, epa]);
+    await db.exec([...approveIndicatorSql(ipc.id, 'u-ed', true, 'p'), ...approveIndicatorSql(epa.id, 'u-ed', true, 'p')]);
+    const f = fetchFrom({ IPC290750: fixture('ine-IPC290750.json'), EPA452434: fixture('ine-EPA452434.json') });
+    await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId });
+    const t = (h: number) => new Date(Date.now() + h * 3_600_000);
+    const at24 = await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId, respectFrequency: true, now: t(24) });
+    expect(at24.map((r) => r.status)).toEqual(['ok', 'omitido']);
+    const at72 = await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId, respectFrequency: true, now: t(72) });
+    expect(at72.map((r) => r.status)).toEqual(['ok', 'ok']);
+    const manual = await ingestApproved(db, { catalog: [epa], fetchImpl: f, newId: seqId });
+    expect(manual[0]!.status).toBe('ok'); // a mano siempre se consulta
+  });
+});
+
+describe('Catálogo de fuentes', () => {
+  test('se sincroniza sin duplicar y anota comprobaciones y errores seguidos', async () => {
+    const db = new SqliteDb();
+    await syncSources(db);
+    await syncSources(db);
+    expect((await db.query<{ n: number }>('SELECT COUNT(*) AS n FROM sources'))[0]!.n).toBe(SOURCES.length);
+    await db.exec([markSourceSql('src-ine-api', 'error', 'fallo'), markSourceSql('src-ine-api', 'error', 'fallo')]);
+    expect((await db.query<{ consecutive_errors: number }>(`SELECT consecutive_errors FROM sources WHERE id = 'src-ine-api'`))[0]!.consecutive_errors).toBe(2);
+    await db.exec([markSourceSql('src-ine-api', 'ok')]);
+    expect((await db.query<{ consecutive_errors: number; last_result: string }>(`SELECT consecutive_errors, last_result FROM sources WHERE id = 'src-ine-api'`))[0]).toEqual({ consecutive_errors: 0, last_result: 'ok' });
   });
 });

@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 01-12-2026
-**Fase actual:** Metodologías de evaluación del lote 1 **aprobadas y publicadas en la web de pruebas** (01-12-2026). Las evaluaciones empezarán con la toma de posesión del Gobierno.
+**Fase actual:** Fase 16 (automatizaciones) implementada y revisión completa frente al plan maestro hecha; verificación de los flujos en GitHub en curso.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
@@ -17,6 +17,9 @@
   - **Lote 1 publicado en la web de pruebas**: 20 compromisos (9 PP, 9 VOX, 2 compartidos) de los programas oficiales, 22 citas verificadas palabra por palabra contra el PDF, aprobados por el propietario. https://auditagobierno-staging.ag-web.workers.dev/compromisos
 
 - **Metodologías (sistema)**: formato versionado, importación sin aprobar, aprobación con auditoría, migración 0010, sección «Cómo se evaluará» en la ficha pública; 135 pruebas.
+
+- **Fase 16**: datos diarios (indicadores + BOE) y comprobaciones mensuales (derogaciones, enlaces, informe público) en GitHub Actions sobre la base de pruebas; alertas del BOE solo para revisión humana; secretos guardados.
+- **Transparencia**: páginas `/metodologia`, `/fuentes` (catálogo vigilado con última comprobación) y `/correcciones`; aviso de corrección en fichas.
 
 ## Parcial
 - Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.

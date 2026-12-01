@@ -22,3 +22,10 @@
 - **Ciudadanos (buzón)**: correo opcional, finalidad única (responder), conservación limitada (propuesta: 6 meses), sin cesión a terceros. IP almacenada solo como hash temporal para antispam.
 - **Analítica**: Cloudflare Web Analytics (sin cookies). Si no se usan cookies no técnicas, no es necesario banner de consentimiento (a confirmar en revisión legal).
 - Registro de actividades de tratamiento sencillo en `docs/legal/` antes del lanzamiento.
+
+## Estado real (01-12-2026)
+- **Claves**: la única clave de servicio es `CLOUDFLARE_API_TOKEN` (permiso D1:Edit) como secreto de GitHub; nunca en el repositorio ni en la conversación. Riesgo conocido: D1:Edit alcanza las dos bases (pruebas y producción); las tareas solo usan pruebas y producción exige `--confirm-production`.
+- **Flujos de GitHub**: acciones fijadas por huella (SHA), permisos mínimos (`contents: read`; `write` solo para guardar el informe mensual), solo se ejecutan en el repositorio original (no en copias).
+- **Panel privado y Cloudflare Access**: pendientes (Fase 6). Hasta entonces, las aprobaciones se registran con scripts tras la conformidad del propietario.
+- **Copias**: Time Travel de D1 comprobado en la base de pruebas. Copia externa pendiente de decisión.
+- **Datos personales**: la base solo contiene el usuario del propietario con su correo privado de GitHub; el buzón (Fase 15) aún no existe.

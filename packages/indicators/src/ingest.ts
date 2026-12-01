@@ -66,9 +66,20 @@ export interface IngestResult {
  * La primera vez descarga el histórico desde `historyFrom`; después, los últimos `recent` periodos
  * (suficientes para detectar revisiones del organismo).
  */
+/**
+ * Horas mínimas entre consultas según la periodicidad del indicador, para no consultar a diario
+ * series que se publican cada trimestre. Las mensuales se consultan cada día (se publican en fechas fijas
+ * y el avance del IPC puede revisarse), las trimestrales cada tres días.
+ */
+export const MIN_HOURS_BETWEEN_FETCHES: Record<string, number> = { mensual: 20, trimestral: 70, semestral: 160, anual: 330 };
+
 export async function ingestApproved(
   db: Db,
-  opts: { catalog?: CatalogEntry[]; only?: string[]; recent?: number; fetchImpl?: typeof fetch; newId?: () => string; pauseMs?: number } = {},
+  opts: {
+    catalog?: CatalogEntry[]; only?: string[]; recent?: number; fetchImpl?: typeof fetch; newId?: () => string; pauseMs?: number;
+    /** Si es true (ejecución programada), se respeta la frecuencia mínima entre consultas. */
+    respectFrequency?: boolean; now?: Date;
+  } = {},
 ): Promise<IngestResult[]> {
   const catalog = opts.catalog ?? CATALOG;
   const newId = opts.newId ?? (() => crypto.randomUUID());
@@ -76,11 +87,22 @@ export async function ingestApproved(
     (await db.query<{ id: string }>('SELECT id FROM indicators WHERE approved_at IS NOT NULL AND active = 1')).map((r) => r.id),
   );
   const results: IngestResult[] = [];
+  const lastOk = new Map(
+    (await db.query<{ job: string; last: string }>(`SELECT job, MAX(finished_at) AS last FROM fetch_runs WHERE status = 'ok' AND job LIKE 'indicator:%' GROUP BY job`))
+      .map((r) => [r.job.slice('indicator:'.length), r.last]),
+  );
+  const now = (opts.now ?? new Date()).getTime();
 
   for (const entry of catalog) {
     if (opts.only && !opts.only.includes(entry.id)) continue;
     if (!approved.has(entry.id)) {
       results.push({ indicatorId: entry.id, status: 'omitido', newPeriods: 0, revisions: 0, unchanged: 0, message: 'ficha sin aprobar' });
+      continue;
+    }
+    const last = lastOk.get(entry.id);
+    const minHours = MIN_HOURS_BETWEEN_FETCHES[entry.periodicity] ?? 20;
+    if (opts.respectFrequency && last && now - Date.parse(last) < minHours * 3_600_000) {
+      results.push({ indicatorId: entry.id, status: 'omitido', newPeriods: 0, revisions: 0, unchanged: 0, message: `consultado hace menos de ${minHours} h (${entry.periodicity})` });
       continue;
     }
     const runId = newId();

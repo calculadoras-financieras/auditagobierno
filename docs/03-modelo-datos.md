@@ -76,3 +76,13 @@ Regla: si el organismo revisa un dato, **se inserta una nueva fila** con `revisi
 | `suggestions` | tipo, texto, url_fuente, email (opcional, cifrado/borrado a los X días), ip_hash (solo antispam, caducidad corta), estado de moderación |
 | `fetch_runs` | ejecuciones de conectores/tareas: inicio, fin, resultado, errores, nº de registros |
 | `settings` | configuración (fecha de inicio de legislatura de referencia, etc.) |
+
+## 8. Ampliaciones posteriores (migraciones 0008–0012)
+
+| Migración | Cambio |
+|---|---|
+| 0008 | Sin ficha aprobada no hay observaciones; cambiar una ficha aprobada anula su aprobación; valor vigente por cadena de revisiones |
+| 0009 | `statements.page_number`; página/minuto obligatorios en citas verificadas; evidencia aprobada para publicar; compromiso publicado solo cambia con corrección pública; vista `v_public_commitment_parties` |
+| 0010 | Vista `v_public_methodologies`; la metodología debe ser del mismo tipo que el compromiso |
+| 0011 | Tabla `boe_alerts`: alertas de la vigilancia del BOE (nombramientos, normas afectadas, derogaciones) con estado sugerido, siempre pendientes de revisión humana; no se borran |
+| 0012 | Vistas `v_public_sources` (catálogo de fuentes, sin notas internas) y `v_public_corrections` |

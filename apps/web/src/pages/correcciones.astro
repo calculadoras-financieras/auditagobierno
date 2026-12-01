@@ -1,0 +1,38 @@
+---
+// Historial público de correcciones (Módulo 12): no se ocultan los errores anteriores.
+import { env } from 'cloudflare:workers';
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/format.ts';
+import { listCorrections } from '../lib/transparency.ts';
+
+const corrections = await listCorrections(env.DB);
+---
+<Base title="Correcciones · AuditaGobierno" current="correcciones" description="Historial público de correcciones de AuditaGobierno.">
+  <h1>Correcciones</h1>
+  <p class="lead">
+    Cuando AuditaGobierno se equivoca, lo corrige a la vista: aquí figura cada corrección, qué decía, qué dice ahora y por qué.
+    La información publicada nunca se borra. Si detecta un error, puede comunicarlo (el buzón público está en preparación).
+  </p>
+  {corrections.length === 0 ? (
+    <p class="empty">No se ha registrado ninguna corrección hasta la fecha.</p>
+  ) : (
+    <ul class="list">
+      {corrections.map((c) => (
+        <li class="item">
+          <span class="top">{formatDate(c.corrected_at)}{c.public_code && <> · <a href={`/compromisos/${c.public_code}`}>{c.public_code}</a></>}</span>
+          <span><strong>Decía:</strong> {c.what_was}</span>
+          <span><strong>Dice ahora:</strong> {c.what_is}</span>
+          <span><strong>Motivo:</strong> {c.reason}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
+
+<style>
+  .lead { font-size: 1.05rem; }
+  .list { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+  .top { font-size: 0.85rem; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>

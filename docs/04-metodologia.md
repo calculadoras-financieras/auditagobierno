@@ -121,3 +121,9 @@ El sistema almacenará estas fechas con estado `hipótesis` hasta que se publiqu
 - Algunos organismos bloquean el acceso automático; se documenta en el registro de cobertura.
 - Muchas estadísticas se publican con meses de retraso y se revisan después.
 - Los indicadores generales dependen de factores externos (economía internacional, ciclo, comunidades autónomas).
+
+## 12. Metodología propia de cada compromiso y vigilancia automática (01-12-2026)
+
+- Cada compromiso tiene una metodología versionada (`data/metodologias/`) aprobada antes de evaluar: periodo (desde la toma de posesión publicada en el BOE), fuentes, normas afectadas con su identificador del BOE, pasos, fórmula y qué significa cada estado. Las del lote 1 se aprobaron el 01-12-2026 (M-015).
+- La vigilancia automática del BOE (diaria) y de derogaciones (mensual) solo genera **alertas** con un estado sugerido; una persona decide. Nunca se evalúa ni publica de forma automática.
+- La versión pública y en lenguaje claro de esta metodología está en la página `/metodologia` de la web.
