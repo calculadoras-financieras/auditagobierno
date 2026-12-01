@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-EXT-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Auditar y redirigir el gasto de cooperación al desarrollo",
+  "categoria": "politica-exterior",
+  "tipo": "administrativo",
+  "objetivo": "Auditoría de la cooperación publicada",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Auditaremos y redirigiremos estos gastos para que cada euro contribuya al bienestar y desarrollo donde verdaderamente sea necesario.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 247)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 76,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "VAMOS A CAMBIAR EL MODELO DE COOPERACIÓN AL DESARROLLO.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 247). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 76,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Haremos una cooperación eficaz que no responda a motivos ideológicos.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 247). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 76,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

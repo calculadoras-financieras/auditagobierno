@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TER-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Nuevo modelo de financiación autonómica acordado en el Consejo de Política Fiscal y Financiera, tras convocar la Conferencia de Presidentes al inicio de la legislatura",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Nuevo sistema de financiación autonómica aprobado por las Cortes",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Convocaremos la Conferencia de Presidentes al inicio de la legislatura para sentar las bases de un nuevo modelo de financiación autonómica, que se acordará de manera multilateral en el Consejo de Política Fiscal y Financiera y se llevará a las Cortes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 100)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 40,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

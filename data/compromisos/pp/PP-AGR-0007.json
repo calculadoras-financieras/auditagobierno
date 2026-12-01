@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-AGR-0007",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Proteger a los ganaderos frente al lobo garantizando a la vez su conservación con criterios técnicos",
+  "categoria": "agricultura",
+  "tipo": "administrativo",
+  "objetivo": "Norma o plan estatal de gestión del lobo que proteja a la ganadería",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Garantizaremos la protección de los ganaderos frente al lobo asegurando, al mismo tiempo, su conservación y equilibrio con criterios técnicos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 198)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 65,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

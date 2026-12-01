@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0018",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Libertad de amortización: deducir el mismo año toda la inversión en maquinaria, digitalización, inteligencia artificial, ciberseguridad, software o patentes",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Libertad de amortización para esas inversiones",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ampliaremos la libertad de amortización: lo que una empresa invierta en maquinaria, equipos, digitalización, inteligencia artificial, ciberseguridad, software o patentes podrá descontarse entero el mismo año.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 181)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 61,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TER-0008",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que la financiación autonómica tenga en cuenta el coste de la ruralidad",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Variable de ruralidad en el sistema de financiación autonómica",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El coste de ruralidad se contemplará en la financiación autonómica.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 195)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

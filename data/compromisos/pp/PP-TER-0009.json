@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TER-0009",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Requisitos comunes por ley para ejercer una actividad, de modo que una licencia obtenida en una comunidad valga en las demás",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Ley de requisitos comunes y validez de licencias en toda España",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fijaremos por ley, sector a sector y de acuerdo con las Comunidades Autónomas, los requisitos comunes para ejercer una actividad en España, de modo que una licencia, una autorización o una inscripción obtenidas en una comunidad sirvan en todas las que compartan esos requisitos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 94)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 39,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

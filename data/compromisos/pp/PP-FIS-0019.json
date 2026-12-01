@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0019",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que las startups y empresas innovadoras sin beneficios puedan cobrar por anticipado parte del incentivo fiscal a la inversión",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Abono anticipado del incentivo fiscal",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Y facilitaremos que las startups y las empresas innovadoras que todavía no tienen beneficios puedan recibir anticipadamente parte del incentivo fiscal a la inversión.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 181)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 61,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

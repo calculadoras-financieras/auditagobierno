@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-AGR-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Pacto para la agricultura, la ganadería, la pesca y los montes acordado con el sector y las administraciones y respaldado por el Congreso",
+  "categoria": "agricultura",
+  "tipo": "institucional",
+  "objetivo": "Pacto aprobado y respaldado por el Congreso",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El Pacto abarcará la agricultura, la ganadería, la pesca, los montes y sus cadenas de valor, se acordará con sus protagonistas y con las administraciones y contará con el respaldo del Congreso.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 195)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}

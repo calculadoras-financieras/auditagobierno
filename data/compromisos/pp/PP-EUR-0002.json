@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EUR-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Pedir a la UE para Ceuta y Melilla el mismo trato que dio en 2025 a sus regiones fronterizas con Rusia",
+  "categoria": "union-europea",
+  "tipo": "institucional",
+  "objetivo": "Petición formal de España a la UE",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Exigiremos a Bruselas para Ceuta y Melilla el mismo trato que la Unión dio en 2025 a sus regiones fronterizas con Rusia.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 238)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 74,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
+}
