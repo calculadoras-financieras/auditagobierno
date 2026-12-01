@@ -1,0 +1,65 @@
+---
+// Página de datos abiertos (RNF-6): qué se puede descargar, en qué formato y con qué licencia.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import { DATASETS } from '../../lib/export.ts';
+
+// Número de filas de cada conjunto (se calcula con las mismas consultas que la descarga).
+const counts = await Promise.all(DATASETS.map((d) => d.load(env.DB, Astro.url.origin).then((r) => r.length).catch(() => null)));
+---
+<Base title="Datos abiertos · AuditaGobierno" current="datos" description="Descarga en CSV y JSON de los compromisos, declaraciones e indicadores publicados en AuditaGobierno.">
+  <div class="head">
+    <p class="kicker">Datos abiertos</p>
+    <h1>Descarga todos los datos</h1>
+    <p class="lead">Todo lo que se publica en AuditaGobierno se puede descargar para analizarlo, comprobarlo o reutilizarlo. Se actualiza con la web.</p>
+  </div>
+
+  <div class="grid wide sets">
+    {DATASETS.map((d, i) => (
+      <section class="panel set" aria-labelledby={`set-${d.id}`}>
+        <h2 id={`set-${d.id}`}>{d.title}</h2>
+        <p class="muted">{d.description}</p>
+        <p class="rows">{counts[i] === null ? 'No disponible en este momento' : <><span>{counts[i]}</span> filas</>}</p>
+        <p class="links">
+          <a class="btn" href={`/datos/${d.id}.csv`} download>CSV <span class="muted">(hoja de cálculo)</span></a>
+          <a class="btn" href={`/datos/${d.id}.json`}>JSON <span class="muted">(programas)</span></a>
+        </p>
+        <details>
+          <summary>Columnas y licencia</summary>
+          <dl>{d.columns.map((c) => <><dt><code>{c.key}</code></dt><dd>{c.label}</dd></>)}</dl>
+          <p class="small muted">{d.license}</p>
+        </details>
+      </section>
+    ))}
+  </div>
+
+  <section class="panel notes">
+    <h2>Cómo usar los datos</h2>
+    <ul>
+      <li><strong>Licencia</strong>: los datos propios de AuditaGobierno se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener" target="_blank">Creative Commons Reconocimiento 4.0 (CC BY 4.0)</a>: puede reutilizarlos citando «AuditaGobierno» y el enlace a esta página.</li>
+      <li><strong>Citas</strong>: son fragmentos breves de documentos de los partidos, con fines de análisis; sus derechos pertenecen a sus autores. Cada fila enlaza el documento original.</li>
+      <li><strong>Estadísticas</strong>: son del organismo indicado (INE, Eurostat) y se reutilizan citando la fuente; no se modifican. {''}
+        La evolución de un indicador no demuestra por sí sola que el Gobierno sea responsable del resultado.</li>
+      <li><strong>Formato CSV</strong>: separado por comas, con punto decimal y codificación UTF-8. En Excel: menú <em>Datos</em> → <em>Obtener datos</em> → <em>De texto/CSV</em>, y elija «Coma» como delimitador.</li>
+      <li><strong>Correcciones</strong>: si una corrección cambia un dato, el cambio queda en el <a href="/correcciones">historial público de correcciones</a>.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { padding: 24px 0 8px; }
+  .lead { color: var(--muted); margin: 0; max-width: 70ch; }
+  .sets { margin: 16px 0; }
+  .set h2 { font-size: 1.25rem; margin: 0 0 6px; }
+  .rows { margin: 8px 0; color: var(--muted); }
+  .rows span { font-family: var(--serif); font-size: 1.8rem; color: var(--text); margin-right: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+  .btn:hover, .btn:focus-visible { border-color: var(--accent); color: var(--text); }
+  .btn .muted { font-weight: 400; font-size: 0.82rem; }
+  details { margin-top: 10px; font-size: 0.88rem; }
+  summary { cursor: pointer; color: var(--accent); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; }
+  dd { margin: 0; color: var(--muted); }
+  .notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+</style>

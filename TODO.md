@@ -69,7 +69,8 @@
 - [x] Documentos técnicos actualizados (arquitectura, modelo de datos, automatizaciones, seguridad, fuentes).
 - [ ] Decidir copia de seguridad externa periódica (además de Time Travel de D1): R2 de Cloudflare (puede requerir activar R2) o exportación cifrada en GitHub.
 - [ ] Fusionar las actualizaciones de Dependabot #3, #5 y #6 cuando cumplan 14 días (02-12-2026).
-- [ ] Exportación pública de datos en CSV/JSON (requisito RNF-6), pendiente.
+- [x] Exportación pública de datos en CSV/JSON (RNF-6): `/datos`, publicada en pruebas el 01-12-2026.
+- [x] Legal: texto precisado sobre encuestas (M-019, 01-12-2026). Pendiente: revisión por un profesional antes de la Fase 18.
 - [ ] Revisar alertas del BOE pendientes (cuando existan) hasta que haya panel (Fase 6).
 
 ## Fase 6 (panel)

@@ -8,7 +8,8 @@
 |---|---|
 | Leyes, resoluciones y actos oficiales (BOE, diarios oficiales) | No son objeto de propiedad intelectual (art. 13 LPI). Se pueden citar y enlazar ampliamente. |
 | Discursos en sesiones parlamentarias | Reproducibles con fines informativos (art. 33.2 LPI). |
-| Datos estadísticos | Información factual; se reutiliza citando la fuente según el aviso legal de cada organismo. |
+| Datos estadísticos | Información factual; se reutiliza citando la fuente según el aviso legal de cada organismo (CIS: «Fuente: Centro de Investigaciones Sociológicas» y fecha). |
+| Datos abiertos de AuditaGobierno (`/datos`) | Datos propios con licencia CC BY 4.0; las citas se exportan como fragmentos breves con enlace al original; las estadísticas, citando al organismo. |
 | Programas electorales, notas de prensa, webs de partidos | Obras protegidas: **cita breve** con finalidad de análisis (art. 32 LPI) + enlace al original. No se reproduce el documento completo. |
 | Entrevistas en medios, vídeos | Enlace o inserción oficial; transcripción solo de fragmentos breves; no se descarga audio ni vídeo. |
 | Transcripciones propias | Fragmentos breves; la transcripción completa solo si la fuente lo permite. |
@@ -32,4 +33,4 @@
 | Confusión con un organismo oficial | **Decidido (30-11-2026):** se mantiene "AuditaGobierno" con el aviso "Iniciativa independiente y no gubernamental" visible en cabecera y pie; sin escudos ni estética institucional. |
 | Uso indebido de marcas de partidos | No se usan logotipos; solo nombres y siglas. |
 | Incumplimiento de condiciones de uso de webs | Respetar robots.txt, agente identificado, frecuencias bajas, uso de APIs públicas. |
-| Normativa electoral (periodos de campaña) | La plataforma no publica encuestas ni pide el voto. Revisar con profesional si se publica en periodo electoral. |
+| Normativa electoral (periodos de campaña) | La plataforma no publica estimaciones ni intención de voto y no pide el voto. Sí muestra datos del barómetro del CIS sobre los problemas que preocupan (con fuente y fecha; decisión del propietario del 01-12-2026). Revisar con un profesional antes del lanzamiento público y si se publica en periodo electoral. |

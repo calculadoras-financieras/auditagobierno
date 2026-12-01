@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 01-12-2026 — Datos abiertos (RNF-6) y texto legal precisado
+- Página pública `/datos` y descargas `/datos/<conjunto>.csv|json` de compromisos, declaraciones, indicadores y datos de los indicadores.
+- Solo vistas públicas y columnas elegidas una a una (nunca usuarios, notas internas ni candidatos). CSV RFC 4180 con UTF-8 y protección contra fórmulas; JSON con metadatos (licencia, columnas, fecha). Licencias: CC BY 4.0 para los datos propios; citas breves con fines de análisis; estadísticas del organismo citando la fuente.
+- Enlazada en la portada y en el pie. 213 pruebas superadas. Publicada en la web de pruebas.
+- `docs/08-legal.md`: la web no publica estimaciones ni intención de voto; sí datos del CIS sobre problemas (M-019).
+
 ## 01-12-2026 — Fase 14: bandeja de revisión de candidatos
 - Migración 0013 (solo añade): cada candidato guarda documento, página y medida; reglas en la base de datos: la cita no se edita, solo revisa un usuario activo, rechazar exige motivo, una revisión no se repite y los candidatos no se borran.
 - Script `npm run candidates-load` (carga «pendientes», sin duplicar si se repite) y pantalla `/admin/candidatos`: agrupados por medida, por áreas en el orden del CIS, con enlace a la página exacta del programa, cifra, plazo, condición y aviso de posibles duplicados; acciones aceptar, rechazar (con motivo) y duplicado, registradas en el historial.

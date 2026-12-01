@@ -9,7 +9,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 interface Props {
   title: string;
   description?: string;
-  current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'metodologia' | 'fuentes' | 'correcciones';
+  current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'datos' | 'metodologia' | 'fuentes' | 'correcciones';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
 const NAV = [
@@ -51,7 +51,7 @@ const NAV = [
     <footer class="site">
       <div class="wrap">
         <p class="foot-brand">Audita<span>Gobierno</span> · {TAGLINE}</p>
-        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
+        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
         <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE, Eurostat y CIS, reutilizados citando la fuente.</p>
       </div>
     </footer>

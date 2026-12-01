@@ -4,6 +4,7 @@
 **Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Fase 13 (buscador por reglas) y Fase 14 (bandeja de candidatos) publicadas en la web de pruebas; 933 candidatos pendientes de revisión.
 
 ## Terminado y probado
+- **Datos abiertos (RNF-6)**: `/datos` con descargas CSV y JSON de lo publicado, publicada en pruebas.
 - **Fase 5 (diseño)** y **portada con la lista completa del CIS** (M-017): validadas por el propietario y publicadas en pruebas.
 - **Fase 12 (comparador PP y VOX)**: `/comparador`, aprobado y publicado en pruebas.
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
