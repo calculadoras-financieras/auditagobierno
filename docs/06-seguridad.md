@@ -11,7 +11,7 @@
 | Spam en el buzón | Turnstile + límite de envíos por IP (hash temporal) + longitud máxima + moderación manual. |
 | Contenido malicioso en documentos descargados | Se procesan como texto; nunca se ejecutan; tamaño máximo; tipos MIME permitidos. |
 | Dependencias vulnerables | `npm audit` en cada cambio; Dependabot semanal; versiones fijadas en `package-lock.json`. |
-| Pérdida de datos | D1 Time Travel (restauración a un punto anterior, días limitados en plan gratuito) + exportación diaria a R2 + exportación pública abierta. |
+| Pérdida de datos | D1 Time Travel (restauración a un punto anterior, días limitados en plan gratuito) + copia diaria cifrada en GitHub Actions (T-053, 90 días, con prueba de restauración) + exportación pública abierta (`/datos`). |
 | Borrado accidental | Sin borrado físico de datos publicados; `archived_at`. Comandos destructivos solo con autorización expresa. |
 | Manipulación del historial | `audit_log` y `observations` de solo inserción (disparadores que impiden UPDATE/DELETE). |
 | Errores | Mensajes genéricos al público; detalle solo en registros internos. |
@@ -27,7 +27,7 @@
 - **Claves**: la única clave de servicio es `CLOUDFLARE_API_TOKEN` (permiso D1:Edit) como secreto de GitHub; nunca en el repositorio ni en la conversación. Riesgo conocido: D1:Edit alcanza las dos bases (pruebas y producción); las tareas solo usan pruebas y producción exige `--confirm-production`.
 - **Flujos de GitHub**: acciones fijadas por huella (SHA), permisos mínimos (`contents: read`; `write` solo para guardar el informe mensual), solo se ejecutan en el repositorio original (no en copias).
 - **Panel privado y Cloudflare Access**: activos en la web de pruebas (Fase 6): Access delante de toda la web de pruebas, verificación propia del token y del usuario, roles y registro de cada acción.
-- **Copias**: Time Travel de D1 comprobado en la base de pruebas. Copia externa pendiente de decisión.
+- **Copias**: Time Travel de D1 comprobado en la base de pruebas. Copia externa diaria cifrada en GitHub Actions (T-053, `copia-seguridad.yml`, 90 días), probada en local; se activa cuando el propietario cree el secreto `BACKUP_PASSPHRASE` (guía 04).
 - **Datos personales**: la base solo contiene el usuario del propietario con su correo privado de GitHub; el buzón (Fase 15) aún no existe.
 - **Panel (Fase 6, 01-12-2026)**: Cloudflare Access en el borde + verificación propia del token de Access (firma RS256 con las claves del equipo, AUD, emisor, caducidad) + usuario activo y rol en `users`. Sin Access configurado responde 503. Formularios POST con comprobación de origen. Respuestas del panel con `no-store` y `noindex`. Atajo de desarrollo (`ADMIN_DEV_EMAIL` en `.dev.vars`, no versionado) solo con `astro dev` y en `localhost`.
 - **Access activo (01-12-2026)**: Zero Trust Free; política «Cloudflare account»; sesión 24 h; toda la web de pruebas exige inicio de sesión. Facturación: solo planes gratuitos; el propietario usa una tarjeta virtual con saldo mínimo como protección adicional frente a cargos.

@@ -67,7 +67,8 @@
 - [x] Catálogo de fuentes vigiladas (Módulo 3) sincronizado y actualizado por las tareas; visible en `/fuentes`.
 - [x] Páginas públicas de metodología, fuentes y correcciones (Módulos 1 y 12); aviso «Corregido el…» en las fichas.
 - [x] Documentos técnicos actualizados (arquitectura, modelo de datos, automatizaciones, seguridad, fuentes).
-- [ ] Decidir copia de seguridad externa periódica (además de Time Travel de D1): R2 de Cloudflare (puede requerir activar R2) o exportación cifrada en GitHub.
+- [x] Copia de seguridad externa decidida: diaria, cifrada, en GitHub (T-053). Tarea `copia-seguridad.yml` preparada y probada en local (exportar, cifrar, descifrar, restaurar).
+- [ ] Propietario: crear el secreto `BACKUP_PASSPHRASE` (guía 04) y lanzar la primera copia.
 - [x] wrangler 4.164.0 aplicado (01-12-2026; propuesta #6 de Dependabot). #3 y #5 las cerró Dependabot.
 - [ ] Dependencias indirectas con menos de 14 días: `@astrojs/cloudflare` arrastra wrangler 4.169.1 (29-11) y `@cloudflare/vite-plugin` 1.70.2 (25-11, con wrangler 4.168.0). Se intentó fijarlas con «overrides» y npm reescribió miles de líneas del fichero de versiones: se deshizo. Cumplirán la regla solas el 13-12-2026; entonces, revisar.
 - [x] Exportación pública de datos en CSV/JSON (RNF-6): `/datos`, publicada en pruebas el 01-12-2026.

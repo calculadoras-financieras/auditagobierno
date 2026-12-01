@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 01-12-2026 — Copia de seguridad diaria cifrada (T-053)
+- Tarea `copia-seguridad.yml` (03:30 UTC): exporta la base de pruebas, comprueba que se puede restaurar (`packages/db/scripts/verify-backup.mjs`), la comprime, la cifra con AES-256 (clave en el secreto `BACKUP_PASSPHRASE`), comprueba que se descifra igual y la guarda 90 días como archivo de GitHub Actions (acción fijada por huella, v7.0.2).
+- Probado en local con la base de pruebas real: exportación de 1,3 MB, cifrado y descifrado idénticos, y restauración completa (20 compromisos, 22 declaraciones, 422 datos, 933 candidatos, 108 registros de historial, 59 reglas). Ficheros de prueba borrados.
+- Guía `docs/guias/04-copias-de-seguridad.md` para crear la clave y restaurar. Falta que el propietario cree la clave.
+
 ## 01-12-2026 — wrangler 4.164.0
 - Actualizado wrangler (herramienta de publicación) de 4.162.0 a 4.164.0 (publicada el 17-11-2026), con autorización del propietario; arrastra workerd y miniflare del 17-11. Comprobación completa (tipos, 217 pruebas, compilación) y prueba integral sin problemas.
 - Detectado: dependencias indirectas con menos de 14 días (wrangler 4.169.1 y 4.168.0 dentro del adaptador de Cloudflare). Fijarlas reescribía miles de líneas del fichero de versiones; se deshizo y queda anotado en TODO (cumplen la regla el 13-12-2026).
