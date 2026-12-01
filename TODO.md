@@ -84,8 +84,8 @@
 - [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
 - [x] Corrección pública desde el panel y buzón de sugerencias (Fase 15).
 - [x] Candidatos: preselección por el asistente y botón «Publicar lote» (M-025); frases vagas como contexto (M-026). Probado en local.
-- [x] Lote 02 (vivienda) cargado en la web de pruebas (27 fichas en revisión). Falta que el propietario las publique.
-- [ ] Lote 03 (economía y fiscalidad): 63 fichas preparadas en local; falta cargarlo en pruebas (con autorización) y que el propietario lo publique.
+- [x] Lote 02 (vivienda): publicado por el propietario en pruebas (27 fichas; 47 compromisos publicados en total). Corrección de PP-PEN-0001 (páginas 42–43) hecha por el propietario.
+- [ ] Lote 03 (economía y fiscalidad): 63 fichas cargadas en pruebas «en revisión» (01-12-2026). Falta que el propietario las publique y decida las 6 dudosas.
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 

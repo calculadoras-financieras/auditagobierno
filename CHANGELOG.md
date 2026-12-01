@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 03 cargado en pruebas
+- Con autorización del propietario: 63 fichas en revisión y 165 frases clasificadas en la web de pruebas. Comprobado: 47 compromisos publicados (el propietario publicó el lote 02), 63 en revisión, 1 corrección pública (PP-PEN-0001, páginas 42–43).
+
 ## 01-12-2026 — Lote 03 (economía y fiscalidad) preparado en local
 - 165 frases clasificadas → 63 fichas nuevas en revisión (fiscalidad, administración pública, justicia, economía, servicios sociales, política territorial, energía, pensiones y otras), 3 frases de promesas ya publicadas, 6 dudosas y 80 vagas. Las medidas parecidas se agrupan (p. ej., la reforma de los Reglamentos de las Cámaras reúne tres frases; las subvenciones, dos).
 - `prepare-batch`: `recorte` (parte literal de la frase, para quitar títulos o números de página pegados), plazo propio («antes de 2029») y fuentes adicionales (Congreso, Senado, Consejo de la UE).
