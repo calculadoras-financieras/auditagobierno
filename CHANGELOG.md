@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 04, «Mi criterio» y correcciones en pruebas
+- Con autorización del propietario: migración 0018, versión cff15739, lote 04 en revisión (13 fichas). Las 4 correcciones de citas, aprobadas por el propietario en la conversación, se aplicaron a su nombre (5 correcciones públicas en total). Los archivos de data/ coinciden con la base de pruebas (sync: 110 sin cambios).
+
 ## 01-12-2026 — Dudosas resueltas con el criterio del propietario, «Mi criterio» y revisión de citas publicadas
 - Criterio del propietario (M-027) aplicado a las 10 dudosas: 9 pasan a 13 fichas concretas con título claro (lote 04: juicios rápidos, narcopisos, prevención en colegios, fiscalidad agravada a compradores no comunitarios, ITP joven con las comunidades, regla de financiación del gasto, segunda prórroga presupuestaria, Autoridad de Transparencia, Pacto Verde, Plan de Reindustrialización, educación 0-3, cotización por cuidado de hijos, plan de natalidad). Queda 1 dudosa (VOX, «ayuda en el hogar»: no se sabe qué se bonifica).
 - Al leer las medidas completas se vio que el buscador por reglas no detectó algunas frases concretas: `prepare-batch` admite ahora citas tomadas del programa (`programa: true`), comprobando que están literalmente en esa página.
