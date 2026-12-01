@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 02-12-2026 — Conectores de paro registrado y afiliación (pendientes de aprobación) y principio M-030
+## 02-12-2026 — Conectores de paro registrado y afiliación (aprobados y publicados en pruebas) y principio M-030
 - Principio del propietario M-030: toda la web se centra en cómo cambia el país entre un Gobierno y otro, con las promesas electorales en el centro y lo que más preocupa a la gente.
 - Conectores nuevos `segsocial` (afiliados medios: total y extranjeros, desde 2018) y `sepe` (paro registrado, suma de municipios, desde 2019), con pruebas. Ficheros descargados con autorización del propietario (fuera de Git). Probado en local: oct-2026 afiliados 22.624.165; paro registrado 2.419.035.
 - Llegadas irregulares: sin vía automática legítima (Interior bloquea a los robots; ACNUR prohíbe su API). Ver docs/10-conectores.md.
