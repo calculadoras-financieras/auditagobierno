@@ -10,6 +10,7 @@ import type { CatalogEntry } from './catalog.ts';
 import type { SeriesResult } from './types.ts';
 import { fetchIneSeries } from './ine.ts';
 import { eurostatSeriesCode, fetchEurostatSeries } from './eurostat.ts';
+import { fetchMivauSeries } from './mivau.ts';
 
 /** Rango a descargar: los últimos N periodos, o todo desde una fecha (AAAA-MM-DD). */
 export type FetchRange = number | { from: string };
@@ -23,6 +24,14 @@ function eurostatSince(from: string, periodicity: CatalogEntry['periodicity']): 
 /** Descarga una entrada del catálogo con el conector que le corresponde. */
 export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchImpl?: typeof fetch): Promise<SeriesResult> {
   const extra = fetchImpl ? { fetchImpl } : {};
+  if ('tables' in entry.source) {
+    // El boletín del Ministerio solo ofrece la tabla completa: se descarga entera y se filtra desde la fecha pedida.
+    // Con «últimos N periodos» se devuelven los últimos 24 meses (suficiente para detectar revisiones).
+    const from = typeof range === 'number' ? undefined : range.from;
+    return fetchMivauSeries(entry.source.tables, { ...extra, ...(from ? { from } : {}) }).then((s) =>
+      typeof range === 'number' ? { ...s, observations: s.observations.slice(-Math.max(range, 24)) } : s,
+    );
+  }
   if ('code' in entry.source) {
     return fetchIneSeries(entry.source.code, typeof range === 'number' ? { last: range, ...extra } : { from: range.from, ...extra });
   }
@@ -35,5 +44,8 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
 
 /** Código de serie que se guarda en la base de datos para una entrada del catálogo. */
 export function catalogSeriesCode(entry: CatalogEntry): string {
+  if ('tables' in entry.source) return entry.source.tables.join('+');
   return 'code' in entry.source ? entry.source.code : eurostatSeriesCode(entry.source.dataset, entry.source.filters);
 }
+export * from './xls.ts';
+export * from './mivau.ts';

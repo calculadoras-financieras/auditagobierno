@@ -19,7 +19,7 @@ export interface NormalizedObservation {
 }
 
 export interface SeriesResult {
-  connector: 'ine' | 'eurostat';
+  connector: 'ine' | 'eurostat' | 'mivau';
   sourceSeriesCode: string;
   sourceUrl: string; // URL exacta consultada
   seriesName: string; // nombre que da el organismo

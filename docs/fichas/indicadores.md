@@ -11,6 +11,8 @@
 | 4 | Tasa de paro mensual (Eurostat) | Eurostat | mensual | % de la población activa |
 | 5 | Inflación armonizada europea (IPCA): variación anual | Eurostat | mensual | % (tasa de variación anual) |
 | 6 | Deuda pública (% del PIB) | Eurostat | trimestral | % del PIB |
+| 7 | Viviendas terminadas (libres y protegidas) | Ministerio de Vivienda | mensual | viviendas |
+| 8 | Viviendas libres iniciadas | Ministerio de Vivienda | mensual | viviendas |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -105,6 +107,36 @@
 **Cómo se elabora y limitaciones.** Deuda según el Protocolo de Déficit Excesivo de la UE (valor nominal, consolidada entre administraciones), publicada por Eurostat a partir de datos del Banco de España. Los últimos trimestres suelen ser provisionales (marca "p") y pueden revisarse. Incluye la deuda de todas las administraciones, no solo la del Gobierno central.
 
 *Nota interna:* El Banco de España publica también la deuda PDE (conector pendiente).
+
+## 7. Viviendas terminadas (libres y protegidas)
+
+- **Identificador:** `mivau-viviendas-terminadas`
+- **Organismo:** Ministerio de Vivienda · **Serie:** `32101000+31205000`
+- **Periodicidad:** mensual · **Unidad:** viviendas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=32000000
+- **Metodología oficial:** https://www.mivau.gob.es/recursos_mfom/comodin/recursos/2025-02_metodologia_vivienda_libre.pdf
+
+**Qué mide.** Número de viviendas nuevas terminadas cada mes en España, sumando las libres y las protegidas. Es el dato con el que se mide el compromiso de construir un millón de viviendas.
+
+**Cómo se elabora y limitaciones.** Suma de dos series del Ministerio de Vivienda y Agenda Urbana, la misma que publica el propio Ministerio como total de viviendas terminadas (comprobado: 100.980 en 2024). Viviendas libres terminadas: ESTIMACIÓN del Ministerio a partir de los visados de dirección de obra de los colegios de arquitectos técnicos (no es un recuento directo). Viviendas protegidas: calificaciones definitivas de los planes estatales y autonómicos (el acto administrativo que se concede al terminar la obra). Las cifras se publican con varios meses de retraso y el Ministerio puede revisarlas; AuditaGobierno conserva cada versión. Incluye toda la vivienda terminada, pública y privada: no toda puede atribuirse a la acción del Gobierno.
+
+*Nota interna:* Tablas 3.2 (32101000.xls, libres terminadas, estimadas) y 1.6 (31205000.xls, protegidas, calificaciones definitivas). Metodología de la protegida: …/2025-02_metodologia_vivienda_protegida.pdf. www.mivau.gob.es bloquea clientes automáticos; los ficheros se leen del CDN del boletín.
+
+## 8. Viviendas libres iniciadas
+
+- **Identificador:** `mivau-viviendas-libres-iniciadas`
+- **Organismo:** Ministerio de Vivienda · **Serie:** `32100500`
+- **Periodicidad:** mensual · **Unidad:** viviendas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=32000000
+- **Metodología oficial:** https://www.mivau.gob.es/recursos_mfom/comodin/recursos/2025-02_metodologia_vivienda_libre.pdf
+
+**Qué mide.** Número de viviendas libres (no protegidas) que empiezan a construirse cada mes en España. Sirve de contexto: las viviendas iniciadas hoy serán las terminadas dentro de uno o dos años.
+
+**Cómo se elabora y limitaciones.** ESTIMACIÓN del Ministerio de Vivienda y Agenda Urbana a partir de los visados de dirección de obra nueva de los colegios de arquitectos técnicos. No incluye la vivienda protegida. Se publica con varios meses de retraso y puede revisarse. Solo es contexto: el compromiso se mide con las viviendas terminadas (metodología del compromiso PP-VIV-0001).
+
+*Nota interna:* Tabla 3.1 (32100500.xls), estimada.
 
 ## Avisos que acompañarán siempre a estos datos
 

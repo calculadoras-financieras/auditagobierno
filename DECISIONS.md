@@ -59,6 +59,7 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-051 | 01-12-2026 | Aprobada | Candidatos: revisión definitiva (no se reescribe) y sin borrado; cualquier usuario activo puede revisarlos porque aceptar no publica nada | Trazabilidad de lo detectado y de lo descartado | Permitir deshacer |
 | T-052 | 01-12-2026 | Aprobada (propietario) | CSP con huellas generada por Astro + segunda política y cabeceras de seguridad en el middleware; scripts en línea propios en ficheros con huella calculada al compilar | Bloquea código inyectado y el uso de la web dentro de marcos ajenos sin romper nada (comprobado) | CSP con `unsafe-inline` para scripts |
 | T-053 | 01-12-2026 | Aprobada (propietario) | Copia de seguridad externa diaria: exportación de D1, cifrada (AES-256) con una clave guardada como secreto de GitHub, como archivo privado de GitHub Actions | Gratis y sin activar servicios nuevos; cifrada porque los archivos de un repositorio público son accesibles a cualquiera con cuenta | Cloudflare R2 |
+| T-054 | 01-12-2026 | Aprobada | Lector propio de .xls (BIFF8) en vez de una librería externa; validado celda a celda contra xlrd con los ficheros reales | Sin dependencias nuevas ni riesgos de la cadena de suministro (la librería habitual en npm está desactualizada y con avisos de seguridad) | SheetJS desde su CDN; Python + xlrd en las tareas automáticas |
 
 ## Metodológicas (requieren aprobación del propietario)
 

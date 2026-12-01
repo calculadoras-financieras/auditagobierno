@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 01-12-2026 — Indicador de viviendas terminadas (Ministerio de Vivienda), pendiente de aprobación
+- Descargados con autorización los 3 ficheros oficiales (fuera de Git, con su huella).
+- Lector propio de Excel antiguo (.xls), sin dependencias, comprobado celda a celda contra xlrd con los ficheros reales (42.908 celdas, 0 diferencias); conector `mivau` que extrae el total nacional mensual y valida título y meses.
+- Fichas nuevas `mivau-viviendas-terminadas` (libres estimadas + protegidas con calificación definitiva; 2024 = 100.980, igual que el Ministerio) y `mivau-viviendas-libres-iniciadas` (contexto). Registradas SIN aprobar en local y en pruebas; documento de fichas regenerado.
+- Prueba en vivo correcta (enero de 2018 a junio de 2026). 223 pruebas superadas.
+
 ## 01-12-2026 — Copia de seguridad diaria cifrada (T-053)
 - Tarea `copia-seguridad.yml` (03:30 UTC): exporta la base de pruebas, comprueba que se puede restaurar (`packages/db/scripts/verify-backup.mjs`), la comprime, la cifra con AES-256 (clave en el secreto `BACKUP_PASSPHRASE`), comprueba que se descifra igual y la guarda 90 días como archivo de GitHub Actions (acción fijada por huella, v7.0.2).
 - Probado en local con la base de pruebas real: exportación de 1,3 MB, cifrado y descifrado idénticos, y restauración completa (20 compromisos, 22 declaraciones, 422 datos, 933 candidatos, 108 registros de historial, 59 reglas). Ficheros de prueba borrados.

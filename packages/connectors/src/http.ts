@@ -73,3 +73,42 @@ export async function fetchText(connector: string, url: string, opts: FetchOptio
   }
   throw lastError ?? new ConnectorError('Error desconocido', connector, url);
 }
+
+export interface FetchedBytes {
+  url: string;
+  status: number;
+  bytes: Uint8Array;
+  sha256: string;
+  fetchedAt: string;
+}
+
+/** Igual que fetchText, para ficheros binarios (p. ej. hojas Excel). La huella se calcula sobre los bytes recibidos. */
+export async function fetchBytes(connector: string, url: string, opts: FetchOptions = {}): Promise<FetchedBytes> {
+  const { accept = '*/*', retries = 2, timeoutMs = 30_000, backoffMs = 2_000 } = opts;
+  const doFetch = opts.fetchImpl ?? fetch;
+  const sleep = opts.sleep ?? defaultSleep;
+  let lastError: ConnectorError | undefined;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    if (attempt > 0) await sleep(backoffMs * 4 ** (attempt - 1));
+    let status: number | undefined;
+    try {
+      const res = await doFetch(url, {
+        headers: { 'User-Agent': USER_AGENT, Accept: accept },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      status = res.status;
+      if (res.ok) {
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const sha256 = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+        return { url, status: res.status, bytes, sha256, fetchedAt: new Date().toISOString() };
+      }
+      lastError = new ConnectorError(`HTTP ${res.status} al consultar ${connector}`, connector, url, res.status);
+    } catch (err) {
+      lastError = new ConnectorError(`Fallo de red al consultar ${connector}: ${err instanceof Error ? err.message : String(err)}`, connector, url);
+    }
+    if (!isRetryable(status)) break;
+  }
+  throw lastError ?? new ConnectorError('Error desconocido', connector, url);
+}

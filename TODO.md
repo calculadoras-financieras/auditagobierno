@@ -25,11 +25,13 @@
 - [x] Fases 7–8 (sistema): fichas JSON validadas, importación en revisión, aprobación con auditoría, migración 0009, herramientas de evidencias, páginas públicas, 131 pruebas.
 - [x] Fases 7–8 (contenido): 2 evidencias (programas PP y VOX) y lote 1 de 20 compromisos, citas verificadas literalmente contra el PDF; importados en revisión en la base local.
 - [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
-- [ ] Indicador de viviendas terminadas (MIVAU) para PP-VIV-0001: fuente localizada (ver SOURCES.md); falta permiso para descargar los 3 ficheros, elegir cómo leer el formato XLS antiguo, preparar la ficha y que el propietario la apruebe.
+- [x] Indicador de viviendas terminadas (MIVAU): conector y fichas preparados (01-12-2026).
+- [ ] Propietario: aprobar las fichas `mivau-viviendas-terminadas` y `mivau-viviendas-libres-iniciadas` en `/admin/indicadores`.
+- [ ] Después: enlazar el indicador con PP-VIV-0001 (cambio en un compromiso publicado: requiere corrección pública y aprobación).
 - [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
 - [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
 - [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
-- [ ] Añadir al catálogo el indicador de viviendas terminadas (Ministerio de Vivienda) para PP-VIV-0001.
+- [x] Indicador de viviendas terminadas en el catálogo (pendiente de aprobación).
 - [ ] Evaluaciones: empezarán cuando se publique en el BOE la toma de posesión del Gobierno (registrar la legislatura XVI como verificada).
 - [x] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16, verificada).
 - [ ] Registrar como evidencias de partida: calendario de cierre nuclear vigente y mecanismo de contratación en origen vigente.

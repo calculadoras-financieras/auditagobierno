@@ -156,8 +156,11 @@ describe('Catálogo', () => {
   test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
     expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
     for (const c of CATALOG) {
-      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu)\//);
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es)\//);
+      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
+      // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).
+      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda' }[c.connector]).toBe(c.organism);
     }
   });
   test('cada entrada se descarga con su conector', async () => {

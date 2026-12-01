@@ -27,6 +27,8 @@
 - **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
 
 ## Parcial
+- **Indicador de viviendas terminadas (Ministerio de Vivienda)**: conector y fichas listos y probados (en vivo y con 223 pruebas); fichas registradas sin aprobar en pruebas. Falta la aprobación del propietario y enlazarlo con PP-VIV-0001.
+- **Copia de seguridad diaria**: tarea lista y probada en local; falta que el propietario cree la clave `BACKUP_PASSPHRASE`.
 - **Fase 17 (seguridad)**: CSP con huellas, cabeceras de seguridad y prueba integral de toda la web, probadas con la versión compilada y publicadas en la web de pruebas (autorizado). Falta comprobarlas con sesión iniciada en la web de pruebas.
 - **Fase 14 (bandeja de candidatos)**: `/admin/candidatos` publicada en pruebas con 933 candidatos pendientes (732 PP, 201 VOX). Falta revisarlos y preparar las fichas de lo aceptado. En la base local, un candidato de índice quedó «aceptado» por error durante la prueba de la tecla Intro (solo local; corregido el panel).
 - **Fase 13 (buscador por reglas)**: hecho y probado en local con los programas de 2026 (21 de 22 compromisos registrados reconocidos; unas 320 medidas para revisar). Falta la vigilancia de fuentes nuevas.

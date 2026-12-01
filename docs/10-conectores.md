@@ -28,6 +28,21 @@ Común a todos (`src/http.ts`):
 | `eurostat-ipca-variacion-anual` | Eurostat | `prc_hicp_minr` geo=ES, coicop18=TOTAL, unit=RCH_A | Mensual |
 | `eurostat-deuda-publica-pib` | Eurostat | `gov_10q_ggdebt` geo=ES, sector=S13, na_item=GD, unit=PC_GDP | Trimestral |
 
+## 2 bis. Ministerio de Vivienda (conector `mivau`, 01-12-2026)
+- **Fuente**: boletín estadístico del Ministerio de Vivienda y Agenda Urbana; ficheros `.xls` en
+  `https://cdn.transportes.gob.es/estadistica/BoletinOnline2/<código>.xls`. `www.mivau.gob.es` responde 404 a los clientes
+  automáticos identificados (no se elude); el boletín y su CDN sí responden y el `robots.txt` del boletín no prohíbe nada.
+- **Lector propio de .xls** (`src/xls.ts`, sin dependencias): contenedor CFB + registros BIFF8 (textos compartidos con
+  continuaciones, NUMBER, RK, MULRK, fórmulas). Comprobado **celda a celda** contra xlrd 2.0.1 con los tres ficheros reales:
+  42.908 celdas, 0 diferencias. La prueba automática fabrica un .xls mínimo (no se usan ficheros de terceros).
+- **Extracción** (`src/mivau.ts`): fila «TOTAL NACIONAL», un valor por mes desde 2008. Se comprueba el título de la tabla
+  (si el Ministerio la cambia, falla en vez de leer otra cosa) y que los meses sean consecutivos. Los meses aparecen escritos
+  de varias formas («Ago.», «Agos.», «Abr»): se usan las tres primeras letras.
+- **Series**: `mivau-viviendas-terminadas` = libres terminadas (32101000, ESTIMADAS) + protegidas con calificación definitiva
+  (31205000), la misma suma que publica el Ministerio (**2024: 100.980**, coincide); valor original con los dos sumandos y
+  estado «estimado». `mivau-viviendas-libres-iniciadas` = 32100500 (estimadas), como contexto.
+- Último dato a 01-12-2026: junio de 2026 (unos 4 meses de retraso). Actualización de los ficheros: 09-10-2026.
+
 ## 3. Rupturas de serie detectadas
 
 | Serie | Antes | Después | Consecuencia |
