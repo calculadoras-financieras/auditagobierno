@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0014",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Exigir a los operadores de servicios esenciales medios de respaldo, comunicaciones alternativas y planes de continuidad ante emergencias",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Obligación legal de respaldo y continuidad",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Exigiremos a los operadores de servicios esenciales los medios de respaldo, las comunicaciones alternativas y los planes de continuidad necesarios para garantizar su funcionamiento ante situaciones de emergencia.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 47)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 24,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

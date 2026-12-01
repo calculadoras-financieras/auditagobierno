@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0016",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Regular la actuación policial preventiva ante violencia organizada: incautar instrumentos peligrosos, identificar a quien oculta el rostro y disolver concentraciones violentas",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Cobertura legal de la actuación preventiva",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fortaleceremos la cobertura legal y la seguridad jurídica de la actuación policial preventiva ante indicios objetivos de violencia organizada, con reglas claras que protejan los derechos y libertades individuales, y regulen la incautación anticipada de instrumentos peligrosos, la identificación de quienes ocultan su rostro y la disolución de concentraciones violentas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 18,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

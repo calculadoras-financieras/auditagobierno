@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-TER-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aprobar el Estatuto de los Pequeños Municipios para reducir su burocracia, agilizar su contratación y compartir personal y servicios",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Estatuto de los Pequeños Municipios publicado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aprobaremos el Estatuto de los Pequeños Municipios para reducir su burocracia, agilizar la contratación y facilitar que compartan personal y servicios.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 104)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 41,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aumentaremos el apoyo de las diputaciones en la gestión y la prestación de servicios.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 104). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 41,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

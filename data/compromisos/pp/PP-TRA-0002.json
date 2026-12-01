@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-TRA-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Acelerar los tramos pendientes de los corredores ferroviarios Mediterráneo, Atlántico y Ruta de la Plata",
+  "categoria": "transporte",
+  "tipo": "cualitativo",
+  "objetivo": "Nuevos tramos en servicio en los tres corredores",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aceleraremos los tramos pendientes de los corredores Mediterráneo, Atlántico y Ruta de la Plata y apoyaremos todas las actuaciones de la Red Transeuropea de Transporte en España para reforzar las conexiones entre territorios y con Europa.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 121)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 46,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "ACELERAREMOS LOS GRANDES CORREDORES FERROVIARIOS.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 121). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 46,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Modernizaremos las infraestructuras clave de la red convencional y mejoraremos sus servicios.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 121). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 46,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

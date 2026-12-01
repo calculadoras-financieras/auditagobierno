@@ -15,7 +15,7 @@ export type ActionName =
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
-  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato';
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion';
 
 export interface ActionInput {
   accion: string;
@@ -207,6 +207,21 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, 'borrar_datos_sugerencia', 'suggestions', objetivo, nota || 'Datos personales borrados'),
         ]);
         return { ok: true, message: 'Correo y huella de conexión borrados.' };
+      }
+      case 'revisar_publicacion': {
+        // M-028: el propietario (o un editor) marca como revisadas fichas publicadas por delegación. Solo las que vio.
+        const deny = needApprover(); if (deny) return deny;
+        const seen = [...new Set((input.extra['codigos'] || objetivo).split(',').map((c) => c.trim()).filter((c) => CODE.test(c)))];
+        if (seen.length === 0) return { ok: false, message: 'No hay fichas seleccionadas.' };
+        const pending = await db.prepare(`SELECT commitment_id, public_code FROM v_pending_review`).all<{ commitment_id: string; public_code: string }>();
+        const ids = pending.results.filter((p) => seen.includes(p.public_code));
+        if (ids.length === 0) return { ok: false, message: 'Esas fichas ya estaban revisadas.' };
+        const note = nota.trim().slice(0, 1000) || 'Revisada tras su publicación';
+        await run(db, ids.flatMap((p) => [
+          insertSql('commitment_reviews', { commitment_id: p.commitment_id, kind: 'revision_humana', user_id: user.id, note }),
+          audit(user, 'revisar_publicacion', 'commitments', p.commitment_id, note),
+        ]));
+        return { ok: true, message: `${ids.length} ficha${ids.length === 1 ? '' : 's'} marcada${ids.length === 1 ? '' : 's'} como revisada${ids.length === 1 ? '' : 's'}.` };
       }
       case 'criterio_candidato': {
         // «Mi criterio»: instrucción para el asistente sobre una medida. No revisa ni publica nada. Vacía = borrar.

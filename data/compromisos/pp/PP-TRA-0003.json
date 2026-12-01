@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TRA-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Programa de conservación de los más de 26.500 km de carreteras estatales, empezando por los tramos más transitados, deteriorados y con más accidentes",
+  "categoria": "transporte",
+  "tipo": "administrativo",
+  "objetivo": "Programa de conservación aprobado y en ejecución",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Desplegaremos un programa de conservación para los más de 26.500 kilómetros de carreteras estatales, empezando por los tramos con mayor tráfico, más deteriorados y con mayor concentración de accidentes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 122)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 46,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

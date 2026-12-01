@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 01-12-2026 — Publicación directa con revisión posterior (M-028) y lote 08
+- Decisión del propietario M-028: publicar directamente las fichas preparadas y revisarlas después.
+- Migración 0019: registro de solo inserción `commitment_reviews` (publicación delegada / revisión humana) y vista `v_pending_review`. Script `publish-delegated` (por bloques de 10, con reintento ficha a ficha).
+- Web: aviso «pendiente de revisión» en la ficha y en las tarjetas; columna `pendiente_revision` en los datos abiertos; la metodología pública explica la excepción (las evaluaciones siguen exigiendo aprobación previa).
+- Panel: «Publicadas pendientes de tu revisión» por áreas con «Marcar como revisadas» y botón en cada ficha.
+- Lote 08 (justicia, administración, seguridad, transporte, cultura, defensa y energía): 164 frases → 67 fichas (17 con frases del programa no detectadas), 3 de promesas ya publicadas, 0 dudosas, 86 vagas.
+- 270 pruebas; recorrido de 379 páginas y 400 pantallas del panel sin problemas (local, con 297 fichas publicadas por delegación).
+
 ## 01-12-2026 — Lote 07 (familia, servicios sociales, igualdad y pensiones) preparado en local
 - 67 frases clasificadas → 25 fichas nuevas en revisión (6 con frases del programa no detectadas), 8 frases de promesas ya registradas (entre ellas, dos que coinciden con PP-FIS-0010 y PP-FIS-0011), 1 dudosa (VOX: qué «leyes» derogar) y 40 vagas.
 - Pendiente para el lote «sin área»: la medida PP 168 (redes sociales y menores) y la PP 110 (mayores).

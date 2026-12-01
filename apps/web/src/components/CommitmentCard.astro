@@ -6,7 +6,7 @@ import type { CommitmentListItem } from '../lib/commitments.ts';
 import type { SparkInfo } from '../lib/panels.ts';
 
 interface Props {
-  item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'>;
+  item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'> & { pending_review?: number };
   spark?: SparkInfo | undefined;
 }
 const { item: c, spark } = Astro.props;
@@ -27,7 +27,7 @@ const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean
   ) : (
     c.deadline_text && <span class="ccard-meta">Plazo: {c.deadline_text}</span>
   )}
-  <span class="ccard-foot"><StatusBadge status={c.evaluation_status} /><span class="ccard-code">{c.public_code}</span></span>
+  <span class="ccard-foot"><StatusBadge status={c.evaluation_status} />{c.pending_review ? <span class="ccard-pending" title="Publicada con autorización del responsable, pendiente de su revisión">Pendiente de revisión</span> : null}<span class="ccard-code">{c.public_code}</span></span>
 </a>
 
 <style>
@@ -51,4 +51,7 @@ const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean
   .ccard-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   @media (max-width: 560px) { .ccard { min-height: 0; } }
   .ccard-code { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .ccard-pending { font-size: 0.72rem; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .ccard-foot { flex-wrap: wrap; }
+  .ccard-code { white-space: nowrap; }
 </style>

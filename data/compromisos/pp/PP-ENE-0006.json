@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ENE-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que ninguna central de gas o hidroeléctrica de respaldo cierre sin una alternativa técnicamente acreditada",
+  "categoria": "energia",
+  "tipo": "legislativo",
+  "objetivo": "Regla legal sobre el cierre de centrales de respaldo",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ninguna central de gas o hidroeléctrica que permita disponer de electricidad cuando se necesita cerrará sin una alternativa cuya capacidad para sustituirla esté técnicamente acreditada.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 231)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 72,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

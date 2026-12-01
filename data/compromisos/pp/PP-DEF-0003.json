@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-DEF-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reconocer a los militares como profesión de riesgo, aumentar los efectivos y mejorar sus retribuciones",
+  "categoria": "defensa",
+  "tipo": "legislativo",
+  "objetivo": "Profesión de riesgo, más efectivos y mejores retribuciones",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aumentaremos los efectivos, los reconoceremos como profesión de riesgo, mejoraremos sus retribuciones y modernizaremos su doctrina, su material y sus medios tecnológicos para atraer y retener talento en la carrera militar, con más formación y especialización, promoción por mérito, mejores condiciones de vida laboral y conciliación.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 53)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 26,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

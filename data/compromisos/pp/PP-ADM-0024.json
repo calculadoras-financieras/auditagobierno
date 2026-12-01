@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0024",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Fusionar los organismos públicos con funciones duplicadas y cerrar los que hayan perdido su finalidad",
+  "categoria": "administracion-publica",
+  "tipo": "administrativo",
+  "objetivo": "Fusiones y supresiones de organismos publicadas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fusionaremos organismos con funciones duplicadas, eliminando estructuras y gastos administrativos innecesarios.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 2)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Cerraremos los organismos que hayan perdido su finalidad, incluidos los creados para proyectos temporales ya concluidos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 2)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

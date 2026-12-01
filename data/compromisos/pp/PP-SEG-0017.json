@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0017",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que la actuación de los agentes se valore según lo que sabían y la amenaza que percibían al intervenir",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Norma sobre la valoración de la actuación policial",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Estableceremos que la actuación de los agentes se valore conforme a las circunstancias, información y nivel de amenaza que el agente conocía en el momento de intervenir.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 31)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

@@ -595,3 +595,29 @@ describe('Candidatos: instrucciones del propietario', () => {
     rejects(() => run(db, `UPDATE candidates SET owner_note = 'Tarde', owner_note_by = 'u-revisor', owner_note_at = '2026-12-01' WHERE id = 'cand-1'`), /ya revisado/);
   });
 });
+
+// ── Publicación delegada y revisión posterior (migración 0019, M-028) ──
+describe('Publicación delegada', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    newCommitment(db, 'cx');
+  });
+  test('solo fichas publicadas y solo editores; pendiente hasta la revisión humana; no se borra', () => {
+    rejects(() => run(db, `INSERT INTO commitment_reviews (commitment_id, kind, user_id) VALUES ('cx', 'publicacion_delegada', 'u-editor')`), /publicadas/);
+    run(db, `INSERT INTO statements (id, commitment_id, party_id, quote_text, statement_kind, evidence_id, page_number, extracted_by, verification_status, created_by, approved_by, approved_at)
+             VALUES ('st', 'cx', 'pp', 'Cita ficticia', 'promesa_explicita', 'ev', 4, 'regla', 'verificado', 'u-editor', 'u-editor', '2026-12-01')`);
+    run(db, `UPDATE commitments SET workflow_status = 'aprobado', approved_by = 'u-editor', approved_at = '2026-12-01' WHERE id = 'cx'`);
+    run(db, `UPDATE commitments SET workflow_status = 'publicado', published_at = '2026-12-01' WHERE id = 'cx'`);
+    rejects(() => run(db, `INSERT INTO commitment_reviews (commitment_id, kind, user_id) VALUES ('cx', 'publicacion_delegada', 'u-revisor')`), /editor o administrador/);
+    run(db, `INSERT INTO commitment_reviews (commitment_id, kind, user_id, at) VALUES ('cx', 'publicacion_delegada', 'u-editor', '2026-12-01T10:00:00.000Z')`);
+    assert.equal(all(db, `SELECT * FROM v_pending_review`).length, 1);
+    run(db, `INSERT INTO commitment_reviews (commitment_id, kind, user_id, at) VALUES ('cx', 'revision_humana', 'u-editor', '2026-12-02T10:00:00.000Z')`);
+    assert.equal(all(db, `SELECT * FROM v_pending_review`).length, 0);
+    rejects(() => run(db, `DELETE FROM commitment_reviews`), /no se borra/);
+    rejects(() => run(db, `UPDATE commitment_reviews SET note = 'x'`), /no se modifica/);
+  });
+});

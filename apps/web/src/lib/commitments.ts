@@ -14,6 +14,7 @@ export interface CommitmentListItem {
   parties: string; // siglas separadas por comas
   published_at: string;
   responsibility: string; // electoral | ejecutiva | ambas
+  pending_review: number; // 1 = publicada por delegación del propietario y aún sin su revisión (M-028)
 }
 
 export interface Filters {
@@ -43,7 +44,8 @@ export async function listCommitments(db: D1Database, f: Filters): Promise<Commi
     .prepare(
       `SELECT c.id, c.public_code, c.origin, c.normalized_text, c.category_id, cat.name AS category_name, c.commitment_type,
               c.evaluation_status, c.deadline_text, c.deadline_date, c.published_at, c.responsibility,
-              (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties
+              (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties,
+              EXISTS (SELECT 1 FROM v_pending_review v WHERE v.commitment_id = c.id) AS pending_review
          FROM v_public_commitments c JOIN categories cat ON cat.id = c.category_id
         ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
         ORDER BY cat.position, c.public_code`,
@@ -105,7 +107,8 @@ export async function getCommitment(db: D1Database, code: string) {
   const c = await db
     .prepare(
       `SELECT c.*, cat.name AS category_name,
-              (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties
+              (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties,
+              EXISTS (SELECT 1 FROM v_pending_review v WHERE v.commitment_id = c.id) AS pending_review
          FROM v_public_commitments c JOIN categories cat ON cat.id = c.category_id WHERE c.public_code = ?`,
     )
     .bind(code)

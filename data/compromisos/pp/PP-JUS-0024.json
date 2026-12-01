@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0024",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Ampliar el recurso previo de inconstitucionalidad a las leyes orgánicas sobre los poderes del Estado y las instituciones constitucionales",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Recurso previo ampliado a esas leyes orgánicas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ampliaremos el recurso previo de inconstitucionalidad a las leyes orgánicas sobre los poderes del Estado y las instituciones de relevancia constitucional.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 68)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 31,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

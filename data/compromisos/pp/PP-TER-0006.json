@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TER-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que ninguna obligación nueva del Estado llegue a un ayuntamiento sin financiación para cumplirla",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Regla legal de financiación de las nuevas obligaciones municipales",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ninguna obligación nueva del Estado llegará a un ayuntamiento sin financiación para cumplirla.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 104)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 41,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

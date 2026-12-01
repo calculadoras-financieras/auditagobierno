@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0018",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Defensa jurídica de la Administración a los agentes desde el primer momento y personación en los procesos por agresiones a ellos",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Defensa jurídica y personación regladas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "La Administración prestará defensa jurídica efectiva y desde el primer momento a los agentes y se personará en todos los procedimientos por agresiones, amenazas y coacciones sufridas con ocasión del servicio.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 31)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

@@ -15,11 +15,24 @@ const back = `/admin/compromisos/${code}`;
 const pendingMethod = methodologies.some((m) => !m['approved_at']);
 const fieldsOf = (entity: 'commitments' | 'statements') => Object.entries(CORRECTABLE).filter(([, f]) => f.entity === entity);
 const canCorrect = approver && wf === 'publicado';
+const pendingReview = wf === 'publicado' && !!(await env.DB.prepare('SELECT 1 AS x FROM v_pending_review WHERE public_code = ?').bind(code).first());
 ---
 <Admin title={`${code} · ${c['normalized_text']}`} section="compromisos">
   <p><span class="badge">{WORKFLOW_LABEL[wf]}</span> · Tipo: {c['commitment_type']} · Área: {c['category_id']} · Origen: {c['origin']}
     {wf === 'publicado' && <> · <a href={`/compromisos/${code}`}>Ver en la web</a></>}</p>
   <p class="muted">Objetivo: {c['objective'] ?? '—'} · Plazo: {c['deadline_text'] ?? 'sin plazo'} · Administración: {c['competent_administration']}</p>
+
+  {pendingReview && (
+    <div class="flag">Publicada por el asistente con tu autorización (M-028): en la web aparece «pendiente de revisión».
+      {approver && (
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <input type="text" name="nota" placeholder="Nota (opcional)" size="30" />
+          <button name="accion" value="revisar_publicacion">Marcar como revisada</button>
+        </form>
+      )}
+    </div>
+  )}
 
   <h2>Acciones</h2>
   {!approver ? <p class="muted">Tu rol de revisor permite consultar, pero no aprobar ni publicar.</p> : (

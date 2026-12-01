@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-CUL-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reforzar el Instituto Cervantes y crear nuevas Residencias de Artistas en el exterior",
+  "categoria": "cultura",
+  "tipo": "administrativo",
+  "objetivo": "Nuevas Residencias de Artistas creadas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reforzaremos el liderazgo del Instituto Cervantes como el mayor organismo cultural del mundo en lengua española, abierto a la participación del resto de países hispanohablantes, con nuevas Residencias de Artistas inspiradas en la Real Academia de España en Roma y proyección exterior de los creadores españoles.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 137)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 49,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Seremos los mejores embajadores de nuestra lengua en el mundo con el objetivo de atraer talento, eventos, inversión y público, haciendo del español, que está en su mejor momento, una potencia cultural global.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 137). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 49,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

@@ -210,6 +210,19 @@ describe('Acciones del panel', () => {
     });
   });
 
+  test('publicación delegada: el editor marca como revisadas solo las pendientes que vio', async () => {
+    d1.raw.exec(`UPDATE statements SET approved_by = 'u-ed', approved_at = '2026-12-01'`);
+    d1.raw.exec(`UPDATE evidences SET approved_by = 'u-ed', approved_at = '2026-12-01'`);
+    d1.raw.exec(`UPDATE commitments SET workflow_status = 'aprobado', approved_by = 'u-ed', approved_at = '2026-12-01'`);
+    d1.raw.exec(`UPDATE commitments SET workflow_status = 'publicado', published_at = '2026-12-01'`);
+    d1.raw.exec(`INSERT INTO commitment_reviews (commitment_id, kind, user_id, at) VALUES ('pp-viv-9001', 'publicacion_delegada', 'u-adm', '2026-12-01T10:00:00.000Z')`);
+    expect(await act(revisor, 'revisar_publicacion', 'vivienda', '', { codigos: 'PP-VIV-9001' })).toMatchObject({ ok: false });
+    expect(await act(editor, 'revisar_publicacion', 'vivienda', '', { codigos: 'PP-VIV-9999' })).toMatchObject({ ok: false });
+    expect(await act(editor, 'revisar_publicacion', 'vivienda', 'Revisada', { codigos: 'PP-VIV-9001' })).toEqual({ ok: true, message: '1 ficha marcada como revisada.' });
+    expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM v_pending_review`).get()).toEqual({ n: 0 });
+    expect(await act(editor, 'revisar_publicacion', 'PP-VIV-9001', '')).toMatchObject({ ok: false, message: expect.stringContaining('ya estaban') });
+  });
+
   describe('correcciones públicas', () => {
     const SID = 'pp-viv-9001--d1';
     beforeEach(async () => {

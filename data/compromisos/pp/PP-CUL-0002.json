@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-CUL-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Actualizar las leyes de protección del patrimonio material e inmaterial",
+  "categoria": "cultura",
+  "tipo": "legislativo",
+  "objetivo": "Nueva ley o reforma de la Ley de Patrimonio Histórico",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Actualizaremos las leyes que protegen el patrimonio material e inmaterial de España, daremos un impulso nacional e internacional a nuestros Museos Nacionales y Estatales, especialmente a instituciones referentes como el Museo del Prado o el Reina Sofía, y velaremos, en colaboración con las Comunidades Autónomas, por la protección de aquellos bienes expuestos al deterioro, el vandalismo y el tráfico ilícito.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 135)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 48,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "PROTEGEREMOS NUESTRO PATRIMONIO Y PROMOVEREMOS EL APOYO A LA CULTURA.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 135). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 48,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

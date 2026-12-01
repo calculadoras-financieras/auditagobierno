@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-JUS-0029",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Derogar la Ley de Memoria Democrática y sustituirla por una ley de concordia que mantenga la búsqueda e identificación de desaparecidos",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Derogación de la Ley 20/2022 y nueva ley de concordia",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Derogaremos la mal llamada «ley de memoria democrática», corredactada por Bildu, porque no puede haber justicia ni reconciliación cuando se pacta con quienes niegan el sufrimiento de las víctimas y pretenden reescribir la historia —con los victimarios— desde la manipulación y el enfrentamiento.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 129)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "La sustituiremos por una norma de concordia que proteja la investigación histórica, la reconciliación y el legado constitucional de la Transición, y que mantenga, con carácter humanitario, la búsqueda e identificación de desaparecidos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 129)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

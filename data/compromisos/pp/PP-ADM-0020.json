@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0020",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reconocer de oficio las ayudas y prestaciones cuando la Administración ya tenga los datos, sin que el ciudadano tenga que pedirlas",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Reconocimiento de oficio regulado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Cuando la Administración ya tenga los datos, las ayudas y prestaciones a las que un ciudadano tenga derecho se le reconocerán sin que tenga que pedirlas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 10)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 15,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Revisaremos uno a uno los procedimientos de la Administración del Estado para suprimir los que no hagan falta y automatizar de principio a fin los repetitivos, con inteligencia artificial y con supervisión humana en toda decisión que afecte a derechos.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 10). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 15,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

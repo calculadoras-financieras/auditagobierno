@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0027",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Cubrir las plazas del Tribunal Supremo por concurso reglado de méritos, sin computar el tiempo en cargos políticos",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Concurso reglado de méritos para el Tribunal Supremo",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Las plazas del Tribunal Supremo se cubrirán por concurso reglado de méritos, con decisiones motivadas y públicas, exigiendo que en la antigüedad mínima de veinte años en la carrera judicial que ya exige la ley no se compute el tiempo en servicios especiales por el desempeño de cargos políticos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 72)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 32,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

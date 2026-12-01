@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-TRA-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Carriles de adelantamiento seguro y más áreas de descanso y aparcamientos seguros para transportistas",
+  "categoria": "transporte",
+  "tipo": "administrativo",
+  "objetivo": "Nuevas áreas y aparcamientos seguros",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Habilitaremos carriles de adelantamiento seguro donde sean necesarios y ampliaremos las áreas de descanso y los aparcamientos seguros para transportistas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 122)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 46,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

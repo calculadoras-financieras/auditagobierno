@@ -86,12 +86,10 @@
 - [x] Candidatos: preselección por el asistente y botón «Publicar lote» (M-025); frases vagas como contexto (M-026). Probado en local.
 - [x] Lote 02 (vivienda): publicado por el propietario en pruebas (27 fichas; 47 compromisos publicados en total). Corrección de PP-PEN-0001 (páginas 42–43) hecha por el propietario.
 - [x] Lote 03 publicado por el propietario (110 compromisos publicados en pruebas).
-- [ ] Lote 04 (13 fichas) y «Mi criterio» cargados en pruebas (versión cff15739): falta que el propietario publique el lote y resuelva la última dudosa.
 - [x] 4 correcciones de citas publicadas, aprobadas por el propietario y aplicadas a su nombre en pruebas (5 correcciones públicas en total).
+- [ ] Revisar las fichas publicadas por delegación (panel › Compromisos › «Publicadas pendientes de tu revisión») — propietario.
+- [ ] Último lote: áreas restantes (ciencia, medio ambiente, agricultura, política territorial, UE, exterior, industria, economía restante) y «sin área» (incluye PP 168 redes sociales, 21-22 desórdenes y rostro, 110 mayores, 226 paliativos, 224 medicamentos; VOX 10, 12, 69, 71, 72).
 - [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
-- [ ] Lote 07 (familia, servicios sociales, igualdad y pensiones, 25 fichas): cargado en pruebas «en revisión» (01-12-2026); falta y que el propietario lo publique.
-- [ ] Lote 06 (sanidad y educación, 41 fichas): cargado en pruebas «en revisión» (01-12-2026); falta y que el propietario lo publique.
-- [ ] Lote 05 (inmigración y empleo, 64 fichas): cargado en pruebas «en revisión» (01-12-2026); falta y que el propietario lo publique. En la medida 46 del PP quedan las frases de la otra área (72 horas, delito de fraude de edad).
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 

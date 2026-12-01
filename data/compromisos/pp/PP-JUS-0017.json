@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0017",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Publicar los tiempos de respuesta de la Justicia y, cada trimestre, las plazas cubiertas por sus titulares",
+  "categoria": "justicia",
+  "tipo": "administrativo",
+  "objetivo": "Publicación periódica de tiempos de respuesta y plazas cubiertas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Publicaremos los tiempos de respuesta y, cada trimestre, las plazas cubiertas por sus titulares.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 33)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

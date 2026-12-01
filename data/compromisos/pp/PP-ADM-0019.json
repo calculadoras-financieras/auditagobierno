@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0019",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Auditar todo el gasto de estos años y el funcionamiento de la Administración, los organismos y las empresas del Estado, y explicar en qué se ha gastado",
+  "categoria": "administracion-publica",
+  "tipo": "administrativo",
+  "objetivo": "Auditoría publicada",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Realizaremos una auditoría de todo el gasto que se ha hecho estos años y del funcionamiento de la Administración, de los organismos y de las empresas del Estado.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 01)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 12,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "A partir de la auditoría del Estado con la que arrancaremos la legislatura, corregiremos las deficiencias de todas las infraestructuras y servicios esenciales, priorizando las más urgentes.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 47). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 24,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0023",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que el Tribunal Constitucional resuelva en noventa días los recursos contra leyes que afecten a derechos fundamentales",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Plazo legal de noventa días",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Los recursos de inconstitucionalidad contra leyes que afecten a derechos fundamentales se resolverán en noventa días.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 68)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 31,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

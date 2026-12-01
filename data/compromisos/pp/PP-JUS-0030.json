@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0030",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Esclarecer los crímenes de ETA sin resolver y publicar cada año los avances",
+  "categoria": "justicia",
+  "tipo": "administrativo",
+  "objetivo": "Publicación anual sobre los crímenes de ETA sin resolver",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "La memoria de las víctimas de ETA incluirá la verdad sobre los crímenes sin resolver que el Estado se compromete a esclarecer y a publicar cada año.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 130)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

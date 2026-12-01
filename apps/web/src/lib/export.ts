@@ -81,6 +81,7 @@ export const DATASETS: Dataset[] = [
       { key: 'estado', label: 'Estado de cumplimiento' },
       { key: 'ultima_evaluacion', label: 'Fecha de la última evaluación aprobada' },
       { key: 'publicado', label: 'Fecha de publicación en AuditaGobierno' },
+      { key: 'pendiente_revision', label: 'sí = publicada por el asistente con autorización del responsable y aún sin su revisión' },
       { key: 'url', label: 'Ficha pública' },
     ],
     load: async (db, site) => {
@@ -93,7 +94,8 @@ export const DATASETS: Dataset[] = [
                   c.territorial_scope AS ambito_territorial, c.competent_administration AS administracion_competente,
                   c.responsibility AS responsabilidad, c.evaluation_status AS estado,
                   (SELECT MAX(e.evaluated_at) FROM v_public_evaluations e WHERE e.commitment_id = c.id) AS ultima_evaluacion,
-                  c.published_at AS publicado
+                  c.published_at AS publicado,
+                  CASE WHEN EXISTS (SELECT 1 FROM v_pending_review v WHERE v.commitment_id = c.id) THEN 'sí' ELSE 'no' END AS pendiente_revision
              FROM v_public_commitments c JOIN categories cat ON cat.id = c.category_id
             ORDER BY c.public_code`,
         )

@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-DEF-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Nueva normativa de carrera militar basada en el mérito y actualización de los derechos y deberes de los militares",
+  "categoria": "defensa",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la normativa de personal militar",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Revisaremos la normativa en materia de personal para construir una carrera militar para oficiales, suboficiales y tropa y marinería basada en el mérito y la capacidad.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 53)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 26,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Actualizaremos la normativa sobre derechos y deberes del personal de las Fuerzas Armadas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 53)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 26,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 08-justicia-estado-infraestructuras); citas copiadas de las frases extraídas del programa."
+}

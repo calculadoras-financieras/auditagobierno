@@ -64,3 +64,24 @@ export function publishBatchItemSql(code: string, pendingMethodology: number | n
        WHERE triage_commitment = ${id} AND triage = 'vaga' AND status = 'pendiente';`,
   ];
 }
+
+// ── Publicación delegada (M-028): fichas publicadas por el asistente con autorización, pendientes de revisión humana ──
+export interface PendingGroup { categoryId: string; categoryName: string; items: { public_code: string; normalized_text: string; parties: string }[] }
+
+export async function loadPendingReview(db: D1Database): Promise<PendingGroup[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT c.public_code, c.normalized_text, c.category_id, cat.name AS category_name,
+              (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties
+         FROM v_pending_review v JOIN commitments c ON c.id = v.commitment_id JOIN categories cat ON cat.id = c.category_id
+        ORDER BY cat.position, c.public_code`,
+    )
+    .all<{ public_code: string; normalized_text: string; category_id: string; category_name: string; parties: string }>();
+  const out: PendingGroup[] = [];
+  for (const r of results) {
+    let g = out.find((x) => x.categoryId === r.category_id);
+    if (!g) out.push((g = { categoryId: r.category_id, categoryName: r.category_name, items: [] }));
+    g.items.push({ public_code: r.public_code, normalized_text: r.normalized_text, parties: r.parties });
+  }
+  return out;
+}
