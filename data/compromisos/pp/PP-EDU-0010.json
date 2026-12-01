@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EDU-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Conciertos educativos de al menos seis años, con módulos que cubran el coste real de la plaza",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Duración mínima de seis años y módulos al coste real",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Los conciertos durarán al menos seis años en todas las etapas, con módulos que cubran el coste real, para que la plaza concertada sea gratuita de verdad.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 212)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 67,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

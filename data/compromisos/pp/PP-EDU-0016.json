@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-EDU-0016",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Matrícula gratuita en los ciclos de FP con alta demanda de empleo y becas de excelencia para los mejores expedientes",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Matrícula gratuita en FP de alta demanda y becas de excelencia",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Quien elija un ciclo de FP de alta demanda de empleo no pagará matrícula.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 218)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 68,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Los mejores expedientes tendrán una beca de excelencia, y los jóvenes con más talento tendrán facilidades para estudiar en la universidad que deseen.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 218)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 68,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

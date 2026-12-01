@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-EDU-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Escuela infantil de 0 a 3 años gratuita al final de la legislatura, con el Estado pagando la mitad de cada plaza",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Gratuidad de 0 a 3 años para quien la solicite al terminar la legislatura",
+  "plazo_fecha": null,
+  "plazo_texto": "Al terminar la legislatura",
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Acordaremos con las Comunidades Autónomas que el Estado financie la mitad del coste de cada plaza de cero a tres años, pública o concertada, y las Comunidades, la otra mitad.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 163)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 57,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Al terminar la legislatura, la etapa será gratuita para todas las familias que la soliciten.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 163)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 57,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

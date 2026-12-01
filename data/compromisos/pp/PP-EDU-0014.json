@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-EDU-0014",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Sustituir la burocracia de la acreditación universitaria por criterios sencillos y transparentes",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la acreditación del profesorado universitario",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Sustituiremos la burocracia de la acreditación por criterios sencillos y transparentes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 217)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 68,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Las universidades tendrán libertad para organizarse a cambio de rendir cuentas ante la sociedad, sobre la empleabilidad de sus titulados, la calidad de su investigación y su proyección internacional.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 217). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 68,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

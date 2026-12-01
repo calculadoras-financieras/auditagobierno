@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 06 (sanidad y educación) preparado en local
+- 74 frases clasificadas → 41 fichas nuevas en revisión (18 citan frases del programa no detectadas por el buscador, comprobadas literalmente), 1 frase de promesa ya publicada (VOX-SAN-0001) y 36 vagas; sin dudosas.
+- Para los lotes siguientes: las medidas PP 224 y 226 y VOX 67, 69, 71, 72 y 73 están en otras áreas; la libre elección de centro de VOX (67) deberá enlazarse con VOX-EDU-0005.
+
 ## 01-12-2026 — Lote 05 (inmigración y empleo) preparado en local
 - Con el criterio M-027 y leyendo cada medida completa del programa: 104 frases clasificadas → 64 fichas nuevas en revisión (25 citan frases que el buscador no había detectado, comprobadas literalmente en su página), 10 frases de promesas ya publicadas, 1 dudosa (VOX, «invasores») y 49 vagas. Medidas parecidas agrupadas (p. ej., la protección de fronteras con las Fuerzas Armadas de VOX reúne las medidas 1 y 88).
 - Pendiente para los lotes siguientes: el resto de la medida 46 del PP (menores: 72 horas, delito de fraude de edad) está en otra área y no se ha tocado aquí.

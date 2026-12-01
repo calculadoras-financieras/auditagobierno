@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SAN-0008",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reducir la duración de las guardias médicas",
+  "categoria": "sanidad",
+  "tipo": "legislativo",
+  "objetivo": "Duración máxima de las guardias médicas menor que la actual",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Abordaremos la reducción de la duración de las guardias médicas mediante una planificación adecuada de los recursos humanos y en coordinación con las Comunidades Autónomas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 220)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 69,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

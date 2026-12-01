@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SAN-0007",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reconocer a los médicos un ámbito de negociación propio sobre sus condiciones laborales",
+  "categoria": "sanidad",
+  "tipo": "legislativo",
+  "objetivo": "Mesa o ámbito de negociación propio para los médicos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Atenderemos la singularidad de los médicos reconociendo un ámbito de negociación propio sobre sus condiciones laborales, sin menoscabo de los derechos del resto de profesionales sanitarios.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 220)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 69,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

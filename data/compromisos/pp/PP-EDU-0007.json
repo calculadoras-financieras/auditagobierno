@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-EDU-0007",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Exigir una nota mínima para acceder al grado de Magisterio e incentivar a los mejores docentes en matemáticas, física, tecnología y centros difíciles",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Nota mínima de acceso a Magisterio",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Prestigiaremos la profesión docente, exigiremos una nota mínima para acceder al grado de Magisterio, ofreceremos incentivos para atraer a los mejores a materias como matemáticas, física o tecnología y a los centros más difíciles de atender.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 211)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 67,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "SER PROFESOR SERÁ UNA CARRERA DE PRESTIGIO, CON AUTORIDAD EN EL AULA.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 211). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 67,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

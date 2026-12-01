@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SAN-0014",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "UCI pediátrica, nuevas unidades de radioterapia y más personal sanitario con incentivos en Ceuta y Melilla",
+  "categoria": "sanidad",
+  "tipo": "administrativo",
+  "objetivo": "UCI pediátrica y unidades de radioterapia en funcionamiento",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aumentaremos las plantillas sanitarias con incentivos económicos y laborales por su condición de zonas de difícil cobertura, ampliaremos los servicios hospitalarios y pondremos en funcionamiento una UCI pediátrica, nuevas unidades de radioterapia y tecnología avanzada.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 227)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

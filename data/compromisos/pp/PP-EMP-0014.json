@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-EMP-0014",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Más protección laboral para las personas con enfermedades graves, sobre todo pacientes de cáncer, durante y después del tratamiento",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Norma de protección laboral de las personas con enfermedades graves",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aumentaremos la protección laboral de las personas con enfermedades graves, especialmente de los pacientes oncológicos, durante y después del tratamiento.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 221)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 69,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Combatiremos la discriminación por razón de enfermedad, impulsaremos la adaptación de los puestos de trabajo y facilitaremos una reincorporación compatible con la recuperación.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 221). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 69,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

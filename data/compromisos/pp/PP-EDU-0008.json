@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EDU-0008",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Carrera profesional docente, dirección profesionalizada, menos burocracia y defensa jurídica del docente agredido",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Norma de carrera docente y defensa jurídica del profesorado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Desarrollaremos una carrera profesional docente, profesionalizaremos la función directiva, minimizaremos la carga burocrática y la Administración defenderá jurídicamente al docente que sea agredido.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 211)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 67,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

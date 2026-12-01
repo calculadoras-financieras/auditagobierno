@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SAN-0012",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Estrategia integral frente a las adicciones, con atención especial a los jóvenes",
+  "categoria": "sanidad",
+  "tipo": "administrativo",
+  "objetivo": "Estrategia integral de adicciones aprobada",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impulsaremos una estrategia integral frente a las adicciones, con especial atención a los jóvenes, y aseguraremos la coordinación entre sanidad, educación y servicios sociales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 223)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 70,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}

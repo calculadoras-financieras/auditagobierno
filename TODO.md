@@ -89,6 +89,7 @@
 - [ ] Lote 04 (13 fichas) y «Mi criterio» cargados en pruebas (versión cff15739): falta que el propietario publique el lote y resuelva la última dudosa.
 - [x] 4 correcciones de citas publicadas, aprobadas por el propietario y aplicadas a su nombre en pruebas (5 correcciones públicas en total).
 - [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
+- [ ] Lote 06 (sanidad y educación, 41 fichas): preparado en local; falta cargarlo en pruebas y que el propietario lo publique.
 - [ ] Lote 05 (inmigración y empleo, 64 fichas): cargado en pruebas «en revisión» (01-12-2026); falta y que el propietario lo publique. En la medida 46 del PP quedan las frases de la otra área (72 horas, delito de fraude de edad).
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.

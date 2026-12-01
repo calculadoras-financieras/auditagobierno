@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-SAN-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Plan Estratégico de Sanidad para Ceuta y Melilla con financiación específica y plurianual",
+  "categoria": "sanidad",
+  "tipo": "administrativo",
+  "objetivo": "Plan sanitario aprobado para Ceuta y Melilla",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aprobaremos un Plan Estratégico de Sanidad para Ceuta y Melilla, con financiación específica y plurianual, para garantizar una atención sanitaria de calidad y acabar con las desigualdades respecto al resto de España.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 227)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Mejoraremos la Atención Primaria, las urgencias, la salud mental y las condiciones de traslado de los pacientes a la Península, con un plan específico para reducir las listas de espera.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 227). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
+}
