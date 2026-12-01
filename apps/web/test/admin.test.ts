@@ -157,6 +157,57 @@ describe('Acciones del panel', () => {
   test('acción desconocida', async () => {
     expect(await act(admin, 'borrar_todo', 'x')).toEqual({ ok: false, message: 'Acción desconocida.' });
   });
+
+  describe('correcciones públicas', () => {
+    const SID = 'pp-viv-9001--d1';
+    beforeEach(async () => {
+      d1.raw.exec(`DELETE FROM statements`);
+      d1.raw.exec(`INSERT INTO statements (id, commitment_id, party_id, quote_text, statement_kind, evidence_id, page_number, extracted_by, verification_status, created_by) VALUES ('${SID}', 'pp-viv-9001', 'pp', 'Cita ficticia', 'promesa_explicita', 'ev', 42, 'humano', 'verificado', 'system')`);
+      await act(editor, 'aprobar_metodologia', 'PP-VIV-9001');
+      expect(await act(editor, 'aprobar_y_publicar_compromiso', 'PP-VIV-9001', 'Revisado')).toMatchObject({ ok: true });
+    });
+    const corregir = (u: AdminUser, objetivo: string, campo: string, valor: string, nota = 'La cita continúa en la página 43') =>
+      act(u, 'corregir_dato', objetivo, nota, { campo, valor });
+
+    test('un revisor no puede corregir', async () => {
+      expect(await corregir(revisor, SID, 'pagina_fin', '43')).toMatchObject({ ok: false, message: expect.stringContaining('revisor') });
+    });
+
+    test('corrige la página final de una cita: corrección pública, cambio y registro en una sola operación', async () => {
+      expect(await corregir(editor, SID, 'pagina_fin', '43')).toMatchObject({ ok: true, message: expect.stringContaining('páginas 42–43') });
+      expect(d1.raw.prepare(`SELECT page_end FROM statements`).get()).toEqual({ page_end: 43 });
+      expect(d1.raw.prepare(`SELECT k.entity, k.what_was, k.what_is, k.reason, k.approved_by, v.public_code FROM corrections k JOIN v_public_corrections v ON v.id = k.id`).get()).toEqual({
+        entity: 'statements', what_was: 'Cita de PP: página 42', what_is: 'Cita de PP: páginas 42–43', reason: 'La cita continúa en la página 43', approved_by: 'u-ed', public_code: 'PP-VIV-9001',
+      });
+      expect(d1.raw.prepare(`SELECT actor, action FROM audit_log WHERE entity = 'statements'`).get()).toEqual({ actor: 'u-ed', action: 'corregir' });
+    });
+
+    test('corrige un texto del compromiso publicado', async () => {
+      expect(await corregir(editor, 'PP-VIV-9001', 'plazo', 'En la legislatura', 'El programa fija el plazo de la legislatura')).toMatchObject({ ok: true });
+      expect(d1.raw.prepare(`SELECT deadline_text, updated_by FROM commitments`).get()).toEqual({ deadline_text: 'En la legislatura', updated_by: 'u-ed' });
+      expect(d1.raw.prepare(`SELECT what_was, what_is FROM corrections`).get()).toEqual({ what_was: 'Plazo: (vacío)', what_is: 'Plazo: En la legislatura' });
+    });
+
+    test('rechaza correcciones inválidas sin dejar nada escrito', async () => {
+      expect(await corregir(editor, SID, 'pagina_fin', '41')).toMatchObject({ ok: false, message: expect.stringContaining('posterior') });
+      expect(await corregir(editor, SID, 'pagina_fin', 'cuarenta')).toMatchObject({ ok: false });
+      expect(await corregir(editor, SID, 'pagina', '42')).toMatchObject({ ok: false, message: expect.stringContaining('igual') });
+      expect(await corregir(editor, SID, 'pagina_fin', '43', 'corto')).toMatchObject({ ok: false, message: expect.stringContaining('motivo') });
+      expect(await corregir(editor, SID, 'tipo', 'otro')).toMatchObject({ ok: false });
+      expect(await corregir(editor, 'PP-VIV-9001', 'texto', '')).toMatchObject({ ok: false });
+      expect(await corregir(editor, "x'; DROP TABLE corrections; --", 'pagina', '1')).toMatchObject({ ok: false });
+      expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM corrections`).get()).toEqual({ n: 0 });
+    });
+
+    test('lo no publicado no se corrige desde aquí', async () => {
+      d1.raw.exec(`INSERT INTO commitments (id, public_code, origin, normalized_text, category_id, commitment_type, created_by, workflow_status) VALUES ('pp-viv-9002', 'PP-VIV-9002', 'individual', 'Otro', 'vivienda', 'legislativo', 'system', 'en_revision')`);
+      expect(await corregir(editor, 'PP-VIV-9002', 'plazo', 'X', 'Motivo suficientemente largo')).toMatchObject({ ok: false, message: expect.stringContaining('no está publicado') });
+    });
+
+    test('la base de datos impide cambiar una cita publicada sin corrección', () => {
+      expect(() => d1.raw.exec(`UPDATE statements SET page_end = 43`)).toThrow(/corrección pública/);
+    });
+  });
 });
 
 // Los formularios del panel no se envían con la tecla Intro: el primer botón (el que usa Intro) está desactivado.

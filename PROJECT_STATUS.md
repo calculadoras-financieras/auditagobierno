@@ -4,6 +4,7 @@
 **Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Fase 13 (buscador por reglas) y Fase 14 (bandeja de candidatos) publicadas en la web de pruebas; 933 candidatos pendientes de revisión.
 
 ## Terminado y probado
+- **Fase 15 (buzón ciudadano)**: activado en pruebas con Turnstile; envío de prueba del propietario recibido y moderado.
 - **Indicador de viviendas terminadas (Ministerio de Vivienda)**: fichas aprobadas, datos 2018-01 a 2026-06 en pruebas y enlazado con PP-VIV-0001.
 - **Copia de seguridad diaria cifrada** en GitHub Actions: primera copia correcta el 01-12-2026 (se conserva 90 días).
 - **Datos abiertos (RNF-6)**: `/datos` con descargas CSV y JSON de lo publicado, publicada en pruebas.
@@ -29,7 +30,6 @@
 - **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
 
 ## Parcial
-- **Fase 15 (buzón ciudadano)**: probado de principio a fin en local y activado en pruebas con Turnstile; falta el envío de prueba del propietario.
 - **Textos legales**: `/aviso-legal` y `/privacidad` en borrador con huecos para los datos del titular.
 - **Fase 17 (seguridad)**: CSP con huellas, cabeceras de seguridad y prueba integral de toda la web, probadas con la versión compilada y publicadas en la web de pruebas (autorizado). Falta comprobarlas con sesión iniciada en la web de pruebas.
 - **Fase 14 (bandeja de candidatos)**: `/admin/candidatos` publicada en pruebas con 933 candidatos pendientes (732 PP, 201 VOX). Falta revisarlos y preparar las fichas de lo aceptado. En la base local, un candidato de índice quedó «aceptado» por error durante la prueba de la tecla Intro (solo local; corregido el panel).

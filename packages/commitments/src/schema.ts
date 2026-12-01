@@ -38,12 +38,14 @@ const StatementSchema = z.object({
   contexto: z.string().nullable(),
   evidencia: slug,
   pagina: z.number().int().positive().nullable(),
+  pagina_fin: z.number().int().positive().nullable().optional(), // si la cita continúa en otra página
   segundo_inicio: z.number().int().nonnegative().nullable(),
   verificacion: z.enum(['pendiente_fuente_primaria', 'verificado', 'fuente_secundaria']),
   extraido_por: z.enum(['humano', 'regla', 'ia']),
   confianza: z.number().min(0).max(1).nullable(),
 }).strict()
-  .refine((s) => s.tipo !== 'compromiso_condicionado' || s.condicion !== null, { message: 'Un compromiso condicionado debe registrar la condición' });
+  .refine((s) => s.tipo !== 'compromiso_condicionado' || s.condicion !== null, { message: 'Un compromiso condicionado debe registrar la condición' })
+  .refine((s) => s.pagina_fin == null || (s.pagina !== null && s.pagina_fin > s.pagina), { message: 'La página final debe ser posterior a la inicial' });
 
 export const CommitmentFileSchema = z.object({
   codigo: z.string().regex(/^(PP|VOX|PPVOX|COAL|GOB)-[A-Z]{3}-\d{4}$/, 'Código tipo PP-VIV-0001'),

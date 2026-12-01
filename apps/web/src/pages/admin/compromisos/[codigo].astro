@@ -3,6 +3,8 @@ import { env } from 'cloudflare:workers';
 import Admin from '../../../layouts/Admin.astro';
 import { adminCommitment, fmt, WORKFLOW_LABEL } from '../../../lib/admin-queries.ts';
 import { canApprove } from '../../../lib/admin-auth.ts';
+import { CORRECTABLE } from '../../../lib/corrections.ts';
+import { pagesLabel } from '../../../lib/commitments.ts';
 const code = Astro.params.codigo ?? '';
 const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await adminCommitment(env.DB, code) : null;
 if (!data) return new Response('No encontrado', { status: 404 });
@@ -11,6 +13,8 @@ const wf = String(c['workflow_status']);
 const approver = canApprove(Astro.locals.adminUser!);
 const back = `/admin/compromisos/${code}`;
 const pendingMethod = methodologies.some((m) => !m['approved_at']);
+const fieldsOf = (entity: 'commitments' | 'statements') => Object.entries(CORRECTABLE).filter(([, f]) => f.entity === entity);
+const canCorrect = approver && wf === 'publicado';
 ---
 <Admin title={`${code} · ${c['normalized_text']}`} section="compromisos">
   <p><span class="badge">{WORKFLOW_LABEL[wf]}</span> · Tipo: {c['commitment_type']} · Área: {c['category_id']} · Origen: {c['origin']}
@@ -54,8 +58,22 @@ const pendingMethod = methodologies.some((m) => !m['approved_at']);
           <button name="accion" value="aprobar_metodologia">Aprobar la metodología pendiente</button>
         </form>
       )}
-      <p class="muted">Publicar exige que cada partido tenga una declaración verificada con evidencia; si falta algo, la base de datos lo impedirá y verás el motivo. Para cambiar textos de un compromiso publicado hace falta una corrección pública (se prepara en <code>data/</code>).</p>
+      <p class="muted">Publicar exige que cada partido tenga una declaración verificada con evidencia; si falta algo, la base de datos lo impedirá y verás el motivo. Un compromiso publicado solo cambia mediante una corrección pública (abajo); mientras no está publicado, se cambia en <code>data/</code>.</p>
     </>
+  )}
+
+  {canCorrect && (
+    <section id="correccion">
+      <h2>Corrección pública</h2>
+      <p class="muted">Se publica al momento en <a href="/correcciones">/correcciones</a> y en la ficha, con lo que decía antes, lo que dice ahora y el motivo. No se puede deshacer: si te equivocas, se hace otra corrección. Corrige también el archivo de <code>data/</code> para que coincida.</p>
+      <form class="stack" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+        <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={`${back}#correccion`} />
+        <label>Dato del compromiso <select name="campo" required>{fieldsOf('commitments').map(([k, f]) => <option value={k}>{f.label}</option>)}</select></label>
+        <label>Valor correcto <input type="text" name="valor" size="60" /></label>
+        <label>Motivo (se publica) <input type="text" name="nota" size="60" required minlength="10" /></label>
+        <button name="accion" value="corregir_dato">Publicar corrección del compromiso</button>
+      </form>
+    </section>
   )}
 
   <h2>Declaraciones y evidencias</h2>
@@ -63,12 +81,24 @@ const pendingMethod = methodologies.some((m) => !m['approved_at']);
     <thead><tr><th>Partido</th><th>Cita</th><th>Tipo</th><th>Página</th><th>Verificación</th><th>Evidencia</th><th>Aprobada</th></tr></thead>
     <tbody>{statements.map((s) => (
       <tr>
-        <td>{s['acronym']}</td><td>«{s['quote_text']}»</td><td>{s['statement_kind']}</td><td>{s['page_number'] ?? '—'}</td>
+        <td>{s['acronym']}</td><td>«{s['quote_text']}»</td><td>{s['statement_kind']}</td><td>{s['page_number'] ? pagesLabel(Number(s['page_number']), s['page_end'] === null ? null : Number(s['page_end']), true) : '—'}</td>
         <td>{s['verification_status']} <span class="muted">({s['extracted_by']})</span></td>
         <td>{s['ev_url'] ? <a href={`${s['ev_url']}${s['page_number'] ? `#page=${s['page_number']}` : ''}`} rel="noopener" target="_blank">{s['ev_title']}</a> : '—'} <span class="muted">{s['link_status']}{s['ev_approved'] ? '' : ' · sin aprobar'}</span></td>
         <td>{s['approved_at'] ? fmt(String(s['approved_at'])) : 'No'}</td>
       </tr>))}</tbody>
   </table></div>
+  {canCorrect && statements.filter((s) => s['approved_at']).map((s) => (
+    <details class="correct-statement">
+      <summary>Corregir la cita de {s['acronym']} («{String(s['quote_text']).slice(0, 60)}…»)</summary>
+      <form class="stack" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+        <input type="hidden" name="objetivo" value={String(s['id'])} /><input type="hidden" name="volver" value={`${back}#correccion`} />
+        <label>Dato de la cita <select name="campo" required>{fieldsOf('statements').map(([k, f]) => <option value={k}>{f.label}</option>)}</select></label>
+        <label>Valor correcto <span class="muted">(vacío = quitar; p. ej. página final vacía si la cita está en una sola página)</span> <input type="text" name="valor" size="60" /></label>
+        <label>Motivo (se publica) <input type="text" name="nota" size="60" required minlength="10" /></label>
+        <button name="accion" value="corregir_dato">Publicar corrección de la cita</button>
+      </form>
+    </details>
+  ))}
 
   <h2>Metodologías</h2>
   {methodologies.length === 0 ? <p>Sin metodología todavía.</p> : (

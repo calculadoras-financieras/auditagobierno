@@ -83,6 +83,7 @@ export interface PublicStatement {
   statement_date: string | null;
   context: string | null;
   page_number: number | null;
+  page_end: number | null;
   time_start_seconds: number | null;
   verification_status: string;
   extracted_by: string;
@@ -112,7 +113,7 @@ export async function getCommitment(db: D1Database, code: string) {
   if (!c) return null;
   const [statements, indicators, history, evaluation, methodology, corrections] = await db.batch([
     db.prepare(
-      `SELECT s.id, p.acronym AS party_acronym, s.quote_text, s.statement_kind, s.condition_text, s.statement_date, s.context, s.page_number,
+      `SELECT s.id, p.acronym AS party_acronym, s.quote_text, s.statement_kind, s.condition_text, s.statement_date, s.context, s.page_number, s.page_end,
               s.time_start_seconds, s.verification_status, s.extracted_by, s.evidence_id,
               e.kind AS ev_kind, e.title AS ev_title, e.original_url AS ev_url, e.author AS ev_author, e.outlet_or_body AS ev_outlet,
               e.published_date AS ev_published, e.accessed_at AS ev_accessed, e.sha256 AS ev_sha256, e.archived_copy_url AS ev_archived,
@@ -126,7 +127,8 @@ export async function getCommitment(db: D1Database, code: string) {
     db.prepare(`SELECT changed_at, snapshot_before, snapshot_after FROM commitment_history WHERE commitment_id = ? ORDER BY id`).bind(c.id),
     db.prepare(`SELECT * FROM v_public_evaluations WHERE commitment_id = ? ORDER BY evaluated_at DESC LIMIT 1`).bind(c.id),
     db.prepare(`SELECT version, description_plain, formula_json, criteria_json, approved_at FROM v_public_methodologies WHERE commitment_id = ? ORDER BY version DESC LIMIT 1`).bind(c.id),
-    db.prepare(`SELECT corrected_at FROM v_public_corrections WHERE entity = 'commitments' AND entity_id = ? ORDER BY corrected_at DESC`).bind(c.id),
+    // Correcciones del compromiso y de sus citas.
+    db.prepare(`SELECT corrected_at FROM v_public_corrections WHERE public_code = ? ORDER BY corrected_at DESC`).bind(c.public_code),
   ]);
   const m = (methodology?.results?.[0] ?? null) as { version: number; description_plain: string; formula_json: string; criteria_json: string; approved_at: string } | null;
   return {
@@ -201,3 +203,7 @@ function parseJson<T>(s: string | null): T | null {
     return null;
   }
 }
+
+/** «página 42» o «páginas 42–43» (cita que continúa en la página siguiente). */
+export const pagesLabel = (from: number | null, to: number | null, short = false): string =>
+  from === null ? '' : to && to > from ? `${short ? 'págs.' : 'páginas'} ${from}–${to}` : `${short ? 'pág.' : 'página'} ${from}`;

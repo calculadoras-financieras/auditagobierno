@@ -511,3 +511,30 @@ describe('Buzón ciudadano', () => {
     rejects(() => run(db, `UPDATE suggestions SET purge_after = '2030-01-01' WHERE id = 's1'`), /no se puede alargar/);
   });
 });
+
+// ── Citas de dos páginas y citas publicadas (migración 0016) ──
+describe('Citas publicadas', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    newCommitment(db, 'cx');
+    run(db, `INSERT INTO statements (id, commitment_id, party_id, quote_text, statement_kind, evidence_id, page_number, extracted_by, verification_status, created_by, approved_by, approved_at)
+             VALUES ('st', 'cx', 'pp', 'Cita ficticia', 'promesa_explicita', 'ev', 42, 'humano', 'verificado', 'u-editor', 'u-editor', '2026-11-30')`);
+    run(db, `UPDATE commitments SET workflow_status = 'aprobado', approved_by = 'u-editor', approved_at = '2026-11-30' WHERE id = 'cx'`);
+    run(db, `UPDATE commitments SET workflow_status = 'publicado', published_at = '2026-11-30' WHERE id = 'cx'`);
+  });
+  test('la página final debe ser posterior a la inicial', () => {
+    run(db, `INSERT INTO corrections (id, entity, entity_id, what_was, what_is, reason, approved_by) VALUES ('k0', 'statements', 'st', 'p. 42', 'p. 41', 'Prueba ficticia', 'u-editor')`);
+    rejects(() => run(db, `UPDATE statements SET page_end = 41 WHERE id = 'st'`), /posterior/);
+    rejects(() => run(db, `UPDATE statements SET page_end = 42 WHERE id = 'st'`), /posterior/);
+  });
+  test('una cita publicada no cambia sin corrección; con corrección registrada en la misma operación, sí', () => {
+    rejects(() => run(db, `UPDATE statements SET page_end = 43 WHERE id = 'st'`), /corrección pública/);
+    run(db, `INSERT INTO corrections (id, entity, entity_id, what_was, what_is, reason, approved_by) VALUES ('k1', 'statements', 'st', 'página 42', 'páginas 42-43', 'La cita continúa en la página 43', 'u-editor')`);
+    run(db, `UPDATE statements SET page_end = 43 WHERE id = 'st'`);
+    assert.equal(get(db, `SELECT public_code FROM v_public_corrections WHERE id = 'k1'`).public_code, 'TEST-cx');
+  });
+});

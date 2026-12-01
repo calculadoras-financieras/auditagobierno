@@ -114,6 +114,7 @@ export const DATASETS: Dataset[] = [
       { key: 'fecha', label: 'Fecha de la declaración' },
       { key: 'contexto', label: 'Contexto' },
       { key: 'pagina', label: 'Página del documento' },
+      { key: 'pagina_fin', label: 'Página final, si la cita continúa en otra página' },
       { key: 'segundo_inicio', label: 'Segundo de inicio (vídeo o audio)' },
       { key: 'verificacion', label: 'verificado o fuente_secundaria' },
       { key: 'localizada_por', label: 'humano, regla o ia (siempre revisada por una persona)' },
@@ -130,7 +131,7 @@ export const DATASETS: Dataset[] = [
       const { results } = await db
         .prepare(
           `SELECT c.public_code AS codigo_compromiso, p.acronym AS partido, s.quote_text AS cita, s.statement_kind AS tipo_declaracion,
-                  s.statement_date AS fecha, s.context AS contexto, s.page_number AS pagina, s.time_start_seconds AS segundo_inicio,
+                  s.statement_date AS fecha, s.context AS contexto, s.page_number AS pagina, s.page_end AS pagina_fin, s.time_start_seconds AS segundo_inicio,
                   s.verification_status AS verificacion, s.extracted_by AS localizada_por,
                   e.kind AS documento_tipo, e.title AS documento_titulo, e.author AS documento_autor, e.original_url AS documento_url,
                   e.published_date AS documento_publicado, e.accessed_at AS documento_consultado, e.sha256 AS documento_sha256,

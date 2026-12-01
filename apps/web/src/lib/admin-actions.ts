@@ -6,6 +6,7 @@ import { approveIndicatorSql } from '@ag/indicators/statements';
 import { insertSql, sqlValue } from '@ag/indicators/sql';
 import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
 import { groupCandidates, groupOf, loadCandidates } from './candidates-review.ts';
+import { correctionPlan } from './corrections.ts';
 
 export type ActionName =
   | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
@@ -13,7 +14,7 @@ export type ActionName =
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
-  | 'moderar_sugerencia' | 'borrar_datos_sugerencia';
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato';
 
 export interface ActionInput {
   accion: string;
@@ -150,6 +151,18 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
         }
         await run(db, [...statements, audit(user, accion, 'candidates', objetivo, `${nota} [${pending.length} frases]`.trim())]);
         return { ok: true, message };
+      }
+      case 'corregir_dato': {
+        // Corrección pública de un compromiso publicado o de una de sus citas (requisito: nunca se borra, se corrige a la vista).
+        const deny = needApprover(); if (deny) return deny;
+        const plan = await correctionPlan(db, objetivo, input.extra['campo'] ?? '', input.extra['valor'] ?? '', nota);
+        if (!plan.ok) return plan;
+        await run(db, [
+          insertSql('corrections', { id: crypto.randomUUID(), entity: plan.entity, entity_id: plan.entityId, what_was: plan.whatWas, what_is: plan.whatIs, reason: nota.trim().slice(0, 1000), approved_by: user.id }),
+          plan.update(user.id),
+          audit(user, 'corregir', plan.entity, plan.entityId, `${plan.whatWas} → ${plan.whatIs}. Motivo: ${nota.trim()}`),
+        ]);
+        return { ok: true, message: `Corrección publicada en ${plan.code}: ${plan.whatIs}.` };
       }
       case 'moderar_sugerencia': {
         // Buzón ciudadano: cualquier usuario activo modera (moderar no publica nada).

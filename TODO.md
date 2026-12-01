@@ -36,7 +36,7 @@
 - [x] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16, verificada).
 - [ ] Registrar como evidencias de partida: calendario de cierre nuclear vigente y mecanismo de contratación en origen vigente.
 - [ ] Lote 2 de compromisos (resto de medidas de ambos programas; entrevistas, debates y Diario de Sesiones más adelante).
-- [ ] Flujo de corrección pública de compromisos ya publicados (script o panel).
+- [x] Flujo de corrección pública de compromisos ya publicados y de sus citas (panel, migración 0016). Probado en local. Falta aplicarlo en pruebas y que el propietario haga la corrección de PP-PEN-0001 (página 42 → 42–43).
 - [ ] Fase 6 (panel): sustituir los scripts de aprobación por pantallas.
 - [x] Revisión de datos personales antes de publicar el repositorio (M-011): autor reescrito y sin correo personal en el historial.
 - [x] Fase 5: aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012), comprobado en local el 01-12-2026.
@@ -82,11 +82,13 @@
 - [x] Cloudflare Access activado (política «Cloudflare account», sesión 24 h); dominio del equipo y AUD configurados; correo del propietario actualizado; acceso real comprobado por el propietario.
 - [x] Sin sesión, toda la web de pruebas redirige al inicio de sesión de Access (comprobado, también formularios y tokens falsos).
 - [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
-- [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel y sugerencias (Fase 15). (La revisión de candidatos ya existe: Fase 14.)
+- [x] Corrección pública desde el panel y buzón de sugerencias (Fase 15).
+- [ ] Candidatos: preselección de promesas claras por Claude y botón «Publicar lote» para el propietario (M-025); frases vagas como contexto de la medida concreta (M-026).
+- [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
 - [x] Turnstile creado y buzón activado en pruebas (01-12-2026).
-- [ ] Propietario: enviar un mensaje de prueba en `/buzon` de la web de pruebas y marcarlo como spam («prueba») en el panel.
+- [x] Envío de prueba del propietario en el buzón de pruebas: recibido, moderado (spam) y registrado (01-12-2026).
 - [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022).
 - [ ] Revisión de los textos legales por un profesional.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.

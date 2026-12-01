@@ -11,7 +11,7 @@ const corrections = await listCorrections(env.DB);
   <h1>Correcciones</h1>
   <p class="lead">
     Cuando AuditaGobierno se equivoca, lo corrige a la vista: aquí figura cada corrección, qué decía, qué dice ahora y por qué.
-    La información publicada nunca se borra. Si detecta un error, puede comunicarlo (el buzón público está en preparación).
+    La información publicada nunca se borra. Si detecta un error, comuníquelo por el <a href="/buzon">buzón</a>.
   </p>
   {corrections.length === 0 ? (
     <p class="empty">No se ha registrado ninguna corrección hasta la fecha.</p>
@@ -19,7 +19,7 @@ const corrections = await listCorrections(env.DB);
     <ul class="list">
       {corrections.map((c) => (
         <li class="item">
-          <span class="top">{formatDate(c.corrected_at)}{c.public_code && <> · <a href={`/compromisos/${c.public_code}`}>{c.public_code}</a></>}</span>
+          <span class="top">{formatDate(c.corrected_at)}{c.public_code && <> · <a href={`/compromisos/${c.public_code}`}>{c.public_code}</a></>}{c.entity === 'statements' ? ' · cita' : ''}</span>
           <span><strong>Decía:</strong> {c.what_was}</span>
           <span><strong>Dice ahora:</strong> {c.what_is}</span>
           <span><strong>Motivo:</strong> {c.reason}</span>

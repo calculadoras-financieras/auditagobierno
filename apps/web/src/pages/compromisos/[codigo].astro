@@ -8,7 +8,7 @@ import Illustration from '../../components/Illustration.astro';
 import LineChart from '../../components/LineChart.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import {
-  ADMIN_LABEL, changedFields, EVIDENCE_KIND_LABEL, getCommitment, ORIGIN_LABEL, RESPONSIBILITY_LABEL, STATEMENT_KIND_LABEL, TYPE_LABEL,
+  ADMIN_LABEL, changedFields, EVIDENCE_KIND_LABEL, getCommitment, pagesLabel, ORIGIN_LABEL, RESPONSIBILITY_LABEL, STATEMENT_KIND_LABEL, TYPE_LABEL,
 } from '../../lib/commitments.ts';
 import { getSeries, getVerifiedLegislatureStart, toChartPoints } from '../../lib/indicators.ts';
 import { formatDate } from '../../lib/format.ts';
@@ -64,7 +64,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     <div class="stat"><span class="stat-label">Tipo de compromiso</span><span class="stat-text">{TYPE_LABEL[c.commitment_type]}</span></div>
     <div class="stat"><span class="stat-label">Quién debe hacerlo</span><span class="stat-text">{ADMIN_LABEL[c.competent_administration]}</span></div>
     {firstSource && (
-      <div class="stat"><span class="stat-label">Fuente</span><span class="stat-text">{EVIDENCE_KIND_LABEL[firstSource.ev_kind]}{firstSource.page_number ? `, pág. ${firstSource.page_number}` : ''}</span></div>
+      <div class="stat"><span class="stat-label">Fuente</span><span class="stat-text">{EVIDENCE_KIND_LABEL[firstSource.ev_kind]}{firstSource.page_number ? `, ${pagesLabel(firstSource.page_number, firstSource.page_end, true)}` : ''}</span></div>
     )}
   </div>
 
@@ -77,7 +77,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
           <figcaption>
             <span class="chip">{s.party_acronym}</span> {STATEMENT_KIND_LABEL[s.statement_kind]}{s.statement_date ? ` · ${formatDate(s.statement_date)}` : ''}
             <br />
-            {EVIDENCE_KIND_LABEL[s.ev_kind]} «{s.ev_title}»{s.page_number && <>, página {s.page_number}</>}{s.time_start_seconds !== null && <>, minuto {minute(s.time_start_seconds)}</>}
+            {EVIDENCE_KIND_LABEL[s.ev_kind]} «{s.ev_title}»{s.page_number && <>, {pagesLabel(s.page_number, s.page_end)}</>}{s.time_start_seconds !== null && <>, minuto {minute(s.time_start_seconds)}</>}
             {' · '}
             {s.ev_link_status === 'no_disponible' ? (
               <span>enlace original ya no disponible{s.ev_archived && <> · <a href={s.ev_archived} rel="noopener" target="_blank">copia archivada</a></>}</span>

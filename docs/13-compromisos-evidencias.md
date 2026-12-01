@@ -15,7 +15,9 @@ Al validar el archivo (`npm run validate -w @ag/commitments`):
 
 En la base de datos (migración 0009, además de las reglas de 0005):
 - No se publica si la evidencia de alguna declaración no está aprobada.
-- Un compromiso **publicado** solo cambia si en la misma operación se registra una **corrección pública** (tabla `corrections`).
+- Un compromiso **publicado** solo cambia si en la misma operación se registra una **corrección pública** (tabla `corrections`). Desde la migración 0016 lo mismo vale para sus **citas** aprobadas.
+- Las correcciones se hacen en el panel (`/admin/compromisos/<código>` → «Corrección pública»), solo con rol editor o administrador y con motivo obligatorio, que se publica. Después se ajusta el archivo de `data/` para que coincida (si no, `sync` lo avisará como «requiere corrección»).
+- Una cita que continúa en la página siguiente indica `pagina_fin` («páginas 42–43»).
 
 ## 3. Flujo
 ```

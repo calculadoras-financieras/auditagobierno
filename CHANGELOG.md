@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 01-12-2026 — Correcciones públicas desde el panel y citas de dos páginas
+- Migración 0016: página final de una cita (`page_end`), con regla de que sea posterior a la inicial; una cita aprobada de un compromiso publicado solo cambia con una corrección pública registrada en la misma operación (como el compromiso); la vista pública de correcciones incluye las de citas con su código.
+- Ficha pública, panel y datos abiertos muestran «páginas 42–43» cuando la cita continúa (nueva columna `pagina_fin` en «declaraciones»). La ficha avisa «Corregido el…» también cuando se corrige una cita.
+- Panel: «Corrección pública» en cada compromiso publicado (texto, objetivo, plazo, fecha límite, condición, administración) y en cada cita (cita, página, página final, segundo, contexto). Solo editor o administrador; motivo obligatorio (se publica); corrección + cambio + historial en una sola operación. `/correcciones` enlaza al buzón y marca las correcciones de citas.
+- Archivo `PP-PEN-0001.json` con `pagina_fin: 43`. Probado en local: corrección «página 42 → páginas 42–43» visible en la ficha y en /correcciones. 254 pruebas.
+- Decisiones del propietario sobre los candidatos: M-025 (preselección por Claude, publicación por lotes del propietario) y M-026 (frases vagas como contexto).
+
 ## 01-12-2026 — Buzón activado en pruebas
 - El propietario creó la protección Turnstile y guardó la clave secreta en Cloudflare (comprobado: existe `TURNSTILE_SECRET`); clave pública añadida a la configuración de pruebas y publicada (versión 6d4c045d). Falta el envío de prueba del propietario en la web de pruebas.
 

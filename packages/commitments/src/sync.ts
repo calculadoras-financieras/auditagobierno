@@ -38,7 +38,7 @@ function commitmentRow(c: CommitmentFile) {
 function statementRows(c: CommitmentFile) {
   return c.declaraciones.map((s) => ({
     id: statementId(c.codigo, s.id), commitment_id: commitmentId(c.codigo), party_id: s.partido, quote_text: s.cita, statement_kind: s.tipo,
-    condition_text: s.condicion, statement_date: s.fecha, place: s.lugar, context: s.contexto, evidence_id: s.evidencia, page_number: s.pagina,
+    condition_text: s.condicion, statement_date: s.fecha, place: s.lugar, context: s.contexto, evidence_id: s.evidencia, page_number: s.pagina, page_end: s.pagina_fin ?? null,
     time_start_seconds: s.segundo_inicio, extracted_by: s.extraido_por, extraction_confidence: s.confianza, verification_status: s.verificacion,
     created_by: ACTOR,
   }));

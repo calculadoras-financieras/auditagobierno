@@ -42,12 +42,12 @@ export async function adminCommitment(db: D1Database, code: string) {
   const c = await db.prepare(`SELECT * FROM commitments WHERE public_code = ?`).bind(code).first<Record<string, string | null>>();
   if (!c) return null;
   const [st, ms, hist] = await db.batch([
-    db.prepare(`SELECT s.id, p.acronym, s.quote_text, s.statement_kind, s.page_number, s.verification_status, s.extracted_by, s.approved_at,
+    db.prepare(`SELECT s.id, p.acronym, s.quote_text, s.statement_kind, s.page_number, s.page_end, s.time_start_seconds, s.context, s.verification_status, s.extracted_by, s.approved_at,
                        e.id AS ev_id, e.title AS ev_title, e.original_url AS ev_url, e.approved_at AS ev_approved, e.link_status
                   FROM statements s JOIN parties p ON p.id = s.party_id LEFT JOIN evidences e ON e.id = s.evidence_id WHERE s.commitment_id = ? ORDER BY s.id`).bind(c['id']),
     db.prepare(`SELECT m.id, m.version, m.description_plain, m.superseded_by, a.approved_at, a.approved_by FROM methodologies m
                   LEFT JOIN methodology_approvals a ON a.methodology_id = m.id WHERE m.commitment_id = ? ORDER BY m.version`).bind(c['id']),
-    db.prepare(`SELECT at, actor, action, note FROM audit_log WHERE entity = 'commitments' AND entity_id = ? ORDER BY id DESC LIMIT 30`).bind(c['id']),
+    db.prepare(`SELECT at, actor, action, note FROM audit_log WHERE (entity = 'commitments' AND entity_id = ?1) OR (entity = 'statements' AND entity_id LIKE ?1 || '--%') ORDER BY id DESC LIMIT 30`).bind(c['id']),
   ]);
   return {
     commitment: c,
