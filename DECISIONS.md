@@ -49,7 +49,8 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-041 | 01-12-2026 | Aprobada | Informe mensual público `docs/estado-datos.md` guardado por la automatización | Transparencia y evita la desactivación de tareas por inactividad (60 días) | Commit vacío de mantenimiento |
 | T-042 | 01-12-2026 | Aprobada | Panel protegido por Cloudflare Access y, además, verificación propia del token y del usuario en la base de datos | Defensa en profundidad; sin contraseñas propias | Usuario y contraseña propios |
 | T-043 | 01-12-2026 | Aprobada | El panel aprueba, publica, rechaza, archiva y revisa; los textos se siguen preparando en `data/` (Git) | Un único origen del contenido con historial público; el panel no duplica la edición | Editar textos en el panel |
-| T-044 | 01-12-2026 | Propuesta | En la web de pruebas (`workers.dev`) Access protege toda la dirección; en producción solo `/admin` con dominio propio | Cloudflare no permite proteger solo una ruta de `workers.dev` | Esperar al dominio |
+| T-044 | 01-12-2026 | Aprobada | En la web de pruebas (`workers.dev`) Access protege toda la dirección; en producción solo `/admin` con dominio propio | Cloudflare no permite proteger solo una ruta de `workers.dev` | Esperar al dominio |
+| T-045 | 01-12-2026 | Aprobada | Política de Access «Cloudflare account» (solo miembros de la cuenta) con sesión de 24 h; dominio del equipo y AUD como variables no secretas del entorno de pruebas | Mínimo acceso; los datos aparecen en la propia página de inicio de sesión | Lista de correos con código |
 
 ## Metodológicas (requieren aprobación del propietario)
 

@@ -6,6 +6,7 @@
 - Cada acción es una transacción con su registro en el historial; la base de datos sigue imponiendo sus reglas (si impide algo, se muestra el motivo y no queda nada a medias).
 - Código de aprobación compartido con los scripts (sin dependencias de Node). 162 pruebas superadas.
 - Desplegado en la web de pruebas con el panel cerrado hasta activar Access (guía 03).
+- Cloudflare Access activado por el propietario (plan Zero Trust Free; política «Cloudflare account»). Configurados dominio del equipo y AUD; el propietario ha entrado al panel. Sin sesión, la web de pruebas redirige al inicio de sesión.
 
 ## 01-12-2026 — Fase 16: automatizaciones + revisión frente al plan maestro
 - Flujos programados en GitHub Actions: **Datos diarios** (indicadores respetando la frecuencia de cada organismo; vigilancia del BOE) y **Comprobaciones mensuales** (derogaciones en la API del BOE, enlaces, informe público `docs/estado-datos.md`).

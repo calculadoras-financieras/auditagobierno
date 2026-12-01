@@ -66,6 +66,7 @@
 
 ## Fase 6 (panel)
 - [x] Panel construido y probado (local y pruebas automáticas); desplegado cerrado en la web de pruebas.
-- [ ] Propietario: activar Cloudflare Access (guía 03) y enviar AUD, JWKS URL y correo de inicio de sesión.
-- [ ] Configurar `CF_ACCESS_TEAM_DOMAIN` y `CF_ACCESS_AUD` en el entorno de pruebas, actualizar el correo de `u-propietario`, publicar y comprobar el acceso real.
+- [x] Cloudflare Access activado (política «Cloudflare account», sesión 24 h); dominio del equipo y AUD configurados; correo del propietario actualizado; acceso real comprobado por el propietario.
+- [x] Sin sesión, toda la web de pruebas redirige al inicio de sesión de Access (comprobado, también formularios y tokens falsos).
+- [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
 - [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel; revisión de candidatos (Fase 14) y sugerencias (Fase 15).

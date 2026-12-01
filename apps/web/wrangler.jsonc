@@ -33,6 +33,11 @@
       "name": "auditagobierno-staging",
       "workers_dev": true,
       "preview_urls": false,
+      // Cloudflare Access (no son secretos: aparecen en la propia página de inicio de sesión).
+      "vars": {
+        "CF_ACCESS_TEAM_DOMAIN": "https://dark-dream-97f3.cloudflareaccess.com",
+        "CF_ACCESS_AUD": "25a10f54ca12f2dc3de544bc178455a6ea976a386502c48616e6d5c3951b4b33"
+      },
       "d1_databases": [
         {
           "binding": "DB",
