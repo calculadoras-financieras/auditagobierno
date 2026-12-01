@@ -9,12 +9,13 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 interface Props {
   title: string;
   description?: string;
-  current?: 'inicio' | 'compromisos' | 'indicadores' | 'metodologia' | 'fuentes' | 'correcciones';
+  current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'metodologia' | 'fuentes' | 'correcciones';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
 const NAV = [
   ['inicio', '/', 'Inicio'],
   ['compromisos', '/compromisos', 'Compromisos'],
+  ['comparador', '/comparador', 'Comparador'],
   ['indicadores', '/indicadores', 'Indicadores'],
   ['metodologia', '/metodologia', 'Metodología'],
 ] as const;

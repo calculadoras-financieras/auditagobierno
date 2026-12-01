@@ -25,12 +25,14 @@ El color nunca va solo: siempre icono (círculo con signo) y nombre del estado. 
 automáticas (`apps/web/test/design.test.ts`): texto ≥ 4,5:1 e iconos ≥ 3:1 en los dos modos.
 
 ## «Lo que más preocupa» (barómetro del CIS)
-- Un fichero por barómetro en `data/portada/cis-AAAA-MM.json` (nunca se sobrescribe; queda el historial en Git).
-- Cifras copiadas de la nota oficial del CIS, con estudio, trabajo de campo, fecha de publicación, enlace y fecha de consulta.
-- **Solo se publica con aprobación humana** (`aprobado_por`, `aprobado_el`). Sin aprobar, el bloque solo se ve en el ordenador
-  de desarrollo, marcado «Pendiente de aprobación»; en la web de pruebas y en la pública no aparece.
-- La relación entre cada problema del CIS y las áreas de compromisos es un criterio propio explicado en `/metodologia#portada`.
-- Actualización: cada mes, al publicar el CIS su barómetro, se añade un fichero nuevo y el propietario lo aprueba.
+- Un fichero por barómetro en `data/portada/cis-AAAA-MM.json` (formato 2; el historial queda en Git).
+- Todas las áreas con compromisos, ordenadas por la cifra «problema de España» (pregunta 6R del barómetro). Cada bloque
+  muestra dos barras (6R y «le afecta personalmente», 7R), una gráfica por edad de la 7R con **escala común** para todas las
+  áreas (comparables entre sí, sin exagerar las cifras pequeñas) y los compromisos del área.
+- Una sola categoría del CIS por área, sin sumar categorías (las respuestas se solapan); relación aprobada (M-017).
+- Las cifras se extraen del texto de los PDF oficiales (columna TOTAL), se comprueban entre los dos documentos y llevan la
+  huella SHA-256 de cada documento. **Solo se publican con aprobación humana**; sin aprobar, solo se ven en desarrollo.
+- Actualización: cada mes, al publicar el CIS su barómetro, se prepara un fichero nuevo y el propietario lo aprueba.
 - Uso de los datos del CIS: reutilización libre citando «Fuente: Centro de Investigaciones Sociológicas» y la fecha
   (condiciones de reutilización del CIS, Ley 37/2007).
 

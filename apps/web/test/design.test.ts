@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { EVALUATION_STATUSES } from '@ag/core';
 import { ILLUSTRATED_CATEGORIES, illustrationFor } from '../src/lib/illustrations.ts';
-import { allBarometers, Barometer, currentBarometer } from '../src/lib/portada.ts';
+import { allBarometers, Barometer, concernBlocks, currentBarometer } from '../src/lib/portada.ts';
 import { renderSparkline } from '../src/lib/sparkline.ts';
 import { countByStatus, STATUS_ORDER, statusColor, statusIcon } from '../src/lib/status-style.ts';
 
@@ -34,21 +34,26 @@ describe('dibujos por área', () => {
 
 describe('portada: barómetro del CIS', () => {
   const list = allBarometers();
-  test('los ficheros de data/portada son válidos y citan la fuente oficial', () => {
+  test('los ficheros de data/portada son válidos, citan la fuente oficial y usan áreas existentes', () => {
     expect(list.length).toBeGreaterThan(0);
     for (const b of list) {
       expect(b.url).toMatch(/^https:\/\/www\.cis\.es\//);
-      for (const p of b.problemas) for (const c of p.categorias) expect(CATEGORY_IDS, c).toContain(c);
+      for (const a of b.areas) expect(CATEGORY_IDS, a.categoria).toContain(a.categoria);
+      for (const c of b.sin_equivalente) expect(CATEGORY_IDS, c).toContain(c);
+      // Un área no puede estar a la vez relacionada y «sin equivalente», ni repetirse.
+      const cats = b.areas.map((a) => a.categoria);
+      expect(new Set(cats).size).toBe(cats.length);
+      for (const c of b.sin_equivalente) expect(cats).not.toContain(c);
     }
   });
-  test('cifras de noviembre de 2026 tal como las publica el CIS (nota del 23-11-2026)', () => {
+  test('cifras de noviembre de 2026 tal como las publica el CIS (estudio 3587, preguntas 6R y 7R; tabla aprobada)', () => {
     const nov = list.find((b) => b.estudio === '3587')!;
-    expect(nov.problemas.map((p) => [p.nombre, p.porcentaje])).toEqual([
-      ['La vivienda', 59.5],
-      ['Los problemas de índole económica', 24.7],
-      ['La calidad del empleo', 23.9],
-      ['La inmigración', 23.1],
+    expect(nov.areas.map((a) => [a.categoria, a.espana, a.personal])).toEqual([
+      ['vivienda', 59.5, 35.1], ['economia', 24.7, 33.8], ['empleo', 23.9, 20.5], ['inmigracion', 23.1, 11.5],
+      ['sanidad', 12.7, 21.0], ['fiscalidad', 2.3, 4.8], ['pensiones', 1.8, 5.0], ['energia', 0.9, 2.6],
     ]);
+    expect(nov.areas.find((a) => a.categoria === 'pensiones')?.personal_por_edad).toEqual([0.9, 1.2, 1.4, 3.2, 7.2, 13.7, 6.1]);
+    expect(nov.sin_equivalente).toEqual(['justicia', 'servicios-sociales', 'familia-natalidad']);
   });
   const base = list[0]!;
   test('sin aprobación humana no se muestra en público; en desarrollo sí, marcado como pendiente', () => {
@@ -61,9 +66,16 @@ describe('portada: barómetro del CIS', () => {
     const newer = { ...base, publicado: '2026-11-23', aprobado_por: null, aprobado_el: null };
     expect(currentBarometer(false, [newer, old])).toEqual({ data: old, pending: false });
   });
-  test('rechaza enlaces que no son del CIS y porcentajes imposibles', () => {
+  test('rechaza enlaces que no son del CIS, porcentajes imposibles y desgloses incompletos', () => {
+    const a0 = base.areas[0]!;
     expect(Barometer.safeParse({ ...base, url: 'https://example.com/x' }).success).toBe(false);
-    expect(Barometer.safeParse({ ...base, problemas: [{ nombre: 'Algo', porcentaje: 120, categorias: ['vivienda'] }] }).success).toBe(false);
+    expect(Barometer.safeParse({ ...base, areas: [{ ...a0, espana: 120 }] }).success).toBe(false);
+    expect(Barometer.safeParse({ ...base, areas: [{ ...a0, personal_por_edad: [1, 2, 3] }] }).success).toBe(false);
+  });
+  test('bloques: todas las áreas con compromisos, de más a menos preocupación; sin equivalente al final', () => {
+    const items = [{ category_id: 'justicia' }, { category_id: 'pensiones' }, { category_id: 'vivienda' }, { category_id: 'cultura' }];
+    const blocks = concernBlocks(base, items, CATEGORY_IDS);
+    expect(blocks.map((b) => [b.categoryId, b.area?.espana ?? null])).toEqual([['vivienda', 59.5], ['pensiones', 1.8], ['justicia', null], ['cultura', null]]);
   });
 });
 

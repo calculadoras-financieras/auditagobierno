@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "fuente": "Centro de Investigaciones Sociológicas (CIS)",
   "estudio": "3587",
   "titulo": "Barómetro de noviembre 2026",
@@ -6,15 +7,236 @@
   "publicado": "2026-11-23",
   "url": "https://www.cis.es/es/w/m%C3%A1s-del-75-de-los-espa%C3%B1oles-manifiesta-su-intenci%C3%B3n-de-ir-a-votar-1",
   "url_estudio": "https://www.cis.es/es/w/avance-de-resultados-del-estudio-3587-bar%C3%B3metro-de-noviembre-2026-",
-  "consultado": "2026-12-01",
-  "medida": "Principales problemas de España según las personas encuestadas (% de respuestas)",
-  "problemas": [
-    { "nombre": "La vivienda", "porcentaje": 59.5, "categorias": ["vivienda"] },
-    { "nombre": "Los problemas de índole económica", "porcentaje": 24.7, "categorias": ["economia", "fiscalidad"] },
-    { "nombre": "La calidad del empleo", "porcentaje": 23.9, "categorias": ["empleo"] },
-    { "nombre": "La inmigración", "porcentaje": 23.1, "categorias": ["inmigracion"] }
+  "documentos": [
+    {
+      "titulo": "Frecuencias de preguntas",
+      "url": "https://www.cis.es/documents/d/guest/es3587mar_a-pdf",
+      "sha256": "6e36865f3ab9e490e785103aa6f75e03739990d1ccebb1d0835457a7c7330126",
+      "paginas": "4-5"
+    },
+    {
+      "titulo": "Frecuencias de preguntas cruzadas por variables sociodemográficas",
+      "url": "https://www.cis.es/documents/d/guest/es3587sd_a-pdf",
+      "sha256": "0b2508df128359284e61c7cab4f2674661bb3901613bfcf8e0296800aed109b2",
+      "paginas": null
+    }
   ],
-  "nota": "Cifras copiadas de la nota de prensa oficial del CIS del 23-11-2026; solo se recogen los cuatro primeros problemas que la nota detalla. La relación entre cada problema y las áreas temáticas de AuditaGobierno es un criterio propio, explicado en la metodología.",
+  "consultado": "2026-12-01",
+  "preguntas": {
+    "espana": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España? ¿Y el segundo? ¿Y el tercero?",
+    "personal": "¿Y cuál es el problema que a Ud., personalmente, le afecta más? ¿Y el segundo? ¿Y el tercero?"
+  },
+  "medida": "Porcentaje de personas encuestadas que lo mencionan como primer, segundo o tercer problema (respuesta espontánea y múltiple: los porcentajes no suman 100)",
+  "grupos_edad": [
+    "18 a 24",
+    "25 a 34",
+    "35 a 44",
+    "45 a 54",
+    "55 a 64",
+    "65 a 74",
+    "75 y más"
+  ],
+  "areas": [
+    {
+      "categoria": "vivienda",
+      "problema_cis": "La vivienda",
+      "espana": 59.5,
+      "personal": 35.1,
+      "espana_por_edad": [
+        62.9,
+        64.3,
+        56.3,
+        59.1,
+        60.5,
+        63.8,
+        51.8
+      ],
+      "personal_por_edad": [
+        62.6,
+        61.2,
+        40.2,
+        33.2,
+        29.1,
+        22.4,
+        12.1
+      ]
+    },
+    {
+      "categoria": "economia",
+      "problema_cis": "La crisis económica, los problemas de índole económica",
+      "espana": 24.7,
+      "personal": 33.8,
+      "espana_por_edad": [
+        23.6,
+        29.5,
+        31.1,
+        28.0,
+        23.5,
+        21.5,
+        13.9
+      ],
+      "personal_por_edad": [
+        30.3,
+        41.1,
+        43.9,
+        39.3,
+        35.6,
+        24.6,
+        16.7
+      ]
+    },
+    {
+      "categoria": "empleo",
+      "problema_cis": "Los problemas relacionados con la calidad del empleo",
+      "espana": 23.9,
+      "personal": 20.5,
+      "espana_por_edad": [
+        20.2,
+        27.6,
+        26.0,
+        25.9,
+        25.0,
+        19.4,
+        21.0
+      ],
+      "personal_por_edad": [
+        24.7,
+        33.4,
+        29.4,
+        25.8,
+        19.1,
+        6.5,
+        4.4
+      ]
+    },
+    {
+      "categoria": "inmigracion",
+      "problema_cis": "La inmigración",
+      "espana": 23.1,
+      "personal": 11.5,
+      "espana_por_edad": [
+        31.3,
+        27.8,
+        25.3,
+        24.2,
+        22.1,
+        17.8,
+        15.8
+      ],
+      "personal_por_edad": [
+        14.2,
+        13.9,
+        13.3,
+        13.3,
+        11.8,
+        8.6,
+        5.8
+      ]
+    },
+    {
+      "categoria": "sanidad",
+      "problema_cis": "La sanidad",
+      "espana": 12.7,
+      "personal": 21.0,
+      "espana_por_edad": [
+        11.3,
+        10.6,
+        12.7,
+        13.0,
+        11.4,
+        14.3,
+        15.0
+      ],
+      "personal_por_edad": [
+        17.0,
+        16.6,
+        22.1,
+        22.9,
+        20.6,
+        23.9,
+        21.3
+      ]
+    },
+    {
+      "categoria": "fiscalidad",
+      "problema_cis": "La subida de los impuestos",
+      "espana": 2.3,
+      "personal": 4.8,
+      "espana_por_edad": [
+        4.3,
+        4.2,
+        2.9,
+        2.0,
+        1.7,
+        1.0,
+        1.3
+      ],
+      "personal_por_edad": [
+        5.0,
+        7.4,
+        7.5,
+        6.5,
+        3.2,
+        1.6,
+        1.9
+      ]
+    },
+    {
+      "categoria": "pensiones",
+      "problema_cis": "Las pensiones",
+      "espana": 1.8,
+      "personal": 5.0,
+      "espana_por_edad": [
+        1.9,
+        2.0,
+        1.5,
+        0.9,
+        1.4,
+        2.1,
+        3.7
+      ],
+      "personal_por_edad": [
+        0.9,
+        1.2,
+        1.4,
+        3.2,
+        7.2,
+        13.7,
+        6.1
+      ]
+    },
+    {
+      "categoria": "energia",
+      "problema_cis": "La subida de tarifas energéticas, crisis energética",
+      "espana": 0.9,
+      "personal": 2.6,
+      "espana_por_edad": [
+        2.0,
+        1.1,
+        1.9,
+        0.6,
+        0.8,
+        0.2,
+        null
+      ],
+      "personal_por_edad": [
+        3.4,
+        4.3,
+        4.8,
+        2.5,
+        1.7,
+        1.4,
+        0.7
+      ]
+    }
+  ],
+  "sin_equivalente": [
+    "justicia",
+    "servicios-sociales",
+    "familia-natalidad"
+  ],
+  "nota": "Cifras copiadas de los documentos oficiales del CIS (columna TOTAL de las preguntas 6R y 7R y su desglose por edad). Cada área de AuditaGobierno se relaciona con una sola categoría del CIS, sin sumar categorías; relación aprobada por el propietario el 01-12-2026. Un guion del CIS (sin casos) se guarda como null.",
+  "sustituye": "Versión 1 (aprobada el 01-12-2026): solo los cuatro primeros problemas citados en la nota de prensa.",
   "aprobado_por": "u-propietario",
   "aprobado_el": "2026-12-01"
 }

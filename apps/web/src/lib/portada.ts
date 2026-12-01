@@ -1,30 +1,47 @@
-// Datos de la portada: «lo que más preocupa» según el barómetro oficial del CIS (decisión del propietario, 01-12-2026).
-// Los ficheros viven en data/portada/ (historial en Git: nunca se sobrescriben; cada barómetro es un fichero nuevo).
-// Solo se muestra en público un barómetro con aprobación humana (aprobado_por y aprobado_el).
+// Datos de la portada: «lo que más preocupa» según el barómetro oficial del CIS (decisiones del propietario, 01-12-2026).
+// Lista completa de áreas con compromisos, ordenadas por la cifra del CIS, con dos preguntas: problema de España y
+// problema que afecta personalmente, y su desglose por edad. Cada área se relaciona con UNA categoría del CIS (sin sumas).
+// Los ficheros viven en data/portada/ (historial en Git). Solo se muestra en público con aprobación humana.
 import { z } from 'zod';
 
-const Problem = z.object({
-  nombre: z.string().min(3),
-  porcentaje: z.number().min(0).max(100),
-  categorias: z.array(z.string().regex(/^[a-z-]+$/)).min(1),
+const pct = z.number().min(0).max(100);
+const byAge = z.array(pct.nullable()).length(7);
+
+const Area = z.object({
+  categoria: z.string().regex(/^[a-z-]+$/),
+  problema_cis: z.string().min(3),
+  espana: pct,
+  personal: pct,
+  espana_por_edad: byAge,
+  personal_por_edad: byAge,
 });
 
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const cisUrl = z.string().startsWith('https://www.cis.es/');
+
 export const Barometer = z.object({
+  version: z.literal(2),
   fuente: z.string().min(3),
   estudio: z.string().regex(/^\d+$/),
   titulo: z.string().min(3),
   trabajo_de_campo: z.string().min(3),
-  publicado: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  url: z.string().startsWith('https://www.cis.es/'),
-  url_estudio: z.string().startsWith('https://www.cis.es/'),
-  consultado: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  medida: z.string().min(3),
-  problemas: z.array(Problem).min(1),
+  publicado: date,
+  url: cisUrl,
+  url_estudio: cisUrl,
+  documentos: z.array(z.object({ titulo: z.string(), url: cisUrl, sha256: z.string().regex(/^[0-9a-f]{64}$/), paginas: z.string().nullable() })).min(1),
+  consultado: date,
+  preguntas: z.object({ espana: z.string().min(10), personal: z.string().min(10) }),
+  medida: z.string().min(10),
+  grupos_edad: z.array(z.string()).length(7),
+  areas: z.array(Area).min(1),
+  sin_equivalente: z.array(z.string().regex(/^[a-z-]+$/)),
   nota: z.string(),
+  sustituye: z.string().nullable(),
   aprobado_por: z.string().min(1).nullable(),
-  aprobado_el: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+  aprobado_el: date.nullable(),
 });
 export type Barometer = z.infer<typeof Barometer>;
+export type BarometerArea = Barometer['areas'][number];
 
 const FILES = import.meta.glob<{ default: unknown }>('../../../../data/portada/cis-*.json', { eager: true });
 
@@ -50,4 +67,23 @@ export function currentBarometer(isDev: boolean, list: Barometer[] = allBaromete
   if (approved) return { data: approved, pending: false };
   if (isDev && list[0]) return { data: list[0], pending: true };
   return null;
+}
+
+export interface ConcernBlock<T> {
+  categoryId: string;
+  area: BarometerArea | null; // null = sin equivalente claro en el CIS
+  items: T[];
+}
+
+/**
+ * Bloques de la portada: cada área con compromisos publicados, ordenadas de mayor a menor cifra del CIS
+ * («problema de España»); las áreas sin equivalente en el CIS van al final, en el orden oficial de áreas.
+ */
+export function concernBlocks<T extends { category_id: string }>(b: Barometer, items: T[], categoryOrder: string[]): ConcernBlock<T>[] {
+  const withItems = categoryOrder.filter((c) => items.some((i) => i.category_id === c));
+  const blocks = withItems.map((c) => ({ categoryId: c, area: b.areas.find((a) => a.categoria === c) ?? null, items: items.filter((i) => i.category_id === c) }));
+  return [
+    ...blocks.filter((x) => x.area).sort((x, y) => y.area!.espana - x.area!.espana),
+    ...blocks.filter((x) => !x.area),
+  ];
 }

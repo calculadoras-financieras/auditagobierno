@@ -13,6 +13,7 @@ export interface CommitmentListItem {
   deadline_date: string | null;
   parties: string; // siglas separadas por comas
   published_at: string;
+  responsibility: string; // electoral | ejecutiva | ambas
 }
 
 export interface Filters {
@@ -41,7 +42,7 @@ export async function listCommitments(db: D1Database, f: Filters): Promise<Commi
   const { results } = await db
     .prepare(
       `SELECT c.id, c.public_code, c.origin, c.normalized_text, c.category_id, cat.name AS category_name, c.commitment_type,
-              c.evaluation_status, c.deadline_text, c.deadline_date, c.published_at,
+              c.evaluation_status, c.deadline_text, c.deadline_date, c.published_at, c.responsibility,
               (SELECT group_concat(p.acronym, ', ') FROM commitment_parties cp JOIN parties p ON p.id = cp.party_id WHERE cp.commitment_id = c.id) AS parties
          FROM v_public_commitments c JOIN categories cat ON cat.id = c.category_id
         ${where.length ? `WHERE ${where.join(' AND ')}` : ''}

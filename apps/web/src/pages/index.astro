@@ -12,8 +12,8 @@ import { getAuditStatus } from '../lib/status.ts';
 import { listCommitments } from '../lib/commitments.ts';
 import { commitmentIndicatorLinks, loadIndicatorSparks } from '../lib/panels.ts';
 import { countByStatus } from '../lib/status-style.ts';
-import { currentBarometer } from '../lib/portada.ts';
-import { fmtNumber } from '../lib/chart.ts';
+import { concernBlocks, currentBarometer } from '../lib/portada.ts';
+import ConcernBlock from '../components/ConcernBlock.astro';
 import { formatDate } from '../lib/format.ts';
 
 const [status, commitments, sparks, links] = await Promise.all([
@@ -71,7 +71,7 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
 
   <div class="stats">
     <div class="stat"><span class="stat-label">Compromisos publicados</span><span class="stat-value">{status.commitmentsPublished}</span><span class="stat-sub">con cita y fuente original</span></div>
-    <div class="stat"><span class="stat-label">Partidos</span><span class="stat-value">{parties.length}</span><span class="stat-sub">{parties.join(' · ') || '—'}</span></div>
+    <a class="stat stat-link" href="/comparador"><span class="stat-label">Partidos</span><span class="stat-value">{parties.length}</span><span class="stat-sub">{parties.join(' · ') || '—'} · ver el comparador</span></a>
     <div class="stat"><span class="stat-label">Indicadores oficiales</span><span class="stat-value">{status.indicatorsPublished}</span><span class="stat-sub">INE y Eurostat</span></div>
     <div class="stat"><span class="stat-label">Datos actualizados</span><span class="stat-value small-value">{formatDate(status.lastObservationCapturedAt) ?? 'Sin datos'}</span><span class="stat-sub">captura automática diaria</span></div>
   </div>
@@ -82,32 +82,26 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
       {barometer.pending && (
         <p class="pending" role="note">Pendiente de aprobación: este bloque solo se ve en el ordenador de desarrollo hasta que el propietario apruebe las cifras.</p>
       )}
-      <p class="muted small">Principales problemas de España según el barómetro del CIS, y los compromisos sobre cada uno.</p>
-      {barometer.data.problemas.map((p) => {
-        const items = commitments.filter((c) => p.categorias.includes(c.category_id));
-        return (
-          <div class="concern">
-            <div class="concern-head">
-              <Illustration category={p.categorias[0]} class="concern-illus" size={44} />
-              <h3>{p.nombre}</h3>
-              <div class="concern-bar" role="img" aria-label={`${fmtNumber(p.porcentaje, 1)} % de las respuestas`}>
-                <span style={`width: ${p.porcentaje}%`}></span>
-              </div>
-              <strong class="concern-pct">{fmtNumber(p.porcentaje, 1)} %</strong>
-            </div>
-            {items.length > 0 ? (
-              <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
-            ) : (
-              <p class="empty small">Todavía no hay compromisos publicados sobre este tema.</p>
-            )}
-          </div>
-        );
-      })}
+      <p class="muted small">
+        Cada tema con compromisos, ordenado por lo que preocupa según el barómetro del CIS: como problema de España
+        <span class="key s1" aria-hidden="true"></span> y como problema que afecta personalmente <span class="key s2" aria-hidden="true"></span>.
+      </p>
+      {concernBlocks(barometer.data, commitments, status.categories.map((c) => c.id)).map((blk) => (
+        <ConcernBlock
+          categoryId={blk.categoryId}
+          categoryName={status.categories.find((c) => c.id === blk.categoryId)?.name ?? blk.categoryId}
+          area={blk.area}
+          ageGroups={barometer.data.grupos_edad}
+          items={blk.items}
+          sparkFor={sparkFor}
+          ageScaleMax={Math.max(...barometer.data.areas.flatMap((a) => a.personal_por_edad.map((v) => v ?? 0)))}
+        />
+      ))}
       <p class="source">
         Fuente: {barometer.data.fuente}, {barometer.data.titulo} (estudio {barometer.data.estudio}). Trabajo de campo:
         {' '}{barometer.data.trabajo_de_campo.toLowerCase()}. Publicado el {formatDate(barometer.data.publicado)}.
-        {' '}{barometer.data.medida}. <a href={barometer.data.url} rel="noopener" target="_blank">Ver la nota del CIS</a>.
-        La relación entre cada problema y las áreas de compromisos es un criterio propio: <a href="/metodologia#portada">cómo se elige</a>.
+        {' '}{barometer.data.medida}. Documentos: {barometer.data.documentos.map((d, i) => <>{i > 0 && ' · '}<a href={d.url} rel="noopener" target="_blank">{d.titulo.toLowerCase()}</a></>)}.
+        La relación entre cada tema y la categoría del CIS es un criterio propio: <a href="/metodologia#portada">cómo se elige</a>.
       </p>
     </section>
   ) : (
@@ -119,7 +113,7 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
     )
   )}
 
-  {topics.length > 0 && (
+  {!barometer && topics.length > 0 && (
     <section aria-labelledby="temas">
       <h2 id="temas">Todos los temas</h2>
       <div class="grid topics">
@@ -150,6 +144,7 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
   <section class="panel transparency">
     <h2>Cómo trabajamos</h2>
     <ul>
+      <li><a href="/comparador">Comparador</a>: los compromisos de cada partido, área por área.</li>
       <li><a href="/metodologia">Metodología</a>: qué es un compromiso, cómo se verifica y cómo se evalúa.</li>
       <li><a href="/fuentes">Fuentes vigiladas</a>: organismos oficiales consultados y su última revisión ({formatDate(status.lastSourceCheckAt) ?? 'pendiente'}).</li>
       <li><a href="/correcciones">Correcciones</a>: todo error corregido queda a la vista.</li>
@@ -159,6 +154,8 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
 
 <style>
   .alert { margin-top: 16px; }
+  .stat-link { color: var(--text); text-decoration: none; }
+  .stat-link:hover, .stat-link:focus-visible { border-color: var(--line-strong); color: var(--text); }
   .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 28px 0 20px; }
   .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0 8px; }
   .lead { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 36ch; }
@@ -168,17 +165,9 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
   @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
 
   .pending { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px 12px; color: var(--muted); font-size: 0.88rem; }
-  .concern { margin: 18px 0 26px; }
-  .concern-head { display: grid; grid-template-columns: auto minmax(0, max-content) minmax(60px, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .concern-head :global(.concern-illus) { color: var(--accent); }
-  .concern-head h3 { font-size: 1.3rem; }
-  .concern-bar { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
-  .concern-bar span { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
-  .concern-pct { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; }
-  @media (max-width: 560px) {
-    .concern-head { grid-template-columns: auto 1fr auto; }
-    .concern-bar { grid-column: 1 / -1; grid-row: 2; }
-  }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+  .key.s1 { background: var(--c-s1); }
+  .key.s2 { background: var(--c-s2); }
   .source { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
 
   .topic { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 16px; min-height: 120px; box-sizing: border-box;

@@ -1,5 +1,17 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 12: comparador PP y VOX
+- Nueva página `/comparador` (enlazada en el menú y en la portada): resumen por partido (propios, compartidos, áreas y estados) y una fila por área con tres columnas: PP, «de los dos» y VOX.
+- Reglas: solo son «de los dos» los compromisos compartidos confirmados por una persona (RF-9.1); estar en la misma fila no implica equivalencia; se muestra la responsabilidad (hoy electoral) y la ejecutiva se indicará cuando el BOE publique la composición del Gobierno (RF-9.2); sin puntuaciones ni clasificaciones entre partidos; partidos en orden alfabético y sin colores.
+- Probado en escritorio y móvil; 183 pruebas superadas.
+- Aprobado por el propietario y publicado en la web de pruebas (versión d7da97de) junto con la portada del CIS completa.
+
+## 01-12-2026 — Portada: lista completa del CIS
+- Descargados con autorización los documentos oficiales del barómetro de noviembre (estudio 3587: frecuencias y desglose sociodemográfico) y de la macroencuesta preelectoral (estudio 3584), fuera del repositorio y con su huella SHA-256.
+- La macroencuesta no incluye preguntas sobre problemas; se descarta para la portada.
+- «Lo que más preocupa» muestra ahora todas las áreas con compromisos, ordenadas por el CIS, con dos barras (problema de España y le afecta personalmente) y una gráfica por edad con escala común. Pensiones aparece con 1,8 % y 5,0 % (13,7 % entre 65 y 74 años).
+- Cifras extraídas automáticamente del texto oficial y comprobadas contra los dos documentos; nueva versión del fichero `data/portada/cis-barometro-2026-11.json` (formato 2), aprobado por el propietario. Metodología actualizada (M-017). 179 pruebas superadas.
+
 ## 01-12-2026 — Fase 5: diseño visual
 - Elegida por el propietario: modo oscuro por defecto con botón «Modo claro», letra serif en títulos (propuesta A) y estilo de paneles muy gráfico.
 - Portada nueva: estado global de los compromisos (barra por estados con icono y texto), cifras clave, «Lo que más preocupa» según el barómetro del CIS con los compromisos de cada tema, todos los temas y los indicadores oficiales con minigráfica.

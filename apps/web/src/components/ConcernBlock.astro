@@ -1,0 +1,90 @@
+---
+// Bloque de un área en «Lo que más preocupa»: dibujo, cifras del CIS (problema de España y personal, en barras),
+// desglose por edad de la preocupación personal y los compromisos del área.
+import Illustration from './Illustration.astro';
+import CommitmentCard from './CommitmentCard.astro';
+import type { BarometerArea } from '../lib/portada.ts';
+import type { CommitmentListItem } from '../lib/commitments.ts';
+import type { SparkInfo } from '../lib/panels.ts';
+import { fmtNumber } from '../lib/chart.ts';
+
+interface Props {
+  categoryId: string;
+  categoryName: string;
+  area: BarometerArea | null;
+  ageGroups: string[];
+  items: CommitmentListItem[];
+  sparkFor: (id: string) => SparkInfo | undefined;
+  /** Máximo común de todas las áreas: la misma escala en todas las gráficas por edad (comparables entre sí). */
+  ageScaleMax: number;
+}
+const { categoryId, categoryName, area, ageGroups, items, sparkFor, ageScaleMax } = Astro.props;
+const f = (v: number | null) => (v === null ? 'sin casos' : `${fmtNumber(v, 1)} %`);
+const ageMax = Math.max(1, ageScaleMax);
+const peak = area ? area.personal_por_edad.indexOf(Math.max(...area.personal_por_edad.map((v) => v ?? 0))) : -1;
+---
+<section class="concern" aria-labelledby={`c-${categoryId}`}>
+  <div class="concern-head panel">
+    <div class="who">
+      <Illustration category={categoryId} class="concern-illus" size={52} />
+      <div>
+        <h3 id={`c-${categoryId}`}>{categoryName}</h3>
+        <span class="cis-label">{area ? `CIS: «${area.problema_cis}»` : 'El CIS no tiene una categoría equivalente'}</span>
+      </div>
+    </div>
+    {area && (
+      <>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">Problema de España</span>
+            <span class="bar" role="img" aria-label={`Problema de España: ${f(area.espana)}`}><span class="fill s1" style={`width: ${area.espana}%`}></span></span>
+            <strong>{f(area.espana)}</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Le afecta personalmente</span>
+            <span class="bar" role="img" aria-label={`Le afecta personalmente: ${f(area.personal)}`}><span class="fill s2" style={`width: ${area.personal}%`}></span></span>
+            <strong>{f(area.personal)}</strong>
+          </div>
+        </div>
+        <figure class="ages">
+          <figcaption>Le afecta personalmente, por edad (%)</figcaption>
+          <div class="cols" role="img" aria-label={`Por edad: ${ageGroups.map((g, i) => `${g} años ${f(area.personal_por_edad[i] ?? null)}`).join('; ')}`}>
+            {area.personal_por_edad.map((v, i) => (
+              <span class="col">
+                <span class:list={['val', { peak: i === peak }]}>{v === null ? '—' : fmtNumber(v, 1)}</span>
+                <span class="colbar" style={`height: ${((v ?? 0) / ageMax) * 100}%`}></span>
+                <span class="age">{ageGroups[i]?.replace(' a ', '–').replace(' y más', '+')}</span>
+              </span>
+            ))}
+          </div>
+        </figure>
+      </>
+    )}
+  </div>
+  <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
+</section>
+
+<style>
+  .concern { margin: 18px 0 30px; }
+  .concern-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px 24px; align-items: center; margin-bottom: 12px; }
+  @media (max-width: 900px) { .concern-head { grid-template-columns: 1fr; } }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .who :global(.concern-illus) { color: var(--accent); flex: none; }
+  .who h3 { font-size: 1.35rem; }
+  .cis-label { font-size: 0.78rem; color: var(--muted); }
+  .bars { display: grid; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 9.5em minmax(40px, 1fr) 4.2em; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
+  .bar-row strong { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--text); text-align: right; white-space: nowrap; }
+  .bar { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 5px; }
+  .fill.s1 { background: var(--c-s1); }
+  .fill.s2 { background: var(--c-s2); }
+  .ages { margin: 0; }
+  .ages figcaption { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; height: 76px; align-items: end; }
+  .col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; min-width: 0; }
+  .col .colbar { align-self: end; background: var(--c-s2); border-radius: 3px 3px 0 0; min-height: 2px; width: 70%; margin: 0 auto; }
+  .val { font-size: 0.68rem; color: var(--muted); align-self: end; }
+  .val.peak { color: var(--text); font-weight: 600; }
+  .age { font-size: 0.66rem; color: var(--muted); white-space: nowrap; border-top: 1px solid var(--c-axis); padding-top: 2px; }
+</style>
