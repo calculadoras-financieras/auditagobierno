@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 01-12-2026
-**Fase actual:** Fase 16 (automatizaciones) implementada y revisión completa frente al plan maestro hecha; verificación de los flujos en GitHub en curso.
+**Fase actual:** Fase 16 (automatizaciones) completada y verificada en GitHub (01-12-2026): «Datos diarios» y «Comprobaciones mensuales» ejecutados con éxito con la clave de Cloudflare. Revisión frente al plan maestro hecha.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
