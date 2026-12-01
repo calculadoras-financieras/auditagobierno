@@ -119,7 +119,7 @@
 
 **Qué mide.** Número de viviendas nuevas terminadas cada mes en España, sumando las libres y las protegidas. Es el dato con el que se mide el compromiso de construir un millón de viviendas.
 
-**Cómo se elabora y limitaciones.** Suma de dos series del Ministerio de Vivienda y Agenda Urbana, la misma que publica el propio Ministerio como total de viviendas terminadas (comprobado: 100.980 en 2024). Viviendas libres terminadas: ESTIMACIÓN del Ministerio a partir de los visados de dirección de obra de los colegios de arquitectos técnicos (no es un recuento directo). Viviendas protegidas: calificaciones definitivas de los planes estatales y autonómicos (el acto administrativo que se concede al terminar la obra). Las cifras se publican con varios meses de retraso y el Ministerio puede revisarlas; AuditaGobierno conserva cada versión. Incluye toda la vivienda terminada, pública y privada: no toda puede atribuirse a la acción del Gobierno.
+**Cómo se elabora y limitaciones.** Suma de dos series del Ministerio de Vivienda y Agenda Urbana, la misma que publica el propio Ministerio como total de viviendas terminadas (comprobado: 100.980 en 2024). Viviendas libres terminadas: ESTIMACIÓN del propio Ministerio, no un recuento directo (el método se explica en su metodología oficial, enlazada). Viviendas protegidas: calificaciones definitivas de los planes estatales y autonómicos (el acto administrativo que se concede al terminar la obra). Las cifras se publican con varios meses de retraso y el Ministerio puede revisarlas; AuditaGobierno conserva cada versión. Incluye toda la vivienda terminada, pública y privada: no toda puede atribuirse a la acción del Gobierno.
 
 *Nota interna:* Tablas 3.2 (32101000.xls, libres terminadas, estimadas) y 1.6 (31205000.xls, protegidas, calificaciones definitivas). Metodología de la protegida: …/2025-02_metodologia_vivienda_protegida.pdf. www.mivau.gob.es bloquea clientes automáticos; los ficheros se leen del CDN del boletín.
 
@@ -134,7 +134,7 @@
 
 **Qué mide.** Número de viviendas libres (no protegidas) que empiezan a construirse cada mes en España. Sirve de contexto: las viviendas iniciadas hoy serán las terminadas dentro de uno o dos años.
 
-**Cómo se elabora y limitaciones.** ESTIMACIÓN del Ministerio de Vivienda y Agenda Urbana a partir de los visados de dirección de obra nueva de los colegios de arquitectos técnicos. No incluye la vivienda protegida. Se publica con varios meses de retraso y puede revisarse. Solo es contexto: el compromiso se mide con las viviendas terminadas (metodología del compromiso PP-VIV-0001).
+**Cómo se elabora y limitaciones.** ESTIMACIÓN del propio Ministerio de Vivienda y Agenda Urbana, no un recuento directo (el método se explica en su metodología oficial, enlazada). No incluye la vivienda protegida. Se publica con varios meses de retraso y puede revisarse. Solo es contexto: el compromiso se mide con las viviendas terminadas (metodología del compromiso PP-VIV-0001).
 
 *Nota interna:* Tabla 3.1 (32100500.xls), estimada.
 

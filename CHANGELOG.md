@@ -5,6 +5,8 @@
 - Lector propio de Excel antiguo (.xls), sin dependencias, comprobado celda a celda contra xlrd con los ficheros reales (42.908 celdas, 0 diferencias); conector `mivau` que extrae el total nacional mensual y valida título y meses.
 - Fichas nuevas `mivau-viviendas-terminadas` (libres estimadas + protegidas con calificación definitiva; 2024 = 100.980, igual que el Ministerio) y `mivau-viviendas-libres-iniciadas` (contexto). Registradas SIN aprobar en local y en pruebas; documento de fichas regenerado.
 - Prueba en vivo correcta (enero de 2018 a junio de 2026). 223 pruebas superadas.
+- Corrección antes de la aprobación: se quitó de las fichas una afirmación no comprobada sobre el origen de la estimación de vivienda libre; ahora remiten a la metodología oficial enlazada.
+- Copia de seguridad: el propietario creó la clave; primera copia correcta (01-12-2026, 140 KB, todos los pasos en verde).
 
 ## 01-12-2026 — Copia de seguridad diaria cifrada (T-053)
 - Tarea `copia-seguridad.yml` (03:30 UTC): exporta la base de pruebas, comprueba que se puede restaurar (`packages/db/scripts/verify-backup.mjs`), la comprime, la cifra con AES-256 (clave en el secreto `BACKUP_PASSPHRASE`), comprueba que se descifra igual y la guarda 90 días como archivo de GitHub Actions (acción fijada por huella, v7.0.2).

@@ -4,6 +4,7 @@
 **Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Fase 13 (buscador por reglas) y Fase 14 (bandeja de candidatos) publicadas en la web de pruebas; 933 candidatos pendientes de revisión.
 
 ## Terminado y probado
+- **Copia de seguridad diaria cifrada** en GitHub Actions: primera copia correcta el 01-12-2026 (se conserva 90 días).
 - **Datos abiertos (RNF-6)**: `/datos` con descargas CSV y JSON de lo publicado, publicada en pruebas.
 - **Fase 5 (diseño)** y **portada con la lista completa del CIS** (M-017): validadas por el propietario y publicadas en pruebas.
 - **Fase 12 (comparador PP y VOX)**: `/comparador`, aprobado y publicado en pruebas.
@@ -28,7 +29,6 @@
 
 ## Parcial
 - **Indicador de viviendas terminadas (Ministerio de Vivienda)**: conector y fichas listos y probados (en vivo y con 223 pruebas); fichas registradas sin aprobar en pruebas. Falta la aprobación del propietario y enlazarlo con PP-VIV-0001.
-- **Copia de seguridad diaria**: tarea lista y probada en local; falta que el propietario cree la clave `BACKUP_PASSPHRASE`.
 - **Fase 17 (seguridad)**: CSP con huellas, cabeceras de seguridad y prueba integral de toda la web, probadas con la versión compilada y publicadas en la web de pruebas (autorizado). Falta comprobarlas con sesión iniciada en la web de pruebas.
 - **Fase 14 (bandeja de candidatos)**: `/admin/candidatos` publicada en pruebas con 933 candidatos pendientes (732 PP, 201 VOX). Falta revisarlos y preparar las fichas de lo aceptado. En la base local, un candidato de índice quedó «aceptado» por error durante la prueba de la tecla Intro (solo local; corregido el panel).
 - **Fase 13 (buscador por reglas)**: hecho y probado en local con los programas de 2026 (21 de 22 compromisos registrados reconocidos; unas 320 medidas para revisar). Falta la vigilancia de fuentes nuevas.
