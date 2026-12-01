@@ -37,7 +37,10 @@
 - [ ] Flujo de corrección pública de compromisos ya publicados (script o panel).
 - [ ] Fase 6 (panel): sustituir los scripts de aprobación por pantallas.
 - [x] Revisión de datos personales antes de publicar el repositorio (M-011): autor reescrito y sin correo personal en el historial.
-- [ ] Fase 5: incluir el aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012).
+- [x] Fase 5: aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012), comprobado en local el 01-12-2026.
+- [x] Fase 5: cifras del CIS (estudio 3587), relación problema → área y texto de metodología aprobados por el propietario (01-12-2026).
+- [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
+- [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
 - [x] Fase 4 (parte local): monorepo, Astro + Cloudflare, D1 local, Vitest, comprobación de tipos, CI y Dependabot. Probado.
 - [x] Fase 4 (parte remota): sesiones `gh`/`wrangler`, autor noreply, repositorio público, CI verde en GitHub, D1 staging/prod con migraciones, web de pruebas desplegada y comprobada.

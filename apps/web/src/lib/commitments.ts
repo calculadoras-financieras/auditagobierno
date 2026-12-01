@@ -120,7 +120,7 @@ export async function getCommitment(db: D1Database, code: string) {
         WHERE s.commitment_id = ? ORDER BY s.statement_date, s.id`,
     ).bind(c.id),
     db.prepare(
-      `SELECT i.id, i.name, i.organism, ci.relation, ci.note FROM commitment_indicators ci JOIN v_public_indicators i ON i.id = ci.indicator_id WHERE ci.commitment_id = ?`,
+      `SELECT i.id, i.name, i.organism, i.unit, ci.relation, ci.note FROM commitment_indicators ci JOIN v_public_indicators i ON i.id = ci.indicator_id WHERE ci.commitment_id = ?`,
     ).bind(c.id),
     db.prepare(`SELECT changed_at, snapshot_before, snapshot_after FROM commitment_history WHERE commitment_id = ? ORDER BY id`).bind(c.id),
     db.prepare(`SELECT * FROM v_public_evaluations WHERE commitment_id = ? ORDER BY evaluated_at DESC LIMIT 1`).bind(c.id),
@@ -131,7 +131,7 @@ export async function getCommitment(db: D1Database, code: string) {
   return {
     commitment: c,
     statements: (statements?.results ?? []) as PublicStatement[],
-    indicators: (indicators?.results ?? []) as { id: string; name: string; organism: string; relation: string; note: string | null }[],
+    indicators: (indicators?.results ?? []) as { id: string; name: string; organism: string; unit: string; relation: string; note: string | null }[],
     history: (history?.results ?? []) as { changed_at: string; snapshot_before: string; snapshot_after: string }[],
     evaluation: (evaluation?.results?.[0] ?? null) as { evaluated_at: string; status: string; justification: string; progress_pct: number | null } | null,
     corrections: ((corrections?.results ?? []) as { corrected_at: string }[]).map((r) => r.corrected_at),

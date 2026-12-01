@@ -5,6 +5,7 @@ import { cleanFilters, filterOptions, getCommitment, listCommitments } from '../
 import { getIndicator, getRelations, getSeries, getVerifiedLegislatureStart, listIndicators } from '../src/lib/indicators.ts';
 import { getAuditStatus } from '../src/lib/status.ts';
 import { listCorrections, listSources } from '../src/lib/transparency.ts';
+import { commitmentIndicatorLinks, commitmentSparks, loadIndicatorSparks } from '../src/lib/panels.ts';
 
 const d1 = new FakeD1();
 const db = d1.asD1();
@@ -102,5 +103,22 @@ describe('Transparencia: fuentes y correcciones', () => {
     const c = await listCorrections(db);
     expect(c[0]).toMatchObject({ public_code: 'PP-VIV-9001', reason: 'Errata' });
     expect((await getCommitment(db, 'PP-VIV-9001'))?.corrections).toHaveLength(1);
+  });
+});
+
+describe('Paneles gráficos', () => {
+  test('minigráfica por indicador con su último dato; el indicador sin datos no tiene panel', async () => {
+    const sparks = await loadIndicatorSparks(db);
+    expect(sparks.get('ind-a')).toMatchObject({ value: '1,7 %', period: 'octubre 2026', organism: 'INE', categoryId: 'economia' });
+    expect(sparks.get('ind-a')?.svg).toContain('spark-line');
+    expect(sparks.has('ind-b')).toBe(false);
+  });
+  test('cada compromiso publicado enlaza con su indicador (directo primero); los no publicados no aparecen', async () => {
+    x(`INSERT INTO commitment_indicators (commitment_id, indicator_id, relation, note) VALUES
+         ('pp-viv-9001', 'ind-b', 'contextual', NULL), ('pp-viv-9001', 'ind-a', 'directa', NULL), ('vox-fis-9003', 'ind-a', 'directa', NULL)`);
+    const links = await commitmentIndicatorLinks(db);
+    expect(links.get('pp-viv-9001')).toBe('ind-a');
+    expect(links.has('vox-fis-9003')).toBe(false);
+    expect((await commitmentSparks(db)).get('pp-viv-9001')?.indicatorId).toBe('ind-a');
   });
 });

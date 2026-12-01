@@ -1,0 +1,82 @@
+// Datos para los paneles gráficos (portada, listados): minigráficas de indicadores y su relación con compromisos.
+// Solo vistas públicas. Ninguna cifra se calcula con IA: son las series oficiales tal como se capturaron.
+import { renderSparkline } from './sparkline.ts';
+import { fmtNumber, midDate } from './chart.ts';
+import { formatPeriod } from './format.ts';
+
+export interface SparkInfo {
+  indicatorId: string;
+  name: string;
+  organism: string;
+  categoryId: string | null;
+  svg: string; // minigráfica compacta (paneles de compromiso)
+  svgWide: string; // minigráfica ancha (paneles de indicador)
+  value: string; // último valor con unidad corta
+  period: string; // periodo del último valor, en español
+  periodicity: string;
+}
+
+const unitShort = (u: string) => (u.startsWith('%') ? ' %' : '');
+
+/** Minigráfica de los últimos 5 años de cada indicador publicado. */
+export async function loadIndicatorSparks(db: D1Database): Promise<Map<string, SparkInfo>> {
+  const [inds, obs] = await db.batch([
+    db.prepare('SELECT id, name, organism, unit, periodicity, category_id FROM v_public_indicators'),
+    db.prepare(
+      `SELECT indicator_id, period, period_start, period_end, value_numeric
+         FROM v_observations_current WHERE value_numeric IS NOT NULL ORDER BY indicator_id, period_start`,
+    ),
+  ]);
+  const rows = (obs?.results ?? []) as { indicator_id: string; period: string; period_start: string; period_end: string; value_numeric: number }[];
+  const out = new Map<string, SparkInfo>();
+  for (const i of (inds?.results ?? []) as { id: string; name: string; organism: string; unit: string; periodicity: string; category_id: string | null }[]) {
+    const series = rows.filter((r) => r.indicator_id === i.id);
+    const last = series.at(-1);
+    if (!last) continue;
+    const cutoff = `${Number(last.period_end.slice(0, 4)) - 5}${last.period_end.slice(4)}`;
+    const recent = series.filter((r) => r.period_end > cutoff);
+    const value = `${fmtNumber(last.value_numeric)}${unitShort(i.unit)}`;
+    const period = formatPeriod(last.period);
+    const points = recent.map((r) => ({ t: midDate(r.period_start, r.period_end), v: r.value_numeric }));
+    const label = `${i.name} (${i.organism}), últimos 5 años. Último dato: ${value}, ${period}.`;
+    out.set(i.id, {
+      indicatorId: i.id,
+      name: i.name,
+      organism: i.organism,
+      categoryId: i.category_id,
+      svg: renderSparkline(points, { label }),
+      svgWide: renderSparkline(points, { label, width: 300, height: 56 }),
+      value,
+      period,
+      periodicity: i.periodicity,
+    });
+  }
+  return out;
+}
+
+/** Indicador principal de cada compromiso publicado (primero los de relación directa). */
+export async function commitmentIndicatorLinks(db: D1Database): Promise<Map<string, string>> {
+  const { results } = await db
+    .prepare(
+      `SELECT ci.commitment_id, ci.indicator_id
+         FROM commitment_indicators ci
+         JOIN v_public_commitments c ON c.id = ci.commitment_id
+         JOIN v_public_indicators i ON i.id = ci.indicator_id
+        ORDER BY ci.commitment_id, CASE ci.relation WHEN 'directa' THEN 0 ELSE 1 END, ci.indicator_id`,
+    )
+    .all<{ commitment_id: string; indicator_id: string }>();
+  const out = new Map<string, string>();
+  for (const r of results) if (!out.has(r.commitment_id)) out.set(r.commitment_id, r.indicator_id);
+  return out;
+}
+
+/** Minigráfica que acompaña a cada compromiso (si tiene un indicador publicado con datos). */
+export async function commitmentSparks(db: D1Database): Promise<Map<string, SparkInfo>> {
+  const [sparks, links] = await Promise.all([loadIndicatorSparks(db), commitmentIndicatorLinks(db)]);
+  const out = new Map<string, SparkInfo>();
+  for (const [c, i] of links) {
+    const s = sparks.get(i);
+    if (s?.svg) out.set(c, s);
+  }
+  return out;
+}

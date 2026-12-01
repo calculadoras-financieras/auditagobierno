@@ -51,6 +51,9 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-043 | 01-12-2026 | Aprobada | El panel aprueba, publica, rechaza, archiva y revisa; los textos se siguen preparando en `data/` (Git) | Un único origen del contenido con historial público; el panel no duplica la edición | Editar textos en el panel |
 | T-044 | 01-12-2026 | Aprobada | En la web de pruebas (`workers.dev`) Access protege toda la dirección; en producción solo `/admin` con dominio propio | Cloudflare no permite proteger solo una ruta de `workers.dev` | Esperar al dominio |
 | T-045 | 01-12-2026 | Aprobada | Política de Access «Cloudflare account» (solo miembros de la cuenta) con sesión de 24 h; dominio del equipo y AUD como variables no secretas del entorno de pruebas | Mínimo acceso; los datos aparecen en la propia página de inicio de sesión | Lista de correos con código |
+| T-046 | 01-12-2026 | Aprobada (propietario) | Modo oscuro por defecto con opción de claro guardada en el navegador; títulos en serif (Georgia) y texto con la letra del sistema; diseño de paneles muy gráfico | Preferencia del propietario; sin fuentes externas por privacidad | Seguir la preferencia del sistema; propuestas B y C |
+| T-047 | 01-12-2026 | Aprobada (propietario) | Dibujos de línea propios por área ahora; fotos con licencia libre más adelante, tema a tema y con aprobación | Sin problemas de derechos ni sesgo de una foto concreta | Fotos desde el principio |
+| T-048 | 01-12-2026 | Aprobada | Colores de estado propios (no de partido), siempre con icono y texto; contraste comprobado en las pruebas | Accesibilidad: el color nunca va solo | Solo color |
 
 ## Metodológicas (requieren aprobación del propietario)
 
@@ -74,3 +77,4 @@ Aprobación general del propietario: 30-11-2026. Todas las decisiones abiertas s
 | M-013 | 30-11-2026 | Aprobada | Lote 1 de compromisos aprobado; eliminar el calendario de cierre nuclear se registra como compromiso compartido PP–VOX (el plazo de 100 días se evalúa solo al PP) |
 | M-014 | 30-11-2026 | Aprobada | Las medidas de un programa electoral cuentan como compromiso aunque estén redactadas como enunciado ("Derogación de…"); las ambiguas ("superación de…") no se registran |
 | M-015 | 01-12-2026 | Aprobada | Metodologías v1 del lote 1: viviendas = terminadas (iniciadas como contexto); pensiones comparadas con la inflación de la fórmula legal (en su defecto, media dic–nov); «parcialmente cumplido» = ≥ 50 % (viviendas) y mayoría de años (pensiones); la evaluación empieza con la toma de posesión publicada en el BOE |
+| M-016 | 01-12-2026 | Aprobada (cifras del estudio 3587, relación y texto de metodología, 01-12-2026) | La portada destaca los temas que más preocupan según el barómetro mensual del CIS (último aprobado). Relación propuesta: vivienda → Vivienda; problemas económicos → Economía y Fiscalidad; calidad del empleo → Empleo; inmigración → Inmigración. Cada barómetro necesita aprobación humana antes de publicarse |

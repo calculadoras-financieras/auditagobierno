@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 5: diseño visual
+- Elegida por el propietario: modo oscuro por defecto con botón «Modo claro», letra serif en títulos (propuesta A) y estilo de paneles muy gráfico.
+- Portada nueva: estado global de los compromisos (barra por estados con icono y texto), cifras clave, «Lo que más preocupa» según el barómetro del CIS con los compromisos de cada tema, todos los temas y los indicadores oficiales con minigráfica.
+- Compromisos e indicadores en paneles con dibujo propio del área, minigráfica oficial (últimos 5 años) y estado. Ficha de compromiso: arriba lo esencial (estado, plazo, tipo, quién debe hacerlo, fuente, cita y gráfica oficial); debajo, la explicación completa.
+- 26 dibujos de línea propios (uno por área). Panel privado con el mismo tema.
+- Datos del CIS (estudio 3587, nota del 23-11-2026) en `data/portada/`, comprobados en cis.es y **aprobados por el propietario** junto con la relación problema → área. Nueva sección de metodología «Cómo se eligen los temas destacados».
+- Contraste comprobado automáticamente en los dos modos; revisado en escritorio y móvil (sin desplazamiento lateral). 178 pruebas superadas.
+- Publicado en la web de pruebas (versión 8954ab05) con autorización del propietario; sigue protegida por Cloudflare Access.
+
 ## 01-12-2026 — Fase 6: panel privado de administración
 - Panel `/admin`: resumen, compromisos (aprobar, publicar, rechazar, archivar), metodologías, indicadores, alertas del BOE (revisar/descartar), estado del sistema, historial, usuarios (alta por administrador) y configuración (lectura).
 - Seguridad: Cloudflare Access + verificación propia del token (firma RS256, audiencia, emisor, caducidad) + usuario activo en la base de datos y rol; formularios solo desde la propia web; sin Access configurado el panel no se abre; atajo de desarrollo solo en local.

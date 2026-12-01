@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 01-12-2026
-**Fase actual:** Fase 6 (panel privado) completada: el propietario ha entrado al panel en la web de pruebas protegida por Cloudflare Access (01-12-2026).
+**Fase actual:** Fase 5 (diseño visual) publicada en la web de pruebas el 01-12-2026; pendiente de la revisión visual del propietario allí.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
@@ -24,13 +24,14 @@
 - **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
 
 ## Parcial
+- **Fase 5 (diseño)**: modo oscuro por defecto con modo claro, letra serif, paneles con dibujos propios, minigráficas oficiales y estados con icono; portada con «Lo que más preocupa» (CIS). Probado en local (escritorio, móvil, oscuro y claro; contraste automático; 178 pruebas). Datos del CIS y relación problema → área aprobados por el propietario; publicado en la web de pruebas (versión 8954ab05). Falta que el propietario lo revise allí.
+- En la base local, los 20 compromisos están publicados con el editor de prueba local (copia de lo aprobado en pruebas) para revisar el diseño; no afecta a staging ni producción.
 - Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.
 - Aunque se aprueben, la evaluación empieza con la toma de posesión del Gobierno (aún no publicada en el BOE).
-- En la base local, PP-JUS-0001 y PP-PEN-0001 (y sus metodologías) están aprobados con el editor de prueba local solo para ver la página; no afecta a staging ni producción.
 - El flujo de corrección pública de compromisos ya publicados está garantizado por la base de datos, pero aún no tiene script ni pantalla.
-- Sin panel de administración (Fase 6): las aprobaciones se hacen con scripts tras la conformidad del propietario en la conversación.
 
 ## Pendiente del propietario
+- Revisar el nuevo diseño en la web de pruebas (portada, compromisos, una ficha, indicadores; modo oscuro y claro; móvil).
 - Validar la sección «Cómo se evaluará» en la web de pruebas y elegir el siguiente paso.
 
 ## Avisos

@@ -1,4 +1,6 @@
 // Consultas de indicadores para la web pública. Solo usa vistas públicas (v_public_*, v_observations_current).
+import { midDate, type ChartPoint } from './chart.ts';
+import { isProvisional } from './format.ts';
 
 export interface PublicIndicator {
   id: string;
@@ -112,4 +114,18 @@ export async function getVerifiedLegislatureStart(db: D1Database): Promise<{ id:
         WHERE s.key = 'legislatura_referencia' AND l.verification_status = 'verificado' AND l.start_date IS NOT NULL`,
     )
     .first();
+}
+
+/** Convierte la serie guardada en puntos de gráfica (fecha central del periodo; provisional marcado). */
+export function toChartPoints(rows: ObservationPoint[], cutoff: string | null = null): ChartPoint[] {
+  return rows
+    .filter((r) => !cutoff || r.period_end > cutoff)
+    .map((r) => ({
+      date: midDate(r.period_start, r.period_end),
+      period: r.period,
+      value: r.value_numeric,
+      provisional: isProvisional(r.data_status),
+      periodStart: r.period_start,
+      periodEnd: r.period_end,
+    }));
 }

@@ -1,0 +1,54 @@
+---
+// Panel de un compromiso: dibujo del área de fondo, partido(s), texto breve, minigráfica oficial (si hay) y estado.
+import Illustration from './Illustration.astro';
+import StatusBadge from './StatusBadge.astro';
+import type { CommitmentListItem } from '../lib/commitments.ts';
+import type { SparkInfo } from '../lib/panels.ts';
+
+interface Props {
+  item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'>;
+  spark?: SparkInfo | undefined;
+}
+const { item: c, spark } = Astro.props;
+const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean);
+---
+<a class="ccard" href={`/compromisos/${c.public_code}`}>
+  <Illustration category={c.category_id} class="ccard-illus" size={128} />
+  <span class="ccard-top">
+    <span class="kicker">{c.category_name}</span>
+    <span class="ccard-parties">{parties.map((p) => <span class="chip">{p}</span>)}</span>
+  </span>
+  <h3 class="ccard-title">{c.normalized_text}</h3>
+  {spark ? (
+    <span class="ccard-data">
+      <Fragment set:html={spark.svg} />
+      <span class="ccard-val"><strong>{spark.value}</strong><span>{spark.name} · {spark.period}</span></span>
+    </span>
+  ) : (
+    c.deadline_text && <span class="ccard-meta">Plazo: {c.deadline_text}</span>
+  )}
+  <span class="ccard-foot"><StatusBadge status={c.evaluation_status} /><span class="ccard-code">{c.public_code}</span></span>
+</a>
+
+<style>
+  .ccard {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 190px; box-sizing: border-box;
+    padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .ccard:hover, .ccard:focus-visible { border-color: var(--line-strong); color: var(--text); }
+  .ccard > :global(.ccard-illus) { position: absolute; right: -14px; bottom: -18px; color: var(--illus); pointer-events: none; }
+  .ccard > :not(:global(.ccard-illus)) { position: relative; }
+  .ccard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ccard-parties { display: flex; gap: 4px; }
+  .ccard-title { font-family: var(--serif); font-size: 1.12rem; line-height: 1.3; }
+  .ccard-data { display: flex; align-items: center; gap: 10px; }
+  .ccard-data :global(.spark) { width: 110px; height: auto; flex: none; }
+  .ccard-val { display: flex; flex-direction: column; min-width: 0; }
+  .ccard-val strong { font-size: 1.15rem; }
+  .ccard-val span { font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ccard-meta { font-size: 0.85rem; color: var(--muted); }
+  .ccard-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  @media (max-width: 560px) { .ccard { min-height: 0; } }
+  .ccard-code { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+</style>

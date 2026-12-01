@@ -1,6 +1,9 @@
 ---
 // Plantilla del panel privado. Solo se llega aquí tras la verificación del middleware.
 import { INDEPENDENCE_NOTICE } from '@ag/core';
+import '../styles/theme.css';
+import ThemeInit from '../components/ThemeInit.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props { title: string; section: string }
 const { title, section } = Astro.props;
@@ -15,20 +18,17 @@ const NAV = [
 ] as const;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} · Panel · AuditaGobierno</title>
+    <ThemeInit />
     <style is:global>
-      :root { --bg: #fbfaf8; --text: #1d1d1b; --muted: #5f5e5a; --line: #dedcd6; --accent: #24476b; --ok: #006300; --err: #b3261e;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); }
-      @media (prefers-color-scheme: dark) { :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69e; --line: #34332f; --accent: #8fb3d9; --ok: #0ca30c; --err: #f2867f; } }
-      body { margin: 0; line-height: 1.5; }
-      a { color: var(--accent); }
+      .brand { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; } .brand span { color: var(--accent); }
       .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-      header { border-bottom: 1px solid var(--line); padding: 10px 0; }
+      header { border-bottom: 1px solid var(--line); padding: 10px 0; background: var(--surface); }
       .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
       nav.admin { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 0.95rem; }
       nav.admin a[aria-current='page'] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -41,20 +41,19 @@ const NAV = [
       .muted { color: var(--muted); font-size: 0.88rem; }
       .badge { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.85rem; }
       form.inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
-      input[type=text], input[type=email], select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
-      button { font: inherit; padding: 5px 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--bg); cursor: pointer; }
-      button.secondary { background: transparent; color: var(--accent); }
+      main button { padding: 5px 10px; border-color: var(--accent); background: var(--accent); color: var(--bg); }
+      main button.secondary { background: transparent; color: var(--accent); }
       .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-      .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-      .card strong { font-size: 1.6rem; display: block; }
+      .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: var(--surface); }
+      .card strong { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; display: block; }
     </style>
   </head>
   <body>
     <header>
       <div class="wrap">
         <div class="top">
-          <span><strong>Panel de AuditaGobierno</strong> · <span class="muted">privado</span></span>
-          <span class="muted">{user.name} ({ROLE[user.role]}) · <a href="/">Ver la web pública</a></span>
+          <span><strong class="brand">Panel de Audita<span>Gobierno</span></strong> · <span class="muted">privado</span></span>
+          <span class="muted">{user.name} ({ROLE[user.role]}) · <a href="/">Ver la web pública</a> <ThemeToggle /></span>
         </div>
         <nav class="admin" aria-label="Panel">
           {NAV.map(([key, href, label]) => <a href={href} aria-current={section === key ? 'page' : undefined}>{label}</a>)}

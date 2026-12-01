@@ -1,0 +1,25 @@
+---
+// Dibujo de línea del área temática (decorativo: los lectores de pantalla lo ignoran).
+import { illustrationFor } from '../lib/illustrations.ts';
+
+interface Props {
+  category: string | null | undefined;
+  class?: string;
+  size?: number;
+}
+const { category, class: cls, size = 120 } = Astro.props;
+---
+<svg
+  class:list={['illus', cls]}
+  viewBox="0 0 120 120"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={illustrationFor(category)}
+/>

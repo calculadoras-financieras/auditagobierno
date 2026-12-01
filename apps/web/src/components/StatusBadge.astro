@@ -1,0 +1,25 @@
+---
+// Etiqueta de estado de cumplimiento: icono + texto (el color nunca va solo).
+import { statusColor, statusIcon, statusLabel } from '../lib/status-style.ts';
+
+interface Props {
+  status: string;
+  size?: 'sm' | 'lg';
+}
+const { status, size = 'sm' } = Astro.props;
+---
+<span class:list={['status-badge', size]} style={`--st: ${statusColor(status)}`}>
+  <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={statusIcon(status)} />
+  <span>{statusLabel(status)}</span>
+</span>
+
+<style>
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border-radius: 999px;
+    background: color-mix(in srgb, var(--st) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--st) 60%, transparent);
+    font-size: 0.8rem; font-weight: 600; color: var(--text); white-space: nowrap;
+  }
+  .st-icon { width: 16px; height: 16px; color: var(--st); flex: none; }
+  .lg { font-size: 1rem; padding: 6px 14px 6px 10px; gap: 8px; }
+  .lg .st-icon { width: 22px; height: 22px; }
+</style>

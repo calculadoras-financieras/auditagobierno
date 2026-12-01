@@ -1,65 +1,192 @@
 ---
-// Página de inicio provisional (Fase 4): comprueba que la web lee la base de datos
-// y que los estados vacíos se muestran sin cifras inventadas. Diseño definitivo: Fase 5.
+// Portada (Fase 5): todo de un vistazo. Estado global, lo que más preocupa según el CIS con sus compromisos,
+// todos los temas y los indicadores oficiales. Sin cifras inventadas: si no hay datos, se dice.
 import { env } from 'cloudflare:workers';
-import { EVALUATION_STATUS_INFO } from '@ag/core';
+import { CAUSALITY_NOTICE } from '@ag/core';
 import Base from '../layouts/Base.astro';
+import CommitmentCard from '../components/CommitmentCard.astro';
+import IndicatorCard from '../components/IndicatorCard.astro';
+import Illustration from '../components/Illustration.astro';
+import StatusBar from '../components/StatusBar.astro';
 import { getAuditStatus } from '../lib/status.ts';
+import { listCommitments } from '../lib/commitments.ts';
+import { commitmentIndicatorLinks, loadIndicatorSparks } from '../lib/panels.ts';
+import { countByStatus } from '../lib/status-style.ts';
+import { currentBarometer } from '../lib/portada.ts';
+import { fmtNumber } from '../lib/chart.ts';
+import { formatDate } from '../lib/format.ts';
 
-const status = await getAuditStatus(env.DB);
-const fmt = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+const [status, commitments, sparks, links] = await Promise.all([
+  getAuditStatus(env.DB),
+  listCommitments(env.DB, {}).catch(() => []),
+  loadIndicatorSparks(env.DB).catch(() => new Map()),
+  commitmentIndicatorLinks(env.DB).catch(() => new Map<string, string>()),
+]);
+const sparkFor = (id: string) => {
+  const i = links.get(id);
+  const s = i ? sparks.get(i) : undefined;
+  return s?.svg ? s : undefined;
+};
+const counts = countByStatus(commitments);
+const parties = [...new Set(commitments.flatMap((c) => c.parties.split(',').map((p) => p.trim())))].sort();
+const barometer = currentBarometer(import.meta.env.DEV);
+
+// Temas con compromisos publicados, en el orden oficial de áreas.
+const topics = status.categories
+  .map((cat) => ({ ...cat, items: commitments.filter((c) => c.category_id === cat.id) }))
+  .filter((t) => t.items.length > 0);
+const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable';
 ---
 <Base title="AuditaGobierno · Promesas. Datos. Resultados.">
-  <h1>Auditoría de compromisos políticos</h1>
-  <p>
-    Plataforma independiente que documenta qué prometieron los partidos, qué se ha hecho y qué dicen los datos oficiales.
-  </p>
-
   {status.database === 'error' && (
-    <p role="alert"><strong>No se ha podido consultar la base de datos.</strong> Inténtelo más tarde.</p>
+    <p role="alert" class="panel alert"><strong>No se ha podido consultar la base de datos.</strong> Inténtelo más tarde.</p>
   )}
 
-  <h2>Estado de la auditoría</h2>
-  {status.commitmentsPublished === 0 ? (
-    <p data-testid="empty-commitments">
-      Todavía no hay compromisos publicados. Cada compromiso se publica solo cuando una persona ha comprobado
-      la fuente original y aprobado la ficha.
-    </p>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">Auditoría independiente de compromisos políticos</p>
+      <h1>Promesas. Datos. Resultados.</h1>
+      <p class="lead">Qué prometieron los partidos del Gobierno, qué se ha hecho y qué dicen los datos oficiales.</p>
+    </div>
+    <div class="panel hero-status">
+      {commitments.length === 0 ? (
+        <p class="empty" data-testid="empty-commitments">
+          Todavía no hay compromisos publicados. Cada compromiso se publica solo cuando una persona ha comprobado la fuente
+          original y aprobado la ficha.
+        </p>
+      ) : (
+        <>
+          <p class="hero-count"><span>{commitments.length}</span> compromisos en seguimiento</p>
+          <StatusBar counts={counts} label="Estado de los compromisos" />
+          {allEvaluable && (
+            <p class="small muted">
+              Aún no se puede evaluar ninguno: la evaluación empieza cuando el nuevo Gobierno tome posesión, según el BOE.
+              «No evaluable» no significa incumplido.
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Compromisos publicados</span><span class="stat-value">{status.commitmentsPublished}</span><span class="stat-sub">con cita y fuente original</span></div>
+    <div class="stat"><span class="stat-label">Partidos</span><span class="stat-value">{parties.length}</span><span class="stat-sub">{parties.join(' · ') || '—'}</span></div>
+    <div class="stat"><span class="stat-label">Indicadores oficiales</span><span class="stat-value">{status.indicatorsPublished}</span><span class="stat-sub">INE y Eurostat</span></div>
+    <div class="stat"><span class="stat-label">Datos actualizados</span><span class="stat-value small-value">{formatDate(status.lastObservationCapturedAt) ?? 'Sin datos'}</span><span class="stat-sub">captura automática diaria</span></div>
+  </div>
+
+  {barometer ? (
+    <section class="concerns" aria-labelledby="preocupa">
+      <h2 id="preocupa">Lo que más preocupa</h2>
+      {barometer.pending && (
+        <p class="pending" role="note">Pendiente de aprobación: este bloque solo se ve en el ordenador de desarrollo hasta que el propietario apruebe las cifras.</p>
+      )}
+      <p class="muted small">Principales problemas de España según el barómetro del CIS, y los compromisos sobre cada uno.</p>
+      {barometer.data.problemas.map((p) => {
+        const items = commitments.filter((c) => p.categorias.includes(c.category_id));
+        return (
+          <div class="concern">
+            <div class="concern-head">
+              <Illustration category={p.categorias[0]} class="concern-illus" size={44} />
+              <h3>{p.nombre}</h3>
+              <div class="concern-bar" role="img" aria-label={`${fmtNumber(p.porcentaje, 1)} % de las respuestas`}>
+                <span style={`width: ${p.porcentaje}%`}></span>
+              </div>
+              <strong class="concern-pct">{fmtNumber(p.porcentaje, 1)} %</strong>
+            </div>
+            {items.length > 0 ? (
+              <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
+            ) : (
+              <p class="empty small">Todavía no hay compromisos publicados sobre este tema.</p>
+            )}
+          </div>
+        );
+      })}
+      <p class="source">
+        Fuente: {barometer.data.fuente}, {barometer.data.titulo} (estudio {barometer.data.estudio}). Trabajo de campo:
+        {' '}{barometer.data.trabajo_de_campo.toLowerCase()}. Publicado el {formatDate(barometer.data.publicado)}.
+        {' '}{barometer.data.medida}. <a href={barometer.data.url} rel="noopener" target="_blank">Ver la nota del CIS</a>.
+        La relación entre cada problema y las áreas de compromisos es un criterio propio: <a href="/metodologia#portada">cómo se elige</a>.
+      </p>
+    </section>
   ) : (
-    <>
-      <ul>
-        {[...new Set(status.countsByParty.map((c) => c.acronym))].map((acr) => {
-          const rows = status.countsByParty.filter((c) => c.acronym === acr);
-          const total = rows.reduce((n, c) => n + c.total, 0);
-          return (
-            <li>
-              <strong>{acr}</strong>: {total} compromiso{total === 1 ? '' : 's'} publicado{total === 1 ? '' : 's'}{' '}
-              ({rows.map((r) => `${r.total} ${(EVALUATION_STATUS_INFO[r.evaluation_status as keyof typeof EVALUATION_STATUS_INFO]?.label ?? r.evaluation_status).toLowerCase()}`).join(', ')})
-            </li>
-          );
-        })}
-      </ul>
-      <p><a href="/compromisos">Ver todos los compromisos</a></p>
-    </>
+    commitments.length > 0 && (
+      <section aria-labelledby="compromisos">
+        <h2 id="compromisos">Compromisos</h2>
+        <div class="grid">{commitments.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
+      </section>
+    )
   )}
 
-  <h2>Indicadores monitorizados</h2>
-  {status.indicatorsPublished === 0 ? (
-    <p data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
-  ) : (
-    <p>{status.indicatorsPublished} indicadores publicados. <a href="/indicadores">Ver los indicadores y su evolución</a></p>
+  {topics.length > 0 && (
+    <section aria-labelledby="temas">
+      <h2 id="temas">Todos los temas</h2>
+      <div class="grid topics">
+        {topics.map((t) => (
+          <a class="topic" href={`/compromisos?categoria=${t.id}`}>
+            <Illustration category={t.id} class="topic-illus" size={96} />
+            <h3>{t.name}</h3>
+            <span class="topic-n">{t.items.length} compromiso{t.items.length === 1 ? '' : 's'}</span>
+            <StatusBar counts={countByStatus(t.items)} legend={false} size="sm" label={`Estado de los compromisos de ${t.name}`} />
+          </a>
+        ))}
+      </div>
+    </section>
   )}
 
-  <h2>Actualizaciones</h2>
-  <ul>
-    <li>Última actualización de datos: {fmt(status.lastObservationCapturedAt) ?? 'ninguna todavía'}</li>
-    <li>Última revisión de fuentes: {fmt(status.lastSourceCheckAt) ?? 'ninguna todavía'}</li>
-  </ul>
+  <section aria-labelledby="indicadores">
+    <h2 id="indicadores">Indicadores oficiales</h2>
+    {sparks.size === 0 ? (
+      <p class="empty" data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
+    ) : (
+      <>
+        <div class="grid">{[...sparks.values()].map((s) => <IndicatorCard spark={s} />)}</div>
+        <p class="notice">{CAUSALITY_NOTICE}</p>
+      </>
+    )}
+  </section>
 
-  <h2>Transparencia</h2>
-  <p><a href="/metodologia">Metodología</a>: qué es un compromiso, cómo se verifica y cómo se mide. · <a href="/fuentes">Fuentes vigiladas</a> · <a href="/correcciones">Correcciones</a></p>
-
-  <h2>Áreas temáticas</h2>
-  <p>{status.categories.map((c) => c.name).join(' · ')}</p>
+  <section class="panel transparency">
+    <h2>Cómo trabajamos</h2>
+    <ul>
+      <li><a href="/metodologia">Metodología</a>: qué es un compromiso, cómo se verifica y cómo se evalúa.</li>
+      <li><a href="/fuentes">Fuentes vigiladas</a>: organismos oficiales consultados y su última revisión ({formatDate(status.lastSourceCheckAt) ?? 'pendiente'}).</li>
+      <li><a href="/correcciones">Correcciones</a>: todo error corregido queda a la vista.</li>
+    </ul>
+  </section>
 </Base>
+
+<style>
+  .alert { margin-top: 16px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 28px 0 20px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0 8px; }
+  .lead { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 36ch; }
+  .hero-count { margin: 0 0 10px; color: var(--muted); }
+  .hero-count span { font-family: var(--serif); font-size: 2rem; color: var(--text); margin-right: 4px; }
+  .small-value { font-size: 1.15rem !important; padding: 8px 0 6px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+  .pending { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px 12px; color: var(--muted); font-size: 0.88rem; }
+  .concern { margin: 18px 0 26px; }
+  .concern-head { display: grid; grid-template-columns: auto minmax(0, max-content) minmax(60px, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .concern-head :global(.concern-illus) { color: var(--accent); }
+  .concern-head h3 { font-size: 1.3rem; }
+  .concern-bar { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+  .concern-bar span { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+  .concern-pct { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; }
+  @media (max-width: 560px) {
+    .concern-head { grid-template-columns: auto 1fr auto; }
+    .concern-bar { grid-column: 1 / -1; grid-row: 2; }
+  }
+  .source { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+  .topic { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 16px; min-height: 120px; box-sizing: border-box;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+  .topic:hover, .topic:focus-visible { border-color: var(--line-strong); color: var(--text); }
+  .topic > :global(.topic-illus) { position: absolute; right: -10px; top: -8px; color: var(--illus); }
+  .topic > :not(:global(.topic-illus)) { position: relative; }
+  .topic-n { font-size: 0.85rem; color: var(--muted); margin-bottom: auto; }
+  .transparency { margin-top: 40px; }
+  .transparency ul { margin: 0; padding-left: 18px; }
+</style>

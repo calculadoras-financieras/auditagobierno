@@ -1,0 +1,41 @@
+---
+// Barra de reparto por estado (proporcional al número de compromisos) con leyenda de icono + texto + cifra.
+import { statusColor, statusIcon, statusLabel } from '../lib/status-style.ts';
+
+interface Props {
+  counts: { status: string; n: number }[];
+  legend?: boolean;
+  size?: 'sm' | 'lg';
+  label?: string;
+}
+const { counts, legend = true, size = 'lg', label = 'Reparto por estado' } = Astro.props;
+const total = counts.reduce((s, c) => s + c.n, 0);
+const summary = counts.map((c) => `${c.n} ${statusLabel(c.status).toLowerCase()}`).join(', ');
+---
+{total > 0 && (
+  <div class="sbar-wrap">
+    <div class:list={['sbar', size]} role="img" aria-label={`${label}: ${summary}`}>
+      {counts.map((c) => <span class="seg" style={`flex: ${c.n}; background: ${statusColor(c.status)}`} title={`${statusLabel(c.status)}: ${c.n}`}></span>)}
+    </div>
+    {legend && (
+      <ul class="sbar-legend">
+        {counts.map((c) => (
+          <li style={`--st: ${statusColor(c.status)}`}>
+            <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={statusIcon(c.status)} />
+            {statusLabel(c.status)} <strong>{c.n}</strong>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}
+
+<style>
+  .sbar { display: flex; gap: 2px; border-radius: 6px; overflow: hidden; height: 16px; }
+  .sbar.sm { height: 8px; border-radius: 4px; }
+  .seg { min-width: 6px; }
+  .sbar-legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.85rem; color: var(--muted); }
+  .sbar-legend li { display: inline-flex; align-items: center; gap: 5px; }
+  .sbar-legend strong { color: var(--text); }
+  .st-icon { width: 16px; height: 16px; color: var(--st); }
+</style>

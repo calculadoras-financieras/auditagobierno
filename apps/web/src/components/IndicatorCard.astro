@@ -1,0 +1,35 @@
+---
+// Panel de un indicador oficial: último dato grande, minigráfica de 5 años y organismo.
+import Illustration from './Illustration.astro';
+import type { SparkInfo } from '../lib/panels.ts';
+
+interface Props {
+  spark: SparkInfo;
+  provisional?: boolean;
+}
+const { spark: s, provisional = false } = Astro.props;
+---
+<a class="icard" href={`/indicadores/${s.indicatorId}`}>
+  <Illustration category={s.categoryId} class="icard-illus" size={110} />
+  <span class="kicker">{s.organism}</span>
+  <h3 class="icard-title">{s.name}</h3>
+  <span class="icard-value">{s.value}</span>
+  <span class="icard-period">{s.period}{provisional ? ' · provisional' : ''}</span>
+  <Fragment set:html={s.svgWide} />
+  <span class="icard-foot">Últimos 5 años</span>
+</a>
+
+<style>
+  .icard {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 16px; box-sizing: border-box;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none;
+  }
+  .icard:hover, .icard:focus-visible { border-color: var(--line-strong); color: var(--text); }
+  .icard > :global(.icard-illus) { position: absolute; right: -12px; top: -10px; color: var(--illus); pointer-events: none; }
+  .icard > :not(:global(.icard-illus)) { position: relative; }
+  .icard-title { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; padding-right: 60px; }
+  .icard-value { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-top: 6px; }
+  .icard-period { font-size: 0.8rem; color: var(--muted); }
+  .icard :global(.spark) { width: 100%; height: auto; margin-top: 8px; }
+  .icard-foot { font-size: 0.72rem; color: var(--muted); }
+</style>

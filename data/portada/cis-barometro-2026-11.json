@@ -1,0 +1,20 @@
+{
+  "fuente": "Centro de Investigaciones Sociológicas (CIS)",
+  "estudio": "3587",
+  "titulo": "Barómetro de noviembre 2026",
+  "trabajo_de_campo": "Del 10 al 17 de noviembre de 2026 (8.034 entrevistas)",
+  "publicado": "2026-11-23",
+  "url": "https://www.cis.es/es/w/m%C3%A1s-del-75-de-los-espa%C3%B1oles-manifiesta-su-intenci%C3%B3n-de-ir-a-votar-1",
+  "url_estudio": "https://www.cis.es/es/w/avance-de-resultados-del-estudio-3587-bar%C3%B3metro-de-noviembre-2026-",
+  "consultado": "2026-12-01",
+  "medida": "Principales problemas de España según las personas encuestadas (% de respuestas)",
+  "problemas": [
+    { "nombre": "La vivienda", "porcentaje": 59.5, "categorias": ["vivienda"] },
+    { "nombre": "Los problemas de índole económica", "porcentaje": 24.7, "categorias": ["economia", "fiscalidad"] },
+    { "nombre": "La calidad del empleo", "porcentaje": 23.9, "categorias": ["empleo"] },
+    { "nombre": "La inmigración", "porcentaje": 23.1, "categorias": ["inmigracion"] }
+  ],
+  "nota": "Cifras copiadas de la nota de prensa oficial del CIS del 23-11-2026; solo se recogen los cuatro primeros problemas que la nota detalla. La relación entre cada problema y las áreas temáticas de AuditaGobierno es un criterio propio, explicado en la metodología.",
+  "aprobado_por": "u-propietario",
+  "aprobado_el": "2026-12-01"
+}

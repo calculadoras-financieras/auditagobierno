@@ -1,23 +1,39 @@
 ---
-// Catálogo público de compromisos con filtros (partido, área, estado, tipo). Funciona sin JavaScript.
+// Catálogo público de compromisos en paneles, con filtros (partido, área, estado, tipo). Funciona sin JavaScript.
 import { env } from 'cloudflare:workers';
-import { EVALUATION_STATUS_INFO, EVALUATION_STATUSES, COMMITMENT_TYPES } from '@ag/core';
+import { EVALUATION_STATUSES, COMMITMENT_TYPES } from '@ag/core';
 import Base from '../../layouts/Base.astro';
-import { cleanFilters, filterOptions, listCommitments, ORIGIN_LABEL, TYPE_LABEL } from '../../lib/commitments.ts';
+import CommitmentCard from '../../components/CommitmentCard.astro';
+import StatusBar from '../../components/StatusBar.astro';
+import { cleanFilters, filterOptions, listCommitments, TYPE_LABEL } from '../../lib/commitments.ts';
+import { commitmentSparks } from '../../lib/panels.ts';
+import { countByStatus, statusLabel } from '../../lib/status-style.ts';
 
 const filters = cleanFilters(Astro.url.searchParams);
-const [items, options] = await Promise.all([listCommitments(env.DB, filters), filterOptions(env.DB)]);
+const [items, options, sparks] = await Promise.all([
+  listCommitments(env.DB, filters),
+  filterOptions(env.DB),
+  commitmentSparks(env.DB).catch(() => new Map()),
+]);
 const anyFilter = Object.values(filters).some(Boolean);
-const statusLabel = (s: string) => EVALUATION_STATUS_INFO[s as keyof typeof EVALUATION_STATUS_INFO]?.label ?? s;
+const catName = options.categories.find((c) => c.id === filters.categoria)?.name;
 ---
 <Base title="Compromisos · AuditaGobierno" current="compromisos">
-  <h1>Compromisos políticos</h1>
-  <p class="lead">
-    Qué prometieron los partidos, con la cita literal y la fuente original. Un compromiso se publica solo cuando una persona ha
-    comprobado la fuente y aprobado la ficha.
-  </p>
+  <div class="head">
+    <div>
+      <p class="kicker">Compromisos políticos</p>
+      <h1>{catName ?? 'Qué prometieron'}</h1>
+      <p class="lead">Cada panel es una promesa con su cita literal y su fuente. Pulse en uno para ver la explicación completa.</p>
+    </div>
+    {items.length > 0 && (
+      <div class="panel head-status">
+        <p class="count"><span>{items.length}</span> compromiso{items.length === 1 ? '' : 's'}{anyFilter ? ' con estos filtros' : ''}</p>
+        <StatusBar counts={countByStatus(items)} label="Estado de los compromisos mostrados" />
+      </div>
+    )}
+  </div>
 
-  <form class="filters" method="get" action="/compromisos">
+  <form class="filters panel" method="get" action="/compromisos">
     <label>Partido
       <select name="partido">
         <option value="">Todos</option>
@@ -42,7 +58,7 @@ const statusLabel = (s: string) => EVALUATION_STATUS_INFO[s as keyof typeof EVAL
         {COMMITMENT_TYPES.map((t) => <option value={t} selected={filters.tipo === t}>{TYPE_LABEL[t]}</option>)}
       </select>
     </label>
-    <button type="submit">Filtrar</button>
+    <button type="submit" class="btn-primary">Filtrar</button>
     {anyFilter && <a href="/compromisos">Quitar filtros</a>}
   </form>
 
@@ -51,35 +67,16 @@ const statusLabel = (s: string) => EVALUATION_STATUS_INFO[s as keyof typeof EVAL
       {anyFilter ? 'Ningún compromiso publicado cumple estos filtros.' : 'Todavía no hay compromisos publicados. Están en preparación a partir de los programas electorales oficiales y se publicarán tras su revisión humana.'}
     </p>
   ) : (
-    <>
-      <p class="count">{items.length} compromiso{items.length === 1 ? '' : 's'}</p>
-      <ul class="list">
-        {items.map((c) => (
-          <li>
-            <a href={`/compromisos/${c.public_code}`} class="item">
-              <span class="item-top"><span class="badge">{c.parties}</span> <span class="code">{c.public_code}</span> · {c.category_name} · {TYPE_LABEL[c.commitment_type]}</span>
-              <span class="item-text">{c.normalized_text}</span>
-              <span class="item-bottom">Estado: <strong>{statusLabel(c.evaluation_status)}</strong>{c.deadline_text ? ` · Plazo: ${c.deadline_text}` : ''} · {ORIGIN_LABEL[c.origin]}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
+    <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparks.get(c.id)} />)}</div>
   )}
 </Base>
 
 <style>
-  .lead { font-size: 1.05rem; }
-  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0; }
-  .filters label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 4px; }
-  .filters select, .filters button { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); max-width: 100%; }
-  .filters button { cursor: pointer; }
-  .list { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
-  .item:hover, .item:focus-visible { background: color-mix(in srgb, var(--line) 35%, transparent); }
-  .item-top, .item-bottom, .count { font-size: 0.85rem; color: var(--muted); }
-  .item-text { font-weight: 600; color: var(--accent); }
-  .badge { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-weight: 600; }
-  .code { font-variant-numeric: tabular-nums; }
-  .empty { color: var(--muted); }
+  .head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: end; padding: 24px 0 8px; }
+  @media (max-width: 760px) { .head { grid-template-columns: 1fr; } }
+  .lead { color: var(--muted); margin: 0; }
+  .count { margin: 0 0 8px; color: var(--muted); }
+  .count span { font-family: var(--serif); font-size: 1.8rem; color: var(--text); margin-right: 4px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0 20px; padding: 12px 16px; }
+  .filters label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 4px; }
 </style>

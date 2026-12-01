@@ -9,7 +9,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 2 | Arquitectura técnica | ✅ Aprobada (30-11-2026) |
 | 3 | Diseño de base de datos (migraciones) | ✅ Completada y probada (30-11-2026) |
 | 4 | Estructura inicial de la aplicación | ✅ Completada y probada (30-11-2026): local, CI en GitHub, D1 remotas y web de pruebas |
-| 5 | Diseño visual del portal | ⏳ Pendiente |
+| 5 | Diseño visual del portal | 🔶 Publicado en la web de pruebas (01-12-2026); falta la revisión visual del propietario allí |
 | 6 | Panel privado de administración | ✅ Completada y probada (01-12-2026): panel abierto en la web de pruebas tras Cloudflare Access; el propietario ha entrado |
 | 7 | Sistema de compromisos | ✅ Completada y probada (30-11-2026): lote 1 de 20 compromisos aprobado por el propietario y publicado en la web de pruebas |
 | 8 | Evidencias y documentación | ✅ Completada y probada (30-11-2026): 2 evidencias aprobadas (programas oficiales con huella y copia archivada) |

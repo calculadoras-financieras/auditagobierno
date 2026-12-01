@@ -1,6 +1,10 @@
 ---
-// Plantilla base provisional. El diseño visual definitivo se hará en la Fase 5.
+// Plantilla pública (Fase 5): modo oscuro por defecto con opción de claro, cabecera con aviso de independencia,
+// títulos con letra serif y paneles. Ancho máximo 1120 px; en móvil, márgenes de 16 px.
 import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
+import '../styles/theme.css';
+import ThemeInit from '../components/ThemeInit.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -8,62 +12,70 @@ interface Props {
   current?: 'inicio' | 'compromisos' | 'indicadores' | 'metodologia' | 'fuentes' | 'correcciones';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
+const NAV = [
+  ['inicio', '/', 'Inicio'],
+  ['compromisos', '/compromisos', 'Compromisos'],
+  ['indicadores', '/indicadores', 'Indicadores'],
+  ['metodologia', '/metodologia', 'Metodología'],
+] as const;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
-    <style is:global>
-      :root {
-        --bg: #fbfaf8; --text: #1d1d1b; --muted: #5f5e5a; --line: #dedcd6; --accent: #24476b;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        color: var(--text); background: var(--bg);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69e; --line: #34332f; --accent: #8fb3d9; }
-      }
-      body { margin: 0; line-height: 1.55; }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-      header.site, footer.site { border-bottom: 1px solid var(--line); padding: 12px 0; }
-      footer.site { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
-      .site-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
-      .brand { color: inherit; text-decoration: none; }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 16px; }
-      .foot-links { margin: 0 0 6px; }
-      .site-nav a { text-decoration: none; }
-      .site-nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-      .notice-top { font-size: 0.85rem; color: var(--muted); }
-      a { color: var(--accent); }
-      h1 { line-height: 1.2; }
-    </style>
+    <ThemeInit />
   </head>
   <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site">
-      <div class="wrap">
-        <div class="site-top">
-          <a class="brand" href="/"><strong>AuditaGobierno</strong> · <span>{TAGLINE}</span></a>
-          <nav class="site-nav" aria-label="Principal">
-            <a href="/" aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
-            <a href="/compromisos" aria-current={current === 'compromisos' ? 'page' : undefined}>Compromisos</a>
-            <a href="/indicadores" aria-current={current === 'indicadores' ? 'page' : undefined}>Indicadores</a>
-            <a href="/metodologia" aria-current={current === 'metodologia' ? 'page' : undefined}>Metodología</a>
-          </nav>
-        </div>
-        <div class="notice-top">{INDEPENDENCE_NOTICE}. Versión de desarrollo.</div>
+      <div class="wrap site-top">
+        <a class="brand" href="/" aria-label="AuditaGobierno, inicio">Audita<span>Gobierno</span></a>
+        <nav class="site-nav" aria-label="Principal">
+          {NAV.map(([key, href, label]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <ThemeToggle />
+      </div>
+      <div class="notice-top">
+        <div class="wrap">{INDEPENDENCE_NOTICE} · Sin afiliación a ningún partido · No es una web oficial · Versión de desarrollo</div>
       </div>
     </header>
-    <main class="wrap">
+    <main id="contenido" class="wrap">
       <slot />
     </main>
     <footer class="site">
       <div class="wrap">
+        <p class="foot-brand">Audita<span>Gobierno</span> · {TAGLINE}</p>
         <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
-        <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE y Eurostat, reutilizados citando la fuente.</p>
+        <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Datos estadísticos: INE, Eurostat y CIS, reutilizados citando la fuente.</p>
       </div>
     </footer>
   </body>
 </html>
+
+<style>
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 8px; z-index: 10; background: var(--surface); padding: 6px 10px; border-radius: 6px; }
+  header.site { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .site-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { font-family: var(--serif); font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  .brand span, .foot-brand span { color: var(--accent); }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; font-size: 0.95rem; }
+  .site-nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .site-nav a:hover { color: var(--text); }
+  .site-nav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
+  .notice-top { background: var(--surface); border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); padding: 5px 0; }
+  main { padding-bottom: 32px; }
+  footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 28px; color: var(--muted); font-size: 0.88rem; background: var(--surface); }
+  .foot-brand { font-family: var(--serif); font-size: 1.1rem; color: var(--text); margin: 0 0 6px; }
+  .foot-links { margin: 0 0 6px; }
+  @media (max-width: 640px) {
+    .site-nav { order: 3; margin-left: 0; width: 100%; }
+    .site-top :global(.theme-toggle) { margin-left: auto; }
+  }
+</style>

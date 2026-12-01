@@ -1,0 +1,9 @@
+---
+// Se coloca en <head>: aplica el modo guardado antes de pintar la página (evita el parpadeo).
+---
+<script is:inline>
+  try {
+    var t = localStorage.getItem('ag-tema');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>

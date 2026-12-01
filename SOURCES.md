@@ -20,6 +20,7 @@ Leyenda de verificación: ✅ probado en vivo (30-11-2026) · 📄 documentado o
 | 12 | **Ministerio de Sanidad** | Listas de espera (SISLE) | PDF/XLSX semestral | ❓ | |
 | 13 | **Ministerio del Interior** | Resultados electorales (infoelectoral), Balance de criminalidad | — | ⚠️ 403 a clientes automáticos | Para la legislatura: usar BOE (proclamación de electos de la Junta Electoral Central). |
 | 14 | **Senado** | Datos abiertos | — | ⚠️ 500 en la prueba | Reintentar en Fase 9. |
+| 15 | **CIS** (Centro de Investigaciones Sociológicas) | Notas de prensa y avances de cada barómetro en `https://www.cis.es/es/w/…`; ficheros de cada estudio (XLSX/PDF) | HTML / XLSX / PDF | 📄 manual (portada) | Sin API conocida. Uso: «Lo que más preocupa» de la portada (M-016), copiado a mano de la nota oficial y aprobado por una persona. `robots.txt` no bloquea las notas; reutilización libre citando «Fuente: Centro de Investigaciones Sociológicas» y la fecha (Ley 37/2007). |
 
 ## 2. Fuentes de compromisos (partidos y declaraciones)
 

@@ -143,17 +143,11 @@ const hasProvisional = series.some((s) => s.points.some((p) => p.provisional && 
 </script>
 
 <style>
+  /* Colores del tema activo (oscuro o claro), definidos en styles/theme.css. */
   .chart-wrap {
-    --surface-1: #fcfcfb; --ink-1: #0b0b0b; --ink-2: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --axis: #c3c2b7; --series-1: #2a78d6; --series-2: #eb6834;
-    margin: 16px 0; padding: 12px; background: var(--surface-1); border: 1px solid rgba(11, 11, 11, 0.1); border-radius: 8px;
-  }
-  @media (prefers-color-scheme: dark) {
-    .chart-wrap {
-      --surface-1: #1a1a19; --ink-1: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --axis: #383835; --series-1: #3987e5; --series-2: #d95926;
-      border-color: rgba(255, 255, 255, 0.1);
-    }
+    --surface-1: var(--c-surface); --ink-1: var(--c-ink-1); --ink-2: var(--c-ink-2); --muted: var(--c-tick);
+    --grid: var(--c-grid); --axis: var(--c-axis); --series-1: var(--c-s1); --series-2: var(--c-s2);
+    margin: 16px 0; padding: 12px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px;
   }
   .plot { position: relative; outline-offset: 4px; }
   .v-narrow { display: none; }
