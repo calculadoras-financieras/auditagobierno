@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 01-12-2026
-**Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Siguiente: Fase 13 (buscador de compromisos solo con reglas, sin IA).
+**Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Fase 13 empezada en local: buscador de candidatos por reglas (sin IA) probado con los dos programas.
 
 ## Terminado y probado
 - **Fase 5 (diseño)** y **portada con la lista completa del CIS** (M-017): validadas por el propietario y publicadas en pruebas.
@@ -26,6 +26,7 @@
 - **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
 
 ## Parcial
+- **Fase 13 (buscador por reglas)**: hecho y probado en local con los programas de 2026 (21 de 22 compromisos registrados reconocidos; unas 320 medidas para revisar). Falta la revisión de candidatos en el panel (Fase 14) y la vigilancia de fuentes nuevas. Sin guardar en GitHub todavía.
 - En la base local, los 20 compromisos están publicados con el editor de prueba local (copia de lo aprobado en pruebas) para revisar el diseño; no afecta a staging ni producción.
 - Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.
 - Aunque se aprueben, la evaluación empieza con la toma de posesión del Gobierno (aún no publicada en el BOE).

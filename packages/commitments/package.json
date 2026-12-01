@@ -19,7 +19,8 @@
     "approve-methodology": "node scripts/approve-methodology.ts",
     "boe-daily": "node scripts/boe-daily.ts",
     "boe-derogations": "node scripts/boe-derogations.ts",
-    "report": "node scripts/report.ts"
+    "report": "node scripts/report.ts",
+    "candidates": "node scripts/candidates.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

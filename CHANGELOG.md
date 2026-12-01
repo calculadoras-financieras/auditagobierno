@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 13 (primera parte): buscador de candidatos solo con reglas (en local)
+- Decisión del propietario: solo reglas, sin IA y sin coste (M-018).
+- `packages/commitments/src/candidates.ts` y script `npm run candidates`: divide el documento en medidas y frases, las clasifica con reglas fijas según la metodología (promesa, condicionado, intención), extrae cifra, plazo y condición, propone un área y avisa de posibles duplicados del mismo partido.
+- Probado con los programas de 2026: reconoce 21 de los 22 compromisos ya registrados y encuentra unas 320 medidas para revisar. Resultados en `data/raw/candidatos/` (fuera de Git). Documento `docs/15-buscador-candidatos.md`. 199 pruebas superadas.
+
 ## 01-12-2026 — Fase 12: comparador PP y VOX
 - Nueva página `/comparador` (enlazada en el menú y en la portada): resumen por partido (propios, compartidos, áreas y estados) y una fila por área con tres columnas: PP, «de los dos» y VOX.
 - Reglas: solo son «de los dos» los compromisos compartidos confirmados por una persona (RF-9.1); estar en la misma fila no implica equivalencia; se muestra la responsabilidad (hoy electoral) y la ejecutiva se indicará cuando el BOE publique la composición del Gobierno (RF-9.2); sin puntuaciones ni clasificaciones entre partidos; partidos en orden alfabético y sin colores.
