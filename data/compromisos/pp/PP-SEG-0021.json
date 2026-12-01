@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-SEG-0021",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reformar el Sistema Nacional de Protección Civil con un Mecanismo Nacional de Respuesta y un mando único de emergencias",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la ley de protección civil con mando único",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reformaremos con urgencia el Sistema Nacional de Protección Civil, constituiremos el Mecanismo Nacional de Respuesta y crearemos un mando único de protección civil y emergencias, con las competencias, capacidades, recursos y medios necesarios para planificar y dirigir las emergencias de alcance nacional y coordinar todos los medios del Estado.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 49)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 25,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Garantizaremos que todos los recursos necesarios se movilicen desde el primer momento para proteger a las personas y evitar que las emergencias se conviertan en grandes catástrofes.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 49). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 25,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Facilitaremos la incorporación de las Fuerzas Armadas cuando sea necesario para responder a situaciones de especial gravedad.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 49). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 25,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

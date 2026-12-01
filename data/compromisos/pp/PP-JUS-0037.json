@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-JUS-0037",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Castigar como delito propio captar y utilizar a menores para cometer delitos",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Nuevo delito en el Código Penal",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Castigaremos como delito propio la captación y utilización de menores para cometer delitos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 26)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "IMPEDIREMOS QUE LAS BANDAS UTILICEN A MENORES PARA DELINQUIR.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 26). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

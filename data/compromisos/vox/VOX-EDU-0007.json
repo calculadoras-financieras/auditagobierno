@@ -1,0 +1,73 @@
+{
+  "codigo": "VOX-EDU-0007",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Derogar la LOMLOE",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Derogación de la LOMLOE",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Derogación de la LOMLOE y recuperación de una enseñanza basada en el esfuerzo, el saber, el mérito, la exigencia, la disciplina y la responsabilidad personal.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 69)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.55
+    },
+    {
+      "id": "c1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Eliminación de contenidos ideológicos ajenos a las materias académicas.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 69). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Potenciación de las matemáticas, la lectura, las humanidades y las ciencias.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 69). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

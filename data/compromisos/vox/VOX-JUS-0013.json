@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-JUS-0013",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Rebajar la edad de responsabilidad penal de los menores y estudiar suprimir la inimputabilidad en homicidios y agresiones sexuales",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Edad de responsabilidad penal más baja",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Reducción de la edad de responsabilidad penal del menor y plantear la eliminación de inimputabilidad para ciertos delitos violentos como los homicidios o las agresiones sexuales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 80)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 39,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

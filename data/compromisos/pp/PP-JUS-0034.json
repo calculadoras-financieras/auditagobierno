@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0034",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que ocultar el rostro para cometer actos violentos agrave la responsabilidad penal",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Nueva agravante en el Código Penal",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Actuar con el rostro cubierto para evitar la identificación durante la comisión de actos violentos, vandálicos o delictivos tendrá consecuencias más graves.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 22)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 18,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

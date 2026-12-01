@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-INM-0027",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Nueva Ley de Nacionalidad con más requisitos: residencia legal continuada, español, conocimientos constitucionales y buena conducta",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Nueva Ley de Nacionalidad publicada",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aprobaremos una nueva Ley de Nacionalidad que refuerce las condiciones de acceso: residencia legal y continuada, conocimiento suficiente del español, de nuestra historia, instituciones, cultura y valores constitucionales, buena conducta cívica, ausencia de antecedentes penales y cumplimiento de las obligaciones tributarias y con la Seguridad Social.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 141)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 50,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Modificaremos el modelo de concesión para que la nacionalidad deje de funcionar como una consecuencia casi automática del paso del tiempo.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 140). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 49,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

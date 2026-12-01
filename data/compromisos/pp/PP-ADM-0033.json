@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0033",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reservar el decreto-ley a casos verdaderamente extraordinarios y urgentes y limitar la tramitación urgente y la lectura única",
+  "categoria": "administracion-publica",
+  "tipo": "cuantitativo",
+  "objetivo": "Menos decretos-ley por año que en la legislatura anterior",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reservaremos el decreto-ley a situaciones verdaderamente extraordinarias y urgentes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 88)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Limitaremos también el recurso a la urgencia, la lectura única y los procedimientos excepcionales que reducen el debate parlamentario.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 88)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

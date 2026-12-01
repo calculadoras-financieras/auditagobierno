@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0028",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Obligar a publicar íntegramente los acuerdos de investidura, de legislatura y de apoyo parlamentario",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Obligación legal de publicar esos acuerdos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impulsaremos la obligación de publicar íntegramente los acuerdos de investidura, de legislatura y de apoyo parlamentario que permitan formar o sostener un Gobierno.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 62)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 30,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

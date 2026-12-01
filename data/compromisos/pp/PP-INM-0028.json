@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-INM-0028",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Endurecer las consecuencias de obtener la nacionalidad con fraude y regular su pérdida por condena firme por delitos graves (no españoles de origen)",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Reforma sobre fraude y pérdida de la nacionalidad",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Endureceremos las consecuencias legales para quienes hayan adquirido la nacionalidad española mediante fraude, falsedad u ocultación.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 142)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 50,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Además, regularemos la pérdida de la nacionalidad de quienes no sean españoles de origen cuando exista condena firme por determinados delitos graves contra la vida, la libertad sexual, la seguridad nacional, la integridad del Estado o la comunidad internacional, evitando en todo caso situaciones de apatridia.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 142)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 50,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

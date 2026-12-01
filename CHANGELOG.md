@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 02-12-2026 — Últimos lotes (09 y 10): todas las frases candidatas clasificadas
+- Lote 09 (ciencia, medio ambiente, agricultura, territorio, UE, exterior, industria): 101 frases → 32 fichas, 1 ya registrada, 64 vagas.
+- Lote 10 (frases sin área): 181 frases → 67 fichas (entre ellas: redes sociales para menores de 14 años, desórdenes públicos, Ley de Nacionalidad, cuidados paliativos, protección civil, lobbies, secretos oficiales), 8 ya registradas, 92 vagas.
+- Publicadas por delegación (M-028) en pruebas: 99 fichas. Estado en pruebas: 419 compromisos publicados, 309 pendientes de revisión del propietario, 0 frases sin clasificar y 3 dudosas.
+- Nota: en estos dos lotes se leyeron las medidas completas solo donde había frases cortadas o dudas; el resto se basó en las frases detectadas por el buscador.
+- 270 pruebas; recorrido de 479 páginas y 400 pantallas del panel sin problemas.
+
 ## 01-12-2026 — Publicación directa con revisión posterior (M-028) y lote 08
 - Decisión del propietario M-028: publicar directamente las fichas preparadas y revisarlas después.
 - Migración 0019: registro de solo inserción `commitment_reviews` (publicación delegada / revisión humana) y vista `v_pending_review`. Script `publish-delegated` (por bloques de 10, con reintento ficha a ficha).

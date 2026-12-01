@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0035",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Sustituir la Ley de Secretos Oficiales de 1968 con plazos de desclasificación y control judicial",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Nueva ley de información clasificada",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Sustituiremos la Ley de Secretos Oficiales de 1968 por una nueva regulación con criterios claros para clasificar información, plazos máximos de desclasificación y control judicial efectivo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 91)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 36,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

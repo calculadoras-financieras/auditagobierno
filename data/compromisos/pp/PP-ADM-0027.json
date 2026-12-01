@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0027",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Ampliar la inelegibilidad de los condenados por terrorismo, corrupción grave y delitos graves, y de los declarados en rebeldía",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la ley electoral sobre inelegibilidad",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ampliaremos las incompatibilidades e inelegibilidades aplicables a los condenados por terrorismo, así como a los condenados por corrupción grave, delitos contra la vida o delitos graves contra las instituciones del Estado.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 57)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 29,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "También ampliaremos las causas de inelegibilidad para impedir que quienes se sustraigan voluntariamente a la acción de la Justicia y hayan sido declarados en rebeldía por delitos graves puedan presentarse a elecciones u ocupar cargos públicos mientras persista esa situación.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 57)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 29,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

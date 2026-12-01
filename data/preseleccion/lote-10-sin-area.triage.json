@@ -1,0 +1,1099 @@
+{
+  "lote": "10-sin-area",
+  "frases": [
+    {
+      "id": "cand-pp-9b61b5061f4546f2",
+      "triage": "clara",
+      "ficha": "PP-INM-0024",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2d9fbf0aaddec230",
+      "triage": "clara",
+      "ficha": "PP-INM-0024",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b5fdc07f33c4f49a",
+      "triage": "vaga",
+      "ficha": "PP-INM-0024",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c81c2bba716aaba5",
+      "triage": "clara",
+      "ficha": "PP-JUS-0033",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-bad1a250e58265a4",
+      "triage": "clara",
+      "ficha": "PP-JUS-0033",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d654874df965631a",
+      "triage": "clara",
+      "ficha": "PP-JUS-0034",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-856a862d77fd2bce",
+      "triage": "clara",
+      "ficha": "PP-JUS-0034",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c53c46da17c3c474",
+      "triage": "clara",
+      "ficha": "PP-JUS-0035",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3aa15637d712dbda",
+      "triage": "clara",
+      "ficha": "PP-JUS-0035",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-90d3d62b9d69d923",
+      "triage": "clara",
+      "ficha": "PP-JUS-0035",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-6f01f2a7ccb8d0c3",
+      "triage": "vaga",
+      "ficha": "PP-JUS-0035",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-448d79ae4223f6f2",
+      "triage": "clara",
+      "ficha": "PP-JUS-0036",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d4c5d2616bc68a6e",
+      "triage": "clara",
+      "ficha": "PP-JUS-0037",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e1e400a02e0cd6c0",
+      "triage": "vaga",
+      "ficha": "PP-JUS-0037",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-768f41d89c6428f8",
+      "triage": "clara",
+      "ficha": "PP-SEG-0020",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d921b21aeeadcc01",
+      "triage": "clara",
+      "ficha": "PP-JUS-0038",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-360efc909c10162e",
+      "triage": "clara",
+      "ficha": "PP-INM-0025",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-880f58ec56813685",
+      "triage": "vaga",
+      "ficha": "PP-INM-0025",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-81edc3006281f1e0",
+      "triage": "clara",
+      "ficha": "PP-INM-0026",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f2c54cd44cca6f5d",
+      "triage": "vaga",
+      "ficha": "PP-INM-0026",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f029bb3615393a9d",
+      "triage": "clara",
+      "ficha": "PP-INM-0023",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-75434fd8aa3d8f1d",
+      "triage": "clara",
+      "ficha": "PP-AMB-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-621aed841c2338cc",
+      "triage": "vaga",
+      "ficha": "PP-AMB-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a70f8e25250e6170",
+      "triage": "vaga",
+      "ficha": "PP-AMB-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1ce3f631ccb02127",
+      "triage": "vaga",
+      "ficha": "PP-AMB-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7222d2151a49112e",
+      "triage": "vaga",
+      "ficha": "PP-AMB-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a194da9616a5c9e7",
+      "triage": "clara",
+      "ficha": "PP-SEG-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-36abaab818accda7",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-641c587e2d94a23b",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-8308dc142d8cbb18",
+      "triage": "clara",
+      "ficha": "PP-SEG-0022",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-23359ffc4d9d9771",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0022",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-fc7dfa72eb1fda19",
+      "triage": "clara",
+      "ficha": "PP-SEG-0023",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d8f682e3d8836b74",
+      "triage": "clara",
+      "ficha": "PP-SEG-0024",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-32a1b10fd2b5050e",
+      "triage": "clara",
+      "ficha": "PP-SEG-0025",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-15ceefc268ab60ce",
+      "triage": "clara",
+      "ficha": "PP-SEG-0026",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-0b22f0a220850fef",
+      "triage": "clara",
+      "ficha": "PP-SEG-0026",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-4b3959b81cd0aa44",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0026",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-859aabff967037b4",
+      "triage": "clara",
+      "ficha": "PP-ADM-0027",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-14db262709496bf6",
+      "triage": "clara",
+      "ficha": "PP-ADM-0027",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-9152c237f0bab9e5",
+      "triage": "clara",
+      "ficha": "PP-ADM-0028",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-591c57809e41366e",
+      "triage": "clara",
+      "ficha": "PP-ADM-0028",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-bb80a0cbf76facb4",
+      "triage": "clara",
+      "ficha": "PP-ADM-0029",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-570e478f0b6708ea",
+      "triage": "clara",
+      "ficha": "PP-ADM-0029",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c2dacc2b837a69bc",
+      "triage": "clara",
+      "ficha": "PP-ADM-0030",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5561ca27308f9ba8",
+      "triage": "clara",
+      "ficha": "PP-ADM-0031",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-49944471833a5639",
+      "triage": "clara",
+      "ficha": "PP-ADM-0031",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-97bcf8e5a3cc2dd6",
+      "triage": "clara",
+      "ficha": "PP-ADM-0031",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ef42c08d2b449d32",
+      "triage": "clara",
+      "ficha": "PP-ADM-0032",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f8467fd1299e9ac3",
+      "triage": "clara",
+      "ficha": "PP-JUS-0039",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-afd564acb2aae536",
+      "triage": "vaga",
+      "ficha": "PP-JUS-0039",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ae0e86b81c111322",
+      "triage": "clara",
+      "ficha": "PP-JUS-0040",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-39e3627bd7878b60",
+      "triage": "clara",
+      "ficha": "PP-ADM-0033",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1db05bf4dcd92e15",
+      "triage": "clara",
+      "ficha": "PP-ADM-0033",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-08c724cbd7566936",
+      "triage": "clara",
+      "ficha": "PP-ADM-0034",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-245202ad7e6d46a4",
+      "triage": "clara",
+      "ficha": "PP-ADM-0034",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-9eedcc151f59da3c",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0034",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ffa2feda73674192",
+      "triage": "clara",
+      "ficha": "PP-ADM-0035",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-20289cacb02172ac",
+      "triage": "clara",
+      "ficha": "PP-EDU-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e5d4db8831591979",
+      "triage": "clara",
+      "ficha": "PP-EDU-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5d1d4ba8ae2a4f61",
+      "triage": "vaga",
+      "ficha": "PP-EDU-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1991b1af022eb3e5",
+      "triage": "clara",
+      "ficha": "PP-ADM-0036",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-584ae656ef8c3540",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0036",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-0511406694b8fef5",
+      "triage": "clara",
+      "ficha": "PP-TRA-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e0d438ad2c34730a",
+      "triage": "vaga",
+      "ficha": "PP-TRA-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-4c5248d98044e5a3",
+      "triage": "vaga",
+      "ficha": "PP-TRA-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d8f0e5032cae8430",
+      "triage": "clara",
+      "ficha": "PP-TER-0013",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b032a258c7668852",
+      "triage": "clara",
+      "ficha": "PP-SOC-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b3f06eb708247bc0",
+      "triage": "vaga",
+      "ficha": "PP-SOC-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7371c1bd9904658a",
+      "triage": "clara",
+      "ficha": "PP-TRA-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-abf3a22b09788f63",
+      "triage": "vaga",
+      "ficha": "PP-TRA-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3ab3c6d0dbe7f409",
+      "triage": "clara",
+      "ficha": "PP-TRA-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f59aed8ad4c6062e",
+      "triage": "clara",
+      "ficha": "PP-TRA-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3807fe7bca45414f",
+      "triage": "vaga",
+      "ficha": "PP-TRA-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a80e3f5e0fc01480",
+      "triage": "vaga",
+      "ficha": "PP-TRA-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-826753b6c92d0506",
+      "triage": "clara",
+      "ficha": "PP-TRA-0010",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b0a6aefb657552e6",
+      "triage": "clara",
+      "ficha": "PP-INM-0027",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2793cb262942af87",
+      "triage": "clara",
+      "ficha": "PP-INM-0027",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ff3b2177f516db50",
+      "triage": "vaga",
+      "ficha": "PP-INM-0027",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ff054b4c3057a223",
+      "triage": "clara",
+      "ficha": "PP-INM-0028",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d387db17a418f1b1",
+      "triage": "clara",
+      "ficha": "PP-INM-0028",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d5fa570380a4b711",
+      "triage": "clara",
+      "ficha": "PP-FAM-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-de0ee3a3769cac05",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e301842dfcfb8e86",
+      "triage": "clara",
+      "ficha": "PP-FAM-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-8d5cb4963497951f",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b70ff41e94f48737",
+      "triage": "clara",
+      "ficha": "PP-FAM-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-bfb81e3115c9b82c",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-6afad68efbbe2ab6",
+      "triage": "clara",
+      "ficha": "PP-EMP-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7d48f251a2f4d0d6",
+      "triage": "vaga",
+      "ficha": "PP-EMP-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f8da74fa3ba2c5f6",
+      "triage": "clara",
+      "ficha": "PP-EMP-0017",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a57249cd3bca6d7f",
+      "triage": "clara",
+      "ficha": "PP-EMP-0017",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-586175f4b8240dc5",
+      "triage": "clara",
+      "ficha": "PP-FIS-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5425dd974fd0f0a1",
+      "triage": "clara",
+      "ficha": "PP-FIS-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-46d15d6cc59baac4",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b430ba2251b9f833",
+      "triage": "clara",
+      "ficha": "PP-IND-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-103ca79df22bb47c",
+      "triage": "vaga",
+      "ficha": "PP-IND-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-bc6473cb0957447c",
+      "triage": "vaga",
+      "ficha": "PP-IND-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-956eb39bb1921ade",
+      "triage": "clara",
+      "ficha": "PP-IND-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d97e3e46f2eb2e8a",
+      "triage": "clara",
+      "ficha": "PP-SAN-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7761c0b8164e5309",
+      "triage": "vaga",
+      "ficha": "PP-SAN-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-30f76fd4c257f574",
+      "triage": "vaga",
+      "ficha": "PP-SAN-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d81764dd95fdcb3d",
+      "triage": "vaga",
+      "ficha": "PP-SAN-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-86cda39560771b72",
+      "triage": "vaga",
+      "ficha": "PP-SAN-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7f1f820f94610934",
+      "triage": "clara",
+      "ficha": "PP-ENE-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-73765013f223c5f5",
+      "triage": "vaga",
+      "ficha": "PP-ENE-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-40d31a4d23625aa6",
+      "triage": "vaga",
+      "ficha": "PP-ENE-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a5f8d2e96e817ec6",
+      "triage": "clara",
+      "ficha": "PP-ENE-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a1569c8b782a8041",
+      "triage": "clara",
+      "ficha": "PP-EXT-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3bde87e28f199c5d",
+      "triage": "clara",
+      "ficha": "PP-EXT-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-98055a686ebbed40",
+      "triage": "vaga",
+      "ficha": "PP-EXT-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d208f3dff8c0b315",
+      "triage": "clara",
+      "ficha": "PP-EXT-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-4d9ed078c0e9b2e1",
+      "triage": "clara",
+      "ficha": "VOX-INM-0011",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-33a45813f52f76d7",
+      "triage": "clara",
+      "ficha": "VOX-INM-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-ffb598e3632beae2",
+      "triage": "clara",
+      "ficha": "VOX-TER-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-53ab3acd083ad7b7",
+      "triage": "clara",
+      "ficha": "VOX-TER-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-54bf2dcd1acb34be",
+      "triage": "clara",
+      "ficha": "VOX-TER-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0b5c27096649a3df",
+      "triage": "clara",
+      "ficha": "VOX-ADM-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-7e59e55aaf0af7ec",
+      "triage": "clara",
+      "ficha": "VOX-ADM-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0fcf86e5d91d098b",
+      "triage": "clara",
+      "ficha": "VOX-SEG-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-9274df23fd254c2a",
+      "triage": "clara",
+      "ficha": "VOX-SEG-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-99ea560a1f2bc006",
+      "triage": "clara",
+      "ficha": "VOX-TER-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-62750421665fc906",
+      "triage": "vaga",
+      "ficha": "VOX-TER-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-4e537f9e395759ce",
+      "triage": "clara",
+      "ficha": "VOX-EDU-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-bcf919971ad982a7",
+      "triage": "vaga",
+      "ficha": "VOX-EDU-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-c7dcba4a9fa7f9c5",
+      "triage": "vaga",
+      "ficha": "VOX-EDU-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0a6171373dee913e",
+      "triage": "clara",
+      "ficha": "VOX-EDU-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-a3b0d69d09a8284e",
+      "triage": "clara",
+      "ficha": "VOX-INM-0013",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-baaa20a99fd02ca0",
+      "triage": "clara",
+      "ficha": "VOX-EDU-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-b1b2465520f8abdc",
+      "triage": "clara",
+      "ficha": "VOX-JUS-0011",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-67167bc47e68e8b9",
+      "triage": "clara",
+      "ficha": "VOX-JUS-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0db5b3a170ed1b08",
+      "triage": "clara",
+      "ficha": "VOX-JUS-0013",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2c6206c70811dba1",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-ADM-0022",
+      "nota": "Ya registrada como PP-ADM-0022: confírmalo con «Es otra declaración de PP-ADM-0022»"
+    },
+    {
+      "id": "cand-pp-5951dd5fdb49b46e",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-ADM-0015",
+      "nota": "Ya registrada como PP-ADM-0015: confírmalo con «Es otra declaración de PP-ADM-0015»"
+    },
+    {
+      "id": "cand-pp-d272948fb65c48cf",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-ADM-0012",
+      "nota": "Ya registrada como PP-ADM-0012: confírmalo con «Es otra declaración de PP-ADM-0012»"
+    },
+    {
+      "id": "cand-pp-73509c2925e89191",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-ADM-0012",
+      "nota": "Ya registrada como PP-ADM-0012: confírmalo con «Es otra declaración de PP-ADM-0012»"
+    },
+    {
+      "id": "cand-pp-aa08fdad6e6c8bbd",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-AGR-0002",
+      "nota": "Ya registrada como PP-AGR-0002: confírmalo con «Es otra declaración de PP-AGR-0002»"
+    },
+    {
+      "id": "cand-pp-5a969ef5c92c939a",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PPVOX-ENE-0001",
+      "nota": "Ya registrada como PPVOX-ENE-0001: confírmalo con «Es otra declaración de PPVOX-ENE-0001»"
+    },
+    {
+      "id": "cand-pp-ae56f92a876c6dda",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PPVOX-ENE-0001",
+      "nota": "Ya registrada como PPVOX-ENE-0001: confírmalo con «Es otra declaración de PPVOX-ENE-0001»"
+    },
+    {
+      "id": "cand-vox-cf5f1d9e2e0b1796",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-INM-0008",
+      "nota": "Ya registrada como VOX-INM-0008: confírmalo con «Es otra declaración de VOX-INM-0008»"
+    },
+    {
+      "id": "cand-pp-adeb006bd899c1ef",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción"
+    },
+    {
+      "id": "cand-pp-58bd0c958f52b94d",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción"
+    },
+    {
+      "id": "cand-pp-9915907821bc16d7",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción"
+    },
+    {
+      "id": "cand-pp-b64f3390d9406b56",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción"
+    },
+    {
+      "id": "cand-pp-1e88400d8626e012",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-062ac23abaeb1263",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-e89ceacea1d0cf83",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-2fa644f0aa6b145e",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-61d08a90526419cf",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-b51094ea9abc5ea0",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento de introducción"
+    },
+    {
+      "id": "cand-pp-7de8dc23536c9fff",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción"
+    },
+    {
+      "id": "cand-pp-ccc5eb1632164c1b",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-def2ce14cd724aca",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-c6cda8373f2ce79c",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-a4c7a7d5c2384fca",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-21405e47b9f1738c",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-673cb6d02b7a2bb4",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención"
+    },
+    {
+      "id": "cand-pp-27f37d0573fba2f1",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-d36b5366b8325d9b",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-8d86f8e82128c4af",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta cómo"
+    },
+    {
+      "id": "cand-pp-72265981ca2cce71",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    },
+    {
+      "id": "cand-pp-d0a969ccd2ee1cb9",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Título sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-87094926dc5e478f",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    },
+    {
+      "id": "cand-pp-a53bd5e0cacbb558",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-ad44402f70db4e1f",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Texto de relleno del programa"
+    },
+    {
+      "id": "cand-pp-e3026934c9ab95ef",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-e8aeaa49460c7a6c",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-7a6503999bef827a",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-c4c3ea1babaa3689",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención"
+    },
+    {
+      "id": "cand-pp-83540ffae435a519",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Introducción de capítulo"
+    },
+    {
+      "id": "cand-pp-7799ca108605dba4",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-59d1c124a9293dbf",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-96eba38f5b16842e",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención"
+    },
+    {
+      "id": "cand-pp-06f1949195177966",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta qué trabas"
+    },
+    {
+      "id": "cand-pp-685bb8d625204ed7",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-92fc9b073644d4eb",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-92321c7a0e6a5d0d",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención"
+    },
+    {
+      "id": "cand-pp-052b0b1206d23216",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-e71d0bc67af5bb33",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención"
+    },
+    {
+      "id": "cand-vox-3e515246a52254f7",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Título sin objetivo comprobable (sus medidas concretas tienen ficha)"
+    },
+    {
+      "id": "cand-vox-e96c09abc6096a62",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta cuánto"
+    },
+    {
+      "id": "cand-vox-3f30e470ec0a397a",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-1db807eb83d03aa3",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-IND-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Incentivos fiscales, laborales y administrativos a las empresas que crezcan de tamaño",
+  "categoria": "industria",
+  "tipo": "legislativo",
+  "objetivo": "Sistema de incentivos al crecimiento empresarial",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Estableceremos un sistema de incentivos (fiscales, laborales, administrativos, de contratación) a aquellas empresas que incrementen su tamaño.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 187)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 62,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0030",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que la Abogacía del Estado solo defienda a un miembro del Gobierno con justificación expresa del interés general",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Reforma del Reglamento de la Abogacía del Estado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reformaremos su Reglamento para que el ejercicio de acciones judiciales en nombre de un miembro del Gobierno requiera una justificación expresa del interés general y de su relación con las funciones del cargo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 74)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 32,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

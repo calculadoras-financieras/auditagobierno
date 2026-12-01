@@ -88,7 +88,8 @@
 - [x] Lote 03 publicado por el propietario (110 compromisos publicados en pruebas).
 - [x] 4 correcciones de citas publicadas, aprobadas por el propietario y aplicadas a su nombre en pruebas (5 correcciones públicas en total).
 - [ ] Revisar las fichas publicadas por delegación (panel › Compromisos › «Publicadas pendientes de tu revisión») — propietario.
-- [ ] Último lote: áreas restantes (ciencia, medio ambiente, agricultura, política territorial, UE, exterior, industria, economía restante) y «sin área» (incluye PP 168 redes sociales, 21-22 desórdenes y rostro, 110 mayores, 226 paliativos, 224 medicamentos; VOX 10, 12, 69, 71, 72).
+- [x] Todas las frases candidatas clasificadas (lotes 02-10): 419 compromisos publicados en pruebas.
+- [ ] Revisar a fondo los programas completos por si quedan promesas que el buscador no detectó (sobre todo en los lotes 09 y 10).
 - [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.

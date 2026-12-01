@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-ADM-0031",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Consejo de Estado: presidente sin cargos políticos en los cinco años anteriores, comparecencia previa en el Congreso y dictamen de todas las leyes orgánicas",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la Ley Orgánica del Consejo de Estado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Modificaremos los requisitos para nombrar a su presidente: no podrán ser elegidos aquellos candidatos que en los últimos cinco años hayan ocupado puestos como cargo electo, miembro de gobiernos o cargo orgánico en un partido político u organización sindical o empresarial.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 79)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 33,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El candidato a presidente comparecerá en el Congreso de los Diputados con carácter previo a su nombramiento, y se emitirá un dictamen sobre su idoneidad y la ausencia de conflictos de intereses.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 79)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 33,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d3",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Además, potenciaremos su papel: el Consejo de Estado dictaminará antes de su aprobación todos los anteproyectos de ley orgánica y publicará sus dictámenes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 79)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 33,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0029",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Cauces obligatorios de información del Gobierno al líder de la oposición sobre seguridad nacional, defensa, política exterior y crisis graves",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Regulación del estatuto e información al líder de la oposición",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Consolidaremos la posición institucional del líder de la oposición y sus relaciones con el presidente del Gobierno.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 64)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 30,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Estableceremos cauces obligatorios y regulares de interlocución e información sobre los principales asuntos de Estado, en materia de seguridad nacional, defensa, política exterior y crisis de especial gravedad, con las garantías de confidencialidad necesarias.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 64)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 30,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0025",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Habilitación nacional de Protección Civil y Registro Nacional de empresas que aporten medios en emergencias",
+  "categoria": "seguridad",
+  "tipo": "legislativo",
+  "objetivo": "Habilitación nacional y registro creados",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Estableceremos un mecanismo de habilitación nacional de Protección Civil y aumentaremos la colaboración con las empresas que puedan aportar medios y recursos en situaciones de emergencia, creando un Registro Nacional de Empresas Estratégicas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 50)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 25,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
+}
