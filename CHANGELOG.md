@@ -3,7 +3,7 @@
 ## 02-12-2026 — Estadísticas que el Gobierno puede mover (M-029)
 - Aprobadas por el propietario y publicadas en pruebas las 20 fichas del día (datos cargados; el Gini falló una vez por la red y se cargó al reintentar).
 - Criterio del propietario (M-029): datos que cambian rápido y preocupan. Desactivadas en pruebas (con registro en el historial) 4 de largo plazo y retiradas del catálogo. Añadidas y aprobadas 6 nuevas de Eurostat comprobadas en directo: precio de alimentos, alquiler, electricidad y carburantes (mensuales), inflación subyacente (mensual) y salarios por hora (trimestral).
-- La web de pruebas tiene ahora 30 indicadores oficiales publicados. Versión cd 13c4e6f3 con la portada por temas.
+- La web de pruebas tiene ahora 30 indicadores oficiales publicados. Versión 13c4e6f3 con la portada por temas.
 
 ## 02-12-2026 — Estado del país: 20 indicadores nuevos (pendientes de aprobación del propietario)
 - 20 series de Eurostat comprobadas en directo el 02-12-2026 (todas con datos de España): precio de la vivienda, sobrecarga por coste de la vivienda, Gini, S80/S20, riesgo de pobreza o exclusión (total y menores), paro juvenil, tasa de empleo 20-64, temporalidad, inmigración anual, solicitudes de asilo, gasto sanitario, abandono escolar, estudios superiores 25-34, déficit público, PIB per cápita real, presión fiscal, fecundidad, precio de la electricidad de los hogares y gasto en I+D.
