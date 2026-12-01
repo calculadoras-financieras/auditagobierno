@@ -15,7 +15,7 @@ export type ActionName =
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
-  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote';
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato';
 
 export interface ActionInput {
   accion: string;
@@ -207,6 +207,18 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, 'borrar_datos_sugerencia', 'suggestions', objetivo, nota || 'Datos personales borrados'),
         ]);
         return { ok: true, message: 'Correo y huella de conexión borrados.' };
+      }
+      case 'criterio_candidato': {
+        // «Mi criterio»: instrucción para el asistente sobre una medida. No revisa ni publica nada. Vacía = borrar.
+        if (!CANDIDATE.test(objetivo)) return { ok: false, message: 'Candidato no válido.' };
+        const text = nota.trim().slice(0, 2000);
+        await run(db, [
+          text
+            ? `UPDATE candidates SET owner_note = ${sqlValue(text)}, owner_note_by = ${sqlValue(user.id)}, owner_note_at = ${now} WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`
+            : `UPDATE candidates SET owner_note = NULL, owner_note_by = NULL, owner_note_at = NULL WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`,
+          audit(user, text ? 'criterio_candidato' : 'borrar_criterio_candidato', 'candidates', objetivo, text),
+        ]);
+        return { ok: true, message: text ? 'Criterio guardado: el asistente lo aplicará en la próxima revisión.' : 'Criterio borrado.' };
       }
       case 'separar_repeticion': {
         // La agrupación automática se equivocó: esta frase vuelve a ser una medida independiente.

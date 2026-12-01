@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Poner en marcha un programa de prevención en los colegios frente a las drogas y las bandas",
+  "categoria": "seguridad",
+  "tipo": "administrativo",
+  "objetivo": "Programa estatal de prevención de drogas y bandas en los colegios",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Pondremos en marcha un programa de prevención en los colegios frente a las drogas y las bandas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 27)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

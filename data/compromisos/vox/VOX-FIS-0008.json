@@ -1,0 +1,73 @@
+{
+  "codigo": "VOX-FIS-0008",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Impuestos más altos para los compradores de vivienda no comunitarios y las operaciones especulativas, destinando lo recaudado a ayudas para comprar vivienda y a vivienda protegida",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Fiscalidad agravada para compradores no comunitarios y operaciones especulativas, con destino de lo recaudado a vivienda",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Fiscalidad agravada y disuasoria para compradores no comunitarios y operaciones especulativas de fondos o sociedades.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 35)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 21,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "La recaudación resultante se destinará a bonificaciones para la compra de vivienda y a la construcción de vivienda protegida.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 35)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 21,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Fiscalidad media para operaciones de personas físicas o jurídicas destinadas a incrementar la oferta en alquiler residencial de larga duración.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 35). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 21,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

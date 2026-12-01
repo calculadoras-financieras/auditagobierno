@@ -1,0 +1,56 @@
+{
+  "codigo": "VOX-IND-0002",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Revertir las normas del Pacto Verde Europeo que perjudican a la industria, como la prohibición de los motores de combustión y los impuestos a las emisiones de CO2",
+  "categoria": "industria",
+  "tipo": "cualitativo",
+  "objetivo": "Retirada o no aplicación en España de esas normas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "europea",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Revertir las normativas que atacan frontalmente a la industria nacional",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 9,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    },
+    {
+      "id": "c1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "combustión, impuestos a las emisiones de CO2) inspiradas en el Pacto Verde Europeo, la Agenda 2030 y otros acuerdos no sometidos a votación por los españoles.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026. Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 10,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

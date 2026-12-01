@@ -1,0 +1,172 @@
+{
+  "lote": "04-dudosas",
+  "fichas": [
+    {
+      "codigo": "PP-JUS-0010", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Juicios rápidos y tramitación conjunta de los delitos leves relacionados para responder antes a la multirreincidencia",
+      "objetivo": "Reforma procesal que amplíe los juicios rápidos y permita tramitar juntos los delitos leves relacionados",
+      "declaraciones": [{ "partido": "pp", "pagina": 17, "cita": "Impulsaremos los juicios rápidos" }],
+      "contexto": [{ "partido": "pp", "pagina": 17, "cita": "Impediremos que nadie haga del hurto" }],
+      "metodologia": {
+        "que": "se publica una reforma procesal que amplíe los juicios rápidos y permita tramitar conjuntamente los delitos leves relacionados (multirreincidencia)",
+        "cumplido": "Se publica en el BOE una reforma que amplía los juicios rápidos y permite la tramitación conjunta de delitos leves relacionados.",
+        "parcial": "La reforma recoge solo una de las dos medidas.",
+        "nota": "La mejora del acceso policial a los antecedentes, que menciona la misma frase, se indicará si se aprueba, pero no es necesaria para considerarlo cumplido."
+      }
+    },
+    {
+      "codigo": "PP-SEG-0003", "partidos": ["pp"], "categoria": "seguridad", "tipo": "legislativo",
+      "texto": "Reforma legal para desalojar de inmediato y cerrar los narcopisos",
+      "objetivo": "Norma que permita el desalojo inmediato y el cierre de los narcopisos",
+      "declaraciones": [{ "partido": "pp", "pagina": 19, "cita": "Lo haremos con una presencia policial" }],
+      "metodologia": {
+        "que": "se publica una reforma legal que permita desalojar de inmediato y cerrar los pisos dedicados al tráfico de drogas (narcopisos)",
+        "cumplido": "Se publica en el BOE una norma específica para el desalojo inmediato y el cierre de los narcopisos.",
+        "nota": "El desalojo de viviendas ocupadas tiene su propia ficha (PP-VIV-0002); la presencia policial que menciona la misma frase no tiene un objetivo comprobable y no se evalúa."
+      }
+    },
+    {
+      "codigo": "PP-SEG-0004", "partidos": ["pp"], "categoria": "seguridad", "tipo": "administrativo",
+      "texto": "Poner en marcha un programa de prevención en los colegios frente a las drogas y las bandas",
+      "objetivo": "Programa estatal de prevención de drogas y bandas en los colegios",
+      "declaraciones": [{ "partido": "pp", "pagina": 19, "programa": true, "medida": "27", "cita": "Pondremos en marcha un programa de prevención en los colegios frente a las drogas y las bandas." }],
+      "metodologia": {
+        "que": "se aprueba y pone en marcha un programa de prevención de drogas y bandas en los colegios",
+        "cumplido": "Consta la aprobación oficial y la puesta en marcha (convocatoria, convenio o plan publicado) de un programa de prevención frente a las drogas y las bandas en los centros escolares.",
+        "parcial": "Se aprueba el programa sin que conste su puesta en marcha.",
+        "nota": "La educación está transferida a las comunidades autónomas: se evalúa el programa estatal o acordado con ellas."
+      }
+    },
+    {
+      "codigo": "VOX-FIS-0008", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Impuestos más altos para los compradores de vivienda no comunitarios y las operaciones especulativas, destinando lo recaudado a ayudas para comprar vivienda y a vivienda protegida",
+      "objetivo": "Fiscalidad agravada para compradores no comunitarios y operaciones especulativas, con destino de lo recaudado a vivienda",
+      "declaraciones": [
+        { "partido": "vox", "pagina": 21, "programa": true, "medida": "35", "cita": "Fiscalidad agravada y disuasoria para compradores no comunitarios y operaciones especulativas de fondos o sociedades." },
+        { "partido": "vox", "pagina": 21, "cita": "La recaudación resultante se destinará", "recorte": "La recaudación resultante se destinará a bonificaciones para la compra de vivienda y a la construcción de vivienda protegida." }
+      ],
+      "contexto": [{ "partido": "vox", "pagina": 21, "programa": true, "medida": "35", "cita": "Fiscalidad media para operaciones de personas físicas o jurídicas destinadas a incrementar la oferta en alquiler residencial de larga duración." }],
+      "metodologia": {
+        "que": "se publica una tributación más alta para las compras de vivienda de no comunitarios y para las operaciones especulativas de fondos o sociedades, y lo recaudado se destina a vivienda",
+        "cumplido": "Se publica en el BOE una tributación agravada para esas operaciones y consta que lo recaudado se destina a ayudas para la compra de vivienda y a vivienda protegida.",
+        "parcial": "Se aprueba la tributación agravada sin destinar lo recaudado a vivienda, o solo para uno de los dos supuestos (no comunitarios o especulativas).",
+        "nota": "Parte de los impuestos sobre la compra de vivienda (ITP) son de gestión autonómica: se indicará qué administración aprueba cada cambio. Si la norma fuera anulada por los tribunales, el estado se revisará y se explicará."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0014", "partidos": ["pp"], "categoria": "vivienda", "tipo": "administrativo", "administracion": "compartida",
+      "texto": "Acordar con las comunidades autónomas un impuesto de transmisiones (ITP) reducido y fraccionable para la primera vivienda usada de los jóvenes",
+      "objetivo": "Acuerdo con las comunidades autónomas para un ITP reducido y fraccionable en la primera vivienda usada de los jóvenes",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "55 Acordaremos con las Comunidades Autónomas", "recorte": "Acordaremos con las Comunidades Autónomas un Impuesto de Transmisiones Patrimoniales reducido para la primera vivienda de los jóvenes cuando esta sea usada y se permitirá igualmente pagar fraccionadamente." }],
+      "metodologia": {
+        "que": "se alcanza un acuerdo con las comunidades autónomas para aplicar un ITP reducido y fraccionable en la compra de la primera vivienda usada por jóvenes",
+        "cumplido": "Consta un acuerdo oficial (Consejo de Política Fiscal y Financiera o acuerdos bilaterales publicados) y su aplicación en las comunidades que lo suscriban.",
+        "parcial": "El acuerdo se alcanza solo con algunas comunidades, o sin el pago fraccionado.",
+        "nota": "El ITP lo regulan las comunidades autónomas: se evalúa el acuerdo que promueva el Gobierno y se indicará qué comunidades lo aplican.",
+        "hitos": ["El Gobierno propone el acuerdo a las comunidades autónomas.", "Se firma el acuerdo.", "Las comunidades aprueban el ITP reducido y fraccionable."]
+      }
+    },
+    {
+      "codigo": "PP-ECO-0007", "partidos": ["pp"], "categoria": "economia", "tipo": "legislativo",
+      "texto": "Que ningún gasto nuevo se apruebe sin garantizar cómo se financiará, también en el futuro",
+      "objetivo": "Regla obligatoria de financiación garantizada para todo gasto nuevo",
+      "declaraciones": [{ "partido": "pp", "pagina": 13, "cita": "Ningún gasto nuevo se aprobará" }],
+      "metodologia": {
+        "que": "se establece una regla obligatoria por la que todo gasto nuevo debe indicar y garantizar su financiación, también en los años siguientes",
+        "cumplido": "Se publica en el BOE una norma que obliga a acompañar todo gasto nuevo de su financiación garantizada a medio plazo, y consta su aplicación.",
+        "parcial": "La regla se aprueba solo para algunos tipos de gasto o sin efectos en los años siguientes."
+      }
+    },
+    {
+      "codigo": "PP-ECO-0008", "partidos": ["pp"], "categoria": "economia", "tipo": "legislativo",
+      "texto": "Promover una reforma para que una segunda prórroga seguida de los Presupuestos obligue a disolver las Cortes y convocar elecciones",
+      "objetivo": "Reforma que vincule la segunda prórroga presupuestaria consecutiva a la disolución de las Cortes",
+      "declaraciones": [{ "partido": "pp", "pagina": 30, "cita": "Promoveremos las reformas necesarias para que una segunda prórroga", "tipo": "promesa_explicita" }],
+      "metodologia": {
+        "que": "se promueve y aprueba la reforma que vincule una segunda prórroga consecutiva de los Presupuestos a la disolución de las Cortes",
+        "cumplido": "Se publica la reforma (previsiblemente constitucional) con ese contenido.",
+        "parcial": "El Gobierno o el grupo parlamentario del partido registra formalmente la propuesta de reforma, pero no se aprueba.",
+        "nota": "Probablemente exige reformar la Constitución, con mayorías reforzadas: el programa solo se compromete a promoverla, por eso registrarla cuenta como cumplimiento parcial."
+      }
+    },
+    {
+      "codigo": "PP-ADM-0012", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Convertir el Consejo de Transparencia en una Autoridad Independiente que absorba la Oficina de Conflictos de Intereses y pueda sancionar, y exigir que toda denegación de información se motive",
+      "objetivo": "Autoridad Independiente de Transparencia y Buen Gobierno con capacidad sancionadora",
+      "declaraciones": [
+        { "partido": "pp", "pagina": 34, "programa": true, "cita": "Transformaremos el Consejo de Transparencia y Buen Gobierno en una Autoridad Independiente de Transparencia y Buen Gobierno, que absorberá también la Oficina de Conflictos de Intereses" },
+        { "partido": "pp", "pagina": 35, "cita": "Exigiremos que toda denegación de información", "recorte": "Exigiremos que toda denegación de información esté motivada de forma expresa." }
+      ],
+      "metodologia": {
+        "que": "se publica una ley que convierta el Consejo de Transparencia y Buen Gobierno en una Autoridad Independiente con capacidad sancionadora, que absorba la Oficina de Conflictos de Intereses",
+        "cumplido": "Se publica en el BOE la ley que crea la Autoridad Independiente de Transparencia y Buen Gobierno con esas funciones.",
+        "parcial": "Se crea la autoridad sin capacidad sancionadora o sin absorber la Oficina de Conflictos de Intereses.",
+        "nota": "La ley de transparencia vigente ya exige motivar las denegaciones; esa parte se evaluará como refuerzo dentro de la misma reforma."
+      }
+    },
+    {
+      "codigo": "VOX-IND-0002", "partidos": ["vox"], "categoria": "industria", "tipo": "cualitativo",
+      "texto": "Revertir las normas del Pacto Verde Europeo que perjudican a la industria, como la prohibición de los motores de combustión y los impuestos a las emisiones de CO2",
+      "objetivo": "Retirada o no aplicación en España de esas normas",
+      "administracion": "europea",
+      "declaraciones": [{ "partido": "vox", "pagina": 9, "cita": "Revertir las normativas que atacan frontalmente", "recorte": "Revertir las normativas que atacan frontalmente a la industria nacional" }],
+      "contexto": [{ "partido": "vox", "pagina": 10, "programa": true, "cita": "combustión, impuestos a las emisiones de CO2) inspiradas en el Pacto Verde Europeo, la Agenda 2030 y otros acuerdos no sometidos a votación por los españoles." }],
+      "metodologia": {
+        "que": "el Gobierno promueve oficialmente la retirada de la prohibición europea de los motores de combustión y suprime o rechaza los impuestos a las emisiones de CO2 que dependan de España",
+        "cumplido": "Consta que se retira o deja de aplicarse en España la prohibición de los motores de combustión y los impuestos a las emisiones de CO2 de competencia española.",
+        "parcial": "El Gobierno defiende oficialmente su retirada en la UE (votos o propuestas formales) sin que llegue a producirse.",
+        "nota": "La prohibición de los motores de combustión es una norma de la UE: España solo puede promover su cambio. Se distinguirá lo que depende de España de lo que depende de la UE."
+      }
+    },
+    {
+      "codigo": "VOX-IND-0003", "partidos": ["vox"], "categoria": "industria", "tipo": "administrativo",
+      "texto": "Aprobar un Plan Nacional de Reindustrialización contra las deslocalizaciones y la pérdida de empleo industrial",
+      "objetivo": "Plan Nacional de Reindustrialización aprobado",
+      "declaraciones": [{ "partido": "vox", "pagina": 10, "programa": true, "cita": "Aprobación de un Plan Nacional de Reindustrialización enfocado a contrarrestar las deslocalizaciones, la competencia desleal, la pérdida de empleo industrial y la baja participación de la industria en el PIB." }],
+      "metodologia": {
+        "que": "se aprueba oficialmente un Plan Nacional de Reindustrialización",
+        "cumplido": "Consta la aprobación oficial (Consejo de Ministros o BOE) del plan.",
+        "nota": "La evolución del peso de la industria en el PIB (INE) se podrá mostrar como contexto, sin atribuirla automáticamente al plan."
+      }
+    },
+    {
+      "codigo": "VOX-EDU-0001", "partidos": ["vox"], "categoria": "educacion", "tipo": "legislativo",
+      "texto": "Gratuidad real de la educación infantil de 0 a 3 años",
+      "objetivo": "Educación infantil de 0 a 3 años gratuita",
+      "administracion": "compartida",
+      "declaraciones": [{ "partido": "vox", "pagina": 44, "cita": "El plan incluirá todo tipo medidas", "recorte": "El plan incluirá todo tipo medidas en apoyo a la familia: para facilitar el acceso a la vivienda, la compra de vehículos por necesidades familiares, la reducción de la carga fiscal de los productos de primera necesidad infantil, deducciones por material escolar o clases extraescolares. y la gratuidad real de la educación infantil de 0 a 3 años." }],
+      "metodologia": {
+        "que": "se establece la gratuidad de la educación infantil de 0 a 3 años",
+        "cumplido": "Se publica una norma (o un acuerdo con financiación con las comunidades autónomas) que hace gratuita la educación infantil de 0 a 3 años.",
+        "parcial": "La gratuidad se aplica solo a algunas edades (por ejemplo, de 2 a 3 años) o solo en algunas comunidades.",
+        "nota": "La educación infantil la gestionan comunidades autónomas y ayuntamientos: se evalúa la medida estatal y se indicará su alcance territorial. Las demás medidas que cita la frase son genéricas y no se evalúan."
+      }
+    },
+    {
+      "codigo": "VOX-FAM-0002", "partidos": ["vox"], "categoria": "familia-natalidad", "tipo": "legislativo",
+      "texto": "Que el Estado pague la cotización a la Seguridad Social de quienes se dedican al cuidado de sus hijos",
+      "objetivo": "Cotización financiada por el Estado para quienes cuidan de sus hijos",
+      "declaraciones": [{ "partido": "vox", "pagina": 44, "programa": true, "medida": "94", "cita": "Cotización a la Seguridad Social financiada por el Estado para los españoles dedicados al cuidado de sus hijos." }],
+      "metodologia": {
+        "que": "se publica una norma por la que el Estado financia la cotización a la Seguridad Social de quienes se dedican al cuidado de sus hijos",
+        "cumplido": "Se publica en el BOE esa cotización financiada por el Estado.",
+        "parcial": "Se aprueba solo para algunos casos (por ejemplo, durante un número limitado de años o solo con varios hijos).",
+        "nota": "Si la norma limitara el derecho por nacionalidad y fuera anulada por los tribunales, el estado se revisará y se explicará."
+      }
+    },
+    {
+      "codigo": "VOX-FAM-0003", "partidos": ["vox"], "categoria": "familia-natalidad", "tipo": "administrativo",
+      "texto": "Aprobar un Plan nacional de natalidad y apoyo a las familias",
+      "objetivo": "Plan nacional de natalidad y apoyo a las familias aprobado",
+      "declaraciones": [{ "partido": "vox", "pagina": 44, "programa": true, "medida": "94", "cita": "Plan nacional de natalidad y apoyo a las familias españolas." }],
+      "metodologia": {
+        "que": "se aprueba oficialmente un plan nacional de natalidad y apoyo a las familias",
+        "cumplido": "Consta la aprobación oficial (Consejo de Ministros o BOE) del plan.",
+        "nota": "Algunas medidas del plan tienen fichas propias (VOX-FAM-0001, VOX-FAM-0002, VOX-EDU-0001)."
+      }
+    }
+  ],
+  "dudosas": [
+    { "partido": "vox", "pagina": 44, "cita": "Bonificación del 100% de la ayuda en el hogar", "nota": "Título que propongo: «Bonificar al 100 % la ayuda doméstica de las familias». Duda: el programa no dice qué se bonifica (¿las cotizaciones de las personas empleadas del hogar? ¿un servicio de ayuda a domicilio?). Si me dices cómo interpretarlo, preparo la ficha." }
+  ]
+}

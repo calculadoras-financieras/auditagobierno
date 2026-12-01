@@ -27,7 +27,9 @@
     "link-indicators": "node scripts/link-indicators.ts",
     "purge-suggestions": "node scripts/purge-suggestions.ts",
     "prepare-batch": "node scripts/prepare-batch.ts",
-    "triage-load": "node scripts/triage-load.ts"
+    "triage-load": "node scripts/triage-load.ts",
+    "apply-corrections": "node scripts/apply-corrections.ts",
+    "criteria": "node scripts/criteria.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

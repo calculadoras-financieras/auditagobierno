@@ -9,11 +9,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { CommitmentFileSchema } from '../src/schema.ts';
+import { cleanText, splitPages } from '../src/candidates.ts';
 import { MethodologyFileSchema } from '../src/methodology.ts';
 import { parseArgs, ROOT } from './common.ts';
 
 /** `recorte`: parte LITERAL de la frase que se publica (para quitar restos de títulos o números de página pegados). */
-type Ref = { partido: string; pagina: number; cita: string; recorte?: string };
+type Ref = { partido: string; pagina: number; cita: string; recorte?: string; programa?: boolean; medida?: string };
+// `programa: true`: frase del programa que el buscador NO detectó como candidata. `cita` es entonces la frase COMPLETA y
+// el script comprueba que aparece literalmente en esa página del texto del programa (data/raw/<partido>.raw.txt).
 type Kind = 'promesa_explicita' | 'compromiso_condicionado' | 'objetivo_general';
 interface Ficha {
   codigo: string;
@@ -77,6 +80,23 @@ for (const p of Object.keys(EVIDENCE)) {
 }
 const candidateId = (p: string, c: Raw) => `cand-${p}-${createHash('sha256').update(`${EVIDENCE[p]!.id}|${c.page}|${c.quote}`).digest('hex').slice(0, 16)}`;
 const used = new Map<string, string>();
+const programPages = new Map<string, Map<number, string>>();
+function programPage(p: string, page: number): string {
+  if (!programPages.has(p)) {
+    const m = new Map<number, string>();
+    for (const file of [`data/raw/${p}.raw.txt`, `data/raw/${p}.txt`]) {
+      if (!existsSync(resolve(ROOT, file))) continue;
+      for (const pg of splitPages(readFileSync(resolve(ROOT, file), 'utf8'))) m.set(pg.page, `${m.get(pg.page) ?? ''} ${norm(cleanText(pg.text))}`);
+    }
+    programPages.set(p, m);
+  }
+  return programPages.get(p)!.get(page) ?? '';
+}
+/** Frase del programa no detectada por el buscador: debe estar literalmente en esa página. */
+function fromProgram(r: Ref, where: string): Raw & { id: null } {
+  if (!programPage(r.partido, r.pagina).includes(norm(r.cita))) throw new Error(`${where}: «${r.cita.slice(0, 50)}…» no aparece literalmente en la página ${r.pagina} del programa de ${r.partido}`);
+  return { page: r.pagina, measure: null, quote: r.cita, confidence: null as unknown as number, id: null };
+}
 function find(r: Ref, where: string): Raw & { id: string } {
   const list = raw.get(r.partido);
   if (!list) throw new Error(`${where}: partido desconocido ${r.partido}`);
@@ -98,27 +118,27 @@ const dirOf = (code: string) => code.split('-')[0]!.toLowerCase();
 for (const f of lote.fichas) {
   try {
     const decl = f.declaraciones.map((d, i) => {
-      const c = find(d, f.codigo);
-      triage.push({ id: c.id, triage: 'clara', ficha: f.codigo, nota: null });
+      const c = d.programa ? fromProgram(d, f.codigo) : find(d, f.codigo);
+      if (c.id) triage.push({ id: c.id, triage: 'clara', ficha: f.codigo, nota: null });
       const tipo: Kind = d.tipo ?? (d.condicion ? 'compromiso_condicionado' : 'promesa_explicita');
       return {
         id: `d${i + 1}`, partido: d.partido, persona: null, cita: c.quote, tipo, condicion: d.condicion ?? null,
         fecha: EVIDENCE[d.partido]!.fecha, lugar: null,
-        contexto: `Programa electoral para las elecciones generales del 29-11-2026${c.measure ? ` (medida ${c.measure})` : ''}`,
+        contexto: `Programa electoral para las elecciones generales del 29-11-2026${(c.measure ?? d.medida) ? ` (medida ${c.measure ?? d.medida})` : ''}`,
         evidencia: EVIDENCE[d.partido]!.id, pagina: c.page, segundo_inicio: null, verificacion: 'verificado' as const,
-        extraido_por: 'regla' as const, confianza: c.confidence,
+        extraido_por: d.programa ? ('humano' as const) : ('regla' as const), confianza: d.programa ? null : c.confidence,
       };
     });
     for (const t of f.tambien ?? []) triage.push({ id: find(t, f.codigo).id, triage: 'clara', ficha: f.codigo, nota: null });
     const ctx = (f.contexto ?? []).map((t, i) => {
-      const c = find(t, f.codigo);
-      triage.push({ id: c.id, triage: 'vaga', ficha: f.codigo, nota: null });
+      const c = t.programa ? fromProgram(t, f.codigo) : find(t, f.codigo);
+      if (c.id) triage.push({ id: c.id, triage: 'vaga', ficha: f.codigo, nota: null });
       return {
         id: `c${i + 1}`, partido: t.partido, persona: null, cita: c.quote, tipo: 'intencion_politica' as const, condicion: null,
         fecha: EVIDENCE[t.partido]!.fecha, lugar: null,
-        contexto: `Programa electoral para las elecciones generales del 29-11-2026${c.measure ? ` (medida ${c.measure})` : ''}. Declaración relacionada: no forma parte del compromiso`,
+        contexto: `Programa electoral para las elecciones generales del 29-11-2026${(c.measure ?? t.medida) ? ` (medida ${c.measure ?? t.medida})` : ''}. Declaración relacionada: no forma parte del compromiso`,
         evidencia: EVIDENCE[t.partido]!.id, pagina: c.page, segundo_inicio: null, verificacion: 'verificado' as const,
-        extraido_por: 'regla' as const, confianza: c.confidence,
+        extraido_por: t.programa ? ('humano' as const) : ('regla' as const), confianza: t.programa ? null : c.confidence,
       };
     });
     const commitment = CommitmentFileSchema.parse({

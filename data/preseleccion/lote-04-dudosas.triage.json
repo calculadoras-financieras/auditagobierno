@@ -1,0 +1,71 @@
+{
+  "lote": "04-dudosas",
+  "frases": [
+    {
+      "id": "cand-pp-0b8007fc980528b3",
+      "triage": "clara",
+      "ficha": "PP-JUS-0010",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b7cb37a99d804e52",
+      "triage": "vaga",
+      "ficha": "PP-JUS-0010",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-42f8a3e4bbec95ef",
+      "triage": "clara",
+      "ficha": "PP-SEG-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-4e8005c400957aaf",
+      "triage": "clara",
+      "ficha": "VOX-FIS-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-4053943b0c9a4bf8",
+      "triage": "clara",
+      "ficha": "PP-VIV-0014",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-9b5b18dfbcaefdae",
+      "triage": "clara",
+      "ficha": "PP-ECO-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-824ae180374dffc4",
+      "triage": "clara",
+      "ficha": "PP-ECO-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5c3b3cac8da67017",
+      "triage": "clara",
+      "ficha": "PP-ADM-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0f2f5e5f80fba77e",
+      "triage": "clara",
+      "ficha": "VOX-IND-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-363b3ff21cc1d321",
+      "triage": "clara",
+      "ficha": "VOX-EDU-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-7b26a582fc4cebd8",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "Título que propongo: «Bonificar al 100 % la ayuda doméstica de las familias». Duda: el programa no dice qué se bonifica (¿las cotizaciones de las personas empleadas del hogar? ¿un servicio de ayuda a domicilio?). Si me dices cómo interpretarlo, preparo la ficha."
+    }
+  ]
+}

@@ -136,6 +136,20 @@ const pdf = (url: string | null, page: number | null) => (url && page ? `${url.s
               </ol>
             )}
 
+            {pending && (() => {
+              const noted = g.items.find((c) => c.owner_note);
+              const target = noted ?? g.headline;
+              return (
+                <form class="criterio" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+                  <input type="hidden" name="objetivo" value={target.id} />
+                  <input type="hidden" name="volver" value={`${here}#${g.key}`} />
+                  <label><b>Mi criterio</b> <span class="small muted">(instrucciones para el asistente: no revisa ni publica nada; por ejemplo «esta frase es abstracta; la medida concreta es…» o «título: …»)</span>
+                    <textarea name="nota" rows="2" maxlength="2000">{noted?.owner_note ?? ''}</textarea></label>
+                  <button name="accion" value="criterio_candidato" class="secondary">{noted ? 'Actualizar mi criterio' : 'Guardar mi criterio'}</button>
+                  {noted && <span class="small muted"> Guardado: el asistente lo aplicará en la próxima revisión (para borrarlo, vacía el texto y guarda).</span>}
+                </form>
+              );
+            })()}
             {pending ? (
               <>
                 <form class="inline group-actions" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
@@ -218,4 +232,7 @@ const pdf = (url: string | null, page: number | null) => (url && page ? `${url.s
   .cand { border-top: 1px solid var(--line); padding: 8px 0 2px; }
   .q { margin: 2px 0; }
   .reviewed { margin: 6px 0 0; padding-left: 18px; }
+  .criterio { display: grid; gap: 6px; margin: 10px 0; }
+  .criterio textarea { width: 100%; font: inherit; }
+  .criterio button { justify-self: start; }
 </style>

@@ -29,6 +29,7 @@ export interface CandidateRow {
   triage: 'clara' | 'dudosa' | 'vaga' | null; // preselección del asistente (M-025); no es una revisión
   triage_note: string | null;
   triage_code: string | null; // ficha preparada que la recoge
+  owner_note: string | null; // «Mi criterio»: instrucción del propietario al asistente
 }
 
 /**
@@ -70,7 +71,7 @@ export async function loadCandidates(db: D1Database, status: string, party?: str
               c.condition_text, c.confidence, c.rationale, c.status, c.review_note, c.reviewed_by, c.reviewed_at,
               c.possible_duplicate_of, d.public_code AS duplicate_code, c.evidence_id, e.title AS evidence_title,
               e.original_url AS evidence_url, c.page_number, c.measure, c.duplicate_of_candidate,
-              c.triage, c.triage_note, t.public_code AS triage_code
+              c.triage, c.triage_note, t.public_code AS triage_code, c.owner_note
          FROM candidates c
          JOIN parties p ON p.id = c.party_id
          LEFT JOIN evidences e ON e.id = c.evidence_id
@@ -193,14 +194,15 @@ export function cleanupSummary(groups: CandidateGroup[]) {
 }
 
 // ── Preselección del asistente (M-025 / M-026) ──
-export type GroupTriage = 'dudosa' | 'preparada' | 'registrada' | 'vaga' | 'sin_preseleccion';
+export type GroupTriage = 'criterio' | 'dudosa' | 'preparada' | 'registrada' | 'vaga' | 'sin_preseleccion';
 export const TRIAGE_LABEL: Record<GroupTriage, string> = {
-  dudosa: 'Dudosas (te necesitan)', preparada: 'Con ficha preparada', registrada: 'Ya registradas (un clic)',
+  criterio: 'Con tu criterio (pendientes del asistente)', dudosa: 'Dudosas (te necesitan)', preparada: 'Con ficha preparada', registrada: 'Ya registradas (un clic)',
   vaga: 'Vagas (propuesta: descartar)', sin_preseleccion: 'Sin preseleccionar',
 };
 
 /** Estado de una medida según la preselección: una sola frase dudosa basta para que la medida sea dudosa. */
 export function groupTriage(g: CandidateGroup): GroupTriage {
+  if (g.items.some((r) => r.owner_note)) return 'criterio';
   if (g.items.some((r) => r.triage === 'dudosa')) return 'dudosa';
   if (g.items.some((r) => r.triage === 'clara')) return 'preparada';
   if (g.items.length > 0 && g.items.every((r) => r.triage === 'vaga')) {

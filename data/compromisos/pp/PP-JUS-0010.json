@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-JUS-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Juicios rápidos y tramitación conjunta de los delitos leves relacionados para responder antes a la multirreincidencia",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Reforma procesal que amplíe los juicios rápidos y permita tramitar juntos los delitos leves relacionados",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impulsaremos los juicios rápidos, facilitaremos la tramitación conjunta de delitos leves relacionados y mejoraremos el acceso policial a los antecedentes necesarios para investigar, con las garantías legales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 20)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 17,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impediremos que nadie haga del hurto y la ocupación un modo de vida.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 20). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 17,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

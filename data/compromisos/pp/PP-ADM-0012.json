@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0012",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Convertir el Consejo de Transparencia en una Autoridad Independiente que absorba la Oficina de Conflictos de Intereses y pueda sancionar, y exigir que toda denegación de información se motive",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Autoridad Independiente de Transparencia y Buen Gobierno con capacidad sancionadora",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Transformaremos el Consejo de Transparencia y Buen Gobierno en una Autoridad Independiente de Transparencia y Buen Gobierno, que absorberá también la Oficina de Conflictos de Intereses",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 34,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Exigiremos que toda denegación de información esté motivada de forma expresa.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

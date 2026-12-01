@@ -1,0 +1,25 @@
+{
+  "descripcion": "Revisión de las citas publicadas (01-12-2026): citas cortadas o que eran el título en mayúsculas de la medida. La cita nueva es literal y está en la misma página del programa.",
+  "correcciones": [
+    {
+      "codigo": "VOX-FIS-0002", "declaracion": "d1", "partido": "vox", "pagina": 20,
+      "valor": "Tipo 0% de IVA para la compra de tu primera vivienda habitual -de nueva construcción-",
+      "motivo": "La cita se había cortado antes de «de nueva construcción», que forma parte de la promesa."
+    },
+    {
+      "codigo": "PP-VIV-0002", "declaracion": "d1", "partido": "pp", "pagina": 55,
+      "valor": "Aprobaremos una ley para que el propietario pueda recuperar su vivienda en 48 horas desde el primer día.",
+      "motivo": "Se quita el título en mayúsculas de la medida, que se había unido a la cita; la frase citada no cambia."
+    },
+    {
+      "codigo": "PP-JUS-0005", "declaracion": "d1", "partido": "pp", "pagina": 29,
+      "valor": "Evitaremos que el suplicatorio pueda convertirse en un instrumento de impunidad ante la Justicia.",
+      "motivo": "Se sustituye el título en mayúsculas de la medida (que trata también de los aforamientos, con ficha propia) por la frase del programa sobre el suplicatorio."
+    },
+    {
+      "codigo": "PP-ADM-0001", "declaracion": "d1", "partido": "pp", "pagina": 14,
+      "valor": "Cada nueva regulación irá acompañada de la supresión de tres normas innecesarias, obsoletas o duplicadas.",
+      "motivo": "Se sustituye el título en mayúsculas de la medida por la frase del programa que desarrolla la misma promesa."
+    }
+  ]
+}

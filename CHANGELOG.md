@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 01-12-2026 — Dudosas resueltas con el criterio del propietario, «Mi criterio» y revisión de citas publicadas
+- Criterio del propietario (M-027) aplicado a las 10 dudosas: 9 pasan a 13 fichas concretas con título claro (lote 04: juicios rápidos, narcopisos, prevención en colegios, fiscalidad agravada a compradores no comunitarios, ITP joven con las comunidades, regla de financiación del gasto, segunda prórroga presupuestaria, Autoridad de Transparencia, Pacto Verde, Plan de Reindustrialización, educación 0-3, cotización por cuidado de hijos, plan de natalidad). Queda 1 dudosa (VOX, «ayuda en el hogar»: no se sabe qué se bonifica).
+- Al leer las medidas completas se vio que el buscador por reglas no detectó algunas frases concretas: `prepare-batch` admite ahora citas tomadas del programa (`programa: true`), comprobando que están literalmente en esa página.
+- Migración 0018 y bandeja: «Mi criterio» en cada medida (instrucción del propietario al asistente; no revisa ni publica), pestaña «Con tu criterio» y script `npm run criteria` para leerlas.
+- Revisión de las 110 fichas publicadas: 4 citas a corregir (VOX-FIS-0002 cortada antes de «de nueva construcción»; PP-VIV-0002 con el título pegado; PP-JUS-0005 y PP-ADM-0001 eran el título en mayúsculas). Preparadas en `data/correcciones/2026-12-01-citas.json` con el script `apply-corrections` (probado en local); pendientes de la aprobación del propietario. PP-FIS-0005 se mantiene: su única fuente es el título en mayúsculas.
+- 268 pruebas; recorrido de 70 páginas y 257 pantallas del panel sin problemas.
+
 ## 01-12-2026 — Lote 03 cargado en pruebas
 - Con autorización del propietario: 63 fichas en revisión y 165 frases clasificadas en la web de pruebas. Comprobado: 47 compromisos publicados (el propietario publicó el lote 02), 63 en revisión, 1 corrección pública (PP-PEN-0001, páginas 42–43).
 

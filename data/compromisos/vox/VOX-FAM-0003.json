@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-FAM-0003",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Aprobar un Plan nacional de natalidad y apoyo a las familias",
+  "categoria": "familia-natalidad",
+  "tipo": "administrativo",
+  "objetivo": "Plan nacional de natalidad y apoyo a las familias aprobado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Plan nacional de natalidad y apoyo a las familias españolas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 94)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 44,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
+}

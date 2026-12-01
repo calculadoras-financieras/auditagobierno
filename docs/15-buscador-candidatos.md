@@ -86,3 +86,14 @@ a él solo le quedan las dudosas. La regla 3 se mantiene: **la aprobación y la 
 En la ficha pública, las frases de contexto aparecen plegadas en «Otras declaraciones relacionadas», con el aviso de que
 no forman parte del compromiso ni se evalúan.
 
+### Criterio del propietario y citas del programa (M-027)
+
+- **«Mi criterio»** (migración 0018): en cada medida de la bandeja, el propietario escribe instrucciones para el asistente. No
+  revisa ni publica nada. El asistente las lee con `npm run criteria -w @ag/commitments -- --target staging` y rehace la propuesta.
+- Frase abstracta → se busca la medida concreta (en la misma medida del programa) y la abstracta queda como contexto.
+  Frase concreta → ficha con título claro. Las citas se recortan (`recorte`) para quitar títulos o números de página pegados.
+- El buscador por reglas no detecta todas las frases: una ficha puede citar una frase del programa no detectada
+  (`"programa": true`, con la frase completa); el script comprueba que está literalmente en esa página.
+- Correcciones de citas ya publicadas: `data/correcciones/<fecha>.json` + `npm run apply-corrections` (solo tras la
+  aprobación expresa del propietario; se registran como correcciones públicas a nombre de quien aprueba).
+

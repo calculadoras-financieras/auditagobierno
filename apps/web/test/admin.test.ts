@@ -158,6 +158,17 @@ describe('Acciones del panel', () => {
     expect(await act(admin, 'borrar_todo', 'x')).toEqual({ ok: false, message: 'Acción desconocida.' });
   });
 
+  test('«Mi criterio»: cualquier usuario activo lo guarda o lo borra; no revisa nada', async () => {
+    d1.raw.exec(`INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence)
+                 VALUES ('cand-pp-00000000000000aa', 'promesa_explicita', 'Frase ficticia.', 'pp', 'vivienda', 'regla', 'ev', 3, '1', 0.5)`);
+    expect(await act(revisor, 'criterio_candidato', 'cand-pp-00000000000000aa', 'Es abstracta; la medida concreta es otra')).toMatchObject({ ok: true });
+    expect(d1.raw.prepare(`SELECT status, owner_note, owner_note_by FROM candidates WHERE id = 'cand-pp-00000000000000aa'`).get())
+      .toEqual({ status: 'pendiente', owner_note: 'Es abstracta; la medida concreta es otra', owner_note_by: 'u-rev' });
+    expect(await act(revisor, 'criterio_candidato', 'cand-pp-00000000000000aa', '')).toMatchObject({ ok: true, message: 'Criterio borrado.' });
+    expect(d1.raw.prepare(`SELECT owner_note FROM candidates WHERE id = 'cand-pp-00000000000000aa'`).get()).toEqual({ owner_note: null });
+    expect(await act(revisor, 'criterio_candidato', 'no-valido', 'x')).toMatchObject({ ok: false });
+  });
+
   describe('lotes preparados (M-025)', () => {
     beforeEach(() => {
       d1.raw.exec(`INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence, triage, triage_commitment)

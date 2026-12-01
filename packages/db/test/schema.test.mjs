@@ -573,3 +573,25 @@ describe('Candidatos: preselección', () => {
     rejects(() => triage(`triage = 'dudosa', triage_note = 'Motivo ficticio'`), /ya revisado/);
   });
 });
+
+// ── «Mi criterio» del propietario (migración 0018) ──
+describe('Candidatos: instrucciones del propietario', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev-prog', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    run(db, `INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence)
+             VALUES ('cand-1', 'promesa_explicita', 'Construiremos cosas ficticias.', 'pp', 'vivienda', 'regla', 'ev-prog', 12, '30', 0.6)`);
+  });
+  test('exige usuario activo y fecha; no cambia la revisión', () => {
+    rejects(() => run(db, `UPDATE candidates SET owner_note = 'Es abstracta', owner_note_by = 'u-inactivo', owner_note_at = '2026-12-01' WHERE id = 'cand-1'`), /usuario activo/);
+    run(db, `UPDATE candidates SET owner_note = 'Es abstracta', owner_note_by = 'u-revisor', owner_note_at = '2026-12-01' WHERE id = 'cand-1'`);
+    assert.equal(get(db, `SELECT status FROM candidates WHERE id = 'cand-1'`).status, 'pendiente');
+  });
+  test('no se escribe sobre un candidato ya revisado', () => {
+    run(db, `UPDATE candidates SET status = 'aceptado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`);
+    rejects(() => run(db, `UPDATE candidates SET owner_note = 'Tarde', owner_note_by = 'u-revisor', owner_note_at = '2026-12-01' WHERE id = 'cand-1'`), /ya revisado/);
+  });
+});
