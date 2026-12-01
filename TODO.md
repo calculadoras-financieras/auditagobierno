@@ -12,7 +12,7 @@
 - [x] Siguiente fase elegida: Fase 9 (conectores).
 - [x] Fase 9 validada; Fase 10 iniciada.
 - [x] 6 fichas aprobadas por el propietario (30-11-2026); figura como "Propietario de AuditaGobierno".
-- [ ] Fase 6: sustituir el correo provisional del usuario `u-propietario` (noreply de GitHub) por el correo con el que entrarás al panel.
+- [x] Correo real del propietario en `u-propietario` (comprobado en la base de pruebas el 01-12-2026).
 - [x] Fase 10 validada; Fase 11 hecha.
 - [x] Fase 11 hecha; el propietario eligió continuar con las Fases 7–8.
 - [x] Descarga autorizada; programas de PP y VOX descargados (fuera del repositorio), con huella y copia archivada.
@@ -25,13 +25,13 @@
 - [x] Fases 7–8 (sistema): fichas JSON validadas, importación en revisión, aprobación con auditoría, migración 0009, herramientas de evidencias, páginas públicas, 131 pruebas.
 - [x] Fases 7–8 (contenido): 2 evidencias (programas PP y VOX) y lote 1 de 20 compromisos, citas verificadas literalmente contra el PDF; importados en revisión en la base local.
 - [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
-- [ ] Añadir indicador de viviendas (iniciadas/terminadas, MIVAU) para PP-VIV-0001.
+- [ ] Indicador de viviendas terminadas (MIVAU) para PP-VIV-0001: fuente localizada (ver SOURCES.md); falta permiso para descargar los 3 ficheros, elegir cómo leer el formato XLS antiguo, preparar la ficha y que el propietario la apruebe.
 - [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
 - [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
 - [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
 - [ ] Añadir al catálogo el indicador de viviendas terminadas (Ministerio de Vivienda) para PP-VIV-0001.
 - [ ] Evaluaciones: empezarán cuando se publique en el BOE la toma de posesión del Gobierno (registrar la legislatura XVI como verificada).
-- [ ] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16).
+- [x] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16, verificada).
 - [ ] Registrar como evidencias de partida: calendario de cierre nuclear vigente y mecanismo de contratación en origen vigente.
 - [ ] Lote 2 de compromisos (resto de medidas de ambos programas; entrevistas, debates y Diario de Sesiones más adelante).
 - [ ] Flujo de corrección pública de compromisos ya publicados (script o panel).
@@ -49,14 +49,14 @@
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
 - [x] Fase 4 (parte local): monorepo, Astro + Cloudflare, D1 local, Vitest, comprobación de tipos, CI y Dependabot. Probado.
 - [x] Fase 4 (parte remota): sesiones `gh`/`wrangler`, autor noreply, repositorio público, CI verde en GitHub, D1 staging/prod con migraciones, web de pruebas desplegada y comprobada.
-- [ ] Gestionar las 5 propuestas de Dependabot abiertas (#1–#5): no fusionar #2 (TypeScript 7, rompe `astro check`) ni #4 (@types/node 26); las demás, según la política de 14 días.
+- [ ] Dependabot: no fusionar TypeScript 7 (rompe `astro check`) ni @types/node 26; el resto, según la política de 14 días (ver la línea de #3, #5 y #6).
 - [ ] Cargar la legislatura XVI cuando el BOE publique la proclamación de electos (estado `hipotesis` hasta entonces).
-- [ ] Localizar las URL oficiales de los programas electorales 2026 de PP y Vox.
+- [x] URL oficiales de los programas 2026 de PP y VOX registradas como evidencias (lote 1).
 - [x] Primeras 6 series verificadas (IPC, EPA, PIB, paro mensual Eurostat, IPCA, deuda) — `docs/10-conectores.md`.
 - [x] Fase 10 (motor): fichas redactadas, migración 0008, captura con revisiones, motor de evaluación determinista, 101 pruebas, prueba real en D1 local.
 - [x] Fase 10 (cierre): 0008 en staging, usuario propietario, fichas aprobadas, histórico cargado (422 observaciones).
 - [ ] Aplicar la migración 0008 en producción (base vacía) cuando se prepare el despliegue público.
-- [ ] Mientras no exista la automatización (Fase 16), actualizar los datos de staging manualmente con `npm run ingest -w @ag/indicators -- --target staging`.
+- [x] Captura automática diaria de indicadores en GitHub Actions (Fase 16).
 - [x] Rupturas de serie IPC/IPCA: el INE mantuvo las tasas anuales (comprobado 2025) y las series nuevas traen histórico desde 2018 → no hace falta enlace.
 - [ ] Ampliar a 10–15 indicadores (afiliación Seguridad Social, vivienda, déficit…).
 - [ ] BOE: decidir qué disposiciones guardar (tabla nueva) para vigilar compromisos legislativos (Fase 10/16).
@@ -71,11 +71,11 @@
 - [ ] Fusionar las actualizaciones de Dependabot #3, #5 y #6 cuando cumplan 14 días (02-12-2026).
 - [x] Exportación pública de datos en CSV/JSON (RNF-6): `/datos`, publicada en pruebas el 01-12-2026.
 - [x] Legal: texto precisado sobre encuestas (M-019, 01-12-2026). Pendiente: revisión por un profesional antes de la Fase 18.
-- [ ] Revisar alertas del BOE pendientes (cuando existan) hasta que haya panel (Fase 6).
+- [x] Las alertas del BOE se revisan en el panel (`/admin/alertas`).
 
 ## Fase 6 (panel)
 - [x] Panel construido y probado (local y pruebas automáticas); desplegado cerrado en la web de pruebas.
 - [x] Cloudflare Access activado (política «Cloudflare account», sesión 24 h); dominio del equipo y AUD configurados; correo del propietario actualizado; acceso real comprobado por el propietario.
 - [x] Sin sesión, toda la web de pruebas redirige al inicio de sesión de Access (comprobado, también formularios y tokens falsos).
 - [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
-- [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel; revisión de candidatos (Fase 14) y sugerencias (Fase 15).
+- [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel y sugerencias (Fase 15). (La revisión de candidatos ya existe: Fase 14.)

@@ -42,4 +42,6 @@
   - **Prueba integral** `npm run check-site -w @ag/web -- --url <web compilada>`: recorre todas las páginas públicas y las
     descargas siguiendo los enlaces y comprueba estado, cabeceras, CSP, aviso de independencia, enlaces rotos, restos de
     errores («undefined», «NaN») y que `/admin` no se abre sin acceso. Resultado: 57 páginas y 8 descargas sin problemas.
+    Con `--admin` (solo en el ordenador de desarrollo) recorre además todo el panel sin enviar nada: 128 pantallas y 1.717
+    formularios correctos; `/admin/accion` rechaza formularios de otra web (403) y peticiones GET (405).
   - `npm audit` (dependencias de producción): 0 vulnerabilidades.

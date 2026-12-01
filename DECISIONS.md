@@ -58,6 +58,7 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-050 | 01-12-2026 | Aprobada | En el panel, la tecla Intro no envía formularios de acción (primer botón desactivado y oculto); cada acción exige pulsar su botón | En una prueba local, Intro en el campo de nota aceptó un candidato por error | Confirmación en ventana emergente |
 | T-051 | 01-12-2026 | Aprobada | Candidatos: revisión definitiva (no se reescribe) y sin borrado; cualquier usuario activo puede revisarlos porque aceptar no publica nada | Trazabilidad de lo detectado y de lo descartado | Permitir deshacer |
 | T-052 | 01-12-2026 | Aprobada (propietario) | CSP con huellas generada por Astro + segunda política y cabeceras de seguridad en el middleware; scripts en línea propios en ficheros con huella calculada al compilar | Bloquea código inyectado y el uso de la web dentro de marcos ajenos sin romper nada (comprobado) | CSP con `unsafe-inline` para scripts |
+| T-053 | 01-12-2026 | Aprobada (propietario) | Copia de seguridad externa diaria: exportación de D1, cifrada (AES-256) con una clave guardada como secreto de GitHub, como archivo privado de GitHub Actions | Gratis y sin activar servicios nuevos; cifrada porque los archivos de un repositorio público son accesibles a cualquiera con cuenta | Cloudflare R2 |
 
 ## Metodológicas (requieren aprobación del propietario)
 

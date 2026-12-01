@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 01-12-2026 — Prueba integral del panel y fuente de viviendas terminadas
+- `npm run check-site -- --admin` (solo en desarrollo): recorre 128 pantallas del panel y 1.717 formularios sin enviar ninguno; comprueba `no-store`, `noindex`, el bloqueo de Intro, que /admin/accion rechaza formularios de otra web (403) y que no responde a GET (405). Sin problemas.
+- Localizada la fuente oficial de viviendas terminadas (Ministerio de Vivienda, boletín estadístico): ficheros, tamaños y fecha de actualización en `SOURCES.md`. No se ha descargado nada (requiere permiso).
+
 ## 01-12-2026 — Fase 17 (primera parte): seguridad y prueba integral
 - CSP con huellas en todas las páginas (Astro `security.csp`): solo se ejecuta el código de la propia web; los scripts del modo claro/oscuro pasan a `src/inline/` con su huella calculada al compilar.
 - Cabeceras de seguridad en todas las respuestas: sin marcos de otras webs, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.

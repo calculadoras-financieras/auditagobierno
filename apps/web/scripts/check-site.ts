@@ -2,10 +2,14 @@
 // que cargan, que llevan las cabeceras de seguridad y la CSP, que no hay enlaces rotos y que no aparecen restos de
 // errores de programación («undefined», «NaN», «[object Object]»). También prueba que /admin no se abre sin acceso.
 // Uso (con la web compilada en marcha):  npm run check-site -w @ag/web -- --url http://localhost:4322
+// Panel (solo en el ordenador de desarrollo, que entra con el usuario de prueba):  … -- --url http://localhost:4321 --admin
+//   Recorre todas las pantallas del panel SIN pulsar ningún botón y comprueba sus formularios.
 const args = process.argv.slice(2);
 const base = (args[args.indexOf('--url') + 1] ?? 'http://localhost:4322').replace(/\/$/, '');
 const START = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos'];
 const REQUIRED = ['x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'strict-transport-security'];
+// Con --admin se usa el servidor de desarrollo, donde Astro no aplica su CSP de scripts (solo existe al compilar).
+const withAdmin = args.includes('--admin');
 const BAD_TEXT = /\b(undefined|NaN)\b|\[object Object\]/;
 
 const problems: string[] = [];
@@ -26,7 +30,7 @@ while (queue.length) {
   if (!/frame-ancestors 'none'/.test(csp)) problems.push(`${path}: la CSP no prohíbe los marcos`);
   if (!type.includes('text/html')) { files++; continue; }
   pages++;
-  if (!/script-src 'self'/.test(csp)) problems.push(`${path}: falta la CSP de scripts`);
+  if (!withAdmin && !/script-src 'self'/.test(csp)) problems.push(`${path}: falta la CSP de scripts`);
   const html = await res.text();
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   if (BAD_TEXT.test(text)) problems.push(`${path}: aparece «${BAD_TEXT.exec(text)![0]}» en el texto`);
@@ -39,11 +43,51 @@ while (queue.length) {
   }
 }
 
-// El panel nunca debe abrirse sin identificación (en la versión compilada no existe el atajo de desarrollo).
 const admin = await fetch(`${base}/admin`, { redirect: 'manual' });
-if (admin.status === 200) problems.push('/admin: se abre sin identificación');
+let adminPages = 0;
+let adminForms = 0;
+if (!withAdmin) {
+  // El panel nunca debe abrirse sin identificación (en la versión compilada no existe el atajo de desarrollo).
+  if (admin.status === 200) problems.push('/admin: se abre sin identificación');
+} else {
+  // Recorrido del panel (solo lectura: nunca se envía ningún formulario).
+  const aq = ['/admin'];
+  const aseen = new Set<string>();
+  while (aq.length && adminPages < 400) {
+    const path = aq.shift()!;
+    if (aseen.has(path)) continue;
+    aseen.add(path);
+    const res = await fetch(base + path, { redirect: 'manual' });
+    if (res.status !== 200) { problems.push(`${path}: estado ${res.status}`); continue; }
+    adminPages++;
+    if (res.headers.get('cache-control') !== 'no-store') problems.push(`${path}: el panel debe ir con cache-control no-store`);
+    if (!/noindex/.test(res.headers.get('x-robots-tag') ?? '')) problems.push(`${path}: falta x-robots-tag noindex`);
+    const html = await res.text();
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    if (BAD_TEXT.test(text)) problems.push(`${path}: aparece «${BAD_TEXT.exec(text)![0]}» en el texto`);
+    for (const f of html.matchAll(/<form[^>]*action="\/admin\/accion"[^>]*>([\s\S]*?)<\/form>/g)) {
+      adminForms++;
+      const body = f[1]!;
+      if (!/^<button type="submit" class="no-enter" disabled hidden/.test(body)) problems.push(`${path}: formulario sin bloqueo de la tecla Intro`);
+      if (!/name="objetivo"/.test(body)) problems.push(`${path}: formulario sin objetivo`);
+      if (!/name="accion"/.test(body)) problems.push(`${path}: formulario sin acción`);
+    }
+    for (const m of html.matchAll(/href="(\/admin[^"#]*)"/g)) {
+      const clean = m[1]!.replace(/&amp;/g, '&');
+      // Las variantes de paginación y filtros de candidatos se limitan para no recorrer cientos de combinaciones.
+      if (/pagina=([2-9]|\d\d)/.test(clean)) continue;
+      if (!aseen.has(clean)) aq.push(clean);
+    }
+  }
+  const getOnly = await fetch(`${base}/admin/accion`, { redirect: 'manual' });
+  if (getOnly.status !== 405) problems.push(`/admin/accion: por GET debería responder 405 y responde ${getOnly.status}`);
+  const foreign = await fetch(`${base}/admin/accion`, { method: 'POST', redirect: 'manual', headers: { origin: 'https://otra-web.invalid', 'content-type': 'application/x-www-form-urlencoded' }, body: 'accion=aceptar_candidato&objetivo=cand-pp-0000000000000000' });
+  if (foreign.status !== 403) problems.push(`/admin/accion: un formulario de otra web debería rechazarse (403) y responde ${foreign.status}`);
+}
 
-console.log(`Recorridas ${pages} páginas y ${files} descargas en ${base}; /admin sin acceso → ${admin.status}.`);
+console.log(withAdmin
+  ? `Recorridas ${pages} páginas y ${files} descargas en ${base}; panel: ${adminPages} pantallas y ${adminForms} formularios (sin enviar ninguno).`
+  : `Recorridas ${pages} páginas y ${files} descargas en ${base}; /admin sin acceso → ${admin.status}.`);
 if (problems.length) {
   console.log(`✘ ${problems.length} problema(s):`);
   for (const p of problems) console.log(`  - ${p}`);
