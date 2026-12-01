@@ -85,7 +85,8 @@
 - [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel y sugerencias (Fase 15). (La revisión de candidatos ya existe: Fase 14.)
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
-- [ ] Turnstile para el buzón (guía 05): enviar a Claude la clave pública y guardar la secreta en Cloudflare.
+- [x] Turnstile creado y buzón activado en pruebas (01-12-2026).
+- [ ] Propietario: enviar un mensaje de prueba en `/buzon` de la web de pruebas y marcarlo como spam («prueba») en el panel.
 - [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022).
 - [ ] Revisión de los textos legales por un profesional.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.

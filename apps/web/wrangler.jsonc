@@ -36,7 +36,9 @@
       // Cloudflare Access (no son secretos: aparecen en la propia página de inicio de sesión).
       "vars": {
         "CF_ACCESS_TEAM_DOMAIN": "https://dark-dream-97f3.cloudflareaccess.com",
-        "CF_ACCESS_AUD": "25a10f54ca12f2dc3de544bc178455a6ea976a386502c48616e6d5c3951b4b33"
+        "CF_ACCESS_AUD": "25a10f54ca12f2dc3de544bc178455a6ea976a386502c48616e6d5c3951b4b33",
+        // Turnstile (buzón): clave PÚBLICA. La secreta (TURNSTILE_SECRET) la guardó el propietario en Cloudflare (guía 05).
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGbmtUIJZIWz-QLG"
       },
       "d1_databases": [
         {

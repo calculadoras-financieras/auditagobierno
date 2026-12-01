@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 01-12-2026 — Buzón activado en pruebas
+- El propietario creó la protección Turnstile y guardó la clave secreta en Cloudflare (comprobado: existe `TURNSTILE_SECRET`); clave pública añadida a la configuración de pruebas y publicada (versión 6d4c045d). Falta el envío de prueba del propietario en la web de pruebas.
+
 ## 01-12-2026 — Fase 15: buzón ciudadano y textos legales en borrador
 - Decisiones del propietario: dominio más adelante (M-021); aviso legal con su nombre y correo (M-022, se facilitarán antes de abrir la web); buzón con correo opcional, borrado a 180 días y Turnstile (M-023); estadísticas sin cookies (M-024).
 - Buzón `/buzon`: tipo, explicación obligatoria, fuente recomendada, correo opcional con aceptación expresa, campo trampa, Cloudflare Turnstile (comprobación en el servidor), límite de 5 envíos al día por conexión (huella cifrada con secreto y día; no guarda la IP). Cerrado mientras no haya claves de Turnstile.
