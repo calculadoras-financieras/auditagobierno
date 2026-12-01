@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Cobertura jurídica y reglas claras para que las Fuerzas Armadas apoyen en la frontera cuando lo exija la seguridad nacional",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Norma que regule el apoyo de las Fuerzas Armadas en la frontera",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Las Fuerzas Armadas apoyarán en la frontera cuando lo exija la seguridad nacional, con cobertura jurídica, reglas claras y medios.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 36)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 21,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

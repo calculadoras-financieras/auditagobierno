@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Equipos avanzados para escanear contenedores en Algeciras, Valencia, Barcelona y Vigo y más control de mercancías en los puertos pesqueros andaluces",
+  "categoria": "seguridad",
+  "tipo": "administrativo",
+  "objetivo": "Escáneres de contenedores nuevos en esos puertos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Invertiremos en equipos de inspección más avanzados para escanear los contenedores de las rutas de mayor riesgo en Algeciras, Valencia, Barcelona y Vigo, y para reforzar el control de mercancías en los puertos pesqueros andaluces.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 19)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 17,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

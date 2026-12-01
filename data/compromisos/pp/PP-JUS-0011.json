@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0011",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reformar la ley procesal y la Ley Orgánica del Tribunal Constitucional para delimitar qué recursos de amparo se admiten y qué efectos tienen",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la Ley Orgánica del Tribunal Constitucional sobre el recurso de amparo",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reformaremos la legislación procesal y la Ley Orgánica del Tribunal Constitucional para delimitar con claridad qué recursos de amparo admite y qué efectos tienen sus decisiones.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 69)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 31,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

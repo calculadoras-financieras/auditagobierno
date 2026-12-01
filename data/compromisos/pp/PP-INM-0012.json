@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0012",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Prohibición de entrada permanente para quien suponga un riesgo para la seguridad y retirada de la residencia por vínculos con el crimen organizado o la radicalización violenta",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Norma con prohibición de entrada permanente y retirada de residencia en esos casos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "La prohibición de entrada será permanente para quien suponga un riesgo para la seguridad, y retiraremos el permiso de residencia a quien tenga vínculos con el crimen organizado o con la radicalización violenta.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 44)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 23,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

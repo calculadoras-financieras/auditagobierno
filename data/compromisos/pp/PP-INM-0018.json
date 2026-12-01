@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0018",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que el Estado asuma la atención inicial, la identificación y la determinación de la edad de los menores migrantes y revisar su tutela automática por las comunidades",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Norma que atribuya al Estado esas funciones y revise la tutela automática",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El Estado asumirá la atención inicial, la identificación y la determinación de edad, y revisaremos el régimen de tutela para evitar su atribución automática a las Comunidades Autónomas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 24,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

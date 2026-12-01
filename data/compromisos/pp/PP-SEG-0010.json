@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Plan de empleo, formación y vivienda a diez años para frenar el reclutamiento de jóvenes por las mafias",
+  "categoria": "seguridad",
+  "tipo": "administrativo",
+  "objetivo": "Plan de al menos diez años acordado con las administraciones competentes",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impulsaremos, con las administraciones competentes, un plan de empleo, formación y vivienda con un horizonte mínimo de diez años para frenar el reclutamiento de jóvenes por las mafias.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 19)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 17,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

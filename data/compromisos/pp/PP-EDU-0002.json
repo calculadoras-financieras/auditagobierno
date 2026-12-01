@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EDU-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "FP dual con las mismas reglas en toda España e incentivos fiscales para las empresas que formen alumnos",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Reglas comunes de FP dual e incentivos fiscales a las empresas formadoras",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "La FP dual tendrá las mismas reglas en toda España y llegará a todo el tejido empresarial, con independencia del tamaño de cada empresa; la formación se diseñará con cada sector y las empresas que formen alumnos tendrán incentivos fiscales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 216)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 68,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

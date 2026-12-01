@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que el empadronamiento por sí solo no baste para acceder a ayudas económicas no urgentes",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Norma que exija más que el empadronamiento para las ayudas no urgentes",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El empadronamiento, por sí solo, no bastará para acceder a ayudas económicas no urgentes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 42)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 23,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

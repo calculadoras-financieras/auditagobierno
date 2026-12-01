@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Sistema único de trazabilidad digital de contratos, subvenciones y grandes transferencias de fondos públicos que identifique a los beneficiarios reales",
+  "categoria": "administracion-publica",
+  "tipo": "administrativo",
+  "objetivo": "Sistema único e interoperable en funcionamiento para todas las administraciones",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Implantaremos un sistema único e interoperable de trazabilidad digital de los contratos, las subvenciones y las grandes transferencias de fondos públicos de todas las administraciones, que identifique a los beneficiarios reales de las empresas adjudicatarias.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 84)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 34,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Reforzaremos los controles de conflictos de interés, la protección efectiva de los informantes y el cruce de información entre órganos de control para detectar irregularidades con mayor rapidez.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 84). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 34,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

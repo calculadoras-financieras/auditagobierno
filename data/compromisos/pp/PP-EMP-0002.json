@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EMP-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Endurecer las sanciones a quienes trafican con contratos de trabajo simulados, con actuación conjunta de la Inspección de Trabajo, la Seguridad Social y la Policía",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Sanciones más duras por contratos simulados",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Haremos lo mismo con la contratación clandestina, que alimenta la irregularidad y la explotación: Inspección de Trabajo, Seguridad Social y Policía Nacional actuarán juntas, y endureceremos las sanciones a quienes trafican con contratos simulados, protegiendo siempre los derechos de los trabajadores.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 39)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 22,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

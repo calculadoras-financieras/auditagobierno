@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EMP-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que las empresas con plantillas más estables que la media de su sector coticen menos por desempleo",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Cotización por desempleo reducida para empresas con plantillas estables",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Las empresas que mantengan sus plantillas más estables que la media de su sector cotizarán menos por desempleo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 174)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 59,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EMP-0011",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Cuota bonificada desde el primer día de baja para el autónomo con una enfermedad grave",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Bonificación de la cuota desde el primer día de baja por enfermedad grave",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El autónomo con una enfermedad grave tendrá bonificada su cuota desde el primer día de baja.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 172)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 59,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

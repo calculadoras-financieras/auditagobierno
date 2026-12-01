@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-IND-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Pruebas de resistencia periódicas de las cadenas de suministro esenciales y reservas estratégicas de materias primas y componentes",
+  "categoria": "industria",
+  "tipo": "administrativo",
+  "objetivo": "Pruebas de resistencia periódicas y reservas estratégicas establecidas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fortaleceremos las cadenas de suministro esenciales con pruebas de resistencia periódicas y reservas estratégicas de materias primas y componentes junto a nuestros socios europeos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 192)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 63,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

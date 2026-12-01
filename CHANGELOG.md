@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 05 (inmigración y empleo) preparado en local
+- Con el criterio M-027 y leyendo cada medida completa del programa: 104 frases clasificadas → 64 fichas nuevas en revisión (25 citan frases que el buscador no había detectado, comprobadas literalmente en su página), 10 frases de promesas ya publicadas, 1 dudosa (VOX, «invasores») y 49 vagas. Medidas parecidas agrupadas (p. ej., la protección de fronteras con las Fuerzas Armadas de VOX reúne las medidas 1 y 88).
+- Pendiente para los lotes siguientes: el resto de la medida 46 del PP (menores: 72 horas, delito de fraude de edad) está en otra área y no se ha tocado aquí.
+- 268 pruebas; recorrido de 70 páginas y 323 pantallas del panel sin problemas.
+
 ## 01-12-2026 — Lote 04, «Mi criterio» y correcciones en pruebas
 - Con autorización del propietario: migración 0018, versión cff15739, lote 04 en revisión (13 fichas). Las 4 correcciones de citas, aprobadas por el propietario en la conversación, se aplicaron a su nombre (5 correcciones públicas en total). Los archivos de data/ coinciden con la base de pruebas (sync: 110 sin cambios).
 

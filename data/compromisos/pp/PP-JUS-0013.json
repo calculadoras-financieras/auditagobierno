@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Más protección penal de los jueces frente a amenazas, coacciones e injurias graves y sanciones administrativas para las intimidaciones",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Reforma penal y sanciones administrativas por intimidación a jueces",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Fortaleceremos la protección penal frente a amenazas, coacciones e injurias graves y estableceremos sanciones administrativas para intimidaciones que no constituyan delito.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 73)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 32,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}

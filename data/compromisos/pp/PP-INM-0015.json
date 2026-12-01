@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0015",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Condicionar los visados, la cooperación al desarrollo y la posición comercial de España a que los países cooperen en las readmisiones",
+  "categoria": "inmigracion",
+  "tipo": "cualitativo",
+  "objetivo": "Condicionalidad oficial a la cooperación en readmisiones",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": "Si un país no coopera en las readmisiones",
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Si un país no coopera en las readmisiones, condicionaremos a ello los visados, la cooperación al desarrollo y la posición de España en la política comercial europea.",
+      "tipo": "compromiso_condicionado",
+      "condicion": "Si un país no coopera en las readmisiones",
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 45)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 23,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
+}
