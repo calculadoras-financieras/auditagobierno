@@ -1,0 +1,13 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { auditLog, fmt } from '../../lib/admin-queries.ts';
+const log = await auditLog(env.DB);
+---
+<Admin title="Historial de cambios" section="historial">
+  <p class="muted">Registro de solo inserción: nadie puede modificarlo ni borrarlo (lo impide la base de datos). Últimas 200 acciones.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Fecha (UTC)</th><th>Quién</th><th>Acción</th><th>Elemento</th><th>Nota</th></tr></thead>
+    <tbody>{log.map((l) => <tr><td>{fmt(l['at'])}</td><td>{l['actor_name'] ?? l['actor']}</td><td>{l['action']}</td><td>{l['entity']} · {l['entity_id']}</td><td class="muted">{l['note'] ?? ''}</td></tr>)}</tbody>
+  </table></div>
+</Admin>

@@ -3,7 +3,8 @@
 //    y disposiciones cuyo título cita una norma afectada por un compromiso con metodología aprobada.
 //  · Mensual: estado de derogación de las normas cuya derogación está comprometida (API de legislación consolidada).
 import { fetchBoeSumario, fetchText, type BoeItem } from '@ag/connectors';
-import { insertSql, type Db } from '@ag/indicators';
+import { insertSql } from '@ag/indicators/sql';
+import type { Db } from '@ag/indicators';
 import { z } from 'zod';
 
 export interface WatchedNorm {

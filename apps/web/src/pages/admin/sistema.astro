@@ -1,0 +1,20 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt, recentRuns } from '../../lib/admin-queries.ts';
+import { listSources, RESULT_LABEL } from '../../lib/transparency.ts';
+const [runs, sources] = await Promise.all([recentRuns(env.DB), listSources(env.DB)]);
+---
+<Admin title="Estado del sistema" section="sistema">
+  <p class="muted">Las tareas automáticas se ejecutan en GitHub Actions («Datos diarios» y «Comprobaciones mensuales»). Si alguna falla, GitHub envía un correo. Aquí se ve lo que han dejado registrado.</p>
+  <h2>Fuentes vigiladas</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Fuente</th><th>Última comprobación (UTC)</th><th>Resultado</th><th>Errores seguidos</th></tr></thead>
+    <tbody>{sources.map((s) => <tr><td>{s.name}</td><td>{fmt(s.last_checked_at)}</td><td>{RESULT_LABEL[s.last_result ?? ''] ?? '—'}</td><td>{s.consecutive_errors}</td></tr>)}</tbody>
+  </table></div>
+  <h2>Últimas ejecuciones</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Tarea</th><th>Inicio (UTC)</th><th>Resultado</th><th>Leídos</th><th>Escritos</th><th>Error</th></tr></thead>
+    <tbody>{runs.map((r) => <tr><td>{r['job']}</td><td>{fmt(String(r['started_at']))}</td><td>{r['status']}</td><td>{r['records_read']}</td><td>{r['records_written']}</td><td class="muted">{r['error'] ?? ''}</td></tr>)}</tbody>
+  </table></div>
+</Admin>

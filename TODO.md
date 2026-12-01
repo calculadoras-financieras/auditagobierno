@@ -63,3 +63,9 @@
 - [ ] Fusionar las actualizaciones de Dependabot #3, #5 y #6 cuando cumplan 14 días (02-12-2026).
 - [ ] Exportación pública de datos en CSV/JSON (requisito RNF-6), pendiente.
 - [ ] Revisar alertas del BOE pendientes (cuando existan) hasta que haya panel (Fase 6).
+
+## Fase 6 (panel)
+- [x] Panel construido y probado (local y pruebas automáticas); desplegado cerrado en la web de pruebas.
+- [ ] Propietario: activar Cloudflare Access (guía 03) y enviar AUD, JWKS URL y correo de inicio de sesión.
+- [ ] Configurar `CF_ACCESS_TEAM_DOMAIN` y `CF_ACCESS_AUD` en el entorno de pruebas, actualizar el correo de `u-propietario`, publicar y comprobar el acceso real.
+- [ ] Pendiente para más adelante: corrección pública de compromisos publicados desde el panel; revisión de candidatos (Fase 14) y sugerencias (Fase 15).

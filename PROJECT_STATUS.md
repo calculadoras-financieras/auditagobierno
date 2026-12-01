@@ -1,7 +1,7 @@
 # Estado del proyecto
 
 **Última actualización:** 01-12-2026
-**Fase actual:** Fase 16 (automatizaciones) completada y verificada en GitHub (01-12-2026): «Datos diarios» y «Comprobaciones mensuales» ejecutados con éxito con la clave de Cloudflare. Revisión frente al plan maestro hecha.
+**Fase actual:** Fase 6 (panel privado) — construido y probado; **pendiente de que el propietario active Cloudflare Access** (guía 03) para abrirlo en la web de pruebas.
 
 ## Terminado y probado
 - **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
@@ -20,6 +20,8 @@
 
 - **Fase 16**: datos diarios (indicadores + BOE) y comprobaciones mensuales (derogaciones, enlaces, informe público) en GitHub Actions sobre la base de pruebas; alertas del BOE solo para revisión humana; secretos guardados.
 - **Transparencia**: páginas `/metodologia`, `/fuentes` (catálogo vigilado con última comprobación) y `/correcciones`; aviso de corrección en fichas.
+
+- **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está desplegado y cerrado (503) hasta activar Access.
 
 ## Parcial
 - Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.

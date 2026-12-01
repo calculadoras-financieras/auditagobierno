@@ -1,0 +1,21 @@
+// Recibe los formularios del panel (POST), comprueba el origen y ejecuta la acción.
+import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
+import { sameOrigin } from '../../lib/admin-auth.ts';
+import { performAction } from '../../lib/admin-actions.ts';
+
+export const POST: APIRoute = async ({ request, locals, redirect }) => {
+  const user = locals.adminUser;
+  if (!user) return new Response('No autorizado', { status: 401 });
+  if (!sameOrigin(request)) return new Response('Origen no permitido', { status: 403 });
+  const form = await request.formData();
+  const get = (k: string) => String(form.get(k) ?? '').slice(0, 2000);
+  const extra: Record<string, string> = {};
+  for (const k of ['email', 'nombre', 'rol']) extra[k] = get(k);
+  const result = await performAction(env.DB, user, { accion: get('accion'), objetivo: get('objetivo'), nota: get('nota'), extra });
+  const back = get('volver');
+  const target = back.startsWith('/admin') && !back.startsWith('//') ? back.split('?')[0]! : '/admin';
+  return redirect(`${target}?${result.ok ? 'ok' : 'error'}=${encodeURIComponent(result.message)}`, 303);
+};
+
+export const GET: APIRoute = () => new Response('Método no permitido', { status: 405 });

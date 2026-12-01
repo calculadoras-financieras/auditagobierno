@@ -1,0 +1,28 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { dashboard, fmt, WORKFLOW_LABEL } from '../../lib/admin-queries.ts';
+const d = await dashboard(env.DB);
+const enRevision = (d.commitments['en_revision'] ?? 0) + (d.commitments['candidato'] ?? 0);
+---
+<Admin title="Resumen" section="resumen">
+  <div class="cards">
+    <a class="card" href="/admin/compromisos?estado=en_revision"><span class="muted">Compromisos por revisar</span><strong>{enRevision}</strong></a>
+    <a class="card" href="/admin/metodologias"><span class="muted">Metodologías por aprobar</span><strong>{d.methodologies.pendientes}</strong></a>
+    <a class="card" href="/admin/indicadores"><span class="muted">Fichas de indicador por aprobar</span><strong>{d.indicators.pendientes}</strong></a>
+    <a class="card" href="/admin/alertas"><span class="muted">Alertas del BOE pendientes</span><strong>{d.alerts}</strong></a>
+    <a class="card" href="/admin/sistema"><span class="muted">Errores de tareas (7 días)</span><strong>{d.errors7d}</strong></a>
+  </div>
+
+  <h2>Compromisos por estado de publicación</h2>
+  <p>{Object.entries(d.commitments).map(([k, n]) => <span class="badge">{WORKFLOW_LABEL[k] ?? k}: {n}</span>)}{Object.keys(d.commitments).length === 0 && 'Ninguno todavía.'}</p>
+  <p class="muted">Metodologías vigentes publicadas: {d.methodologies.vigentes} · Indicadores publicados: {d.indicators.publicados}</p>
+
+  <h2>Última ejecución de cada tarea automática</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tarea</th><th>Inicio (UTC)</th><th>Resultado</th><th>Error</th></tr></thead>
+      <tbody>{d.jobs.map((j) => <tr><td>{j.job}</td><td>{fmt(j.started_at)}</td><td>{j.status}</td><td class="muted">{j.error ?? ''}</td></tr>)}</tbody>
+    </table>
+  </div>
+</Admin>

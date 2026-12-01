@@ -1,0 +1,34 @@
+---
+import { env } from 'cloudflare:workers';
+import { EVALUATION_STATUS_INFO } from '@ag/core';
+import Admin from '../../../layouts/Admin.astro';
+import { adminCommitments, WORKFLOW_LABEL } from '../../../lib/admin-queries.ts';
+const estado = Astro.url.searchParams.get('estado') ?? '';
+const list = await adminCommitments(env.DB, estado || undefined);
+---
+<Admin title="Compromisos" section="compromisos">
+  <p class="muted">Los compromisos se preparan en <code>data/compromisos</code> (con su cita comprobada en la fuente) y llegan aquí «en revisión». Desde aquí se aprueban, publican, rechazan o archivan.</p>
+  <p>
+    Filtrar: <a href="/admin/compromisos">Todos</a>
+    {Object.entries(WORKFLOW_LABEL).map(([k, l]) => <> · <a href={`/admin/compromisos?estado=${k}`} aria-current={estado === k ? 'page' : undefined}>{l}</a></>)}
+  </p>
+  {list.length === 0 ? <p>No hay compromisos con este filtro.</p> : (
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Código</th><th>Partido</th><th>Compromiso</th><th>Publicación</th><th>Metodología</th><th>Cumplimiento</th></tr></thead>
+        <tbody>
+          {list.map((c) => (
+            <tr>
+              <td><a href={`/admin/compromisos/${c.public_code}`}>{c.public_code}</a></td>
+              <td>{c.parties}</td>
+              <td>{c.normalized_text}</td>
+              <td><span class="badge">{WORKFLOW_LABEL[c.workflow_status]}</span></td>
+              <td>{c.metodologia_aprobada ? 'Aprobada' : 'Pendiente'}</td>
+              <td>{EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUATION_STATUS_INFO]?.label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</Admin>

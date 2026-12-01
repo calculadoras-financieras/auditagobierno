@@ -1,0 +1,27 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { pendingMethodologies } from '../../lib/admin-queries.ts';
+import { canApprove } from '../../lib/admin-auth.ts';
+const list = await pendingMethodologies(env.DB);
+const approver = canApprove(Astro.locals.adminUser!);
+---
+<Admin title="Metodologías pendientes de aprobación" section="metodologias">
+  <p class="muted">Una metodología fija ANTES de evaluar cómo se medirá un compromiso. Revise su texto completo en <code>docs/revision/metodologias.md</code> o en la ficha del compromiso. Una vez aprobada no se puede editar: los cambios requieren una versión nueva.</p>
+  {list.length === 0 ? <p>No hay metodologías pendientes.</p> : (
+    <div class="scroll"><table>
+      <thead><tr><th>Compromiso</th><th>Versión</th><th>Descripción</th><th></th></tr></thead>
+      <tbody>{list.map((m) => (
+        <tr>
+          <td><a href={`/admin/compromisos/${m.public_code}`}>{m.public_code}</a><br /><span class="muted">{m.normalized_text}</span></td>
+          <td>{m.version}</td>
+          <td class="muted">{m.description_plain}</td>
+          <td>{approver && (
+            <form method="post" action="/admin/accion">
+              <input type="hidden" name="objetivo" value={m.public_code} /><input type="hidden" name="volver" value="/admin/metodologias" />
+              <button name="accion" value="aprobar_metodologia">Aprobar</button>
+            </form>)}</td>
+        </tr>))}</tbody>
+    </table></div>
+  )}
+</Admin>

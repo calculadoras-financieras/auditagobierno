@@ -1,0 +1,160 @@
+// Pruebas del panel: verificación del token de Cloudflare Access, autorización por usuario y rol, y acciones
+// (con la base de datos real en SQLite). Los usuarios y compromisos de estas pruebas son FICTICIOS.
+import { beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import { FakeD1 } from './d1-sqlite.ts';
+import { _resetAccessCache, verifyAccessJwt } from '../src/lib/access.ts';
+import { authenticate, sameOrigin, type AdminUser } from '../src/lib/admin-auth.ts';
+import { performAction } from '../src/lib/admin-actions.ts';
+
+const TEAM = 'https://equipo-prueba.cloudflareaccess.com';
+const AUD = 'aud-de-prueba';
+let keys: CryptoKeyPair;
+let jwk: JsonWebKey;
+
+const b64url = (b: Uint8Array | string) =>
+  Buffer.from(typeof b === 'string' ? b : b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+async function sign(payload: Record<string, unknown>, kid = 'k1', key = keys.privateKey) {
+  const h = b64url(JSON.stringify({ alg: 'RS256', kid, typ: 'JWT' }));
+  const p = b64url(JSON.stringify(payload));
+  const sig = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${h}.${p}`)));
+  return `${h}.${p}.${b64url(sig)}`;
+}
+const certsFetch = (async () => new Response(JSON.stringify({ keys: [{ ...jwk, kid: 'k1' }] }))) as unknown as typeof fetch;
+const NOW = Date.UTC(2026, 11, 1, 12, 0, 0);
+const valid = (over: Record<string, unknown> = {}) => ({ aud: [AUD], iss: TEAM, email: 'Editora@Test.invalid', sub: 'x', exp: NOW / 1000 + 3600, iat: NOW / 1000, ...over });
+
+beforeAll(async () => {
+  keys = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']) as CryptoKeyPair;
+  jwk = await crypto.subtle.exportKey('jwk', keys.publicKey);
+});
+beforeEach(() => _resetAccessCache());
+
+describe('Token de Cloudflare Access', () => {
+  const cfg = { teamDomain: TEAM, aud: AUD };
+  test('un token válido devuelve el correo (en minúsculas)', async () => {
+    expect(await verifyAccessJwt(await sign(valid()), cfg, { fetchImpl: certsFetch, now: NOW })).toMatchObject({ email: 'editora@test.invalid' });
+  });
+  test('se rechazan: otra audiencia, otro emisor, caducado, firma manipulada y clave desconocida', async () => {
+    const o = { fetchImpl: certsFetch, now: NOW };
+    await expect(verifyAccessJwt(await sign(valid({ aud: ['otra'] })), cfg, o)).rejects.toThrow(/Audiencia/);
+    await expect(verifyAccessJwt(await sign(valid({ iss: 'https://otro.cloudflareaccess.com' })), cfg, o)).rejects.toThrow(/Emisor/);
+    await expect(verifyAccessJwt(await sign(valid({ exp: NOW / 1000 - 10 })), cfg, o)).rejects.toThrow(/caducado/);
+    const t = await sign(valid());
+    const [h, , s] = t.split('.');
+    const forged = `${h}.${b64url(JSON.stringify(valid({ email: 'intruso@test.invalid' })))}.${s}`;
+    await expect(verifyAccessJwt(forged, cfg, o)).rejects.toThrow(/Firma/);
+    await expect(verifyAccessJwt(await sign(valid(), 'otra-clave'), cfg, o)).rejects.toThrow(/desconocida/);
+    await expect(verifyAccessJwt('no.es.un-token', cfg, o)).rejects.toThrow();
+  });
+});
+
+describe('Autorización del panel', () => {
+  const d1 = new FakeD1();
+  const db = d1.asD1();
+  beforeAll(() => {
+    d1.raw.exec(`INSERT INTO users (id, email, name, role) VALUES ('u-ed', 'editora@test.invalid', 'Editora', 'editor'), ('u-rev', 'revisor@test.invalid', 'Revisor', 'revisor')`);
+    d1.raw.exec(`INSERT INTO users (id, email, name, role, active) VALUES ('u-baja', 'baja@test.invalid', 'Baja', 'editor', 0)`);
+  });
+  const env = { CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD };
+  const req = (headers: Record<string, string> = {}, url = 'https://auditagobierno-staging.ag-web.workers.dev/admin') => new Request(url, { headers });
+
+  test('sin configurar Access, el panel no se abre (ni siquiera con un token)', async () => {
+    const r = await authenticate(req({ 'cf-access-jwt-assertion': await sign(valid()) }), db, {}, { isDev: false });
+    expect(r).toMatchObject({ ok: false, status: 503 });
+  });
+  test('sin token: 401; con token de un correo no dado de alta o inactivo: 403', async () => {
+    expect(await authenticate(req(), db, env, { isDev: false })).toMatchObject({ ok: false, status: 401 });
+    const o = { isDev: false, fetchImpl: certsFetch, now: NOW };
+    expect(await authenticate(req({ 'cf-access-jwt-assertion': await sign(valid({ email: 'otro@test.invalid' })) }), db, env, o)).toMatchObject({ ok: false, status: 403 });
+    expect(await authenticate(req({ 'cf-access-jwt-assertion': await sign(valid({ email: 'baja@test.invalid' })) }), db, env, o)).toMatchObject({ ok: false, status: 403 });
+  });
+  test('con token válido de un usuario activo: entra con su rol', async () => {
+    const r = await authenticate(req({ 'cf-access-jwt-assertion': await sign(valid()) }), db, env, { isDev: false, fetchImpl: certsFetch, now: NOW });
+    expect(r).toMatchObject({ ok: true, user: { id: 'u-ed', role: 'editor' } });
+  });
+  test('el atajo de desarrollo solo funciona en local y en modo desarrollo', async () => {
+    const devEnv = { ADMIN_DEV_EMAIL: 'editora@test.invalid' };
+    expect(await authenticate(req({}, 'http://localhost:4321/admin'), db, devEnv, { isDev: true })).toMatchObject({ ok: true });
+    expect(await authenticate(req({}, 'http://localhost:4321/admin'), db, devEnv, { isDev: false })).toMatchObject({ ok: false, status: 503 });
+    expect(await authenticate(req({}, 'https://auditagobierno-staging.ag-web.workers.dev/admin'), db, devEnv, { isDev: true })).toMatchObject({ ok: false, status: 503 });
+  });
+  test('los formularios solo se aceptan desde la propia web', () => {
+    const u = 'https://web.example/admin/accion';
+    expect(sameOrigin(new Request(u, { method: 'POST', headers: { origin: 'https://web.example' } }))).toBe(true);
+    expect(sameOrigin(new Request(u, { method: 'POST', headers: { origin: 'https://atacante.example' } }))).toBe(false);
+    expect(sameOrigin(new Request(u, { method: 'POST' }))).toBe(false);
+  });
+});
+
+describe('Acciones del panel', () => {
+  let d1: FakeD1;
+  let db: D1Database;
+  const editor: AdminUser = { id: 'u-ed', email: 'editora@test.invalid', name: 'Editora', role: 'editor' };
+  const revisor: AdminUser = { id: 'u-rev', email: 'revisor@test.invalid', name: 'Revisor', role: 'revisor' };
+  const admin: AdminUser = { id: 'u-adm', email: 'admin@test.invalid', name: 'Admin', role: 'admin' };
+  const act = (u: AdminUser, accion: string, objetivo: string, nota = '', extra: Record<string, string> = {}) => performAction(db, u, { accion, objetivo, nota, extra });
+
+  beforeEach(() => {
+    d1 = new FakeD1();
+    db = d1.asD1();
+    const x = (s: string) => d1.raw.exec(s);
+    x(`INSERT INTO users (id, email, name, role) VALUES ('u-ed', 'editora@test.invalid', 'Editora', 'editor'), ('u-rev', 'revisor@test.invalid', 'Revisor', 'revisor'), ('u-adm', 'admin@test.invalid', 'Admin', 'admin')`);
+    x(`INSERT INTO evidences (id, kind, original_url, accessed_at, sha256, created_by) VALUES ('ev', 'programa_electoral', 'https://example.invalid/p.pdf', '2026-11-30', '${'e'.repeat(64)}', 'system')`);
+    x(`INSERT INTO commitments (id, public_code, origin, normalized_text, category_id, commitment_type, created_by, workflow_status) VALUES ('pp-viv-9001', 'PP-VIV-9001', 'individual', 'Compromiso ficticio', 'vivienda', 'legislativo', 'system', 'en_revision')`);
+    x(`INSERT INTO commitment_parties (commitment_id, party_id) VALUES ('pp-viv-9001', 'pp')`);
+    x(`INSERT INTO statements (id, commitment_id, party_id, quote_text, statement_kind, evidence_id, page_number, extracted_by, verification_status, created_by) VALUES ('s', 'pp-viv-9001', 'pp', 'Cita ficticia', 'promesa_explicita', 'ev', 3, 'ia', 'verificado', 'system')`);
+    x(`INSERT INTO methodologies (id, commitment_id, version, commitment_type, description_plain, created_by) VALUES ('pp-viv-9001--m1', 'pp-viv-9001', 1, 'legislativo', 'Metodología ficticia', 'system')`);
+  });
+
+  test('un revisor no puede aprobar ni publicar', async () => {
+    expect(await act(revisor, 'aprobar_y_publicar_compromiso', 'PP-VIV-9001')).toMatchObject({ ok: false, message: expect.stringContaining('revisor') });
+    expect(await act(revisor, 'aprobar_metodologia', 'PP-VIV-9001')).toMatchObject({ ok: false });
+  });
+
+  test('un editor aprueba y publica; queda auditado con su usuario; aparece en la web pública', async () => {
+    expect(await act(editor, 'aprobar_y_publicar_compromiso', 'PP-VIV-9001', 'Revisado')).toMatchObject({ ok: true, message: expect.stringContaining('en_revision → publicado') });
+    expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM v_public_commitments`).get()).toEqual({ n: 1 });
+    const log = d1.raw.prepare(`SELECT actor, action FROM audit_log WHERE entity = 'commitments' ORDER BY id`).all();
+    expect(log).toEqual([{ actor: 'u-ed', action: 'aprobar' }, { actor: 'u-ed', action: 'publicar' }]);
+  });
+
+  test('aprobar la metodología pendiente', async () => {
+    expect(await act(editor, 'aprobar_metodologia', 'PP-VIV-9001')).toMatchObject({ ok: true });
+    expect(await act(editor, 'aprobar_metodologia', 'PP-VIV-9001')).toMatchObject({ ok: false, message: expect.stringContaining('No hay ninguna') });
+  });
+
+  test('rechazar y archivar exigen motivo', async () => {
+    expect(await act(editor, 'rechazar_compromiso', 'PP-VIV-9001', '')).toMatchObject({ ok: false });
+    expect(await act(editor, 'archivar_compromiso', 'PP-VIV-9001', 'no')).toMatchObject({ ok: false });
+    expect(await act(editor, 'archivar_compromiso', 'PP-VIV-9001', 'Duplicado de otro compromiso')).toMatchObject({ ok: true });
+    expect(d1.raw.prepare(`SELECT workflow_status, archive_reason FROM commitments`).get()).toEqual({ workflow_status: 'archivado', archive_reason: 'Duplicado de otro compromiso' });
+  });
+
+  test('si la base de datos lo impide, se muestra su motivo y no queda nada a medias', async () => {
+    d1.raw.exec(`UPDATE statements SET verification_status = 'pendiente_fuente_primaria'`);
+    const r = await act(editor, 'aprobar_y_publicar_compromiso', 'PP-VIV-9001');
+    expect(r).toMatchObject({ ok: false, message: expect.stringContaining('declaración propia') });
+    expect(d1.raw.prepare(`SELECT workflow_status FROM commitments`).get()).toEqual({ workflow_status: 'en_revision' });
+    expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM audit_log`).get()).toEqual({ n: 0 });
+  });
+
+  test('alertas: el revisor puede revisarlas; descartar exige motivo', async () => {
+    d1.raw.exec(`INSERT INTO boe_alerts (id, rule, boe_id, title) VALUES ('a1', 'nombramiento_ministro', 'BOE-A-2027-1', 'Real Decreto ficticio')`);
+    expect(await act(revisor, 'descartar_alerta', 'a1', '')).toMatchObject({ ok: false });
+    expect(await act(revisor, 'revisar_alerta', 'a1', 'Composición del Gobierno registrada')).toMatchObject({ ok: true });
+    expect(d1.raw.prepare(`SELECT status, reviewed_by FROM boe_alerts`).get()).toEqual({ status: 'revisada', reviewed_by: 'u-rev' });
+  });
+
+  test('solo un administrador da de alta usuarios, con datos válidos', async () => {
+    expect(await act(editor, 'alta_usuario', 'nuevo', '', { email: 'a@test.invalid', nombre: 'Ana', rol: 'revisor' })).toMatchObject({ ok: false });
+    expect(await act(admin, 'alta_usuario', 'nuevo', '', { email: 'no-es-correo', nombre: 'Ana', rol: 'revisor' })).toMatchObject({ ok: false });
+    expect(await act(admin, 'alta_usuario', 'nuevo', '', { email: 'Ana@Test.invalid', nombre: 'Ana', rol: 'superusuario' })).toMatchObject({ ok: false });
+    expect(await act(admin, 'alta_usuario', 'nuevo', '', { email: 'Ana@Test.invalid', nombre: 'Ana', rol: 'revisor' })).toMatchObject({ ok: true });
+    expect(d1.raw.prepare(`SELECT email, role FROM users WHERE name = 'Ana'`).get()).toEqual({ email: 'ana@test.invalid', role: 'revisor' });
+  });
+
+  test('acción desconocida', async () => {
+    expect(await act(admin, 'borrar_todo', 'x')).toEqual({ ok: false, message: 'Acción desconocida.' });
+  });
+});

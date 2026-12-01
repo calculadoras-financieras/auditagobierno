@@ -1,0 +1,80 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../../layouts/Admin.astro';
+import { adminCommitment, fmt, WORKFLOW_LABEL } from '../../../lib/admin-queries.ts';
+import { canApprove } from '../../../lib/admin-auth.ts';
+const code = Astro.params.codigo ?? '';
+const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await adminCommitment(env.DB, code) : null;
+if (!data) return new Response('No encontrado', { status: 404 });
+const { commitment: c, statements, methodologies, history } = data;
+const wf = String(c['workflow_status']);
+const approver = canApprove(Astro.locals.adminUser!);
+const back = `/admin/compromisos/${code}`;
+const pendingMethod = methodologies.some((m) => !m['approved_at']);
+---
+<Admin title={`${code} · ${c['normalized_text']}`} section="compromisos">
+  <p><span class="badge">{WORKFLOW_LABEL[wf]}</span> · Tipo: {c['commitment_type']} · Área: {c['category_id']} · Origen: {c['origin']}
+    {wf === 'publicado' && <> · <a href={`/compromisos/${code}`}>Ver en la web</a></>}</p>
+  <p class="muted">Objetivo: {c['objective'] ?? '—'} · Plazo: {c['deadline_text'] ?? 'sin plazo'} · Administración: {c['competent_administration']}</p>
+
+  <h2>Acciones</h2>
+  {!approver ? <p class="muted">Tu rol de revisor permite consultar, pero no aprobar ni publicar.</p> : (
+    <>
+      {wf === 'en_revision' && (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <input type="text" name="nota" placeholder="Nota (opcional)" size="30" />
+          <button name="accion" value="aprobar_compromiso" class="secondary">Aprobar</button>
+          <button name="accion" value="aprobar_y_publicar_compromiso">Aprobar y publicar</button>
+        </form>
+      )}
+      {wf === 'aprobado' && (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <button name="accion" value="publicar_compromiso">Publicar</button>
+        </form>
+      )}
+      {(wf === 'en_revision' || wf === 'candidato') && (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <input type="text" name="nota" placeholder="Motivo del rechazo (obligatorio)" size="40" required minlength="5" />
+          <button name="accion" value="rechazar_compromiso" class="secondary">Rechazar</button>
+        </form>
+      )}
+      {wf !== 'archivado' && (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <input type="text" name="nota" placeholder="Motivo del archivo (se publica en el historial)" size="40" required minlength="5" />
+          <button name="accion" value="archivar_compromiso" class="secondary">Archivar</button>
+        </form>
+      )}
+      {pendingMethod && (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
+          <button name="accion" value="aprobar_metodologia">Aprobar la metodología pendiente</button>
+        </form>
+      )}
+      <p class="muted">Publicar exige que cada partido tenga una declaración verificada con evidencia; si falta algo, la base de datos lo impedirá y verás el motivo. Para cambiar textos de un compromiso publicado hace falta una corrección pública (se prepara en <code>data/</code>).</p>
+    </>
+  )}
+
+  <h2>Declaraciones y evidencias</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Partido</th><th>Cita</th><th>Tipo</th><th>Página</th><th>Verificación</th><th>Evidencia</th><th>Aprobada</th></tr></thead>
+    <tbody>{statements.map((s) => (
+      <tr>
+        <td>{s['acronym']}</td><td>«{s['quote_text']}»</td><td>{s['statement_kind']}</td><td>{s['page_number'] ?? '—'}</td>
+        <td>{s['verification_status']} <span class="muted">({s['extracted_by']})</span></td>
+        <td>{s['ev_url'] ? <a href={`${s['ev_url']}${s['page_number'] ? `#page=${s['page_number']}` : ''}`} rel="noopener" target="_blank">{s['ev_title']}</a> : '—'} <span class="muted">{s['link_status']}{s['ev_approved'] ? '' : ' · sin aprobar'}</span></td>
+        <td>{s['approved_at'] ? fmt(String(s['approved_at'])) : 'No'}</td>
+      </tr>))}</tbody>
+  </table></div>
+
+  <h2>Metodologías</h2>
+  {methodologies.length === 0 ? <p>Sin metodología todavía.</p> : (
+    <ul>{methodologies.map((m) => <li>Versión {m['version']}: {m['approved_at'] ? `aprobada el ${fmt(String(m['approved_at']))}` : 'pendiente de aprobación'}{m['superseded_by'] ? ' (sustituida)' : ''}<br /><span class="muted">{m['description_plain']}</span></li>)}</ul>
+  )}
+
+  <h2>Historial de acciones</h2>
+  <ul>{history.map((h) => <li class="muted">{fmt(h.at)} · {h.action} · {h.actor}{h.note ? ` · ${h.note}` : ''}</li>)}</ul>
+</Admin>

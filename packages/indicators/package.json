@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Motor de indicadores: fichas, captura de observaciones (con revisiones) y aprobación.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./sql": "./src/sql.ts",
+    "./statements": "./src/statements.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

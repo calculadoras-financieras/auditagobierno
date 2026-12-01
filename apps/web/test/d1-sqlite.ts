@@ -22,6 +22,18 @@ export class FakeD1 {
     for (const f of readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql')).sort()) this.raw.exec(readFileSync(join(MIGRATIONS, f), 'utf8'));
   }
   prepare(sql: string) { return new Stmt(this.raw, sql); }
-  async batch(stmts: Stmt[]) { return Promise.all(stmts.map((s) => s.all())); }
+  /** Igual que D1: el lote es una transacción (todo o nada). */
+  async batch(stmts: Stmt[]) {
+    this.raw.exec('BEGIN');
+    try {
+      const out = [];
+      for (const s of stmts) out.push(await s.all());
+      this.raw.exec('COMMIT');
+      return out;
+    } catch (e) {
+      this.raw.exec('ROLLBACK');
+      throw e;
+    }
+  }
   asD1() { return this as unknown as D1Database; }
 }

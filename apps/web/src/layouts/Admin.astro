@@ -1,0 +1,72 @@
+---
+// Plantilla del panel privado. Solo se llega aquí tras la verificación del middleware.
+import { INDEPENDENCE_NOTICE } from '@ag/core';
+
+interface Props { title: string; section: string }
+const { title, section } = Astro.props;
+const user = Astro.locals.adminUser!;
+const ok = Astro.url.searchParams.get('ok');
+const error = Astro.url.searchParams.get('error');
+const ROLE: Record<string, string> = { revisor: 'Revisor', editor: 'Editor', admin: 'Administrador' };
+const NAV = [
+  ['resumen', '/admin', 'Resumen'], ['compromisos', '/admin/compromisos', 'Compromisos'], ['metodologias', '/admin/metodologias', 'Metodologías'],
+  ['indicadores', '/admin/indicadores', 'Indicadores'], ['alertas', '/admin/alertas', 'Alertas del BOE'], ['sistema', '/admin/sistema', 'Estado del sistema'],
+  ['historial', '/admin/historial', 'Historial'], ['usuarios', '/admin/usuarios', 'Usuarios'], ['configuracion', '/admin/configuracion', 'Configuración'],
+] as const;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Panel · AuditaGobierno</title>
+    <style is:global>
+      :root { --bg: #fbfaf8; --text: #1d1d1b; --muted: #5f5e5a; --line: #dedcd6; --accent: #24476b; --ok: #006300; --err: #b3261e;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); }
+      @media (prefers-color-scheme: dark) { :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69e; --line: #34332f; --accent: #8fb3d9; --ok: #0ca30c; --err: #f2867f; } }
+      body { margin: 0; line-height: 1.5; }
+      a { color: var(--accent); }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+      header { border-bottom: 1px solid var(--line); padding: 10px 0; }
+      .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+      nav.admin { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 0.95rem; }
+      nav.admin a[aria-current='page'] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+      .flash { padding: 10px 12px; border-radius: 6px; margin: 12px 0; border: 1px solid var(--line); }
+      .flash.ok { border-color: var(--ok); color: var(--ok); }
+      .flash.err { border-color: var(--err); color: var(--err); }
+      table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .scroll { overflow-x: auto; }
+      .muted { color: var(--muted); font-size: 0.88rem; }
+      .badge { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.85rem; }
+      form.inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+      input[type=text], input[type=email], select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+      button { font: inherit; padding: 5px 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--bg); cursor: pointer; }
+      button.secondary { background: transparent; color: var(--accent); }
+      .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+      .card strong { font-size: 1.6rem; display: block; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top">
+          <span><strong>Panel de AuditaGobierno</strong> · <span class="muted">privado</span></span>
+          <span class="muted">{user.name} ({ROLE[user.role]}) · <a href="/">Ver la web pública</a></span>
+        </div>
+        <nav class="admin" aria-label="Panel">
+          {NAV.map(([key, href, label]) => <a href={href} aria-current={section === key ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      {ok && <p class="flash ok" role="status">{ok}</p>}
+      {error && <p class="flash err" role="alert">{error}</p>}
+      <h1>{title}</h1>
+      <slot />
+    </main>
+    <footer class="wrap muted" style="margin:40px auto 20px">{INDEPENDENCE_NOTICE}. Todas las acciones quedan registradas con su autor y fecha.</footer>
+  </body>
+</html>

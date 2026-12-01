@@ -1,0 +1,121 @@
+// Acciones del panel. Cada acción comprueba permisos, valida la entrada y se ejecuta como UNA transacción
+// (D1 batch) que incluye su registro en `audit_log`. Las reglas de fondo las vuelve a imponer la base de datos
+// (disparadores): aunque aquí hubiera un error, no se podría publicar sin aprobación ni alterar históricos.
+import { approveCommitmentSql, approveMethodologySql, methodologyId } from '@ag/commitments/approvals';
+import { approveIndicatorSql } from '@ag/indicators/statements';
+import { insertSql, sqlValue } from '@ag/indicators/sql';
+import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
+
+export type ActionName =
+  | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
+  | 'aprobar_metodologia' | 'aprobar_indicador' | 'aprobar_y_publicar_indicador'
+  | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario';
+
+export interface ActionInput {
+  accion: string;
+  objetivo: string;
+  nota: string;
+  extra: Record<string, string>;
+}
+
+export type ActionResult = { ok: true; message: string } | { ok: false; message: string };
+
+const now = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
+const CODE = /^(PP|VOX|PPVOX|COAL|GOB)-[A-Z]{3}-\d{4}$/;
+const SLUG = /^[a-z0-9][a-z0-9-]{1,79}$/;
+const audit = (u: AdminUser, action: string, entity: string, id: string, note: string) =>
+  insertSql('audit_log', { actor: u.id, action, entity, entity_id: id, note: note.slice(0, 1000) || null });
+
+async function run(db: D1Database, statements: string[]): Promise<void> {
+  await db.batch(statements.map((s) => db.prepare(s)));
+}
+
+/** Construye y ejecuta una acción. Devuelve un mensaje en lenguaje claro. */
+export async function performAction(db: D1Database, user: AdminUser, input: ActionInput): Promise<ActionResult> {
+  const { accion, objetivo, nota } = input;
+  const needApprover = (): ActionResult | null => (canApprove(user) ? null : { ok: false, message: 'Tu rol (revisor) no permite aprobar ni publicar.' });
+  try {
+    switch (accion as ActionName) {
+      case 'aprobar_compromiso':
+      case 'aprobar_y_publicar_compromiso':
+      case 'publicar_compromiso': {
+        const deny = needApprover(); if (deny) return deny;
+        if (!CODE.test(objetivo)) return { ok: false, message: 'Código de compromiso no válido.' };
+        const before = await db.prepare('SELECT workflow_status FROM commitments WHERE public_code = ?').bind(objetivo).first<{ workflow_status: string }>();
+        if (!before) return { ok: false, message: 'El compromiso no existe.' };
+        await run(db, approveCommitmentSql(objetivo, user.id, accion !== 'aprobar_compromiso', nota || 'Aprobado desde el panel'));
+        const after = await db.prepare('SELECT workflow_status FROM commitments WHERE public_code = ?').bind(objetivo).first<{ workflow_status: string }>();
+        return { ok: true, message: `${objetivo}: ${before.workflow_status} → ${after?.workflow_status}.` };
+      }
+      case 'rechazar_compromiso': {
+        const deny = needApprover(); if (deny) return deny;
+        if (!CODE.test(objetivo)) return { ok: false, message: 'Código de compromiso no válido.' };
+        if (nota.trim().length < 5) return { ok: false, message: 'Indica el motivo del rechazo.' };
+        const id = objetivo.toLowerCase();
+        await run(db, [
+          `UPDATE commitments SET workflow_status = 'rechazado', updated_by = ${sqlValue(user.id)}, updated_at = ${now} WHERE id = ${sqlValue(id)} AND workflow_status IN ('candidato', 'en_revision');`,
+          audit(user, 'rechazar', 'commitments', id, nota),
+        ]);
+        return { ok: true, message: `${objetivo} rechazado.` };
+      }
+      case 'archivar_compromiso': {
+        const deny = needApprover(); if (deny) return deny;
+        if (!CODE.test(objetivo)) return { ok: false, message: 'Código de compromiso no válido.' };
+        if (nota.trim().length < 5) return { ok: false, message: 'Para archivar hay que indicar el motivo (se mostrará en el historial).' };
+        const id = objetivo.toLowerCase();
+        await run(db, [
+          `UPDATE commitments SET workflow_status = 'archivado', archived_at = ${now}, archive_reason = ${sqlValue(nota.slice(0, 1000))}, updated_by = ${sqlValue(user.id)}, updated_at = ${now} WHERE id = ${sqlValue(id)} AND workflow_status <> 'archivado';`,
+          audit(user, 'archivar', 'commitments', id, nota),
+        ]);
+        return { ok: true, message: `${objetivo} archivado.` };
+      }
+      case 'aprobar_metodologia': {
+        const deny = needApprover(); if (deny) return deny;
+        if (!CODE.test(objetivo)) return { ok: false, message: 'Código de compromiso no válido.' };
+        const m = await db
+          .prepare(`SELECT m.version FROM methodologies m WHERE m.commitment_id = ? AND NOT EXISTS (SELECT 1 FROM methodology_approvals a WHERE a.methodology_id = m.id) ORDER BY m.version DESC LIMIT 1`)
+          .bind(objetivo.toLowerCase())
+          .first<{ version: number }>();
+        if (!m) return { ok: false, message: 'No hay ninguna metodología pendiente de aprobación para ese compromiso.' };
+        await run(db, approveMethodologySql(objetivo, m.version, user.id, nota || 'Aprobada desde el panel'));
+        return { ok: true, message: `Metodología ${methodologyId(objetivo, m.version)} aprobada.` };
+      }
+      case 'aprobar_indicador':
+      case 'aprobar_y_publicar_indicador': {
+        const deny = needApprover(); if (deny) return deny;
+        if (!SLUG.test(objetivo)) return { ok: false, message: 'Indicador no válido.' };
+        await run(db, approveIndicatorSql(objetivo, user.id, accion === 'aprobar_y_publicar_indicador', nota || 'Aprobado desde el panel'));
+        return { ok: true, message: `Ficha ${objetivo} aprobada${accion === 'aprobar_y_publicar_indicador' ? ' y publicada' : ''}.` };
+      }
+      case 'revisar_alerta':
+      case 'descartar_alerta': {
+        if (objetivo.length > 300) return { ok: false, message: 'Alerta no válida.' };
+        if (accion === 'descartar_alerta' && nota.trim().length < 5) return { ok: false, message: 'Indica por qué se descarta la alerta.' };
+        const status = accion === 'revisar_alerta' ? 'revisada' : 'descartada';
+        await run(db, [
+          `UPDATE boe_alerts SET status = ${sqlValue(status)}, reviewed_by = ${sqlValue(user.id)}, reviewed_at = ${now}, review_note = ${sqlValue(nota.slice(0, 1000) || null)} WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`,
+          audit(user, status === 'revisada' ? 'revisar_alerta' : 'descartar_alerta', 'boe_alerts', objetivo, nota),
+        ]);
+        return { ok: true, message: `Alerta marcada como ${status}.` };
+      }
+      case 'alta_usuario': {
+        if (!isAdmin(user)) return { ok: false, message: 'Solo un administrador puede dar de alta usuarios.' };
+        const email = (input.extra['email'] ?? '').trim().toLowerCase();
+        const name = (input.extra['nombre'] ?? '').trim();
+        const role = input.extra['rol'] ?? '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return { ok: false, message: 'Correo no válido.' };
+        if (name.length < 2 || name.length > 100) return { ok: false, message: 'Nombre no válido.' };
+        if (!['revisor', 'editor', 'admin'].includes(role)) return { ok: false, message: 'Rol no válido.' };
+        const id = `u-${crypto.randomUUID().slice(0, 8)}`;
+        await run(db, [insertSql('users', { id, email, name, role }), audit(user, 'crear_usuario', 'users', id, `rol ${role}`)]);
+        return { ok: true, message: `Usuario ${name} dado de alta como ${role}.` };
+      }
+      default:
+        return { ok: false, message: 'Acción desconocida.' };
+    }
+  } catch (e) {
+    // Los disparadores de la base de datos devuelven mensajes en español: se muestran tal cual.
+    const msg = (e as Error).message.replace(/^(D1_ERROR|Error):\s*/i, '').replace(/:\s*SQLITE_CONSTRAINT.*$/, '');
+    return { ok: false, message: `No se ha podido completar: ${msg}` };
+  }
+}

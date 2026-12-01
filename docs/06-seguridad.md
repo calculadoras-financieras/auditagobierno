@@ -29,3 +29,4 @@
 - **Panel privado y Cloudflare Access**: pendientes (Fase 6). Hasta entonces, las aprobaciones se registran con scripts tras la conformidad del propietario.
 - **Copias**: Time Travel de D1 comprobado en la base de pruebas. Copia externa pendiente de decisión.
 - **Datos personales**: la base solo contiene el usuario del propietario con su correo privado de GitHub; el buzón (Fase 15) aún no existe.
+- **Panel (Fase 6, 01-12-2026)**: Cloudflare Access en el borde + verificación propia del token de Access (firma RS256 con las claves del equipo, AUD, emisor, caducidad) + usuario activo y rol en `users`. Sin Access configurado responde 503. Formularios POST con comprobación de origen. Respuestas del panel con `no-store` y `noindex`. Atajo de desarrollo (`ADMIN_DEV_EMAIL` en `.dev.vars`, no versionado) solo con `astro dev` y en `localhost`.

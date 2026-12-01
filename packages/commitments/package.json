@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Compromisos y evidencias: fichas en data/, validación, importación a la base de datos y aprobación.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./approvals": "./src/approvals.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

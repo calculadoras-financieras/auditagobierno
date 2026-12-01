@@ -1,0 +1,13 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt, settings } from '../../lib/admin-queries.ts';
+const list = await settings(env.DB);
+---
+<Admin title="Configuración" section="configuracion">
+  <p class="muted">Solo lectura. Los cambios de configuración que afectan a la metodología, a la seguridad o al gasto (por ejemplo, activar la IA) requieren una decisión expresa del propietario y quedan registrados.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Ajuste</th><th>Valor</th><th>Descripción</th><th>Actualizado (UTC)</th></tr></thead>
+    <tbody>{list.map((s) => <tr><td><code>{s.key}</code></td><td>{s.value === '' ? '(vacío)' : s.value}</td><td class="muted">{s.description}</td><td>{fmt(s.updated_at)}</td></tr>)}</tbody>
+  </table></div>
+</Admin>

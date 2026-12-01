@@ -1,0 +1,29 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt, users } from '../../lib/admin-queries.ts';
+import { isAdmin } from '../../lib/admin-auth.ts';
+const list = await users(env.DB);
+const admin = isAdmin(Astro.locals.adminUser!);
+const ROLE: Record<string, string> = { revisor: 'Revisor (consulta y revisa alertas)', editor: 'Editor (aprueba y publica)', admin: 'Administrador (además, gestiona usuarios)' };
+---
+<Admin title="Usuarios" section="usuarios">
+  <p class="muted">Para entrar al panel hacen falta dos cosas: estar autorizado en Cloudflare Access (inicio de sesión por correo) y figurar aquí como usuario activo.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th><th>Alta (UTC)</th></tr></thead>
+    <tbody>{list.map((u) => <tr><td>{u.name}</td><td>{u.email}</td><td>{ROLE[u.role] ?? u.role}</td><td>{u.active ? 'Sí' : 'No'}</td><td>{fmt(u.created_at)}</td></tr>)}</tbody>
+  </table></div>
+  {admin && (
+    <>
+      <h2>Dar de alta un usuario</h2>
+      <form class="inline" method="post" action="/admin/accion">
+        <input type="hidden" name="volver" value="/admin/usuarios" /><input type="hidden" name="objetivo" value="nuevo" />
+        <input type="text" name="nombre" placeholder="Nombre" required minlength="2" maxlength="100" />
+        <input type="email" name="email" placeholder="Correo" required maxlength="254" />
+        <select name="rol"><option value="revisor">Revisor</option><option value="editor">Editor</option><option value="admin">Administrador</option></select>
+        <button name="accion" value="alta_usuario">Dar de alta</button>
+      </form>
+      <p class="muted">Recuerde autorizar también ese correo en la política de Cloudflare Access.</p>
+    </>
+  )}
+</Admin>

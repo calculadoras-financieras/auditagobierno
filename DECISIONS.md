@@ -47,6 +47,9 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-039 | 01-12-2026 | Aprobada | Clave de Cloudflare con un único permiso (D1:Edit), creada a nivel de cuenta y guardada solo como secreto de GitHub | Mínimo privilegio; la clave nunca pasa por la conversación ni por el repositorio | Clave amplia o en archivo |
 | T-040 | 01-12-2026 | Aprobada | La vigilancia del BOE y de derogaciones solo crea alertas (`boe_alerts`) con estado sugerido | Ninguna publicación ni evaluación sin revisión humana | Evaluar automáticamente |
 | T-041 | 01-12-2026 | Aprobada | Informe mensual público `docs/estado-datos.md` guardado por la automatización | Transparencia y evita la desactivación de tareas por inactividad (60 días) | Commit vacío de mantenimiento |
+| T-042 | 01-12-2026 | Aprobada | Panel protegido por Cloudflare Access y, además, verificación propia del token y del usuario en la base de datos | Defensa en profundidad; sin contraseñas propias | Usuario y contraseña propios |
+| T-043 | 01-12-2026 | Aprobada | El panel aprueba, publica, rechaza, archiva y revisa; los textos se siguen preparando en `data/` (Git) | Un único origen del contenido con historial público; el panel no duplica la edición | Editar textos en el panel |
+| T-044 | 01-12-2026 | Propuesta | En la web de pruebas (`workers.dev`) Access protege toda la dirección; en producción solo `/admin` con dominio propio | Cloudflare no permite proteger solo una ruta de `workers.dev` | Esperar al dominio |
 
 ## Metodológicas (requieren aprobación del propietario)
 

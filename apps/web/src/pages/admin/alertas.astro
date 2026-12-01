@@ -1,0 +1,31 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { boeAlerts, fmt } from '../../lib/admin-queries.ts';
+const status = Astro.url.searchParams.get('estado') ?? 'pendiente';
+const list = await boeAlerts(env.DB, status);
+const RULE: Record<string, string> = {
+  nombramiento_presidente: 'Nombramiento del Presidente del Gobierno', nombramiento_ministro: 'Nombramiento de ministros',
+  norma_afectada: 'Norma relacionada con un compromiso', derogacion: 'Derogación de una norma vigilada',
+};
+---
+<Admin title="Alertas del BOE" section="alertas">
+  <p class="muted">La vigilancia automática del BOE nunca cambia el estado de un compromiso: deja aquí lo que encuentra para que una persona lo revise. Abra la disposición, compruébela y márquela como revisada (con lo que se haya hecho) o descártela (con el motivo).</p>
+  <p>Ver: <a href="/admin/alertas?estado=pendiente">Pendientes</a> · <a href="/admin/alertas?estado=revisada">Revisadas</a> · <a href="/admin/alertas?estado=descartada">Descartadas</a></p>
+  {list.length === 0 ? <p>No hay alertas en este estado.</p> : list.map((a) => (
+    <article class="card" style="margin-bottom:10px">
+      <span class="muted">{RULE[a['rule'] ?? ''] ?? a['rule']} · BOE {a['publication_date'] ?? ''} · {a['boe_id']}{a['public_code'] && <> · compromiso <a href={`/admin/compromisos/${a['public_code']}`}>{a['public_code']}</a></>}</span>
+      <p><strong>{a['title']}</strong></p>
+      <p class="muted">{a['detail']}{a['suggested_status'] && <> · Estado sugerido: <strong>{a['suggested_status']}</strong></>}</p>
+      <p>{a['url_html'] && <a href={a['url_html']} rel="noopener" target="_blank">Abrir en el BOE</a>}{a['url_pdf'] && <> · <a href={a['url_pdf']} rel="noopener" target="_blank">PDF</a></>}</p>
+      {a['status'] === 'pendiente' ? (
+        <form class="inline" method="post" action="/admin/accion">
+          <input type="hidden" name="objetivo" value={a['id']} /><input type="hidden" name="volver" value="/admin/alertas" />
+          <input type="text" name="nota" placeholder="Qué se ha hecho / por qué se descarta" size="45" />
+          <button name="accion" value="revisar_alerta">Marcar como revisada</button>
+          <button name="accion" value="descartar_alerta" class="secondary">Descartar</button>
+        </form>
+      ) : <p class="muted">{a['status']} el {fmt(a['reviewed_at'])} por {a['reviewed_by']}{a['review_note'] ? ` · ${a['review_note']}` : ''}</p>}
+    </article>
+  ))}
+</Admin>

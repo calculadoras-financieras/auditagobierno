@@ -2,7 +2,8 @@
 //  · Compromiso nuevo → se crea "en revisión" con sus declaraciones, partidos, evidencias e indicadores.
 //  · Compromiso aún no aprobado → se actualiza a partir del archivo.
 //  · Compromiso aprobado o publicado con cambios → NO se toca: requiere una corrección pública (se informa).
-import { insertSql, sqlValue, type Db } from '@ag/indicators';
+import { insertSql, sqlValue } from '@ag/indicators/sql';
+import type { Db } from '@ag/indicators';
 import { commitmentId, statementId } from './ids.ts';
 import type { CommitmentFile, EvidenceFile } from './schema.ts';
 

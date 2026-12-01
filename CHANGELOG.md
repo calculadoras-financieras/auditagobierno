@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 6: panel privado de administración
+- Panel `/admin`: resumen, compromisos (aprobar, publicar, rechazar, archivar), metodologías, indicadores, alertas del BOE (revisar/descartar), estado del sistema, historial, usuarios (alta por administrador) y configuración (lectura).
+- Seguridad: Cloudflare Access + verificación propia del token (firma RS256, audiencia, emisor, caducidad) + usuario activo en la base de datos y rol; formularios solo desde la propia web; sin Access configurado el panel no se abre; atajo de desarrollo solo en local.
+- Cada acción es una transacción con su registro en el historial; la base de datos sigue imponiendo sus reglas (si impide algo, se muestra el motivo y no queda nada a medias).
+- Código de aprobación compartido con los scripts (sin dependencias de Node). 162 pruebas superadas.
+- Desplegado en la web de pruebas con el panel cerrado hasta activar Access (guía 03).
+
 ## 01-12-2026 — Fase 16: automatizaciones + revisión frente al plan maestro
 - Flujos programados en GitHub Actions: **Datos diarios** (indicadores respetando la frecuencia de cada organismo; vigilancia del BOE) y **Comprobaciones mensuales** (derogaciones en la API del BOE, enlaces, informe público `docs/estado-datos.md`).
 - Migración 0011: alertas del BOE para revisión humana (nunca evalúan ni publican). Reglas comprobadas con sumarios reales del BOE (nombramientos de 2023).

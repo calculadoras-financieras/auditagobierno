@@ -10,7 +10,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 3 | Diseño de base de datos (migraciones) | ✅ Completada y probada (30-11-2026) |
 | 4 | Estructura inicial de la aplicación | ✅ Completada y probada (30-11-2026): local, CI en GitHub, D1 remotas y web de pruebas |
 | 5 | Diseño visual del portal | ⏳ Pendiente |
-| 6 | Panel privado de administración | ⏳ Pendiente |
+| 6 | Panel privado de administración | 🔶 Panel construido y probado (01-12-2026); falta activar Cloudflare Access (propietario) para abrirlo en la web de pruebas |
 | 7 | Sistema de compromisos | ✅ Completada y probada (30-11-2026): lote 1 de 20 compromisos aprobado por el propietario y publicado en la web de pruebas |
 | 8 | Evidencias y documentación | ✅ Completada y probada (30-11-2026): 2 evidencias aprobadas (programas oficiales con huella y copia archivada) |
 | 9 | Conectores INE, Eurostat y BOE | ✅ Completada y probada (30-11-2026): 3 conectores, 6 series verificadas, pruebas con datos reales y prueba en vivo · aún no escriben en la base de datos (Fase 10) |

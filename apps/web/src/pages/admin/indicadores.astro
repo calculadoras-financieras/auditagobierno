@@ -1,0 +1,27 @@
+---
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { adminIndicators, fmt } from '../../lib/admin-queries.ts';
+import { canApprove } from '../../lib/admin-auth.ts';
+const list = await adminIndicators(env.DB);
+const approver = canApprove(Astro.locals.adminUser!);
+---
+<Admin title="Indicadores" section="indicadores">
+  <p class="muted">Las fichas se redactan en el catálogo del código y se revisan en <code>docs/fichas/indicadores.md</code>. Sin ficha aprobada no se captura ni se publica ningún dato; si una ficha aprobada cambia, su aprobación se anula sola.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Indicador</th><th>Organismo</th><th>Ficha</th><th>Datos</th><th>Última captura</th><th></th></tr></thead>
+    <tbody>{list.map((i) => (
+      <tr>
+        <td>{i.published_at ? <a href={`/indicadores/${i.id}`}>{i.name}</a> : i.name}<br /><span class="muted">{i.id} · {i.periodicity}</span></td>
+        <td>{i.organism}</td>
+        <td>{i.published_at ? 'Aprobada y publicada' : i.approved_at ? 'Aprobada (no publicada)' : 'Pendiente'}</td>
+        <td>{i.obs}</td>
+        <td>{fmt(i.last_capture)}</td>
+        <td>{approver && !i.approved_at && (
+          <form class="inline" method="post" action="/admin/accion">
+            <input type="hidden" name="objetivo" value={i.id} /><input type="hidden" name="volver" value="/admin/indicadores" />
+            <button name="accion" value="aprobar_y_publicar_indicador">Aprobar y publicar</button>
+          </form>)}</td>
+      </tr>))}</tbody>
+  </table></div>
+</Admin>

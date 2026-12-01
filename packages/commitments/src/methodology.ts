@@ -3,7 +3,8 @@
 // No se puede evaluar un compromiso sin metodología aprobada (disparador de la migración 0005).
 import { z } from 'zod';
 import { COMMITMENT_TYPES, EVALUATION_STATUSES } from '@ag/core';
-import { insertSql, sqlValue, type Db } from '@ag/indicators';
+import { insertSql, sqlValue } from '@ag/indicators/sql';
+import type { Db } from '@ag/indicators';
 import { commitmentId } from './ids.ts';
 
 const text = (min: number) => z.string().min(min);
