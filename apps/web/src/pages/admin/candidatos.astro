@@ -1,10 +1,12 @@
 ---
 // Fase 14 — Bandeja de revisión de candidatos detectados por el buscador de reglas (sin IA).
-// Agrupados por medida, por áreas en el orden de lo que más preocupa (CIS). Revisar no publica nada.
+// Limpieza de duplicados (decisión del propietario, 01-12-2026): se revisa por MEDIDA. Todas las frases de una medida
+// (y la misma promesa repetida en otra página del mismo partido) van juntas: al aceptar, se registra UNA medida y las
+// demás frases se guardan como declaraciones adicionales. Revisar no publica nada.
 import { env } from 'cloudflare:workers';
 import Admin from '../../layouts/Admin.astro';
 import { fmt } from '../../lib/admin-queries.ts';
-import { areaOrder, areaSummary, groupCandidates, groupsForArea, KIND_LABEL, loadCandidates, STATUS_LABEL } from '../../lib/candidates-review.ts';
+import { areaOrder, areaSummary, cleanupSummary, groupCandidates, groupsForArea, KIND_LABEL, loadCandidates, STATUS_LABEL } from '../../lib/candidates-review.ts';
 import { currentBarometer } from '../../lib/portada.ts';
 
 const q = Astro.url.searchParams;
@@ -16,6 +18,7 @@ const cis = currentBarometer(false)?.data.areas.map((a) => a.categoria) ?? [];
 const order = areaOrder(cis, cats.map((c) => c.id));
 
 const groups = groupCandidates(await loadCandidates(env.DB, estado, partido || undefined));
+const totals = cleanupSummary(groups);
 const summary = areaSummary(groups, order);
 const area = summary.some((s) => s.categoryId === q.get('area')) ? q.get('area')! : (summary[0]?.categoryId ?? 'sin-area');
 const PER_PAGE = 15;
@@ -29,65 +32,127 @@ const link = (o: Record<string, string | number>) => {
 };
 const here = link({ pagina });
 const pct = (c: number | null) => (c === null ? '—' : c.toFixed(2).replace('.', ','));
+const pdf = (url: string | null, page: number | null) => (url && page ? `${url.split('#')[0]}#page=${page}` : url);
+const pending = estado === 'pendiente';
 ---
 <Admin title="Candidatos a compromiso" section="candidatos">
   <p class="muted">
-    Frases de los programas que el buscador automático (solo reglas, sin IA) cree que pueden ser compromisos. <strong>Nada de esto se publica.</strong>
-    Acepte lo que sea un compromiso verificable (después se prepara su ficha con la cita comprobada), rechace lo demás indicando el motivo,
-    o márquelo como duplicado si ya está registrado. La puntuación solo sirve para ordenar: no es una probabilidad.
+    Medidas de los programas que el buscador automático (solo reglas, sin IA) cree que pueden ser compromisos. <strong>Nada de esto se publica.</strong>
+    Cada tarjeta es <strong>una medida</strong> con todas sus frases: si la acepta, se registra una sola vez y las demás frases quedan como
+    declaraciones adicionales (con su página). La puntuación solo sirve para ordenar: no es una probabilidad.
   </p>
   <p>
     Estado: {Object.entries(STATUS_LABEL).map(([k, l], i) => <>{i > 0 && ' · '}{k === estado ? <strong>{l}</strong> : <a href={`/admin/candidatos?estado=${k}${partido ? `&partido=${partido}` : ''}`}>{l}</a>}</>)}
     &nbsp;|&nbsp; Partido: {[['', 'Todos'], ['pp', 'PP'], ['vox', 'VOX']].map(([k, l], i) => <>{i > 0 && ' · '}{k === partido ? <strong>{l}</strong> : <a href={`/admin/candidatos?estado=${estado}${k ? `&partido=${k}` : ''}`}>{l}</a>}</>)}
   </p>
 
+  {pending && totals.sentences > 0 && (
+    <div class="cards totals">
+      <div class="card"><span class="muted">Medidas a revisar</span><strong>{totals.measures}</strong><span class="muted small">en lugar de {totals.sentences} frases sueltas</span></div>
+      <div class="card"><span class="muted">Ya registradas</span><strong>{totals.existing}</strong><span class="muted small">se guardarán como otra declaración</span></div>
+      <div class="card"><span class="muted">Repetidas en otra página</span><strong>{totals.merged}</strong><span class="muted small">unidas en una sola medida</span></div>
+      <div class="card"><span class="muted">Frases sueltas</span><strong>{totals.loose}</strong><span class="muted small">introducciones o resúmenes, al final</span></div>
+    </div>
+  )}
+
   {summary.length === 0 ? <p>No hay candidatos en este estado.</p> : (
     <>
       <div class="areas">
         {summary.map((s) => (
           <a href={`/admin/candidatos?${new URLSearchParams({ estado, ...(partido ? { partido } : {}), area: s.categoryId })}`} class:list={['area', { on: s.categoryId === area }]}>
-            {catName(s.categoryId)} <span class="muted">{s.groups} medidas · {s.items} frases</span>
+            {catName(s.categoryId)} <span class="muted">{s.groups}</span>
           </a>
         ))}
       </div>
-      <p class="muted">Orden de las áreas: primero las que más preocupan según el barómetro del CIS; dentro de cada área, las medidas con mayor puntuación.</p>
+      <p class="muted">Orden de las áreas: primero las que más preocupan según el barómetro del CIS; dentro de cada área, las medidas con mayor puntuación y, al final, las frases sueltas.</p>
 
-      <h2>{catName(area)} <span class="muted">· {inArea.length} medidas{pages > 1 ? ` · página ${pagina} de ${pages}` : ''}</span></h2>
-      {shown.map((g) => (
-        <article class="card group" id={g.key}>
-          <p class="g-head">
-            <span class="badge">{g.party}</span> {g.evidenceTitle ?? 'Documento'}{g.page ? ` · página ${g.page}` : ''}{g.measure ? ` · medida ${g.measure}` : ''}
-            {g.pdfUrl && <> · <a href={g.pdfUrl} rel="noopener" target="_blank">abrir el documento en esa página</a></>}
-          </p>
-          {g.items.map((c) => (
-            <div class:list={['cand', { intention: c.proposed_kind === 'intencion_politica' }]}>
-              <p class="cand-meta">
-                <span class="badge">{KIND_LABEL[c.proposed_kind] ?? c.proposed_kind}</span> puntuación {pct(c.confidence)}{c.rationale && <> · {c.rationale}</>}
-              </p>
-              <blockquote>«{c.quote_text}»</blockquote>
-              <p class="cand-meta">
-                {c.quantitative_target && <>Cifra: <strong>{c.quantitative_target}</strong> · </>}
-                {c.deadline_text && <>Plazo: <strong>{c.deadline_text}</strong> · </>}
-                {c.condition_text && <>Condición: <strong>{c.condition_text}</strong> · </>}
-                Área probable: {c.category_id ? catName(c.category_id) : '—'}
-                {c.duplicate_code && <> · <span class="dup">Parece ya registrado: <a href={`/admin/compromisos/${c.duplicate_code}`}>{c.duplicate_code}</a></span></>}
-              </p>
-              {c.status === 'pendiente' ? (
-                <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
-                  <input type="hidden" name="objetivo" value={c.id} />
+      <h2>{catName(area)} <span class="muted">· {inArea.length} {pending ? 'medidas' : 'grupos'}{pages > 1 ? ` · página ${pagina} de ${pages}` : ''}</span></h2>
+      {shown.map((g) => {
+        const commits = g.items.filter((c) => c.proposed_kind !== 'intencion_politica');
+        const intentions = g.items.length - commits.length;
+        return (
+          <article class="card group" id={g.key}>
+            <p class="g-head">
+              <span class="badge">{g.party}</span> {g.evidenceTitle ?? 'Documento'}
+              {g.loose ? ' · frase suelta (introducción o resumen, sin medida numerada)' : ` · medida ${g.measures.join(', ')}`}
+              {' · '}página{g.pages.length > 1 ? 's' : ''} {g.pages.join(', ')}
+              {g.pdfUrl && <> · <a href={g.pdfUrl} rel="noopener" target="_blank">abrir el documento</a></>}
+            </p>
+            {g.merged && <p class="flag">Se han unido frases de varias páginas porque parecen la misma promesa (o la misma medida que sigue en la página siguiente). Si alguna es una promesa distinta, use «Revisar frase a frase» → «No es repetición: separar».</p>}
+            {g.existingCodes.length > 0 && (
+              <p class="flag dup">Ya registrada como {g.existingCodes.map((c, i) => <>{i > 0 && ', '}<a href={`/admin/compromisos/${c}`}>{c}</a></>)}: no se creará otra medida; sus frases pueden añadirse como otra declaración.</p>
+            )}
+            <blockquote class="headline">«{g.headline.quote_text}»</blockquote>
+            <p class="cand-meta">
+              Frase principal · <span class="badge">{KIND_LABEL[g.headline.proposed_kind] ?? g.headline.proposed_kind}</span> puntuación {pct(g.headline.confidence)}
+              {g.headline.quantitative_target && <> · cifra: <b>{g.headline.quantitative_target}</b></>}
+              {g.headline.deadline_text && <> · plazo: <b>{g.headline.deadline_text}</b></>}
+              {g.headline.condition_text && <> · condición: <b>{g.headline.condition_text}</b></>}
+            </p>
+            {g.items.length > 1 && (
+              <ol class="others">
+                {g.items.filter((c) => c.id !== g.headline.id).map((c) => (
+                  <li class:list={{ intention: c.proposed_kind === 'intencion_politica' }}>
+                    «{c.quote_text}»
+                    <span class="cand-meta"> — {KIND_LABEL[c.proposed_kind] ?? c.proposed_kind}, pág. {c.page_number}{c.page_number !== g.page && c.evidence_url && <> (<a href={pdf(c.evidence_url, c.page_number)!} rel="noopener" target="_blank">ver</a>)</>}{c.duplicate_code && <>, parece {c.duplicate_code}</>}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {pending ? (
+              <>
+                <form class="inline group-actions" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+                  <input type="hidden" name="objetivo" value={g.headline.id} />
                   <input type="hidden" name="volver" value={`${here}#${g.key}`} />
-                  <input type="text" name="nota" placeholder="Nota (obligatoria para rechazar)" size="38" />
-                  <button name="accion" value="aceptar_candidato">Aceptar</button>
-                  <button name="accion" value="rechazar_candidato" class="secondary">Rechazar</button>
-                  <button name="accion" value="duplicado_candidato" class="secondary">Duplicado</button>
+                  <input type="text" name="nota" placeholder="Nota (obligatoria para rechazar)" size="34" />
+                  {g.existingCodes.length > 0 ? (
+                    <>
+                      {g.existingCodes.length > 1 && (
+                        <select name="compromiso" aria-label="Compromiso registrado">{g.existingCodes.map((c) => <option value={c}>{c}</option>)}</select>
+                      )}
+                      <button name="accion" value="declaracion_existente">Es otra declaración de {g.existingCodes.length === 1 ? g.existingCodes[0] : 'ese compromiso'}</button>
+                      <button name="accion" value="aceptar_medida" class="secondary">Es una medida distinta: aceptar</button>
+                    </>
+                  ) : (
+                    <button name="accion" value="aceptar_medida">Aceptar como una sola medida</button>
+                  )}
+                  <button name="accion" value="rechazar_medida" class="secondary">Rechazar la medida</button>
                 </form>
-              ) : (
-                <p class="muted">{STATUS_LABEL[c.status]?.replace(/s$/, '').toLowerCase()} el {fmt(c.reviewed_at)} por {c.reviewed_by}{c.review_note ? ` · ${c.review_note}` : ''}</p>
-              )}
-            </div>
-          ))}
-        </article>
-      ))}
+                {g.existingCodes.length > 0 && (
+                  <p class="small muted">«Es otra declaración de…» guarda las {commits.length} frase{commits.length === 1 ? '' : 's'} de esta tarjeta como declaraciones de ese compromiso (no crea ninguna medida). Si alguna frase es una promesa distinta, use antes «Revisar frase a frase».</p>
+                )}
+                <p class="small muted">
+                  Al aceptar: la frase principal queda como medida{commits.length > 1 ? `, ${commits.length - 1} frase${commits.length === 2 ? '' : 's'} más como declaraciones adicionales` : ''}{intentions > 0 ? ` y ${intentions} intención${intentions === 1 ? '' : 'es'} se descarta${intentions === 1 ? '' : 'n'} (no son compromisos)` : ''}.
+                </p>
+                {g.items.length > 1 && (
+                  <details class="one-by-one">
+                    <summary>Revisar frase a frase (si la medida contiene varias promesas distintas)</summary>
+                    {g.items.map((c) => (
+                      <div class="cand">
+                        <p class="cand-meta"><span class="badge">{KIND_LABEL[c.proposed_kind] ?? c.proposed_kind}</span> pág. {c.page_number} · puntuación {pct(c.confidence)}</p>
+                        <p class="q">«{c.quote_text}»</p>
+                        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+                          <input type="hidden" name="objetivo" value={c.id} />
+                          <input type="hidden" name="volver" value={`${here}#${g.key}`} />
+                          <input type="text" name="nota" placeholder="Nota (obligatoria para rechazar)" size="30" />
+                          <button name="accion" value="aceptar_candidato">Aceptar esta frase</button>
+                          <button name="accion" value="rechazar_candidato" class="secondary">Rechazar</button>
+                          {c.duplicate_of_candidate && <button name="accion" value="separar_repeticion" class="secondary">No es repetición: separar</button>}
+                        </form>
+                      </div>
+                    ))}
+                  </details>
+                )}
+              </>
+            ) : (
+              <ul class="small muted reviewed">
+                {g.items.map((c) => <li>{STATUS_LABEL[c.status]?.replace(/s$/, '').toLowerCase()} el {fmt(c.reviewed_at)} por {c.reviewed_by}{c.review_note ? ` · ${c.review_note}` : ''}</li>)}
+              </ul>
+            )}
+          </article>
+        );
+      })}
       {pages > 1 && (
         <p>Páginas: {Array.from({ length: pages }, (_, i) => i + 1).map((n) => <>{' '}{n === pagina ? <strong>{n}</strong> : <a href={link({ pagina: n })}>{n}</a>}</>)}</p>
       )}
@@ -96,15 +161,25 @@ const pct = (c: number | null) => (c === null ? '—' : c.toFixed(2).replace('.'
 </Admin>
 
 <style>
+  .totals { margin: 10px 0 14px; }
+  .totals .card { display: flex; flex-direction: column; gap: 2px; }
+  .small { font-size: 0.8rem; }
   .areas { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
   .area { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; text-decoration: none; color: var(--text); font-size: 0.88rem; background: var(--surface); }
   .area.on { border-color: var(--accent); background: var(--surface-2); }
   .group { margin-bottom: 14px; }
-  .g-head { margin: 0 0 8px; font-size: 0.9rem; }
-  .cand { border-top: 1px solid var(--line); padding: 10px 0 4px; }
-  .cand.intention blockquote { color: var(--muted); }
-  .cand blockquote { margin: 4px 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; }
-  .cand-meta { margin: 2px 0; font-size: 0.82rem; color: var(--muted); }
-  .cand-meta strong { display: inline; font-family: inherit; font-size: inherit; color: var(--text); font-weight: 600; }
-  .dup { color: var(--text); }
+  .g-head { margin: 0 0 8px; font-size: 0.88rem; }
+  .flag { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 0; font-size: 0.88rem; background: var(--surface-2); }
+  .flag.dup { border-left-color: var(--st-en_ejecucion); }
+  .headline { margin: 8px 0 4px; font-family: var(--serif); font-size: 1.15rem; line-height: 1.4; }
+  .others { margin: 6px 0 10px; padding-left: 20px; font-size: 0.92rem; display: grid; gap: 4px; }
+  .others .intention { color: var(--muted); }
+  .cand-meta { margin: 2px 0; font-size: 0.8rem; color: var(--muted); }
+  .cand-meta b { color: var(--text); }
+  .group-actions { margin-top: 8px; }
+  .one-by-one { margin-top: 6px; font-size: 0.88rem; }
+  .one-by-one summary { cursor: pointer; color: var(--accent); }
+  .cand { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+  .q { margin: 2px 0; }
+  .reviewed { margin: 6px 0 0; padding-left: 18px; }
 </style>

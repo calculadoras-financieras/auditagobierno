@@ -293,3 +293,60 @@ export function candidateInsertSql(id: string, c: RuleCandidate, opts: { party: 
   const dup = c.possible_duplicate_of.toLowerCase();
   return `${row}\nUPDATE candidates SET possible_duplicate_of = (SELECT id FROM commitments WHERE id = '${dup.replace(/[^a-z0-9-]/g, '')}') WHERE id = '${id.replace(/[^a-z0-9-]/g, '')}' AND status = 'pendiente';`;
 }
+
+// ---------------------------------------------------------------------------------------------- repeticiones (Fase 14)
+
+const STOP_WORDS = new Set(
+  'para como esta este estos estas sobre entre desde hasta todos todas cada mas menos tambien porque cuando donde sera seran haremos nuestro nuestra nuestros nuestras sus los las del una unos unas que con por espana espanoles'.split(' '),
+);
+/** Palabras significativas, recortadas a 6 letras para igualar variantes («garantizaremos» / «garantizar»). */
+export const meaningfulWords = (s: string) =>
+  new Set((fold(s).match(/[a-z0-9ñ]+/g) ?? []).filter((w) => w.length > 3 && !STOP_WORDS.has(w)).map((w) => w.slice(0, 6)));
+const numbersIn = (s: string) => new Set(s.match(/\d+(?:[.,]\d+)?/g) ?? []);
+
+/**
+ * ¿Es la misma promesa repetida? Regla estricta y determinista: al menos 5 palabras significativas cada una, ≥ 50 % de
+ * palabras en común (sobre el total) y ≥ 80 % de la frase más corta contenida en la otra; y, si las dos tienen cifras,
+ * alguna cifra en común. Se comprobó con los programas de 2026: no agrupa medidas distintas que se parecen.
+ */
+export function sameRepeatedPromise(a: string, b: string): boolean {
+  const wa = meaningfulWords(a);
+  const wb = meaningfulWords(b);
+  if (wa.size < 5 || wb.size < 5) return false;
+  const inter = [...wa].filter((w) => wb.has(w)).length;
+  if (inter / new Set([...wa, ...wb]).size < 0.5 || inter / Math.min(wa.size, wb.size) < 0.8) return false;
+  const na = numbersIn(a);
+  const nb = numbersIn(b);
+  return !(na.size && nb.size && ![...na].some((n) => nb.has(n)));
+}
+
+/**
+ * Enlaces de repetición entre medidas DISTINTAS del mismo partido: para cada grupo de frases que son la misma promesa,
+ * todas apuntan a la de mayor puntuación (la principal). Se calcula una vez, al cargar los candidatos.
+ */
+export function repeatLinks(rows: { id: string; party: string; key: string; quote: string; confidence: number; isCommitment: boolean }[]): Map<string, string> {
+  const parent = new Map(rows.map((r) => [r.id, r.id]));
+  const find = (k: string): string => { const p = parent.get(k)!; if (p === k) return k; const root = find(p); parent.set(k, root); return root; };
+  const commits = rows.filter((r) => r.isCommitment);
+  const words = new Map(commits.map((r) => [r.id, meaningfulWords(r.quote)]));
+  for (let i = 0; i < commits.length; i++) {
+    for (let j = i + 1; j < commits.length; j++) {
+      const a = commits[i]!;
+      const b = commits[j]!;
+      if (a.party !== b.party || a.key === b.key) continue;
+      const wa = words.get(a.id)!;
+      const wb = words.get(b.id)!;
+      if (wa.size < 5 || wb.size < 5) continue;
+      if (sameRepeatedPromise(a.quote, b.quote)) parent.set(find(b.id), find(a.id));
+    }
+  }
+  const groups = new Map<string, typeof rows>();
+  for (const r of commits) groups.set(find(r.id), [...(groups.get(find(r.id)) ?? []), r]);
+  const links = new Map<string, string>();
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const primary = [...list].sort((a, b) => b.confidence - a.confidence || a.id.localeCompare(b.id))[0]!;
+    for (const r of list) if (r.id !== primary.id) links.set(r.id, primary.id);
+  }
+  return links;
+}

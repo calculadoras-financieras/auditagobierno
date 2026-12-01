@@ -5,12 +5,14 @@ import { approveCommitmentSql, approveMethodologySql, methodologyId } from '@ag/
 import { approveIndicatorSql } from '@ag/indicators/statements';
 import { insertSql, sqlValue } from '@ag/indicators/sql';
 import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
+import { groupCandidates, groupOf, loadCandidates } from './candidates-review.ts';
 
 export type ActionName =
   | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
   | 'aprobar_metodologia' | 'aprobar_indicador' | 'aprobar_y_publicar_indicador'
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
-  | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato';
+  | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
+  | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion';
 
 export interface ActionInput {
   accion: string;
@@ -99,6 +101,61 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, status === 'revisada' ? 'revisar_alerta' : 'descartar_alerta', 'boe_alerts', objetivo, nota),
         ]);
         return { ok: true, message: `Alerta marcada como ${status}.` };
+      }
+      case 'aceptar_medida':
+      case 'rechazar_medida':
+      case 'declaracion_existente': {
+        // Revisión de una MEDIDA completa (todas sus frases y repeticiones). Ninguna acción publica nada.
+        if (!CANDIDATE.test(objetivo)) return { ok: false, message: 'Medida no válida.' };
+        const head = await db.prepare('SELECT party_id, status FROM candidates WHERE id = ?').bind(objetivo).first<{ party_id: string; status: string }>();
+        if (!head) return { ok: false, message: 'La medida no existe.' };
+        if (head.status !== 'pendiente') return { ok: false, message: 'Esa medida ya estaba revisada.' };
+        const group = groupOf(groupCandidates(await loadCandidates(db, 'pendiente', head.party_id)), objetivo);
+        if (!group) return { ok: false, message: 'La medida no existe.' };
+        const pending = group.items.filter((r) => r.status === 'pendiente');
+        const set = (id: string, fields: string) =>
+          `UPDATE candidates SET ${fields}, reviewed_by = ${sqlValue(user.id)}, reviewed_at = ${now} WHERE id = ${sqlValue(id)} AND status = 'pendiente';`;
+        const intentionNote = sqlValue('Intención dentro de la medida (no es compromiso)');
+        let statements: string[];
+        let message: string;
+        if (accion === 'rechazar_medida') {
+          if (nota.trim().length < 5) return { ok: false, message: 'Indica el motivo del rechazo de la medida.' };
+          statements = pending.map((r) => set(r.id, `status = 'rechazado', review_note = ${sqlValue(nota.slice(0, 1000))}`));
+          message = `Medida rechazada (${pending.length} frase${pending.length === 1 ? '' : 's'}).`;
+        } else if (accion === 'aceptar_medida') {
+          const main = group.headline;
+          if (main.proposed_kind === 'intencion_politica') return { ok: false, message: 'Esta medida solo contiene intenciones (no son compromisos): recházala o revisa frase a frase.' };
+          // Primero la principal (sin enlace propio), después sus declaraciones adicionales y por último las intenciones.
+          statements = [
+            set(main.id, `status = 'aceptado', duplicate_of_candidate = NULL, review_note = ${sqlValue(nota.slice(0, 1000) || 'Medida aceptada')}`),
+            ...pending.filter((r) => r.id !== main.id && r.proposed_kind !== 'intencion_politica').map((r) =>
+              set(r.id, `status = 'duplicado', duplicate_of_candidate = ${sqlValue(main.id)}, review_note = ${sqlValue('Otra declaración de la misma medida')}`)),
+            ...pending.filter((r) => r.id !== main.id && r.proposed_kind === 'intencion_politica').map((r) => set(r.id, `status = 'rechazado', review_note = ${intentionNote}`)),
+          ];
+          message = `Medida aceptada: 1 principal y ${pending.length - 1} frase${pending.length === 2 ? '' : 's'} más guardadas como declaraciones o descartadas por ser intenciones.`;
+        } else {
+          const code = (input.extra['compromiso'] || group.existingCodes[0] || '').trim();
+          if (!CODE.test(code) || !group.existingCodes.includes(code)) return { ok: false, message: 'Elige el compromiso registrado al que corresponde esta medida.' };
+          const target = await db.prepare('SELECT id FROM commitments WHERE public_code = ?').bind(code).first<{ id: string }>();
+          if (!target) return { ok: false, message: 'Ese compromiso no existe.' };
+          statements = [
+            ...pending.filter((r) => r.proposed_kind !== 'intencion_politica').map((r) =>
+              set(r.id, `status = 'duplicado', possible_duplicate_of = ${sqlValue(target.id)}, review_note = ${sqlValue(`Otra declaración de ${code}`)}`)),
+            ...pending.filter((r) => r.proposed_kind === 'intencion_politica').map((r) => set(r.id, `status = 'rechazado', review_note = ${intentionNote}`)),
+          ];
+          message = `Guardada como otra declaración de ${code} (no se crea una medida nueva).`;
+        }
+        await run(db, [...statements, audit(user, accion, 'candidates', objetivo, `${nota} [${pending.length} frases]`.trim())]);
+        return { ok: true, message };
+      }
+      case 'separar_repeticion': {
+        // La agrupación automática se equivocó: esta frase vuelve a ser una medida independiente.
+        if (!CANDIDATE.test(objetivo)) return { ok: false, message: 'Candidato no válido.' };
+        await run(db, [
+          `UPDATE candidates SET duplicate_of_candidate = NULL WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`,
+          audit(user, 'separar_repeticion', 'candidates', objetivo, nota),
+        ]);
+        return { ok: true, message: 'Separada: ahora es una medida independiente.' };
       }
       case 'aceptar_candidato':
       case 'rechazar_candidato':

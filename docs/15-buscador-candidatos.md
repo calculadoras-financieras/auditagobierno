@@ -52,5 +52,11 @@ medida sí aparece por otras frases de la misma medida.
   exige motivo; una revisión es definitiva; los candidatos no se borran.
 - La pantalla agrupa por medida, ordena las áreas como el barómetro del CIS (M-017) y enlaza a la página exacta del PDF.
   Acciones: aceptar, rechazar (con motivo) y duplicado. Todo queda en el historial. La tecla Intro no envía nada (T-050).
+- **Limpieza de duplicados (M-020, migración 0014)**: se revisa por MEDIDA. Todas las frases de una medida numerada van en una
+  tarjeta (el título en mayúsculas es la frase principal); al aceptar se registra una sola medida y las demás frases quedan
+  como declaraciones adicionales (`duplicate_of_candidate`). La misma promesa en otra medida o página del mismo partido se
+  detecta al cargar con una regla estricta (`sameRepeatedPromise`: ≥ 5 palabras significativas, ≥ 50 % en común y ≥ 80 % de
+  la frase corta contenida; cifras compatibles) y se puede separar. Si coincide con un compromiso registrado, se guarda como
+  otra declaración de ese compromiso. Las frases sueltas (introducciones y resúmenes) van al final.
 - Lo aceptado **no se publica**: se prepara como ficha de compromiso en `data/` (lote 2), con la cita comprobada contra el
   PDF, y sigue el flujo normal de verificación y aprobación.

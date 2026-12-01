@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 01-12-2026 — Limpieza de duplicados en la bandeja de candidatos (petición del propietario)
+- Criterio del propietario: no se registran dos medidas duplicadas; si una promesa se repite, se enlazan varias declaraciones.
+- Análisis con los programas reales: casi no hay repeticiones entre medidas distintas; el «ruido» era que el título de cada medida y sus frases salían como candidatos separados.
+- La bandeja revisa ahora por MEDIDA: una tarjeta con el título como frase principal y las demás frases debajo (con su página). Acciones: «Aceptar como una sola medida» (la principal + declaraciones adicionales; las intenciones se descartan con motivo), «Rechazar la medida», «Es otra declaración de PP-XXX» (si ya está registrada) y, frase a frase, «No es repetición: separar».
+- Repeticiones entre medidas distintas del MISMO partido: regla estricta y determinista calculada al cargar los candidatos (nunca entre partidos). Encontrada 1 en el PP (continuación de la medida 108 en la página siguiente).
+- Migración 0014: enlace entre repeticiones con reglas (mismo partido, un solo nivel, definitivo tras revisar). PP: 237 medidas a revisar en lugar de 732 frases; 10 ya registradas; 42 frases sueltas al final.
+- Verificadas en las notas oficiales del Ministerio las cifras de 2024 de la ficha de vivienda (100.980 terminadas; 14.371 protegidas; 89.320 en 2023). 234 pruebas; prueba integral del panel sin problemas.
+
 ## 01-12-2026 — Indicador de viviendas terminadas (Ministerio de Vivienda), pendiente de aprobación
 - Descargados con autorización los 3 ficheros oficiales (fuera de Git, con su huella).
 - Lector propio de Excel antiguo (.xls), sin dependencias, comprobado celda a celda contra xlrd con los ficheros reales (42.908 celdas, 0 diferencias); conector `mivau` que extrae el total nacional mensual y valida título y meses.

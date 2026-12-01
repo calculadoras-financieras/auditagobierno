@@ -457,3 +457,32 @@ describe('Candidatos detectados por reglas', () => {
     rejects(() => run(db, `DELETE FROM candidates WHERE id = 'cand-1'`), /no se borran/);
   });
 });
+
+// ── Limpieza de duplicados (migración 0014) ──
+describe('Candidatos: repeticiones de una misma medida', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev-prog', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    for (const [id, party] of [['c-a', 'pp'], ['c-b', 'pp'], ['c-c', 'pp'], ['c-v', 'vox']]) {
+      run(db, `INSERT INTO candidates (id, proposed_kind, quote_text, party_id, extracted_by, evidence_id, page_number, measure)
+               VALUES (?, 'promesa_explicita', ?, ?, 'regla', 'ev-prog', 3, '7')`, id, `Frase ficticia ${id}`, party);
+    }
+  });
+  test('una repetición se marca como duplicado de la principal sin necesidad de nota', () => {
+    run(db, `UPDATE candidates SET status = 'duplicado', duplicate_of_candidate = 'c-a', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'c-b'`);
+    assert.equal(get(db, `SELECT duplicate_of_candidate AS d FROM candidates WHERE id = 'c-b'`).d, 'c-a');
+  });
+  test('nunca se enlaza con un candidato de otro partido, ni consigo mismo, ni con otra repetición', () => {
+    rejects(() => run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-a' WHERE id = 'c-v'`), /mismo partido/);
+    rejects(() => run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-a' WHERE id = 'c-a'`), /mismo partido/);
+    run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-a' WHERE id = 'c-b'`);
+    rejects(() => run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-b' WHERE id = 'c-c'`), /principal no puede ser/);
+  });
+  test('el enlace no cambia después de revisar', () => {
+    run(db, `UPDATE candidates SET status = 'duplicado', duplicate_of_candidate = 'c-a', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'c-b'`);
+    rejects(() => run(db, `UPDATE candidates SET duplicate_of_candidate = 'c-c' WHERE id = 'c-b'`), /ya revisado/);
+  });
+});

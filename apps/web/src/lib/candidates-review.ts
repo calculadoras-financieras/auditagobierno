@@ -25,15 +25,28 @@ export interface CandidateRow {
   evidence_url: string | null;
   page_number: number | null;
   measure: string | null;
+  duplicate_of_candidate: string | null;
 }
 
+/**
+ * Una MEDIDA a revisar (decisión del propietario, 01-12-2026: no se registran dos medidas duplicadas; si una promesa se
+ * repite, sus frases se conservan como declaraciones adicionales). Agrupa todas las frases de una medida numerada del
+ * programa y, con una regla estricta de texto, la misma promesa repetida en otra medida o página del MISMO partido.
+ */
 export interface CandidateGroup {
   key: string; // ancla estable de la medida
   party: string;
+  partyId: string;
   evidenceTitle: string | null;
-  pdfUrl: string | null; // enlace a la página exacta del documento original
+  pdfUrl: string | null; // enlace a la página exacta del documento original (la de la frase principal)
   page: number | null;
+  pages: number[]; // todas las páginas en las que aparece
   measure: string | null;
+  measures: string[];
+  loose: boolean; // frases fuera de una medida numerada (introducciones, resúmenes)
+  merged: boolean; // incluye la misma promesa repetida en otra medida o página
+  headline: CandidateRow; // frase principal: el título de la medida si lo hay; si no, la de mayor puntuación
+  existingCodes: string[]; // compromisos ya registrados a los que se parece
   categoryId: string | null; // área de la frase con mayor puntuación (orientativa)
   maxConfidence: number;
   items: CandidateRow[];
@@ -53,7 +66,7 @@ export async function loadCandidates(db: D1Database, status: string, party?: str
       `SELECT c.id, c.proposed_kind, c.quote_text, c.party_id, p.acronym AS party, c.category_id, c.quantitative_target, c.deadline_text,
               c.condition_text, c.confidence, c.rationale, c.status, c.review_note, c.reviewed_by, c.reviewed_at,
               c.possible_duplicate_of, d.public_code AS duplicate_code, c.evidence_id, e.title AS evidence_title,
-              e.original_url AS evidence_url, c.page_number, c.measure
+              e.original_url AS evidence_url, c.page_number, c.measure, c.duplicate_of_candidate
          FROM candidates c
          JOIN parties p ON p.id = c.party_id
          LEFT JOIN evidences e ON e.id = c.evidence_id
@@ -68,24 +81,72 @@ export async function loadCandidates(db: D1Database, status: string, party?: str
 
 const pdfPage = (url: string | null, page: number | null) => (url && page ? `${url.split('#')[0]}#page=${page}` : url);
 
-/** Agrupa por medida (o por página si la frase no está en una medida numerada). */
+/** Título de medida en mayúsculas (estilo de los programas): resume la promesa. */
+const isTitle = (s: string) => {
+  const letters = s.replace(/[^\p{L}]/gu, '');
+  return letters.length >= 10 && letters.replace(/[^\p{Lu}]/gu, '').length / letters.length > 0.7;
+};
+const isCommitment = (r: CandidateRow) => r.proposed_kind !== 'intencion_politica';
+
+/**
+ * Agrupa las frases en MEDIDAS: todas las frases de una medida numerada van juntas; una frase suelta (introducción,
+ * resumen) es un grupo propio; y dos grupos del mismo partido se unen si alguna de sus frases es la misma promesa repetida.
+ */
 export function groupCandidates(rows: CandidateRow[]): CandidateGroup[] {
-  const map = new Map<string, CandidateGroup>();
+  const baseKey = (r: CandidateRow) =>
+    (r.measure ? `${r.evidence_id ?? 'sin-doc'}-p${r.page_number ?? 0}-m${r.measure}` : `${r.evidence_id ?? 'sin-doc'}-p${r.page_number ?? 0}-${r.id}`).replace(/[^a-z0-9-]/gi, '');
+  const parent = new Map<string, string>();
+  const find = (k: string): string => { const p = parent.get(k) ?? k; if (p === k) return k; const root = find(p); parent.set(k, root); return root; };
+  const union = (a: string, b: string) => { const ra = find(a); const rb = find(b); if (ra !== rb) parent.set(rb < ra ? ra : rb, rb < ra ? rb : ra); };
+  for (const r of rows) parent.set(baseKey(r), find(baseKey(r)));
+
+  // Repeticiones entre medidas distintas del mismo partido: las calcula el script de carga con sameRepeatedPromise
+  // (una sola vez) y las deja como enlace duplicate_of_candidate. Aquí solo se siguen los enlaces (rápido).
+  const byId = new Map(rows.map((r) => [r.id, r]));
   for (const r of rows) {
-    const key = `${r.evidence_id ?? 'sin-doc'}-p${r.page_number ?? 0}-${r.measure ? `m${r.measure}` : 'x'}`.replace(/[^a-z0-9-]/gi, '');
-    const g = map.get(key) ?? {
-      key, party: r.party, evidenceTitle: r.evidence_title, pdfUrl: pdfPage(r.evidence_url, r.page_number),
-      page: r.page_number, measure: r.measure, categoryId: null, maxConfidence: -1, items: [],
-    };
-    g.items.push(r);
-    if ((r.confidence ?? 0) > g.maxConfidence) { g.maxConfidence = r.confidence ?? 0; g.categoryId = r.category_id ?? g.categoryId; }
-    if (!g.categoryId && r.category_id) g.categoryId = r.category_id;
-    map.set(key, g);
+    const p = r.duplicate_of_candidate ? byId.get(r.duplicate_of_candidate) : undefined;
+    if (p && p.party_id === r.party_id) union(baseKey(r), baseKey(p));
   }
-  // Dentro de cada medida: primero los compromisos posibles por puntuación; las intenciones al final.
-  for (const g of map.values()) g.items.sort((a, b) => Number(a.proposed_kind === 'intencion_politica') - Number(b.proposed_kind === 'intencion_politica') || (b.confidence ?? 0) - (a.confidence ?? 0));
-  return [...map.values()];
+
+  const byRoot = new Map<string, CandidateRow[]>();
+  for (const r of rows) {
+    const k = find(baseKey(r));
+    byRoot.set(k, [...(byRoot.get(k) ?? []), r]);
+  }
+  const groups: CandidateGroup[] = [];
+  for (const [key, list] of byRoot) {
+    // Orden: compromisos posibles primero (por página y puntuación); las intenciones al final.
+    const items = [...list].sort(
+      (a, b) => Number(!isCommitment(a)) - Number(!isCommitment(b)) || (a.page_number ?? 0) - (b.page_number ?? 0) || (b.confidence ?? 0) - (a.confidence ?? 0),
+    );
+    const best = [...items].sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0]!;
+    const headline = items.find((r) => isCommitment(r) && isTitle(r.quote_text)) ?? items.find(isCommitment) ?? best;
+    const pages = [...new Set(items.map((r) => r.page_number).filter((p): p is number => p !== null))].sort((a, b) => a - b);
+    const measures = [...new Set(items.map((r) => r.measure).filter((m): m is string => m !== null))];
+    groups.push({
+      key,
+      party: headline.party,
+      partyId: headline.party_id,
+      evidenceTitle: headline.evidence_title,
+      pdfUrl: pdfPage(headline.evidence_url, headline.page_number),
+      page: headline.page_number,
+      pages,
+      measure: headline.measure,
+      measures,
+      loose: measures.length === 0,
+      merged: new Set(list.map(baseKey)).size > 1,
+      headline,
+      existingCodes: [...new Set(items.map((r) => r.duplicate_code).filter((c): c is string => !!c))],
+      categoryId: best.category_id ?? items.find((r) => r.category_id)?.category_id ?? null,
+      maxConfidence: best.confidence ?? 0,
+      items,
+    });
+  }
+  return groups;
 }
+
+/** Grupo (medida) que contiene un candidato concreto. */
+export const groupOf = (groups: CandidateGroup[], candidateId: string) => groups.find((g) => g.items.some((r) => r.id === candidateId));
 
 /**
  * Orden de revisión de las áreas: primero las del barómetro del CIS (de más a menos preocupación), después el resto
@@ -107,8 +168,21 @@ export function areaSummary(groups: CandidateGroup[], order: string[]) {
   return order.filter((k) => count.has(k)).map((k) => ({ categoryId: k, ...count.get(k)! }));
 }
 
+/** Medidas de un área: primero las numeradas (por puntuación); al final, frases sueltas de introducción o resumen. */
 export function groupsForArea(groups: CandidateGroup[], area: string): CandidateGroup[] {
   return groups
     .filter((g) => (g.categoryId ?? 'sin-area') === area)
-    .sort((a, b) => b.maxConfidence - a.maxConfidence || (a.page ?? 0) - (b.page ?? 0));
+    .sort((a, b) => Number(a.loose) - Number(b.loose) || b.maxConfidence - a.maxConfidence || (a.page ?? 0) - (b.page ?? 0));
+}
+
+/** Resumen de la limpieza para la cabecera de la bandeja. */
+export function cleanupSummary(groups: CandidateGroup[]) {
+  const sentences = groups.reduce((n, g) => n + g.items.length, 0);
+  return {
+    sentences,
+    measures: groups.filter((g) => !g.loose).length,
+    loose: groups.filter((g) => g.loose).length,
+    merged: groups.filter((g) => g.merged).length,
+    existing: groups.filter((g) => g.existingCodes.length > 0).length,
+  };
 }

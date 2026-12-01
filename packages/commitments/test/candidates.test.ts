@@ -1,6 +1,24 @@
 // Pruebas del buscador de candidatos por reglas (Fase 13). Frases FICTICIAS, solo aquí.
 import { describe, expect, test } from 'vitest';
-import { classify, cleanText, detectCandidates, extractCondition, extractDeadline, extractTarget, findDuplicate, fragments, guessCategory, sentences, splitPages } from '../src/candidates.ts';
+import { classify, cleanText, detectCandidates, extractCondition, extractDeadline, extractTarget, findDuplicate, fragments, guessCategory, repeatLinks, sameRepeatedPromise, sentences, splitPages } from '../src/candidates.ts';
+
+describe('repeticiones de la misma promesa (Fase 14)', () => {
+  const q = 'Construiremos cien mil viviendas públicas de alquiler asequible para jóvenes';
+  test('regla estricta: la misma promesa con pocas palabras cambiadas sí; promesas distintas que se parecen, no', () => {
+    expect(sameRepeatedPromise(q, 'Construiremos cien mil viviendas públicas de alquiler asequible destinadas a jóvenes')).toBe(true);
+    expect(sameRepeatedPromise('Incompatibilidad de cargos políticos para candidatos durante cinco años', 'Incompatibilidad de cargos políticos para vocales y jueces del órgano')).toBe(false);
+    expect(sameRepeatedPromise('Bajaremos el impuesto ficticio de las familias al 10 % este año', 'Bajaremos el impuesto ficticio de las familias al 4 % este año')).toBe(false);
+  });
+  test('enlaces solo entre medidas distintas del mismo partido; la principal es la de mayor puntuación', () => {
+    const links = repeatLinks([
+      { id: 'a', party: 'aa', key: 'm1', quote: q, confidence: 0.6, isCommitment: true },
+      { id: 'b', party: 'aa', key: 'm2', quote: `${q} en España`, confidence: 0.8, isCommitment: true },
+      { id: 'c', party: 'bb', key: 'm3', quote: q, confidence: 0.9, isCommitment: true },
+      { id: 'e', party: 'aa', key: 'm4', quote: q, confidence: 0.5, isCommitment: false },
+    ]);
+    expect(Object.fromEntries(links)).toEqual({ a: 'b' });
+  });
+});
 
 describe('texto', () => {
   test('páginas por salto de página, numeradas desde 1, sin páginas vacías', () => {
