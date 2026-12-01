@@ -13,6 +13,26 @@
 | 6 | Deuda pública (% del PIB) | Eurostat | trimestral | % del PIB |
 | 7 | Viviendas terminadas (libres y protegidas) | Ministerio de Vivienda | mensual | viviendas |
 | 8 | Viviendas libres iniciadas | Ministerio de Vivienda | mensual | viviendas |
+| 9 | Precio de la vivienda: variación anual | Eurostat | trimestral | % (tasa de variación anual) |
+| 10 | Hogares con sobrecarga por el coste de la vivienda | Eurostat | anual | % de la población |
+| 11 | Desigualdad de la renta (índice de Gini) | Eurostat | anual | índice (0 = igualdad total; 100 = desigualdad máxima) |
+| 12 | Desigualdad: renta del 20 % más rico frente al 20 % más pobre | Eurostat | anual | veces |
+| 13 | Población en riesgo de pobreza o exclusión social (AROPE) | Eurostat | anual | % de la población |
+| 14 | Menores de 18 años en riesgo de pobreza o exclusión social | Eurostat | anual | % de los menores de 18 años |
+| 15 | Paro juvenil (menores de 25 años) | Eurostat | mensual | % de la población activa menor de 25 años |
+| 16 | Tasa de empleo (20 a 64 años) | Eurostat | anual | % de la población de 20 a 64 años |
+| 17 | Asalariados con contrato temporal | Eurostat | anual | % de los asalariados de 15 a 64 años |
+| 18 | Llegada de inmigrantes a España (al año) | Eurostat | anual | personas |
+| 19 | Solicitudes de asilo en España (al mes) | Eurostat | mensual | personas |
+| 20 | Gasto sanitario total (% del PIB) | Eurostat | anual | % del PIB |
+| 21 | Abandono temprano de la educación y la formación | Eurostat | anual | % de los jóvenes de 18 a 24 años |
+| 22 | Jóvenes de 25 a 34 años con estudios superiores | Eurostat | anual | % de la población de 25 a 34 años |
+| 23 | Déficit (o superávit) de las administraciones públicas (% del PIB) | Eurostat | anual | % del PIB (negativo = déficit) |
+| 24 | Renta por habitante (PIB per cápita en términos reales) | Eurostat | anual | euros por habitante (precios de 2020) |
+| 25 | Presión fiscal (impuestos y cotizaciones, % del PIB) | Eurostat | anual | % del PIB |
+| 26 | Hijos por mujer (fecundidad) | Eurostat | anual | hijos por mujer |
+| 27 | Precio de la electricidad para los hogares (con impuestos) | Eurostat | semestral | euros por kWh |
+| 28 | Gasto en investigación y desarrollo (% del PIB) | Eurostat | anual | % del PIB |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -137,6 +157,306 @@
 **Cómo se elabora y limitaciones.** ESTIMACIÓN del propio Ministerio de Vivienda y Agenda Urbana, no un recuento directo (el método se explica en su metodología oficial, enlazada). No incluye la vivienda protegida. Se publica con varios meses de retraso y puede revisarse. Solo es contexto: el compromiso se mide con las viviendas terminadas (metodología del compromiso PP-VIV-0001).
 
 *Nota interna:* Tabla 3.1 (32100500.xls), estimada.
+
+## 9. Precio de la vivienda: variación anual
+
+- **Identificador:** `eurostat-precio-vivienda-variacion-anual`
+- **Organismo:** Eurostat · **Serie:** `prc_hpi_q?geo=ES&purchase=TOTAL&unit=RCH_A`
+- **Periodicidad:** trimestral · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/databrowser/product/page/PRC_HPI_Q
+
+**Qué mide.** Cuánto ha cambiado el precio de las viviendas compradas en España (nuevas y usadas) respecto al mismo trimestre del año anterior.
+
+**Cómo se elabora y limitaciones.** Índice de Precios de Vivienda elaborado por el INE con las compraventas registradas por los notarios y difundido por Eurostat con el método común europeo. Mide precios de compraventa, no de alquiler. Los últimos trimestres pueden revisarse.
+
+*Nota interna:* Eurostat prc_hpi_q, purchase=TOTAL, unit=RCH_A. Comprobado el 02-12-2026 (2026-Q2 = 12,1).
+
+## 10. Hogares con sobrecarga por el coste de la vivienda
+
+- **Identificador:** `eurostat-sobrecarga-coste-vivienda`
+- **Organismo:** Eurostat · **Serie:** `ilc_lvho07a?age=TOTAL&geo=ES&rskpovth=TOTAL&sex=T&unit=PC`
+- **Periodicidad:** anual · **Unidad:** % de la población · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+
+**Qué mide.** Porcentaje de personas que viven en hogares que dedican más del 40 % de su renta disponible a los gastos de la vivienda (alquiler o hipoteca, suministros, comunidad…).
+
+**Cómo se elabora y limitaciones.** Indicador europeo de la Encuesta de Condiciones de Vida. Procede de la Encuesta de Condiciones de Vida (en España la elabora el INE con el método común europeo). El dato de cada año se refiere, en parte, a los ingresos del año anterior.
+
+*Nota interna:* Eurostat ilc_lvho07a. Comprobado el 02-12-2026 (2025 = 7,2).
+
+## 11. Desigualdad de la renta (índice de Gini)
+
+- **Identificador:** `eurostat-desigualdad-gini`
+- **Organismo:** Eurostat · **Serie:** `ilc_di12?age=TOTAL&geo=ES&statinfo=GINI_HND`
+- **Periodicidad:** anual · **Unidad:** índice (0 = igualdad total; 100 = desigualdad máxima) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+
+**Qué mide.** Mide cómo se reparte la renta disponible entre la población: 0 significaría que todos tienen la misma renta y 100 que una sola persona lo tiene todo. Cuanto más bajo, más igualitario.
+
+**Cómo se elabora y limitaciones.** Índice de Gini de la renta disponible equivalente (ajustada al tamaño del hogar). Procede de la Encuesta de Condiciones de Vida (en España la elabora el INE con el método común europeo). El dato de cada año se refiere, en parte, a los ingresos del año anterior.
+
+*Nota interna:* Eurostat ilc_di12, statinfo=GINI_HND. Comprobado el 02-12-2026 (2025 = 30,8).
+
+## 12. Desigualdad: renta del 20 % más rico frente al 20 % más pobre
+
+- **Identificador:** `eurostat-desigualdad-s80s20`
+- **Organismo:** Eurostat · **Serie:** `ilc_di11?age=TOTAL&geo=ES&sex=T&unit=RAT`
+- **Periodicidad:** anual · **Unidad:** veces · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/ilc_di11/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+
+**Qué mide.** Cuántas veces es mayor la renta total del 20 % de la población con más ingresos que la del 20 % con menos ingresos.
+
+**Cómo se elabora y limitaciones.** Ratio S80/S20 de la renta disponible equivalente. Procede de la Encuesta de Condiciones de Vida (en España la elabora el INE con el método común europeo). El dato de cada año se refiere, en parte, a los ingresos del año anterior.
+
+*Nota interna:* Eurostat ilc_di11, unit=RAT. Comprobado el 02-12-2026 (2025 = 5,24).
+
+## 13. Población en riesgo de pobreza o exclusión social (AROPE)
+
+- **Identificador:** `eurostat-riesgo-pobreza-exclusion`
+- **Organismo:** Eurostat · **Serie:** `ilc_peps01n?age=TOTAL&geo=ES&sex=T&unit=PC`
+- **Periodicidad:** anual · **Unidad:** % de la población · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+
+**Qué mide.** Porcentaje de personas en riesgo de pobreza (ingresos bajos), con carencia material y social severa o que viven en hogares con muy poco empleo. Es el indicador europeo de referencia para la pobreza.
+
+**Cómo se elabora y limitaciones.** Tasa AROPE con la definición europea vigente desde 2021 (estrategia 2030). Procede de la Encuesta de Condiciones de Vida (en España la elabora el INE con el método común europeo). El dato de cada año se refiere, en parte, a los ingresos del año anterior.
+
+*Nota interna:* Eurostat ilc_peps01n (nueva definición). Comprobado el 02-12-2026 (2025 = 25,7).
+
+## 14. Menores de 18 años en riesgo de pobreza o exclusión social
+
+- **Identificador:** `eurostat-riesgo-pobreza-menores`
+- **Organismo:** Eurostat · **Serie:** `ilc_peps01n?age=Y_LT18&geo=ES&sex=T&unit=PC`
+- **Periodicidad:** anual · **Unidad:** % de los menores de 18 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+
+**Qué mide.** Porcentaje de niños y adolescentes menores de 18 años en riesgo de pobreza o exclusión social (indicador AROPE).
+
+**Cómo se elabora y limitaciones.** Tasa AROPE de los menores de 18 años, definición europea vigente desde 2021. Procede de la Encuesta de Condiciones de Vida (en España la elabora el INE con el método común europeo). El dato de cada año se refiere, en parte, a los ingresos del año anterior.
+
+*Nota interna:* Eurostat ilc_peps01n, age=Y_LT18. Comprobado el 02-12-2026 (2025 = 33,8). Relacionado con PP-SOC-0006.
+
+## 15. Paro juvenil (menores de 25 años)
+
+- **Identificador:** `eurostat-paro-juvenil-mensual`
+- **Organismo:** Eurostat · **Serie:** `une_rt_m?age=Y_LT25&geo=ES&s_adj=SA&sex=T&unit=PC_ACT`
+- **Periodicidad:** mensual · **Unidad:** % de la población activa menor de 25 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/une_rt_m_esms.htm
+
+**Qué mide.** Porcentaje de jóvenes menores de 25 años que buscan empleo y no lo encuentran, sobre el total de jóvenes de esa edad que trabajan o buscan trabajo.
+
+**Cómo se elabora y limitaciones.** Estimación mensual desestacionalizada de Eurostat a partir de la Encuesta de Población Activa del INE y otras fuentes. Puede no coincidir con la EPA trimestral; el último mes puede revisarse.
+
+*Nota interna:* Eurostat une_rt_m, age=Y_LT25. Comprobado el 02-12-2026 (2026-09 = 22,8).
+
+## 16. Tasa de empleo (20 a 64 años)
+
+- **Identificador:** `eurostat-tasa-empleo-20-64`
+- **Organismo:** Eurostat · **Serie:** `lfsi_emp_a?age=Y20-64&geo=ES&indic_em=EMP_LFS&sex=T&unit=PC_POP`
+- **Periodicidad:** anual · **Unidad:** % de la población de 20 a 64 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/lfsi_esms.htm
+
+**Qué mide.** Porcentaje de personas de 20 a 64 años que tienen un empleo. Es el indicador europeo de referencia del mercado de trabajo.
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (INE) con el método común europeo, media anual.
+
+*Nota interna:* Eurostat lfsi_emp_a. Comprobado el 02-12-2026 (2025 = 72,4).
+
+## 17. Asalariados con contrato temporal
+
+- **Identificador:** `eurostat-temporalidad`
+- **Organismo:** Eurostat · **Serie:** `lfsi_pt_a?age=Y15-64&geo=ES&sex=T&unit=PC_SAL&wstatus=EMP_TEMP`
+- **Periodicidad:** anual · **Unidad:** % de los asalariados de 15 a 64 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/lfsi_pt_a/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/lfsi_esms.htm
+
+**Qué mide.** Porcentaje de trabajadores por cuenta ajena de 15 a 64 años que tienen un contrato temporal.
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (INE) con el método común europeo, media anual. Los fijos discontinuos cuentan como indefinidos.
+
+*Nota interna:* Eurostat lfsi_pt_a, wstatus=EMP_TEMP, unit=PC_SAL. Comprobado el 02-12-2026 (2025 = 15,4).
+
+## 18. Llegada de inmigrantes a España (al año)
+
+- **Identificador:** `eurostat-inmigracion-anual`
+- **Organismo:** Eurostat · **Serie:** `migr_imm1ctz?age=TOTAL&agedef=COMPLET&citizen=TOTAL&geo=ES&sex=T&unit=NR`
+- **Periodicidad:** anual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/migr_imm1ctz/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/migr_immi_esms.htm
+
+**Qué mide.** Número de personas que se establecen en España cada año procedentes del extranjero (de cualquier nacionalidad, incluidos españoles que regresan).
+
+**Cómo se elabora y limitaciones.** Estadística de migraciones del INE difundida por Eurostat. Cuenta cambios de residencia registrados, no entradas irregulares en la frontera. Se publica con más de un año de retraso.
+
+*Nota interna:* Eurostat migr_imm1ctz. Comprobado el 02-12-2026 (2024 = 1.288.562).
+
+## 19. Solicitudes de asilo en España (al mes)
+
+- **Identificador:** `eurostat-solicitudes-asilo-mensual`
+- **Organismo:** Eurostat · **Serie:** `migr_asyappctzm?age=TOTAL&applicant=TOTAL&citizen=TOTAL&geo=ES&sex=T&unit=PER`
+- **Periodicidad:** mensual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/migr_asyappctzm/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/migr_asyapp_esms.htm
+
+**Qué mide.** Número de personas que solicitan protección internacional (asilo) en España cada mes.
+
+**Cómo se elabora y limitaciones.** Datos del Ministerio del Interior difundidos por Eurostat. Incluye primeras solicitudes y posteriores. Los datos se redondean y pueden revisarse.
+
+*Nota interna:* Eurostat migr_asyappctzm, applicant=TOTAL. Comprobado el 02-12-2026 (2026-08 = 3.045). Relacionado con PP-INM-0007.
+
+## 20. Gasto sanitario total (% del PIB)
+
+- **Identificador:** `eurostat-gasto-sanitario-pib`
+- **Organismo:** Eurostat · **Serie:** `hlth_sha11_hf?geo=ES&icha11_hf=TOT_HF&unit=PC_GDP`
+- **Periodicidad:** anual · **Unidad:** % del PIB · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/hlth_sha11_esms.htm
+
+**Qué mide.** Gasto total en sanidad en España (público y privado) en porcentaje del producto interior bruto.
+
+**Cómo se elabora y limitaciones.** Cuentas de Salud con el sistema común de la OCDE, Eurostat y la OMS. Incluye todo el gasto, público y privado. Se publica con unos dos años de retraso.
+
+*Nota interna:* Eurostat hlth_sha11_hf, icha11_hf=TOT_HF. Comprobado el 02-12-2026 (2024 = 9,25).
+
+## 21. Abandono temprano de la educación y la formación
+
+- **Identificador:** `eurostat-abandono-escolar`
+- **Organismo:** Eurostat · **Serie:** `edat_lfse_14?age=Y18-24&geo=ES&sex=T&unit=PC&wstatus=POP`
+- **Periodicidad:** anual · **Unidad:** % de los jóvenes de 18 a 24 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_14/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/edat1_esms.htm
+
+**Qué mide.** Porcentaje de jóvenes de 18 a 24 años que, como mucho, han terminado la ESO y no siguen estudiando ni formándose.
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (INE) con el método común europeo, media anual.
+
+*Nota interna:* Eurostat edat_lfse_14. Comprobado el 02-12-2026 (2025 = 12,8).
+
+## 22. Jóvenes de 25 a 34 años con estudios superiores
+
+- **Identificador:** `eurostat-estudios-superiores-25-34`
+- **Organismo:** Eurostat · **Serie:** `edat_lfse_03?age=Y25-34&geo=ES&isced11=ED5-8&sex=T&unit=PC`
+- **Periodicidad:** anual · **Unidad:** % de la población de 25 a 34 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_03/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/edat1_esms.htm
+
+**Qué mide.** Porcentaje de personas de 25 a 34 años con estudios superiores (universidad o FP de grado superior).
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (INE) con el método común europeo, media anual.
+
+*Nota interna:* Eurostat edat_lfse_03, isced11=ED5-8. Comprobado el 02-12-2026 (2025 = 52,5).
+
+## 23. Déficit (o superávit) de las administraciones públicas (% del PIB)
+
+- **Identificador:** `eurostat-deficit-publico-pib`
+- **Organismo:** Eurostat · **Serie:** `gov_10dd_edpt1?geo=ES&na_item=B9&sector=S13&unit=PC_GDP`
+- **Periodicidad:** anual · **Unidad:** % del PIB (negativo = déficit) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/databrowser/product/page/GOV_10DD_EDPT1
+
+**Qué mide.** Diferencia entre lo que ingresan y lo que gastan todas las administraciones públicas en un año, en porcentaje del PIB. Un valor negativo es déficit.
+
+**Cómo se elabora y limitaciones.** Notificación del procedimiento de déficit excesivo que España envía a la Comisión Europea. Incluye Estado, comunidades autónomas, ayuntamientos y Seguridad Social. Puede revisarse.
+
+*Nota interna:* Eurostat gov_10dd_edpt1, na_item=B9. Comprobado el 02-12-2026 (2025 = -2,4).
+
+## 24. Renta por habitante (PIB per cápita en términos reales)
+
+- **Identificador:** `eurostat-pib-per-capita`
+- **Organismo:** Eurostat · **Serie:** `sdg_08_10?geo=ES&na_item=B1GQ&unit=CLV20_EUR_HAB`
+- **Periodicidad:** anual · **Unidad:** euros por habitante (precios de 2020) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/sdg_08_10/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm
+
+**Qué mide.** Producto interior bruto dividido entre la población, descontando la inflación (a precios de 2020). Sirve para ver si la economía crece más o menos que la población.
+
+**Cómo se elabora y limitaciones.** Contabilidad Nacional (INE) con el método común europeo. Los últimos años pueden revisarse.
+
+*Nota interna:* Eurostat sdg_08_10, unit=CLV20_EUR_HAB. Comprobado el 02-12-2026 (2025 = 28.260).
+
+## 25. Presión fiscal (impuestos y cotizaciones, % del PIB)
+
+- **Identificador:** `eurostat-presion-fiscal`
+- **Organismo:** Eurostat · **Serie:** `gov_10a_taxag?geo=ES&na_item=D2_D5_D91_D61_M_D995&sector=S13_S212&unit=PC_GDP`
+- **Periodicidad:** anual · **Unidad:** % del PIB · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm
+
+**Qué mide.** Total de impuestos y cotizaciones sociales que recaudan las administraciones públicas, en porcentaje del PIB.
+
+**Cómo se elabora y limitaciones.** Estadística de ingresos fiscales de Eurostat con el método común europeo (incluye las cotizaciones sociales y descuenta lo que se estima que no se cobrará).
+
+*Nota interna:* Eurostat gov_10a_taxag. Comprobado el 02-12-2026 (2025 = 38,1).
+
+## 26. Hijos por mujer (fecundidad)
+
+- **Identificador:** `eurostat-fecundidad`
+- **Organismo:** Eurostat · **Serie:** `demo_find?geo=ES&indic_de=TOTFERRT`
+- **Periodicidad:** anual · **Unidad:** hijos por mujer · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/demo_fer_esms.htm
+
+**Qué mide.** Número medio de hijos que tendría una mujer a lo largo de su vida si se mantuvieran las pautas de natalidad de ese año.
+
+**Cómo se elabora y limitaciones.** Estadística de nacimientos del INE difundida por Eurostat. Se publica con más de un año de retraso.
+
+*Nota interna:* Eurostat demo_find, TOTFERRT. Comprobado el 02-12-2026 (2024 = 1,1).
+
+## 27. Precio de la electricidad para los hogares (con impuestos)
+
+- **Identificador:** `eurostat-precio-electricidad-hogares`
+- **Organismo:** Eurostat · **Serie:** `nrg_pc_204?currency=EUR&geo=ES&nrg_cons=KWH2500-4999&siec=E7000&tax=I_TAX&unit=KWH`
+- **Periodicidad:** semestral · **Unidad:** euros por kWh · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/databrowser/product/page/NRG_PC_204
+
+**Qué mide.** Precio medio que pagan los hogares por cada kilovatio hora de electricidad, con todos los impuestos, para un consumo anual típico de 2.500 a 5.000 kWh.
+
+**Cómo se elabora y limitaciones.** Estadística semestral de precios de la energía de Eurostat a partir de los datos que envía España. Se refiere a la banda de consumo DC (la habitual de un hogar).
+
+*Nota interna:* Eurostat nrg_pc_204, banda DC, I_TAX, EUR. Comprobado el 02-12-2026 (2026-S1 = 0,2509).
+
+## 28. Gasto en investigación y desarrollo (% del PIB)
+
+- **Identificador:** `eurostat-gasto-id-pib`
+- **Organismo:** Eurostat · **Serie:** `rd_e_gerdtot?geo=ES&sectperf=TOTAL&unit=PC_GDP`
+- **Periodicidad:** anual · **Unidad:** % del PIB · **Cobertura:** España
+- **Histórico que se cargará:** desde 2010-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/rd_esms.htm
+
+**Qué mide.** Gasto total en investigación y desarrollo (empresas, administraciones, universidades e instituciones sin fines de lucro) en porcentaje del PIB.
+
+**Cómo se elabora y limitaciones.** Estadística de I+D del INE con el método común europeo (Manual de Frascati). Se publica con más de un año de retraso.
+
+*Nota interna:* Eurostat rd_e_gerdtot. Comprobado el 02-12-2026 (2024 = 1,5).
 
 ## Avisos que acompañarán siempre a estos datos
 

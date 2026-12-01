@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 02-12-2026 — Estado del país: 20 indicadores nuevos (pendientes de aprobación del propietario)
+- 20 series de Eurostat comprobadas en directo el 02-12-2026 (todas con datos de España): precio de la vivienda, sobrecarga por coste de la vivienda, Gini, S80/S20, riesgo de pobreza o exclusión (total y menores), paro juvenil, tasa de empleo 20-64, temporalidad, inmigración anual, solicitudes de asilo, gasto sanitario, abandono escolar, estudios superiores 25-34, déficit público, PIB per cápita real, presión fiscal, fecundidad, precio de la electricidad de los hogares y gasto en I+D.
+- El catálogo admite series anuales y semestrales. Fichas registradas SIN aprobar; documento de fichas regenerado.
+- Portada: cada tema muestra «Qué dicen los datos» (sus indicadores) y «Qué se prometió» (6 compromisos y enlace a todos); el bloque final se llama «El estado del país en datos» y agrupa los indicadores por tema en el orden del CIS.
+- Probado en local con los datos reales (aprobación de prueba solo en local): 270 pruebas; recorrido de 539 páginas sin problemas.
+
 ## 02-12-2026 — Últimos lotes (09 y 10): todas las frases candidatas clasificadas
 - Lote 09 (ciencia, medio ambiente, agricultura, territorio, UE, exterior, industria): 101 frases → 32 fichas, 1 ya registrada, 64 vagas.
 - Lote 10 (frases sin área): 181 frases → 67 fichas (entre ellas: redes sociales para menores de 14 años, desórdenes públicos, Ley de Nacionalidad, cuidados paliativos, protección civil, lobbies, secretos oficiales), 8 ya registradas, 92 vagas.

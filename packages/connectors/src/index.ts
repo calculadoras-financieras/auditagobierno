@@ -18,6 +18,8 @@ export type FetchRange = number | { from: string };
 /** Formato de "desde" que entiende Eurostat según la periodicidad. */
 function eurostatSince(from: string, periodicity: CatalogEntry['periodicity']): string {
   const [y, m] = from.split('-').map(Number) as [number, number];
+  if (periodicity === 'anual') return String(y);
+  if (periodicity === 'semestral') return `${y}-S${m <= 6 ? 1 : 2}`;
   return periodicity === 'trimestral' ? `${y}-Q${Math.ceil(m / 3)}` : `${y}-${String(m).padStart(2, '0')}`;
 }
 

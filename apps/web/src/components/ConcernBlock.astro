@@ -3,6 +3,7 @@
 // desglose por edad de la preocupación personal y los compromisos del área.
 import Illustration from './Illustration.astro';
 import CommitmentCard from './CommitmentCard.astro';
+import IndicatorCard from './IndicatorCard.astro';
 import type { BarometerArea } from '../lib/portada.ts';
 import type { CommitmentListItem } from '../lib/commitments.ts';
 import type { SparkInfo } from '../lib/panels.ts';
@@ -17,8 +18,12 @@ interface Props {
   sparkFor: (id: string) => SparkInfo | undefined;
   /** Máximo común de todas las áreas: la misma escala en todas las gráficas por edad (comparables entre sí). */
   ageScaleMax: number;
+  /** Indicadores oficiales del área (el «estado del país» en ese tema). */
+  indicators?: SparkInfo[];
 }
-const { categoryId, categoryName, area, ageGroups, items, sparkFor, ageScaleMax } = Astro.props;
+const { categoryId, categoryName, area, ageGroups, items, sparkFor, ageScaleMax, indicators = [] } = Astro.props;
+const SHOWN = 6;
+const shown = items.slice(0, SHOWN);
 const f = (v: number | null) => (v === null ? 'sin casos' : `${fmtNumber(v, 1)} %`);
 const ageMax = Math.max(1, ageScaleMax);
 const peak = area ? area.personal_por_edad.indexOf(Math.max(...area.personal_por_edad.map((v) => v ?? 0))) : -1;
@@ -61,11 +66,24 @@ const peak = area ? area.personal_por_edad.indexOf(Math.max(...area.personal_por
       </>
     )}
   </div>
-  <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
+  {indicators.length > 0 && (
+    <>
+      <h4 class="sub">Qué dicen los datos <span class="muted">· {indicators.length} indicador{indicators.length === 1 ? '' : 'es'} oficial{indicators.length === 1 ? '' : 'es'}</span></h4>
+      <div class="grid">{indicators.map((s) => <IndicatorCard spark={s} />)}</div>
+    </>
+  )}
+  <h4 class="sub">Qué se prometió <span class="muted">· {items.length} compromiso{items.length === 1 ? '' : 's'}</span></h4>
+  <div class="grid">{shown.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
+  {items.length > SHOWN && (
+    <p class="more"><a href={`/compromisos?categoria=${categoryId}`}>Ver los {items.length} compromisos de {categoryName.toLowerCase()} →</a></p>
+  )}
 </section>
 
 <style>
   .concern { margin: 18px 0 30px; }
+  .sub { font-size: 0.95rem; margin: 16px 0 8px; }
+  .sub .muted { font-weight: 400; }
+  .more { margin: 10px 0 0; font-size: 0.92rem; }
   .concern-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px 24px; align-items: center; margin-bottom: 12px; }
   @media (max-width: 900px) { .concern-head { grid-template-columns: 1fr; } }
   .who { display: flex; align-items: center; gap: 12px; }

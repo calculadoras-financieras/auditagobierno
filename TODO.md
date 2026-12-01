@@ -92,7 +92,7 @@
 - [ ] Revisar a fondo los programas completos por si quedan promesas que el buscador no detectó (sobre todo en los lotes 09 y 10).
 - [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
-- [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
+- [ ] Estado del país: 20 indicadores nuevos preparados (02-12-2026); falta la aprobación del propietario y cargarlos en pruebas. Siguientes candidatos: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
 - [x] Turnstile creado y buzón activado en pruebas (01-12-2026).

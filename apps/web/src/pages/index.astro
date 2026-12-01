@@ -35,6 +35,14 @@ const barometer = currentBarometer(import.meta.env.DEV);
 const topics = status.categories
   .map((cat) => ({ ...cat, items: commitments.filter((c) => c.category_id === cat.id) }))
   .filter((t) => t.items.length > 0);
+// «El estado del país en datos»: indicadores por área, primero las que más preocupan según el CIS.
+const areaOrder = [
+  ...(barometer ? concernBlocks(barometer.data, commitments, status.categories.map((c) => c.id)).map((b) => b.categoryId) : []),
+  ...status.categories.map((c) => c.id),
+].filter((id, i, a) => a.indexOf(id) === i);
+const indicatorGroups = areaOrder
+  .map((id) => ({ id, name: status.categories.find((c) => c.id === id)?.name ?? id, items: [...sparks.values()].filter((s) => s.categoryId === id) }))
+  .filter((g) => g.items.length > 0);
 const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable';
 ---
 <Base title="AuditaGobierno · Promesas. Datos. Resultados.">
@@ -94,6 +102,7 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
           ageGroups={barometer.data.grupos_edad}
           items={blk.items}
           sparkFor={sparkFor}
+          indicators={[...sparks.values()].filter((s) => s.categoryId === blk.categoryId)}
           ageScaleMax={Math.max(...barometer.data.areas.flatMap((a) => a.personal_por_edad.map((v) => v ?? 0)))}
         />
       ))}
@@ -130,12 +139,18 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
   )}
 
   <section aria-labelledby="indicadores">
-    <h2 id="indicadores">Indicadores oficiales</h2>
+    <h2 id="indicadores">El estado del país en datos</h2>
+    <p class="muted small">Todos los indicadores oficiales, agrupados por tema y en el orden de lo que más preocupa según el CIS. Cada uno enlaza a su ficha con la fuente y la serie completa.</p>
     {sparks.size === 0 ? (
       <p class="empty" data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
     ) : (
       <>
-        <div class="grid">{[...sparks.values()].map((s) => <IndicatorCard spark={s} />)}</div>
+        {indicatorGroups.map((g) => (
+          <>
+            <h3 class="ind-area">{g.name} <span class="muted">· {g.items.length}</span></h3>
+            <div class="grid">{g.items.map((s) => <IndicatorCard spark={s} />)}</div>
+          </>
+        ))}
         <p class="notice">{CAUSALITY_NOTICE}</p>
       </>
     )}
@@ -179,5 +194,7 @@ const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable'
   .topic > :not(:global(.topic-illus)) { position: relative; }
   .topic-n { font-size: 0.85rem; color: var(--muted); margin-bottom: auto; }
   .transparency { margin-top: 40px; }
+  .ind-area { font-size: 1.05rem; margin: 22px 0 8px; }
+  .ind-area .muted { font-weight: 400; }
   .transparency ul { margin: 0; padding-left: 18px; }
 </style>
