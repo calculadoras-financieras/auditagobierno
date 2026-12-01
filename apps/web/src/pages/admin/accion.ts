@@ -14,8 +14,12 @@ export const POST: APIRoute = async ({ request, locals, redirect }) => {
   for (const k of ['email', 'nombre', 'rol']) extra[k] = get(k);
   const result = await performAction(env.DB, user, { accion: get('accion'), objetivo: get('objetivo'), nota: get('nota'), extra });
   const back = get('volver');
-  const target = back.startsWith('/admin') && !back.startsWith('//') ? back.split('?')[0]! : '/admin';
-  return redirect(`${target}?${result.ok ? 'ok' : 'error'}=${encodeURIComponent(result.message)}`, 303);
+  // Se vuelve a la misma página, con sus filtros y su ancla (solo rutas internas del panel).
+  const url = new URL(back.startsWith('/admin') && !back.startsWith('//') ? back : '/admin', 'https://panel.invalid');
+  url.searchParams.delete('ok');
+  url.searchParams.delete('error');
+  url.searchParams.set(result.ok ? 'ok' : 'error', result.message);
+  return redirect(`${url.pathname}${url.search}${url.hash}`, 303);
 };
 
 export const GET: APIRoute = () => new Response('Método no permitido', { status: 405 });

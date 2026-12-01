@@ -19,7 +19,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |
 | 12 | Comparador PP y Vox | ✅ Completada, aprobada y publicada en pruebas (01-12-2026) |
 | 13 | Investigador automático de compromisos | 🔶 Primera parte hecha en local (01-12-2026): buscador por reglas sobre documentos ya descargados; falta la vigilancia de fuentes nuevas |
-| 14 | Bandeja de revisión humana | ⏳ Pendiente |
+| 14 | Bandeja de revisión humana | ✅ Hecha y publicada en pruebas (01-12-2026): `/admin/candidatos` con 933 candidatos pendientes; falta la revisión del propietario y preparar las fichas de lo aceptado |
 | 15 | Buzón ciudadano | ⏳ Pendiente |
 | 16 | Automatizaciones programadas | ✅ Completada y verificada en GitHub (01-12-2026): datos diarios y comprobaciones mensuales sobre la base de pruebas |
 | 17 | Seguridad y pruebas integrales | ⏳ Pendiente |

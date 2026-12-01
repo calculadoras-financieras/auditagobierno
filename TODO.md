@@ -40,7 +40,9 @@
 - [x] Fase 5: aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012), comprobado en local el 01-12-2026.
 - [x] Fase 5: cifras del CIS (estudio 3587), relación problema → área y texto de metodología aprobados por el propietario (01-12-2026).
 - [x] Fase 12 y cifras v2 del CIS aprobadas y publicadas en pruebas (01-12-2026).
-- [ ] Fase 14: cargar los candidatos de los programas en la tabla `candidates` y revisarlos en el panel (agrupados por medida).
+- [x] Fase 14: candidatos cargados en la base de pruebas y bandeja `/admin/candidatos` publicada (01-12-2026).
+- [ ] Revisar los candidatos en el panel, empezando por vivienda, economía, empleo, inmigración y sanidad (propietario).
+- [ ] Preparar las fichas de compromiso (lote 2) de los candidatos aceptados, con la cita comprobada contra el PDF.
 - [ ] Fase 13 (resto): vigilancia de documentos nuevos de las fuentes (webs de partidos, Moncloa) respetando robots.txt.
 - [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).

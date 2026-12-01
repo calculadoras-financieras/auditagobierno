@@ -7,6 +7,7 @@ const enRevision = (d.commitments['en_revision'] ?? 0) + (d.commitments['candida
 ---
 <Admin title="Resumen" section="resumen">
   <div class="cards">
+    <a class="card" href="/admin/candidatos"><span class="muted">Candidatos por revisar</span><strong>{d.candidates}</strong></a>
     <a class="card" href="/admin/compromisos?estado=en_revision"><span class="muted">Compromisos por revisar</span><strong>{enRevision}</strong></a>
     <a class="card" href="/admin/metodologias"><span class="muted">Metodologías por aprobar</span><strong>{d.methodologies.pendientes}</strong></a>
     <a class="card" href="/admin/indicadores"><span class="muted">Fichas de indicador por aprobar</span><strong>{d.indicators.pendientes}</strong></a>

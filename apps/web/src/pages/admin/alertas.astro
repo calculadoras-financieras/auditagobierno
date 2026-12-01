@@ -19,7 +19,7 @@ const RULE: Record<string, string> = {
       <p class="muted">{a['detail']}{a['suggested_status'] && <> · Estado sugerido: <strong>{a['suggested_status']}</strong></>}</p>
       <p>{a['url_html'] && <a href={a['url_html']} rel="noopener" target="_blank">Abrir en el BOE</a>}{a['url_pdf'] && <> · <a href={a['url_pdf']} rel="noopener" target="_blank">PDF</a></>}</p>
       {a['status'] === 'pendiente' ? (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={a['id']} /><input type="hidden" name="volver" value="/admin/alertas" />
           <input type="text" name="nota" placeholder="Qué se ha hecho / por qué se descarta" size="45" />
           <button name="accion" value="revisar_alerta">Marcar como revisada</button>

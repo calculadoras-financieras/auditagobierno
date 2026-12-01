@@ -9,7 +9,8 @@ import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
 export type ActionName =
   | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
   | 'aprobar_metodologia' | 'aprobar_indicador' | 'aprobar_y_publicar_indicador'
-  | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario';
+  | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
+  | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato';
 
 export interface ActionInput {
   accion: string;
@@ -23,6 +24,7 @@ export type ActionResult = { ok: true; message: string } | { ok: false; message:
 const now = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 const CODE = /^(PP|VOX|PPVOX|COAL|GOB)-[A-Z]{3}-\d{4}$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,79}$/;
+const CANDIDATE = /^cand-[a-z]{2,10}-[0-9a-f]{16}$/;
 const audit = (u: AdminUser, action: string, entity: string, id: string, note: string) =>
   insertSql('audit_log', { actor: u.id, action, entity, entity_id: id, note: note.slice(0, 1000) || null });
 
@@ -97,6 +99,23 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, status === 'revisada' ? 'revisar_alerta' : 'descartar_alerta', 'boe_alerts', objetivo, nota),
         ]);
         return { ok: true, message: `Alerta marcada como ${status}.` };
+      }
+      case 'aceptar_candidato':
+      case 'rechazar_candidato':
+      case 'duplicado_candidato': {
+        // Cualquier usuario activo puede revisar candidatos: aceptar uno no publica nada (solo pasa a preparar su ficha).
+        if (!CANDIDATE.test(objetivo)) return { ok: false, message: 'Candidato no válido.' };
+        const status = accion === 'aceptar_candidato' ? 'aceptado' : accion === 'rechazar_candidato' ? 'rechazado' : 'duplicado';
+        if (status === 'rechazado' && nota.trim().length < 5) return { ok: false, message: 'Indica el motivo del rechazo (por ejemplo: «es una intención», «no es verificable»).' };
+        const c = await db.prepare('SELECT status, possible_duplicate_of FROM candidates WHERE id = ?').bind(objetivo).first<{ status: string; possible_duplicate_of: string | null }>();
+        if (!c) return { ok: false, message: 'El candidato no existe.' };
+        if (c.status !== 'pendiente') return { ok: false, message: 'Ese candidato ya estaba revisado.' };
+        if (status === 'duplicado' && !c.possible_duplicate_of && nota.trim().length < 5) return { ok: false, message: 'Indica de qué compromiso es duplicado.' };
+        await run(db, [
+          `UPDATE candidates SET status = ${sqlValue(status)}, reviewed_by = ${sqlValue(user.id)}, reviewed_at = ${now}, review_note = ${sqlValue(nota.slice(0, 1000) || null)} WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`,
+          audit(user, `candidato_${status}`, 'candidates', objetivo, nota),
+        ]);
+        return { ok: true, message: `Candidato marcado como ${status}.` };
       }
       case 'alta_usuario': {
         if (!isAdmin(user)) return { ok: false, message: 'Solo un administrador puede dar de alta usuarios.' };

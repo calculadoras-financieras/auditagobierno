@@ -2,6 +2,7 @@
 // Lee el texto de un documento por páginas, lo divide en medidas y frases, y clasifica cada frase con reglas fijas
 // según la metodología (docs/04-metodologia.md §2 y M-014). El resultado son CANDIDATOS: nunca se publican; una persona
 // los revisa uno a uno. La «confianza» es una puntuación determinista de las reglas, no una probabilidad.
+import { insertSql } from '@ag/indicators/sql';
 
 export type CandidateKind = 'promesa_explicita' | 'compromiso_condicionado' | 'intencion_politica';
 
@@ -237,6 +238,8 @@ export function detectCandidates(pages: PageText[], opts: { party: string; exist
   for (const page of pages) {
     for (const frag of fragments(page)) {
       sentences(frag.text).forEach((sentence) => {
+        // Índices del documento («… - Pág. 12 1.2 … - Pág. 14 …»): no son medidas.
+        if ((sentence.match(/P[áa]g\.\s*\d/g) ?? []).length >= 2) return;
         const quote = sentence.length > 600 ? `${sentence.slice(0, 597)}…` : sentence;
         const key = fold(quote);
         if (seen.has(key)) return; // la misma frase repetida en el documento cuenta una vez
@@ -259,4 +262,34 @@ export function detectCandidates(pages: PageText[], opts: { party: string; exist
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------- base de datos (Fase 14)
+
+
+/**
+ * Sentencia para guardar un candidato como «pendiente» (INSERT OR IGNORE: cargar dos veces no duplica).
+ * El posible duplicado solo se enlaza si ese compromiso existe en la base de datos.
+ */
+export function candidateInsertSql(id: string, c: RuleCandidate, opts: { party: string; evidenceId: string }): string {
+  const row = insertSql('candidates', {
+    id,
+    proposed_kind: c.kind,
+    quote_text: c.quote,
+    party_id: opts.party,
+    context: c.measure ? `Medida ${c.measure}` : null,
+    quantitative_target: c.quantitative_target,
+    deadline_text: c.deadline_text,
+    condition_text: c.condition_text,
+    category_id: c.category_id,
+    confidence: c.confidence,
+    rationale: c.rationale,
+    extracted_by: 'regla',
+    evidence_id: opts.evidenceId,
+    page_number: c.page,
+    measure: c.measure,
+  }).replace(/^INSERT INTO/, 'INSERT OR IGNORE INTO');
+  if (!c.possible_duplicate_of) return row;
+  const dup = c.possible_duplicate_of.toLowerCase();
+  return `${row}\nUPDATE candidates SET possible_duplicate_of = (SELECT id FROM commitments WHERE id = '${dup.replace(/[^a-z0-9-]/g, '')}') WHERE id = '${id.replace(/[^a-z0-9-]/g, '')}' AND status = 'pendiente';`;
 }

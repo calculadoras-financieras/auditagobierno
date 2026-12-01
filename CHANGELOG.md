@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 01-12-2026 — Fase 14: bandeja de revisión de candidatos
+- Migración 0013 (solo añade): cada candidato guarda documento, página y medida; reglas en la base de datos: la cita no se edita, solo revisa un usuario activo, rechazar exige motivo, una revisión no se repite y los candidatos no se borran.
+- Script `npm run candidates-load` (carga «pendientes», sin duplicar si se repite) y pantalla `/admin/candidatos`: agrupados por medida, por áreas en el orden del CIS, con enlace a la página exacta del programa, cifra, plazo, condición y aviso de posibles duplicados; acciones aceptar, rechazar (con motivo) y duplicado, registradas en el historial.
+- Seguridad del panel: la tecla Intro ya no envía ningún formulario de acción (se detectó que aceptaba por error en la prueba local); prueba automática que lo vigila en todos los formularios.
+- El buscador ignora las líneas de índice del documento.
+- Base de pruebas: migración 0013 aplicada y 933 candidatos cargados (732 PP, 201 VOX), todos pendientes. Publicado (versión 6246dabe). 209 pruebas superadas.
+
 ## 01-12-2026 — Fase 13 (primera parte): buscador de candidatos solo con reglas (en local)
 - Decisión del propietario: solo reglas, sin IA y sin coste (M-018).
 - `packages/commitments/src/candidates.ts` y script `npm run candidates`: divide el documento en medidas y frases, las clasifica con reglas fijas según la metodología (promesa, condicionado, intención), extrae cifra, plazo y condición, propone un área y avisa de posibles duplicados del mismo partido.

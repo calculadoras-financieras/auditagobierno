@@ -423,3 +423,37 @@ describe('Registros de solo inserción y contexto político', () => {
     rejects(() => run(db, `INSERT INTO suggestions (id, kind, body, purge_after) VALUES ('s', 'otro', 'corto', '2027-06-01')`), /CHECK/);
   });
 });
+
+// ── Fase 14: candidatos (migración 0013) ──
+describe('Candidatos detectados por reglas', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev-prog', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    run(db, `INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence)
+             VALUES ('cand-1', 'promesa_explicita', 'Construiremos cosas ficticias.', 'pp', 'vivienda', 'regla', 'ev-prog', 12, '30', 0.6)`);
+  });
+  test('se guardan con documento, página y medida, y empiezan pendientes', () => {
+    const c = get(db, `SELECT status, evidence_id, page_number, measure FROM candidates WHERE id = 'cand-1'`);
+    assert.deepEqual({ ...c }, { status: 'pendiente', evidence_id: 'ev-prog', page_number: 12, measure: '30' });
+  });
+  test('la cita es literal: no se puede editar', () => {
+    rejects(() => run(db, `UPDATE candidates SET quote_text = 'Otra cosa' WHERE id = 'cand-1'`), /literal/);
+  });
+  test('solo revisa un usuario activo (el revisor puede)', () => {
+    rejects(() => run(db, `UPDATE candidates SET status = 'aceptado', reviewed_by = 'u-inactivo', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`), /usuario activo/);
+    run(db, `UPDATE candidates SET status = 'aceptado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`);
+    assert.equal(get(db, `SELECT status FROM candidates WHERE id = 'cand-1'`).status, 'aceptado');
+  });
+  test('rechazar exige motivo', () => {
+    rejects(() => run(db, `UPDATE candidates SET status = 'rechazado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`), /motivo/);
+    run(db, `UPDATE candidates SET status = 'rechazado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01', review_note = 'Es una intención' WHERE id = 'cand-1'`);
+  });
+  test('una revisión no se reescribe y los candidatos no se borran', () => {
+    run(db, `UPDATE candidates SET status = 'aceptado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`);
+    rejects(() => run(db, `UPDATE candidates SET status = 'rechazado', review_note = 'Cambio de idea' WHERE id = 'cand-1'`), /ya revisado/);
+    rejects(() => run(db, `DELETE FROM candidates WHERE id = 'cand-1'`), /no se borran/);
+  });
+});

@@ -17,7 +17,7 @@ const approver = canApprove(Astro.locals.adminUser!);
           <td>{m.version}</td>
           <td class="muted">{m.description_plain}</td>
           <td>{approver && (
-            <form method="post" action="/admin/accion">
+            <form method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
               <input type="hidden" name="objetivo" value={m.public_code} /><input type="hidden" name="volver" value="/admin/metodologias" />
               <button name="accion" value="aprobar_metodologia">Aprobar</button>
             </form>)}</td>

@@ -6,7 +6,8 @@
   "description": "Compromisos y evidencias: fichas en data/, validación, importación a la base de datos y aprobación.",
   "exports": {
     ".": "./src/index.ts",
-    "./approvals": "./src/approvals.ts"
+    "./approvals": "./src/approvals.ts",
+    "./candidates": "./src/candidates.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -20,7 +21,8 @@
     "boe-daily": "node scripts/boe-daily.ts",
     "boe-derogations": "node scripts/boe-derogations.ts",
     "report": "node scripts/report.ts",
-    "candidates": "node scripts/candidates.ts"
+    "candidates": "node scripts/candidates.ts",
+    "candidates-load": "node scripts/candidates-load.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

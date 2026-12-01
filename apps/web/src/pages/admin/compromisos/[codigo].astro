@@ -21,7 +21,7 @@ const pendingMethod = methodologies.some((m) => !m['approved_at']);
   {!approver ? <p class="muted">Tu rol de revisor permite consultar, pero no aprobar ni publicar.</p> : (
     <>
       {wf === 'en_revision' && (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
           <input type="text" name="nota" placeholder="Nota (opcional)" size="30" />
           <button name="accion" value="aprobar_compromiso" class="secondary">Aprobar</button>
@@ -29,27 +29,27 @@ const pendingMethod = methodologies.some((m) => !m['approved_at']);
         </form>
       )}
       {wf === 'aprobado' && (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
           <button name="accion" value="publicar_compromiso">Publicar</button>
         </form>
       )}
       {(wf === 'en_revision' || wf === 'candidato') && (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
           <input type="text" name="nota" placeholder="Motivo del rechazo (obligatorio)" size="40" required minlength="5" />
           <button name="accion" value="rechazar_compromiso" class="secondary">Rechazar</button>
         </form>
       )}
       {wf !== 'archivado' && (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
           <input type="text" name="nota" placeholder="Motivo del archivo (se publica en el historial)" size="40" required minlength="5" />
           <button name="accion" value="archivar_compromiso" class="secondary">Archivar</button>
         </form>
       )}
       {pendingMethod && (
-        <form class="inline" method="post" action="/admin/accion">
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />
           <button name="accion" value="aprobar_metodologia">Aprobar la metodología pendiente</button>
         </form>

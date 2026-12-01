@@ -88,6 +88,10 @@ describe('datos de la frase', () => {
 });
 
 describe('detección completa', () => {
+  test('las líneas de índice del documento no son candidatas', () => {
+    const raw = 'HAREMOS UN PAÍS FICTICIO - Pág. 12 1.2 EL ESTADO HARÁ COSAS - Pág. 14 1.3 OTRA COSA - Pág. 15';
+    expect(detectCandidates(splitPages(raw), { party: 'aa', existing: [] })).toEqual([]);
+  });
   test('página, medida, sin repeticiones y con los datos extraídos', () => {
     const raw = 'Portada\f7 CONSTRUIREMOS UN MILLÓN DE\nVIVIENDAS. Estudiaremos nuevas ayudas.\n• Derogación de la ley ficticia.\f7 CONSTRUIREMOS UN MILLÓN DE VIVIENDAS.';
     const c = detectCandidates(splitPages(raw), { party: 'aa', existing: [] });

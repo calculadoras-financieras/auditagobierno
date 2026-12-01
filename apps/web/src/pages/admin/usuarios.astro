@@ -16,7 +16,7 @@ const ROLE: Record<string, string> = { revisor: 'Revisor (consulta y revisa aler
   {admin && (
     <>
       <h2>Dar de alta un usuario</h2>
-      <form class="inline" method="post" action="/admin/accion">
+      <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
         <input type="hidden" name="volver" value="/admin/usuarios" /><input type="hidden" name="objetivo" value="nuevo" />
         <input type="text" name="nombre" placeholder="Nombre" required minlength="2" maxlength="100" />
         <input type="email" name="email" placeholder="Correo" required maxlength="254" />

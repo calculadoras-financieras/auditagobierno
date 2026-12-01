@@ -158,3 +158,25 @@ describe('Acciones del panel', () => {
     expect(await act(admin, 'borrar_todo', 'x')).toEqual({ ok: false, message: 'Acción desconocida.' });
   });
 });
+
+// Los formularios del panel no se envían con la tecla Intro: el primer botón (el que usa Intro) está desactivado.
+// Así nunca se acepta o publica algo por accidente al escribir una nota.
+import { readdirSync as _rd, readFileSync as _rf, statSync as _st } from 'node:fs';
+import { join as _join, dirname as _dirname } from 'node:path';
+import { fileURLToPath as _f2p } from 'node:url';
+describe('formularios del panel', () => {
+  test('todos los formularios de acciones empiezan con el botón que bloquea Intro', () => {
+    const dir = _join(_dirname(_f2p(import.meta.url)), '..', 'src', 'pages', 'admin');
+    const files: string[] = [];
+    const walk = (d: string) => { for (const n of _rd(d)) { const p = _join(d, n); if (_st(p).isDirectory()) walk(p); else if (p.endsWith('.astro')) files.push(p); } };
+    walk(dir);
+    let forms = 0;
+    for (const f of files) {
+      for (const m of _rf(f, 'utf8').matchAll(/action="\/admin\/accion">(.{0,120})/g)) {
+        forms++;
+        expect(m[1], f).toMatch(/^<button type="submit" class="no-enter" disabled hidden/);
+      }
+    }
+    expect(forms).toBeGreaterThan(5);
+  });
+});

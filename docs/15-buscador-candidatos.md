@@ -45,7 +45,12 @@ medida sí aparece por otras frases de la misma medida.
 - Una frase cortada por un salto de página puede quedar incompleta.
 - El área es orientativa; la decide la persona que revisa.
 
-## Siguiente paso (Fase 14)
-Cargar los candidatos en la tabla `candidates` (estado «pendiente») y revisarlos en el panel, agrupados por medida y
-ordenados por área y puntuación. Lo aceptado se prepara como ficha de compromiso en `data/` (lote 2) y sigue el flujo
-normal de verificación y aprobación.
+## Fase 14: bandeja de revisión (`/admin/candidatos`)
+- Carga: `npm run candidates-load -w @ag/commitments -- --target local|staging --file data/raw/candidatos/pp.candidatos.json --evidence pp-programa-generales-2026`
+  (solo candidatos generados por reglas y con evidencia aprobada; repetir la carga no duplica).
+- Migración 0013: documento, página y medida de cada candidato; la cita no se edita; revisa un usuario activo; rechazar
+  exige motivo; una revisión es definitiva; los candidatos no se borran.
+- La pantalla agrupa por medida, ordena las áreas como el barómetro del CIS (M-017) y enlaza a la página exacta del PDF.
+  Acciones: aceptar, rechazar (con motivo) y duplicado. Todo queda en el historial. La tecla Intro no envía nada (T-050).
+- Lo aceptado **no se publica**: se prepara como ficha de compromiso en `data/` (lote 2), con la cita comprobada contra el
+  PDF, y sigue el flujo normal de verificación y aprobación.

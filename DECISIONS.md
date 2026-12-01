@@ -55,6 +55,8 @@ Formato: ID · fecha · estado (Propuesta / Aprobada / Rechazada / Sustituida) �
 | T-047 | 01-12-2026 | Aprobada (propietario) | Dibujos de línea propios por área ahora; fotos con licencia libre más adelante, tema a tema y con aprobación | Sin problemas de derechos ni sesgo de una foto concreta | Fotos desde el principio |
 | T-048 | 01-12-2026 | Aprobada | Colores de estado propios (no de partido), siempre con icono y texto; contraste comprobado en las pruebas | Accesibilidad: el color nunca va solo | Solo color |
 | T-049 | 01-12-2026 | Aprobada (propietario) | Comparador: tres columnas (partido A, «de los dos», partido B) en orden alfabético; solo los compartidos confirmados se agrupan; sin puntuación entre partidos; responsabilidad electoral visible y la ejecutiva solo con el BOE | Evita comparaciones forzadas (riesgo de la Fase 12) y cumple RF-9.1 y RF-9.2 | Agrupar por similitud automática; ranking de partidos |
+| T-050 | 01-12-2026 | Aprobada | En el panel, la tecla Intro no envía formularios de acción (primer botón desactivado y oculto); cada acción exige pulsar su botón | En una prueba local, Intro en el campo de nota aceptó un candidato por error | Confirmación en ventana emergente |
+| T-051 | 01-12-2026 | Aprobada | Candidatos: revisión definitiva (no se reescribe) y sin borrado; cualquier usuario activo puede revisarlos porque aceptar no publica nada | Trazabilidad de lo detectado y de lo descartado | Permitir deshacer |
 
 ## Metodológicas (requieren aprobación del propietario)
 

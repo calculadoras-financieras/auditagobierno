@@ -18,7 +18,7 @@ const approver = canApprove(Astro.locals.adminUser!);
         <td>{i.obs}</td>
         <td>{fmt(i.last_capture)}</td>
         <td>{approver && !i.approved_at && (
-          <form class="inline" method="post" action="/admin/accion">
+          <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
             <input type="hidden" name="objetivo" value={i.id} /><input type="hidden" name="volver" value="/admin/indicadores" />
             <button name="accion" value="aprobar_y_publicar_indicador">Aprobar y publicar</button>
           </form>)}</td>
