@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 01-12-2026 — wrangler 4.164.0
+- Actualizado wrangler (herramienta de publicación) de 4.162.0 a 4.164.0 (publicada el 17-11-2026), con autorización del propietario; arrastra workerd y miniflare del 17-11. Comprobación completa (tipos, 217 pruebas, compilación) y prueba integral sin problemas.
+- Detectado: dependencias indirectas con menos de 14 días (wrangler 4.169.1 y 4.168.0 dentro del adaptador de Cloudflare). Fijarlas reescribía miles de líneas del fichero de versiones; se deshizo y queda anotado en TODO (cumplen la regla el 13-12-2026).
+
 ## 01-12-2026 — Prueba integral del panel y fuente de viviendas terminadas
 - `npm run check-site -- --admin` (solo en desarrollo): recorre 128 pantallas del panel y 1.717 formularios sin enviar ninguno; comprueba `no-store`, `noindex`, el bloqueo de Intro, que /admin/accion rechaza formularios de otra web (403) y que no responde a GET (405). Sin problemas.
 - Localizada la fuente oficial de viviendas terminadas (Ministerio de Vivienda, boletín estadístico): ficheros, tamaños y fecha de actualización en `SOURCES.md`. No se ha descargado nada (requiere permiso).
