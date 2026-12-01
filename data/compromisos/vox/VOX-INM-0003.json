@@ -1,0 +1,56 @@
+{
+  "codigo": "VOX-INM-0003",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Prohibir alquilar viviendas a inmigrantes en situación irregular, exigiendo verificar antes la residencia legal",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Norma que exija acreditar la residencia legal para firmar un contrato de alquiler",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Prohibición del arrendamiento a inmigrantes ilegales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 32)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "d2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Exigir la verificación previa de la residencia legal como requisito obligatorio para la formalización de contratos de alquiler, control del fraude en el empadronamiento por parte de okupas e inmigrantes ilegales, impidiendo que disfruten de los derechos que ello concede y fin de los pisos patera, domicilios ficticios y alojamientos ilegales.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 32)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 20,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

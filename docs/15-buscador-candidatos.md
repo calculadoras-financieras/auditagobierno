@@ -60,3 +60,29 @@ medida sí aparece por otras frases de la misma medida.
   otra declaración de ese compromiso. Las frases sueltas (introducciones y resúmenes) van al final.
 - Lo aceptado **no se publica**: se prepara como ficha de compromiso en `data/` (lote 2), con la cita comprobada contra el
   PDF, y sigue el flujo normal de verificación y aprobación.
+
+## Preselección del asistente y publicación por lotes (M-025, M-026)
+
+Decisión del propietario (01-12-2026): el asistente prepara las promesas claras y el propietario las publica por lotes;
+a él solo le quedan las dudosas. La regla 3 se mantiene: **la aprobación y la publicación siempre las registra una persona**.
+
+1. El asistente lee las frases de un área y escribe un lote en `data/preseleccion/lote-NN-<área>.json`:
+   - `fichas`: cada promesa clara, con su texto neutral, tipo, objetivo y criterios de evaluación. Las frases se indican
+     por partido, página y comienzo; el script copia la cita **literal** de la frase extraída (nunca se escribe a mano).
+     `tambien` = otras frases de la misma promesa (p. ej., el título); `contexto` = frases vagas del mismo tema (M-026).
+   - `existentes`: frases de promesas ya publicadas (el propietario las confirma con un clic).
+   - `dudosas` (con su motivo) y `vagas` (sin objetivo comprobable, se propone descartarlas, con motivo).
+2. `npm run prepare-batch -w @ag/commitments -- --lote <archivo> --write` crea las fichas y metodologías en `data/` y
+   el archivo `<lote>.triage.json`. Sin `--write` solo simula. Exige que cada frase coincida con una sola candidata.
+3. `npm run sync` carga las fichas «en revisión» y `npm run triage-load -- --target … --file <lote>.triage.json`
+   clasifica las frases pendientes (migración 0017: columnas `triage`, `triage_note`, `triage_commitment`; nada se
+   revisa ni se publica; la clasificación no cambia tras la revisión humana).
+4. Bandeja: pestañas «Dudosas», «Con ficha preparada», «Ya registradas (un clic)», «Vagas» y «Sin preseleccionar»;
+   cada frase muestra su clasificación y el motivo.
+5. Panel › Compromisos › **Lotes preparados**: por área, la lista de fichas y el botón «Publicar las N fichas». Cada
+   ficha se aprueba y publica en su propia operación (con su metodología); sus frases quedan aceptadas (o como
+   contexto) a nombre de quien publica. Solo se publican las fichas que se vieron en la lista y siguen en revisión.
+
+En la ficha pública, las frases de contexto aparecen plegadas en «Otras declaraciones relacionadas», con el aviso de que
+no forman parte del compromiso ni se evalúan.
+

@@ -1,0 +1,73 @@
+{
+  "codigo": "VOX-VIV-0002",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Reformar la Ley del Suelo",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Reforma de la legislación estatal del suelo publicada en el BOE",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Reforma de la Ley del Suelo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 28)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.55
+    },
+    {
+      "id": "c1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Volver a ver grúas en los cielos.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 28). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    },
+    {
+      "id": "c2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Incrementar de manera sustancial y sostenida en el tiempo la construcción de vivienda nueva: ampliación de suelo disponible, agilización de procedimientos, supresión de trabas regulatorias innecesarias, simplificación administrativa.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 28). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

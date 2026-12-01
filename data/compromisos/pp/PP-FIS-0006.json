@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-FIS-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Permitir repartir entre varios años, a efectos fiscales, los ingresos extraordinarios de una cosecha, una venta de madera o una campaña pesquera, y crear una reserva para los años malos",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Reparto plurianual de ingresos agrarios, forestales y pesqueros y reserva fiscal para años malos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Permitiremos repartir entre varios años, a efectos fiscales, los ingresos de una buena cosecha, una venta de madera o una campaña pesquera, y crear una reserva en los años buenos para los malos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 196)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "VIVIR EN EL MEDIO RURAL TENDRÁ FUTURO.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 196). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    },
+    {
+      "id": "c2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Bajaremos los impuestos a quienes viven, invierten y producen en el medio rural.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 196). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

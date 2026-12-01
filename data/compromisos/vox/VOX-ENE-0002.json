@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-ENE-0002",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Resolver las autorizaciones de líneas, subestaciones y puntos de conexión a la red eléctrica en plazos máximos cerrados y con silencio positivo",
+  "categoria": "energia",
+  "tipo": "legislativo",
+  "objetivo": "Plazos máximos cerrados y silencio positivo para las autorizaciones de red eléctrica",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Además, las autorizaciones para construir líneas, subestaciones y puntos de conexión a la red se resolverán en plazos máximos cerrados y con silencio administrativo positivo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 9,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

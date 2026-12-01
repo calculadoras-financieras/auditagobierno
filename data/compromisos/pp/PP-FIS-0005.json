@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que los autónomos que facturen menos de 85.000 euros al año no tengan que cobrar ni declarar el IVA",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Franquicia de IVA para autónomos con facturación inferior a 85.000 euros",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "SI ERES AUTÓNOMO Y FACTURAS MENOS DE 85.000 EUROS, NO TENDRÁS QUE COBRAR NI DECLARAR EL IVA.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 171)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 59,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.5
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

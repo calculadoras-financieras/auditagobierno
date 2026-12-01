@@ -1,0 +1,28 @@
+---
+// Una declaración con su cita literal, partido, tipo, fecha y documento original (ficha de compromiso).
+import { EVIDENCE_KIND_LABEL, pagesLabel, STATEMENT_KIND_LABEL, type PublicStatement } from '../lib/commitments.ts';
+import { formatDate } from '../lib/format.ts';
+interface Props { s: PublicStatement }
+const { s } = Astro.props;
+const minute = (x: number) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+---
+<figure class="statement">
+  <blockquote>«{s.quote_text}»</blockquote>
+  <figcaption>
+    <span class="chip">{s.party_acronym}</span> {STATEMENT_KIND_LABEL[s.statement_kind]}{s.statement_date ? ` · ${formatDate(s.statement_date)}` : ''}
+    <br />
+    {EVIDENCE_KIND_LABEL[s.ev_kind]} «{s.ev_title}»{s.page_number && <>, {pagesLabel(s.page_number, s.page_end)}</>}{s.time_start_seconds !== null && <>, minuto {minute(s.time_start_seconds)}</>}
+    {' · '}
+    {s.ev_link_status === 'no_disponible' ? (
+      <span>enlace original ya no disponible{s.ev_archived && <> · <a href={s.ev_archived} rel="noopener" target="_blank">copia archivada</a></>}</span>
+    ) : (
+      <a href={s.ev_url} rel="noopener" target="_blank">ver el documento original</a>
+    )}
+  </figcaption>
+</figure>
+
+<style>
+  .statement { margin: 0 0 16px; }
+  .statement blockquote { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; }
+  .statement figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+</style>

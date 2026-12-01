@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-VIV-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Publicar todas las parcelas públicas destinadas a vivienda para que cualquier promotor o cooperativa pueda conocerlas",
+  "categoria": "vivienda",
+  "tipo": "administrativo",
+  "objetivo": "Relación pública y accesible de todas las parcelas públicas destinadas a vivienda",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Publicaremos todas las parcelas públicas destinadas a vivienda para que cualquier promotor o cooperativa pueda conocerlas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 144)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 53,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

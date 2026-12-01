@@ -6,7 +6,7 @@
 import { env } from 'cloudflare:workers';
 import Admin from '../../layouts/Admin.astro';
 import { fmt } from '../../lib/admin-queries.ts';
-import { areaOrder, areaSummary, cleanupSummary, groupCandidates, groupsForArea, KIND_LABEL, loadCandidates, STATUS_LABEL } from '../../lib/candidates-review.ts';
+import { areaOrder, areaSummary, cleanupSummary, groupCandidates, groupsForArea, groupTriage, KIND_LABEL, loadCandidates, preparedCodes, STATUS_LABEL, TRIAGE_LABEL, type GroupTriage } from '../../lib/candidates-review.ts';
 import { currentBarometer } from '../../lib/portada.ts';
 
 const q = Astro.url.searchParams;
@@ -17,8 +17,18 @@ const catName = (id: string) => (id === 'sin-area' ? 'Sin área reconocida' : ca
 const cis = currentBarometer(false)?.data.areas.map((a) => a.categoria) ?? [];
 const order = areaOrder(cis, cats.map((c) => c.id));
 
-const groups = groupCandidates(await loadCandidates(env.DB, estado, partido || undefined));
-const totals = cleanupSummary(groups);
+const pending = estado === 'pendiente';
+const allGroups = groupCandidates(await loadCandidates(env.DB, estado, partido || undefined));
+const totals = cleanupSummary(allGroups);
+// Preselección (M-025): por defecto se ven primero las dudosas; las que ya tienen ficha se publican desde «Compromisos».
+const triageCount = new Map<GroupTriage, number>();
+for (const g of allGroups) triageCount.set(groupTriage(g), (triageCount.get(groupTriage(g)) ?? 0) + 1);
+const hasTriage = pending && [...triageCount.keys()].some((k) => k !== 'sin_preseleccion');
+const vistas = (Object.keys(TRIAGE_LABEL) as GroupTriage[]).filter((k) => triageCount.get(k));
+const vistaParam = q.get('vista') ?? '';
+const vista: GroupTriage | 'todas' = !hasTriage ? 'todas' : vistaParam === 'todas' ? 'todas'
+  : vistas.includes(vistaParam as GroupTriage) ? (vistaParam as GroupTriage) : (vistas[0] ?? 'todas');
+const groups = vista === 'todas' ? allGroups : allGroups.filter((g) => groupTriage(g) === vista);
 const summary = areaSummary(groups, order);
 const area = summary.some((s) => s.categoryId === q.get('area')) ? q.get('area')! : (summary[0]?.categoryId ?? 'sin-area');
 const PER_PAGE = 15;
@@ -27,13 +37,18 @@ const pages = Math.max(1, Math.ceil(inArea.length / PER_PAGE));
 const pagina = Math.min(pages, Math.max(1, Number(q.get('pagina')) || 1));
 const shown = inArea.slice((pagina - 1) * PER_PAGE, pagina * PER_PAGE);
 const link = (o: Record<string, string | number>) => {
-  const p = new URLSearchParams({ estado, ...(partido ? { partido } : {}), area, ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v)])) });
+  const p = new URLSearchParams({ estado, ...(partido ? { partido } : {}), ...(hasTriage ? { vista } : {}), area, ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v)])) });
   return `/admin/candidatos?${p}`;
 };
 const here = link({ pagina });
 const pct = (c: number | null) => (c === null ? '—' : c.toFixed(2).replace('.', ','));
+// Clasificación de cada frase en la preselección (M-025/M-026).
+const tri = (c: { triage: string | null; triage_note: string | null; triage_code: string | null; duplicate_code: string | null }) => {
+  if (!c.triage) return '';
+  const what = c.triage === 'clara' ? `clara → ${c.triage_code}` : c.triage === 'dudosa' ? 'DUDOSA' : c.triage_code ? `contexto de ${c.triage_code}` : c.duplicate_code ? `ya registrada (${c.duplicate_code})` : 'vaga: descartar';
+  return ` · [${what}${c.triage_note && c.triage !== 'clara' ? `: ${c.triage_note}` : ''}]`;
+};
 const pdf = (url: string | null, page: number | null) => (url && page ? `${url.split('#')[0]}#page=${page}` : url);
-const pending = estado === 'pendiente';
 ---
 <Admin title="Candidatos a compromiso" section="candidatos">
   <p class="muted">
@@ -53,6 +68,16 @@ const pending = estado === 'pendiente';
       <div class="card"><span class="muted">Repetidas en otra página</span><strong>{totals.merged}</strong><span class="muted small">unidas en una sola medida</span></div>
       <div class="card"><span class="muted">Frases sueltas</span><strong>{totals.loose}</strong><span class="muted small">introducciones o resúmenes, al final</span></div>
     </div>
+  )}
+
+  {hasTriage && (
+    <nav class="areas triage" aria-label="Preselección">
+      {vistas.map((k) => <a href={`/admin/candidatos?${new URLSearchParams({ estado, ...(partido ? { partido } : {}), vista: k })}`} class:list={['area', { on: vista === k }]}>{TRIAGE_LABEL[k]} <span class="muted">{triageCount.get(k)}</span></a>)}
+      <a href={`/admin/candidatos?${new URLSearchParams({ estado, ...(partido ? { partido } : {}), vista: 'todas' })}`} class:list={['area', { on: vista === 'todas' }]}>Todas <span class="muted">{allGroups.length}</span></a>
+    </nav>
+  )}
+  {hasTriage && vista === 'preparada' && (
+    <p class="flag">Estas medidas ya tienen ficha preparada por el asistente (en revisión, sin publicar). Se publican por áreas desde <a href="/admin/compromisos#lotes">Compromisos › Lotes preparados</a>; al publicar un lote, sus frases quedan aceptadas a tu nombre. Si una no te convence, puedes rechazarla aquí.</p>
   )}
 
   {summary.length === 0 ? <p>No hay candidatos en este estado.</p> : (
@@ -82,9 +107,20 @@ const pending = estado === 'pendiente';
             {g.existingCodes.length > 0 && (
               <p class="flag dup">Ya registrada como {g.existingCodes.map((c, i) => <>{i > 0 && ', '}<a href={`/admin/compromisos/${c}`}>{c}</a></>)}: no se creará otra medida; sus frases pueden añadirse como otra declaración.</p>
             )}
+            {(() => {
+              const t = groupTriage(g);
+              const codes = preparedCodes(g);
+              return t === 'sin_preseleccion' ? null : (
+                <p class:list={['flag', { dup: t === 'preparada' || t === 'registrada' }]}>
+                  <b>Preselección del asistente:</b> {t === 'dudosa' ? 'dudosa' : t === 'vaga' ? 'vaga, se propone descartar' : t === 'registrada' ? 'promesa ya registrada' : 'promesa clara'}
+                  {codes.length > 0 && <> · ficha preparada {codes.map((c, i) => <>{i > 0 && ', '}<a href={`/admin/compromisos/${c}`}>{c}</a></>)}</>}
+                  <span class="small muted"> (cada frase lleva abajo su clasificación{t === 'dudosa' && codes.length > 0 ? '; decide solo la DUDOSA con «Revisar frase a frase»: las demás ya van en la ficha preparada' : ''})</span>
+                </p>
+              );
+            })()}
             <blockquote class="headline">«{g.headline.quote_text}»</blockquote>
             <p class="cand-meta">
-              Frase principal · <span class="badge">{KIND_LABEL[g.headline.proposed_kind] ?? g.headline.proposed_kind}</span> puntuación {pct(g.headline.confidence)}
+              Frase principal{tri(g.headline)} · <span class="badge">{KIND_LABEL[g.headline.proposed_kind] ?? g.headline.proposed_kind}</span> puntuación {pct(g.headline.confidence)}
               {g.headline.quantitative_target && <> · cifra: <b>{g.headline.quantitative_target}</b></>}
               {g.headline.deadline_text && <> · plazo: <b>{g.headline.deadline_text}</b></>}
               {g.headline.condition_text && <> · condición: <b>{g.headline.condition_text}</b></>}
@@ -94,7 +130,7 @@ const pending = estado === 'pendiente';
                 {g.items.filter((c) => c.id !== g.headline.id).map((c) => (
                   <li class:list={{ intention: c.proposed_kind === 'intencion_politica' }}>
                     «{c.quote_text}»
-                    <span class="cand-meta"> — {KIND_LABEL[c.proposed_kind] ?? c.proposed_kind}, pág. {c.page_number}{c.page_number !== g.page && c.evidence_url && <> (<a href={pdf(c.evidence_url, c.page_number)!} rel="noopener" target="_blank">ver</a>)</>}{c.duplicate_code && <>, parece {c.duplicate_code}</>}</span>
+                    <span class="cand-meta">{tri(c)} — {KIND_LABEL[c.proposed_kind] ?? c.proposed_kind}, pág. {c.page_number}{c.page_number !== g.page && c.evidence_url && <> (<a href={pdf(c.evidence_url, c.page_number)!} rel="noopener" target="_blank">ver</a>)</>}{c.duplicate_code && <>, parece {c.duplicate_code}</>}</span>
                   </li>
                 ))}
               </ol>

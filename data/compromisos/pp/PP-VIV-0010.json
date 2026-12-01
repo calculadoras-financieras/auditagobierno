@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-VIV-0010",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Ampliar el aval público para la compra de vivienda (hasta el 20 % de su valor) a los compradores menores de 40 años",
+  "categoria": "vivienda",
+  "tipo": "administrativo",
+  "objetivo": "Aval público de hasta el 20 % del valor de la vivienda para compradores menores de 40 años",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ampliaremos el aval público, que cubre hasta el 20% del valor de la vivienda, a los compradores menores de 40 años, con la posibilidad de ampliar el límite de edad hasta los 50, para que tener unos padres con ahorros deje de ser condición para comprar una vivienda.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 154)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 55,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.75
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

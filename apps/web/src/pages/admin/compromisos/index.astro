@@ -3,11 +3,41 @@ import { env } from 'cloudflare:workers';
 import { EVALUATION_STATUS_INFO } from '@ag/core';
 import Admin from '../../../layouts/Admin.astro';
 import { adminCommitments, WORKFLOW_LABEL } from '../../../lib/admin-queries.ts';
+import { canApprove } from '../../../lib/admin-auth.ts';
+import { loadBatches } from '../../../lib/batches.ts';
 const estado = Astro.url.searchParams.get('estado') ?? '';
-const list = await adminCommitments(env.DB, estado || undefined);
+const [list, batches] = await Promise.all([adminCommitments(env.DB, estado || undefined), loadBatches(env.DB)]);
+const approver = canApprove(Astro.locals.adminUser!);
 ---
 <Admin title="Compromisos" section="compromisos">
   <p class="muted">Los compromisos se preparan en <code>data/compromisos</code> (con su cita comprobada en la fuente) y llegan aquí «en revisión». Desde aquí se aprueban, publican, rechazan o archivan.</p>
+  {batches.length > 0 && (
+    <section id="lotes">
+      <h2>Lotes preparados <span class="muted">· {batches.reduce((n, b) => n + b.items.length, 0)} fichas en revisión</span></h2>
+      <p class="muted">Fichas preparadas en <code>data/</code> (cita literal, página, tipo, plazo y metodología). Revísalas por encima —puedes abrir cada una— y publica el área entera. Al publicar se aprueban su metodología y la ficha a tu nombre, y sus frases candidatas quedan aceptadas. Si alguna no te convence, ábrela y recházala antes.</p>
+      {batches.map((b) => (
+        <details class="batch">
+          <summary><strong>{b.categoryName}</strong> <span class="muted">· {b.items.length} ficha{b.items.length === 1 ? '' : 's'}</span></summary>
+          <ul>
+            {b.items.map((i) => (
+              <li><a href={`/admin/compromisos/${i.public_code}`}>{i.public_code}</a> <span class="badge">{i.parties}</span> {i.normalized_text}
+                <span class="muted small">{i.pending_methodology ? ` · metodología v${i.pending_methodology} pendiente` : i.approved_methodology ? '' : ' · SIN metodología'}{i.candidates ? ` · ${i.candidates} frase${i.candidates === 1 ? '' : 's'} candidata${i.candidates === 1 ? '' : 's'}` : ''}</span></li>
+            ))}
+          </ul>
+          {approver ? (
+            <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+              <input type="hidden" name="objetivo" value={b.categoryId} /><input type="hidden" name="volver" value="/admin/compromisos#lotes" />
+              <input type="hidden" name="codigos" value={b.items.map((i) => i.public_code).join(',')} />
+              <input type="text" name="nota" placeholder="Nota (opcional)" size="30" />
+              <button name="accion" value="publicar_lote">{b.items.length === 1 ? `Publicar la ficha de ${b.categoryName}` : `Publicar las ${b.items.length} fichas de ${b.categoryName}`}</button>
+            </form>
+          ) : <p class="muted">Tu rol de revisor permite consultar, pero no publicar.</p>}
+        </details>
+      ))}
+    </section>
+  )}
+
+  <h2>Todos los compromisos</h2>
   <p>
     Filtrar: <a href="/admin/compromisos">Todos</a>
     {Object.entries(WORKFLOW_LABEL).map(([k, l]) => <> · <a href={`/admin/compromisos?estado=${k}`} aria-current={estado === k ? 'page' : undefined}>{l}</a></>)}

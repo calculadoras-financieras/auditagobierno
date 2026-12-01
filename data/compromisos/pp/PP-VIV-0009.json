@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-VIV-0009",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Vincular las mejoras de financiación y el uso de superávits y remanentes de las administraciones al cumplimiento de objetivos de suelo y vivienda",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Norma que condicione mejoras de financiación y uso de superávits y remanentes a objetivos de suelo, construcción y vivienda pública y asequible",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Vincularemos las mejoras de financiación y la flexibilización del uso de los superávits y los remanentes de tesorería al cumplimiento de objetivos de suelo, construcción y puesta a disposición de vivienda pública y a precio asequible.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 151)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 54,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Incentivaremos la financiación de las entidades que cumplan con los objetivos nacionales de creación de suelo y movilización de suelo público.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 144). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 53,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

@@ -163,6 +163,10 @@ export const STATEMENT_KIND_LABEL: Record<string, string> = {
   intencion_politica: 'Intención política', opinion: 'Opinión', declaracion_descriptiva: 'Declaración descriptiva',
   propuesta_tercero: 'Propuesta de un tercero', pregunta_entrevistador: 'Pregunta de un entrevistador',
 };
+/** Tipos de declaración que generan compromiso (M-002). El resto se muestra solo como contexto (M-026). */
+export const PROMISE_KINDS = new Set(['promesa_explicita', 'compromiso_condicionado', 'objetivo_general']);
+export const isPromise = (kind: string) => PROMISE_KINDS.has(kind);
+
 export const EVIDENCE_KIND_LABEL: Record<string, string> = {
   video: 'Vídeo', entrevista: 'Entrevista', debate: 'Debate', programa_electoral: 'Programa electoral', documento: 'Documento',
   publicacion: 'Publicación', diario_sesiones: 'Diario de sesiones', intervencion_parlamentaria: 'Intervención parlamentaria',

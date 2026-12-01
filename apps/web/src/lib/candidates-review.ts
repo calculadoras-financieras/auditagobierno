@@ -26,6 +26,9 @@ export interface CandidateRow {
   page_number: number | null;
   measure: string | null;
   duplicate_of_candidate: string | null;
+  triage: 'clara' | 'dudosa' | 'vaga' | null; // preselección del asistente (M-025); no es una revisión
+  triage_note: string | null;
+  triage_code: string | null; // ficha preparada que la recoge
 }
 
 /**
@@ -66,11 +69,13 @@ export async function loadCandidates(db: D1Database, status: string, party?: str
       `SELECT c.id, c.proposed_kind, c.quote_text, c.party_id, p.acronym AS party, c.category_id, c.quantitative_target, c.deadline_text,
               c.condition_text, c.confidence, c.rationale, c.status, c.review_note, c.reviewed_by, c.reviewed_at,
               c.possible_duplicate_of, d.public_code AS duplicate_code, c.evidence_id, e.title AS evidence_title,
-              e.original_url AS evidence_url, c.page_number, c.measure, c.duplicate_of_candidate
+              e.original_url AS evidence_url, c.page_number, c.measure, c.duplicate_of_candidate,
+              c.triage, c.triage_note, t.public_code AS triage_code
          FROM candidates c
          JOIN parties p ON p.id = c.party_id
          LEFT JOIN evidences e ON e.id = c.evidence_id
          LEFT JOIN commitments d ON d.id = c.possible_duplicate_of
+         LEFT JOIN commitments t ON t.id = c.triage_commitment
         WHERE c.status = ?1 ${pt ? 'AND c.party_id = ?2' : ''}
         ORDER BY c.evidence_id, c.page_number, c.measure, c.confidence DESC`,
     )
@@ -186,3 +191,25 @@ export function cleanupSummary(groups: CandidateGroup[]) {
     existing: groups.filter((g) => g.existingCodes.length > 0).length,
   };
 }
+
+// ── Preselección del asistente (M-025 / M-026) ──
+export type GroupTriage = 'dudosa' | 'preparada' | 'registrada' | 'vaga' | 'sin_preseleccion';
+export const TRIAGE_LABEL: Record<GroupTriage, string> = {
+  dudosa: 'Dudosas (te necesitan)', preparada: 'Con ficha preparada', registrada: 'Ya registradas (un clic)',
+  vaga: 'Vagas (propuesta: descartar)', sin_preseleccion: 'Sin preseleccionar',
+};
+
+/** Estado de una medida según la preselección: una sola frase dudosa basta para que la medida sea dudosa. */
+export function groupTriage(g: CandidateGroup): GroupTriage {
+  if (g.items.some((r) => r.triage === 'dudosa')) return 'dudosa';
+  if (g.items.some((r) => r.triage === 'clara')) return 'preparada';
+  if (g.items.length > 0 && g.items.every((r) => r.triage === 'vaga')) {
+    if (g.items.some((r) => r.triage_code)) return 'preparada';
+    return g.items.some((r) => r.duplicate_code) ? 'registrada' : 'vaga';
+  }
+  return 'sin_preseleccion';
+}
+
+/** Fichas preparadas a las que apunta una medida (sin repetir). */
+export const preparedCodes = (g: CandidateGroup): string[] => [...new Set(g.items.map((r) => r.triage_code).filter((c): c is string => !!c))];
+

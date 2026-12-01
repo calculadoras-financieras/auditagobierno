@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EMP-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Bonificar el 100 % de las cotizaciones empresariales del primer trabajador contratado por un autónomo durante un año y el 50 % del segundo",
+  "categoria": "empleo",
+  "tipo": "legislativo",
+  "objetivo": "Bonificación del 100 % (primer trabajador) y 50 % (segundo) de las cotizaciones empresariales durante un año",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Contratar dejará de ser un salto al vacío: bonificaremos el 100% de las cotizaciones empresariales por el primer trabajador durante un año y el 50% por el segundo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 171)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 59,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.75
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

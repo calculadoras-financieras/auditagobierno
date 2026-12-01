@@ -1,0 +1,73 @@
+{
+  "codigo": "PP-TER-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Establecer incentivos económicos en las zonas en declive demográfico para abrir negocios, relevo empresarial, inversión productiva y comprar o rehabilitar vivienda habitual",
+  "categoria": "politica-territorial",
+  "tipo": "legislativo",
+  "objetivo": "Incentivos económicos específicos para las zonas en declive demográfico",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Estableceremos incentivos económicos en las zonas en declive demográfico para abrir negocios, facilitar el relevo empresarial, atraer inversiones productivas que creen empleo estable y comprar o rehabilitar viviendas destinadas a residencia habitual.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 99)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 40,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Impulsaremos el teletrabajo y aseguraremos conectividad de calidad.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 99). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 40,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "En colaboración con las Comunidades Autónomas, fortaleceremos los servicios públicos y los cuidados de proximidad a quienes viven lejos de las grandes ciudades mediante atención móvil, centros comarcales, transporte a demanda y soluciones específicas para los municipios más pequeños.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 99). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 40,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

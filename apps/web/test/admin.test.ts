@@ -158,6 +158,47 @@ describe('Acciones del panel', () => {
     expect(await act(admin, 'borrar_todo', 'x')).toEqual({ ok: false, message: 'Acción desconocida.' });
   });
 
+  describe('lotes preparados (M-025)', () => {
+    beforeEach(() => {
+      d1.raw.exec(`INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence, triage, triage_commitment)
+                   VALUES ('cand-pp-0000000000000001', 'promesa_explicita', 'Frase ficticia clara.', 'pp', 'vivienda', 'regla', 'ev', 3, '1', 0.8, 'clara', 'pp-viv-9001'),
+                          ('cand-pp-0000000000000002', 'intencion_politica', 'Frase ficticia vaga.', 'pp', 'vivienda', 'regla', 'ev', 3, '1', 0.2, 'vaga', 'pp-viv-9001'),
+                          ('cand-pp-0000000000000003', 'promesa_explicita', 'Frase ficticia dudosa.', 'pp', 'vivienda', 'regla', 'ev', 4, '2', 0.5, 'dudosa', NULL)`);
+      d1.raw.exec(`UPDATE candidates SET triage_note = 'Plazo poco claro' WHERE id = 'cand-pp-0000000000000003'`);
+    });
+    const lote = (u: AdminUser, codigos: string, area = 'vivienda') => act(u, 'publicar_lote', area, '', { codigos });
+
+    test('un revisor no puede publicar un lote', async () => {
+      expect(await lote(revisor, 'PP-VIV-9001')).toMatchObject({ ok: false, message: expect.stringContaining('revisor') });
+    });
+
+    test('publica la ficha con su metodología y cierra sus frases a nombre de quien publica; la dudosa sigue pendiente', async () => {
+      expect(await lote(editor, 'PP-VIV-9001')).toEqual({ ok: true, message: 'Publicada 1 de 1 ficha de Vivienda.' });
+      expect(d1.raw.prepare(`SELECT workflow_status, approved_by FROM commitments WHERE id = 'pp-viv-9001'`).get()).toEqual({ workflow_status: 'publicado', approved_by: 'u-ed' });
+      expect(d1.raw.prepare(`SELECT approved_by FROM methodology_approvals`).get()).toEqual({ approved_by: 'u-ed' });
+      expect(d1.raw.prepare(`SELECT id, status, reviewed_by FROM candidates ORDER BY id`).all()).toEqual([
+        { id: 'cand-pp-0000000000000001', status: 'aceptado', reviewed_by: 'u-ed' },
+        { id: 'cand-pp-0000000000000002', status: 'duplicado', reviewed_by: 'u-ed' },
+        { id: 'cand-pp-0000000000000003', status: 'pendiente', reviewed_by: null },
+      ]);
+    });
+
+    test('solo publica lo que se vio en la lista y siga en revisión', async () => {
+      expect(await lote(editor, 'PP-VIV-9999')).toMatchObject({ ok: false });
+      expect(await lote(editor, 'PP-VIV-9001', 'pensiones')).toMatchObject({ ok: false });
+      expect(await lote(editor, '')).toMatchObject({ ok: false });
+      expect(d1.raw.prepare(`SELECT workflow_status FROM commitments`).get()).toEqual({ workflow_status: 'en_revision' });
+    });
+
+    test('si la base de datos impide publicar una ficha, lo dice y no deja nada a medias', async () => {
+      d1.raw.exec(`UPDATE statements SET verification_status = 'pendiente_fuente_primaria'`);
+      const r = await lote(editor, 'PP-VIV-9001');
+      expect(r).toMatchObject({ ok: false, message: expect.stringContaining('PP-VIV-9001') });
+      expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM methodology_approvals`).get()).toEqual({ n: 0 });
+      expect(d1.raw.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status <> 'pendiente'`).get()).toEqual({ n: 0 });
+    });
+  });
+
   describe('correcciones públicas', () => {
     const SID = 'pp-viv-9001--d1';
     beforeEach(async () => {

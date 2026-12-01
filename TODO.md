@@ -83,7 +83,9 @@
 - [x] Sin sesión, toda la web de pruebas redirige al inicio de sesión de Access (comprobado, también formularios y tokens falsos).
 - [ ] Activar Access también en producción (solo `/admin`) cuando exista el dominio propio (Fase 18).
 - [x] Corrección pública desde el panel y buzón de sugerencias (Fase 15).
-- [ ] Candidatos: preselección de promesas claras por Claude y botón «Publicar lote» para el propietario (M-025); frases vagas como contexto de la medida concreta (M-026).
+- [x] Candidatos: preselección por el asistente y botón «Publicar lote» (M-025); frases vagas como contexto (M-026). Probado en local.
+- [ ] Lote 02 (vivienda): aplicar en pruebas (migración 0017, sync, triage-load) y que el propietario publique los lotes.
+- [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [ ] Estado del país: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario

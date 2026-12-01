@@ -25,7 +25,9 @@
     "candidates": "node scripts/candidates.ts",
     "candidates-load": "node scripts/candidates-load.ts",
     "link-indicators": "node scripts/link-indicators.ts",
-    "purge-suggestions": "node scripts/purge-suggestions.ts"
+    "purge-suggestions": "node scripts/purge-suggestions.ts",
+    "prepare-batch": "node scripts/prepare-batch.ts",
+    "triage-load": "node scripts/triage-load.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

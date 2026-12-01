@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 01-12-2026 — Preselección de candidatos y publicación por lotes (M-025, M-026)
+- Migración 0017: clasificación de las frases pendientes por el asistente (clara / dudosa / vaga), con reglas: una clara apunta a una ficha del mismo partido aún no publicada; dudosa y vaga sin ficha exigen motivo; nada cambia tras la revisión humana.
+- Scripts `prepare-batch` (lote → fichas + metodologías con citas copiadas literalmente de las frases extraídas) y `triage-load`.
+- Bandeja: pestañas por clasificación (las dudosas primero) y la clasificación de cada frase. Panel › Compromisos: «Lotes preparados» con botón de publicación por área (cada ficha en su propia operación; cierra sus frases a nombre de quien publica).
+- Ficha pública: las frases vagas se muestran plegadas como «Otras declaraciones relacionadas» (no cuentan ni se evalúan). Componente `StatementQuote`.
+- Lote 02 (vivienda y medidas que salían en esa área): 77 frases clasificadas → 27 fichas nuevas (13 de vivienda, 3 de fiscalidad, 2 de energía, 2 de justicia, 2 de servicios sociales, empleo, seguridad, inmigración, agricultura y política territorial), 10 frases de promesas ya publicadas, 4 dudosas y 12 vagas. Probado en local (publicación de los lotes de Energía y Seguridad en la base local). 265 pruebas; recorrido de 70 páginas y 181 pantallas del panel sin problemas.
+
 ## 01-12-2026 — Correcciones públicas desde el panel y citas de dos páginas
 - Migración 0016: página final de una cita (`page_end`), con regla de que sea posterior a la inicial; una cita aprobada de un compromiso publicado solo cambia con una corrección pública registrada en la misma operación (como el compromiso); la vista pública de correcciones incluye las de citas con su código.
 - Ficha pública, panel y datos abiertos muestran «páginas 42–43» cuando la cita continúa (nueva columna `pagina_fin` en «declaraciones»). La ficha avisa «Corregido el…» también cuando se corrige una cita.

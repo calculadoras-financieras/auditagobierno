@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-VIV-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Permitir construir vivienda social en suelo dotacional y transformar oficinas y locales en vivienda asequible mediante el cambio de uso",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Norma que permita vivienda social en suelo dotacional y el cambio de uso de oficinas y locales a vivienda asequible",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Se abrirá la posibilidad de construir vivienda social en suelo dotacional y se permitirá el cambio de uso en suelo de oficinas y locales para transformarlo en vivienda asequible.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 144)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 53,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Facilitaremos la segregación de viviendas grandes, siguiendo la experiencia de otros países europeos.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 144). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 53,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

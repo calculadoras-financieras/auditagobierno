@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SOC-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Ampliar el acceso a la jubilación anticipada de las personas con síndrome de Down",
+  "categoria": "servicios-sociales",
+  "tipo": "legislativo",
+  "objetivo": "Más acceso a la jubilación anticipada para personas con síndrome de Down",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ampliaremos el acceso a la jubilación anticipada de las personas con síndrome de Down y apoyaremos específicamente a las personas con autismo y sus familias.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 112)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 44,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}

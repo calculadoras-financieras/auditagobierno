@@ -538,3 +538,38 @@ describe('Citas publicadas', () => {
     assert.equal(get(db, `SELECT public_code FROM v_public_corrections WHERE id = 'k1'`).public_code, 'TEST-cx');
   });
 });
+
+// ── Preselección de candidatos por el asistente (migración 0017, M-025/M-026) ──
+describe('Candidatos: preselección', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO evidences (id, kind, original_url, title, accessed_at, sha256, created_by, approved_by, approved_at)
+             VALUES ('ev-prog', 'programa_electoral', 'https://example.invalid/p.pdf', 'Programa ficticio', '2026-11-30', ?, 'u-editor', 'u-editor', '2026-11-30')`, 'c'.repeat(64));
+    run(db, `INSERT INTO candidates (id, proposed_kind, quote_text, party_id, category_id, extracted_by, evidence_id, page_number, measure, confidence)
+             VALUES ('cand-1', 'promesa_explicita', 'Construiremos cosas ficticias.', 'pp', 'vivienda', 'regla', 'ev-prog', 12, '30', 0.6)`);
+    newCommitment(db, 'c-pp');
+    newCommitment(db, 'c-vox', ['vox']);
+  });
+  const triage = (fields) => run(db, `UPDATE candidates SET ${fields} WHERE id = 'cand-1'`);
+  test('una promesa clara indica su ficha, del mismo partido', () => {
+    rejects(() => triage(`triage = 'clara'`), /ficha preparada/);
+    rejects(() => triage(`triage = 'clara', triage_commitment = 'c-vox'`), /otro partido|no es de este partido/);
+    triage(`triage = 'clara', triage_commitment = 'c-pp'`);
+    assert.equal(get(db, `SELECT status FROM candidates WHERE id = 'cand-1'`).status, 'pendiente');
+  });
+  test('dudosa exige motivo y no va a ninguna ficha; vaga sin ficha exige motivo', () => {
+    rejects(() => triage(`triage = 'dudosa'`), /motivo/);
+    rejects(() => triage(`triage = 'dudosa', triage_note = 'No está claro el plazo', triage_commitment = 'c-pp'`), /ninguna ficha/);
+    triage(`triage = 'dudosa', triage_note = 'No está claro el plazo'`);
+    rejects(() => triage(`triage = 'vaga', triage_note = NULL`), /motivo/);
+    triage(`triage = 'vaga', triage_note = NULL, triage_commitment = 'c-pp'`);
+  });
+  test('solo hacia fichas no publicadas, y nada cambia tras la revisión humana', () => {
+    run(db, `UPDATE commitments SET workflow_status = 'rechazado' WHERE id = 'c-pp'`);
+    rejects(() => triage(`triage = 'clara', triage_commitment = 'c-pp'`), /no publicadas/);
+    run(db, `UPDATE candidates SET status = 'aceptado', reviewed_by = 'u-revisor', reviewed_at = '2026-12-01' WHERE id = 'cand-1'`);
+    rejects(() => triage(`triage = 'dudosa', triage_note = 'Motivo ficticio'`), /ya revisado/);
+  });
+});

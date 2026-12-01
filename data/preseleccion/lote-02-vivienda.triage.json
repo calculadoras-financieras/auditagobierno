@@ -1,0 +1,477 @@
+{
+  "lote": "02-vivienda",
+  "frases": [
+    {
+      "id": "cand-pp-a9ff797f9852ef5f",
+      "triage": "clara",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-70015af4535b41f9",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-a6a9cf66d2c330fc",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-bc794f38a48ef25e",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3ca2f340d94e89d1",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5b7c77350d23eefc",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c89f2aed27a3e480",
+      "triage": "clara",
+      "ficha": "PP-VIV-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-607cde90da7bfe83",
+      "triage": "clara",
+      "ficha": "PP-VIV-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-702195056a972fa7",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-cb174d6c1c2fa91c",
+      "triage": "clara",
+      "ficha": "PP-VIV-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e122ad9e4987f1bc",
+      "triage": "clara",
+      "ficha": "PP-VIV-0007",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-32783ecb95147979",
+      "triage": "clara",
+      "ficha": "PP-VIV-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1cf7709641afc0d1",
+      "triage": "clara",
+      "ficha": "PP-VIV-0008",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-9a25edd10bbe3b5e",
+      "triage": "clara",
+      "ficha": "PP-VIV-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-fbf492c2a0264b1c",
+      "triage": "vaga",
+      "ficha": "PP-VIV-0009",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-71935ee167629345",
+      "triage": "clara",
+      "ficha": "PP-VIV-0010",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-6a3dd4218a8911d4",
+      "triage": "clara",
+      "ficha": "PP-VIV-0011",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d5311de4da783cfd",
+      "triage": "clara",
+      "ficha": "PP-VIV-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-72f92b5f312c59e5",
+      "triage": "clara",
+      "ficha": "PP-JUS-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d2b1ea5ea6ff3908",
+      "triage": "clara",
+      "ficha": "PP-FIS-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-90c02dda692200a1",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1ba9add86c8e4848",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3cb2f66102f3bb43",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-4e44564f757e6a6d",
+      "triage": "clara",
+      "ficha": "PP-FIS-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-65b2f5a5c68488ae",
+      "triage": "clara",
+      "ficha": "PP-EMP-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1e2968b730a2aa11",
+      "triage": "clara",
+      "ficha": "PP-FIS-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c8ffa8b81ed2114d",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d49649d5bd40080a",
+      "triage": "vaga",
+      "ficha": "PP-FIS-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-15fe96f6b4253589",
+      "triage": "clara",
+      "ficha": "PP-AGR-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-fc442df0a1294673",
+      "triage": "clara",
+      "ficha": "PP-SEG-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-762c816b201356cc",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-6997368153f80f97",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d31a05edb578f91e",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b6d9388d46bbf59e",
+      "triage": "clara",
+      "ficha": "PP-TER-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-97e0a1864059cccb",
+      "triage": "vaga",
+      "ficha": "PP-TER-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-cf8807decccc1444",
+      "triage": "vaga",
+      "ficha": "PP-TER-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e1be64fe935ff2f1",
+      "triage": "clara",
+      "ficha": "PP-SOC-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-08b4763b734f8145",
+      "triage": "vaga",
+      "ficha": "PP-SOC-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-287fd68d86690ac7",
+      "triage": "clara",
+      "ficha": "PP-SOC-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-9adbc0e67d5a9d0c",
+      "triage": "clara",
+      "ficha": "VOX-VIV-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-d3df8f152a290a9a",
+      "triage": "vaga",
+      "ficha": "VOX-VIV-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-dbcce690d5ae4f5f",
+      "triage": "vaga",
+      "ficha": "VOX-VIV-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-dbad03938cb87657",
+      "triage": "clara",
+      "ficha": "VOX-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-01640ee1baa960e8",
+      "triage": "vaga",
+      "ficha": "VOX-VIV-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-1a0c51d8caa779b9",
+      "triage": "clara",
+      "ficha": "VOX-VIV-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-08462018369ab246",
+      "triage": "clara",
+      "ficha": "VOX-JUS-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-bf2da02f95d51f4f",
+      "triage": "vaga",
+      "ficha": "VOX-JUS-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-c986089ef1259402",
+      "triage": "clara",
+      "ficha": "VOX-INM-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-d3ea896a49ece29c",
+      "triage": "clara",
+      "ficha": "VOX-INM-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-e98ec41dd9187d88",
+      "triage": "clara",
+      "ficha": "VOX-ENE-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-440ab1538ebae787",
+      "triage": "clara",
+      "ficha": "VOX-ENE-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-0b8007fc980528b3",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "Mezcla varias acciones de justicia y policía poco concretas (juicios rápidos, tramitación conjunta de delitos leves, acceso a antecedentes). ¿Ficha «reforma para juzgar juntos los delitos leves relacionados»?"
+    },
+    {
+      "id": "cand-pp-42f8a3e4bbec95ef",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "Se solapa con PP-VIV-0002 (desalojo en 48 horas, ya publicada) y añade los narcopisos sin concretar la reforma. ¿Otra declaración de PP-VIV-0002 o descartar?"
+    },
+    {
+      "id": "cand-pp-4053943b0c9a4bf8",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "El impuesto (ITP) es autonómico: solo se podría comprobar si se alcanza un acuerdo con las comunidades. Además, la frase extraída arrastra el número de página."
+    },
+    {
+      "id": "cand-vox-4e8005c400957aaf",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "Es el final de la medida 35 (pág. 21): «fiscalidad agravada y disuasoria para compradores no comunitarios y operaciones especulativas», cuya recaudación iría a vivienda. El buscador no detectó esa frase principal. ¿Preparo una ficha «Fiscalidad agravada para compradores no comunitarios» con la medida completa?"
+    },
+    {
+      "id": "cand-pp-d66809a45f6f2ef1",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-VIV-0001",
+      "nota": "Ya registrada como PP-VIV-0001: confírmalo con «Es otra declaración de PP-VIV-0001»"
+    },
+    {
+      "id": "cand-pp-a368763e4af67c01",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PPVOX-VIV-0001",
+      "nota": "Ya registrada como PPVOX-VIV-0001: confírmalo con «Es otra declaración de PPVOX-VIV-0001»"
+    },
+    {
+      "id": "cand-pp-f55166747bf18afb",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PPVOX-VIV-0001",
+      "nota": "Es parte de derogar la Ley de Vivienda (PPVOX-VIV-0001, ya publicada): confírmalo con «Es otra declaración de PPVOX-VIV-0001»"
+    },
+    {
+      "id": "cand-pp-e589af7fe921aa33",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-FIS-0001",
+      "nota": "Ya registrada como PP-FIS-0001: confírmalo con «Es otra declaración de PP-FIS-0001»"
+    },
+    {
+      "id": "cand-pp-b8f110dc62e222f3",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-VIV-0002",
+      "nota": "Ya registrada como PP-VIV-0002: confírmalo con «Es otra declaración de PP-VIV-0002»"
+    },
+    {
+      "id": "cand-pp-8c739b244e9e15b0",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-VIV-0002",
+      "nota": "Ya registrada como PP-VIV-0002: confírmalo con «Es otra declaración de PP-VIV-0002»"
+    },
+    {
+      "id": "cand-pp-54abba6c321c73fb",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-ECO-0001",
+      "nota": "Coincide con PP-ECO-0001 (reducir la deuda, ya publicada); añade el déficit estructural. Confírmalo con «Es otra declaración de PP-ECO-0001»"
+    },
+    {
+      "id": "cand-vox-9b07bc2fdec4087d",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-SOC-0001",
+      "nota": "Ya registrada como VOX-SOC-0001: confírmalo con «Es otra declaración de VOX-SOC-0001»"
+    },
+    {
+      "id": "cand-vox-a7f6c87edcffcc20",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PPVOX-VIV-0001",
+      "nota": "Ya registrada como PPVOX-VIV-0001: confírmalo con «Es otra declaración de PPVOX-VIV-0001»"
+    },
+    {
+      "id": "cand-vox-66063277b311e4cd",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-VIV-0001",
+      "nota": "Ya registrada como VOX-VIV-0001: confírmalo con «Es otra declaración de VOX-VIV-0001»"
+    },
+    {
+      "id": "cand-pp-961a0032798d80dd",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención para Ceuta sin objetivo comprobable (no dice cuánto)"
+    },
+    {
+      "id": "cand-pp-b7cb37a99d804e52",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-3d56c04839216eac",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Fragmento que mezcla el final de una medida con el título de la sección siguiente"
+    },
+    {
+      "id": "cand-pp-ce70dfd07013d06a",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-37dca6c4f4181ed3",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Título de la medida, sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-8f7b2ef9698998f7",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-6153eea4fbf61101",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Título de sección (la promesa ya está registrada como PP-VIV-0001)"
+    },
+    {
+      "id": "cand-pp-2b0c9e0c3c225bf9",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general que acompaña a la derogación de la Ley de Vivienda (PPVOX-VIV-0001, ya publicada)"
+    },
+    {
+      "id": "cand-pp-990a43ef0bcabf60",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Intención sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-4911eae11609de14",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta qué barreras: no es comprobable"
+    },
+    {
+      "id": "cand-pp-66d815fdc52a4eb5",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-930cb52827808d89",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general que acompaña a la derogación de la Ley de Vivienda (PPVOX-VIV-0001, ya publicada)"
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "lote": "02-vivienda",
+  "fichas": [
+    {
+      "codigo": "PP-VIV-0003",
+      "partidos": ["pp"],
+      "texto": "Aprobar una nueva Ley del Suelo para agilizar el planeamiento urbanístico y reforzar su seguridad jurídica",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Nueva Ley del Suelo estatal publicada en el BOE",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 53, "cita": "Aprobaremos una nueva Ley del Suelo" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 53, "cita": "Movilizaremos suelo público y privado" },
+        { "partido": "pp", "pagina": 54, "cita": "FLEXIBILIZAREMOS LA REGENERACIÓN URBANA" },
+        { "partido": "pp", "pagina": 54, "cita": "Facilitaremos la renovación de barrios" },
+        { "partido": "pp", "pagina": 54, "cita": "Impulsaremos con las Comunidades Autónomas los cambios necesarios en sus leyes de suelo" },
+        { "partido": "pp", "pagina": 54, "cita": "Estas operaciones se desarrollarán dentro del mismo ámbito" }
+      ],
+      "metodologia": {
+        "que": "se publica en el BOE una nueva ley estatal del suelo (que sustituya a la vigente) para agilizar el planeamiento urbanístico",
+        "cumplido": "Se publica en el BOE y entra en vigor una nueva ley estatal del suelo.",
+        "parcial": "Se publica solo una modificación parcial de la legislación estatal del suelo vigente, en lugar de una ley nueva.",
+        "nota": "El urbanismo es competencia autonómica: se evalúa solo la legislación estatal."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0004",
+      "partidos": ["pp"],
+      "texto": "Publicar todas las parcelas públicas destinadas a vivienda para que cualquier promotor o cooperativa pueda conocerlas",
+      "categoria": "vivienda",
+      "tipo": "administrativo",
+      "objetivo": "Relación pública y accesible de todas las parcelas públicas destinadas a vivienda",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 53, "cita": "Publicaremos todas las parcelas públicas" }],
+      "metodologia": {
+        "que": "se publica una relación accesible de las parcelas públicas destinadas a vivienda",
+        "cumplido": "Se publica (en el BOE, en un portal oficial o en un registro público) una relación de las parcelas públicas destinadas a vivienda, consultable por cualquier promotor o cooperativa.",
+        "parcial": "Se publican solo las parcelas de algunas administraciones u organismos (por ejemplo, solo las del Estado)."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0005",
+      "partidos": ["pp"],
+      "texto": "Permitir construir vivienda social en suelo dotacional y transformar oficinas y locales en vivienda asequible mediante el cambio de uso",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Norma que permita vivienda social en suelo dotacional y el cambio de uso de oficinas y locales a vivienda asequible",
+      "administracion": "compartida",
+      "declaraciones": [{ "partido": "pp", "pagina": 53, "cita": "Se abrirá la posibilidad de construir vivienda social en suelo dotacional" }],
+      "contexto": [{ "partido": "pp", "pagina": 53, "cita": "Facilitaremos la segregación de viviendas grandes" }],
+      "metodologia": {
+        "que": "se publica una norma estatal que permita construir vivienda social en suelo dotacional y el cambio de uso de oficinas y locales a vivienda asequible",
+        "cumplido": "Se publica en el BOE una norma que permite las dos cosas: vivienda social en suelo dotacional y cambio de uso de oficinas y locales a vivienda asequible.",
+        "parcial": "La norma recoge solo una de las dos medidas.",
+        "nota": "El urbanismo es en gran parte autonómico y municipal: se evalúa la norma estatal; las normas autonómicas se mencionarán como contexto."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0006",
+      "partidos": ["pp"],
+      "texto": "Que las licencias de obra nueva y de rehabilitación se resuelvan en tres meses, con silencio positivo",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Plazo máximo de tres meses y silencio positivo para las licencias de obra nueva y de rehabilitación",
+      "administracion": "compartida",
+      "declaraciones": [{ "partido": "pp", "pagina": 53, "cita": "Las licencias de obra nueva y de rehabilitación se resolverán en tres meses" }],
+      "metodologia": {
+        "que": "se publica una norma que fije un plazo máximo de tres meses, con silencio positivo, para las licencias de obra nueva y de rehabilitación",
+        "cumplido": "Se publica en el BOE una norma que fija para esas licencias un plazo máximo de resolución de tres meses con silencio administrativo positivo.",
+        "parcial": "Se fija un plazo mayor de tres meses, o sin silencio positivo, o solo para uno de los dos tipos de licencia.",
+        "nota": "Las licencias las conceden los ayuntamientos: se evalúa la norma que lo establezca, no el cumplimiento del plazo en cada municipio."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0007",
+      "partidos": ["pp"],
+      "texto": "Publicar cada año cuántas viviendas se han iniciado y cuántas se han terminado, en suelo público y en suelo privado",
+      "categoria": "vivienda",
+      "tipo": "administrativo",
+      "objetivo": "Publicación anual de viviendas iniciadas y terminadas, separando suelo público y privado",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 53, "cita": "Cada año publicaremos cuántas viviendas se han iniciado" }],
+      "metodologia": {
+        "que": "el Gobierno publica cada año las viviendas iniciadas y terminadas distinguiendo entre suelo público y suelo privado",
+        "cumplido": "Durante la legislatura se publica cada año, en una fuente oficial, el número de viviendas iniciadas y terminadas, separando suelo público y suelo privado.",
+        "parcial": "Se publica solo algunos años, o sin separar suelo público y privado.",
+        "nota": "El Ministerio de Vivienda ya publica viviendas iniciadas y terminadas: lo nuevo comprometido es la separación entre suelo público y privado.",
+        "hitos": ["Primera publicación oficial con la separación entre suelo público y privado.", "Publicación de cada año siguiente de la legislatura."]
+      }
+    },
+    {
+      "codigo": "PP-VIV-0008",
+      "partidos": ["pp"],
+      "texto": "Facilitar crédito para desarrollar suelo y construir vivienda asequible movilizando el ICO, el Banco Europeo de Inversiones y fondos europeos",
+      "categoria": "vivienda",
+      "tipo": "administrativo",
+      "objetivo": "Nueva línea de financiación pública (ICO, BEI o fondos europeos) para desarrollar suelo y construir vivienda asequible",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 54, "cita": "Para ello movilizaremos el ICO" }],
+      "tambien": [{ "partido": "pp", "pagina": 54, "cita": "FACILITAREMOS EL ACCESO AL CRÉDITO" }],
+      "metodologia": {
+        "que": "se aprueba una línea de financiación pública nueva o ampliada para desarrollar suelo y construir vivienda asequible",
+        "cumplido": "Se aprueba y se pone en marcha, después de la toma de posesión, una línea de financiación del ICO, del BEI o con fondos europeos destinada a desarrollar suelo y construir vivienda asequible (o se amplía una existente).",
+        "parcial": "Se anuncia oficialmente la línea pero no llega a estar disponible para los solicitantes."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0009",
+      "partidos": ["pp"],
+      "texto": "Vincular las mejoras de financiación y el uso de superávits y remanentes de las administraciones al cumplimiento de objetivos de suelo y vivienda",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Norma que condicione mejoras de financiación y uso de superávits y remanentes a objetivos de suelo, construcción y vivienda pública y asequible",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 54, "cita": "Vincularemos las mejoras de financiación" }],
+      "contexto": [{ "partido": "pp", "pagina": 53, "cita": "Incentivaremos la financiación de las entidades" }],
+      "metodologia": {
+        "que": "se publica una norma que condicione las mejoras de financiación y la flexibilización del uso de superávits y remanentes de tesorería al cumplimiento de objetivos de suelo, construcción y vivienda pública y asequible",
+        "cumplido": "Se publica en el BOE una norma que establece ese vínculo para las administraciones afectadas.",
+        "parcial": "El vínculo se establece solo para una parte (por ejemplo, solo para los remanentes, o solo para un tipo de administración)."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0010",
+      "partidos": ["pp"],
+      "texto": "Ampliar el aval público para la compra de vivienda (hasta el 20 % de su valor) a los compradores menores de 40 años",
+      "categoria": "vivienda",
+      "tipo": "administrativo",
+      "objetivo": "Aval público de hasta el 20 % del valor de la vivienda para compradores menores de 40 años",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Ampliaremos el aval público" }],
+      "metodologia": {
+        "que": "se amplía oficialmente a los menores de 40 años el aval público que cubre hasta el 20 % del valor de la vivienda",
+        "cumplido": "Se publica la ampliación del aval público para la compra de vivienda a los compradores menores de 40 años (y se puede solicitar).",
+        "parcial": "Se amplía con un límite de edad menor de 40 años o con una cobertura inferior a la comprometida.",
+        "nota": "La posibilidad de ampliar el límite hasta los 50 años se recoge como mención, sin ser necesaria para considerarlo cumplido."
+      }
+    },
+    {
+      "codigo": "PP-VIV-0011",
+      "partidos": ["pp"],
+      "texto": "Reformar la Ley de Propiedad Horizontal para que las comunidades de propietarios puedan pedir al juez el desalojo de una vivienda ocupada",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Reforma de la Ley de Propiedad Horizontal que permita a las comunidades pedir el desalojo",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Reformaremos la Ley de Propiedad Horizontal" }],
+      "metodologia": {
+        "que": "se publica una reforma de la Ley de Propiedad Horizontal que permita a las comunidades de propietarios pedir al juez el desalojo de una vivienda ocupada",
+        "cumplido": "Se publica en el BOE la reforma con esa legitimación de las comunidades de propietarios.",
+        "normas": [{ "boe_id": "BOE-A-1960-10906", "titulo": "Ley 49/1960, de 21 de julio, sobre propiedad horizontal" }]
+      }
+    },
+    {
+      "codigo": "PP-VIV-0012",
+      "partidos": ["pp"],
+      "texto": "Declarar nulo el empadronamiento de quien ocupa ilegalmente una vivienda",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Norma que declare nulo el empadronamiento en una vivienda ocupada ilegalmente",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Se declarará nulo el empadronamiento" }],
+      "metodologia": {
+        "que": "se publica una norma que declare nulo el empadronamiento de quien ocupa ilegalmente una vivienda",
+        "cumplido": "Se publica en el BOE una norma que establece la nulidad de ese empadronamiento."
+      }
+    },
+    {
+      "codigo": "PP-JUS-0002",
+      "partidos": ["pp"],
+      "texto": "Endurecer las penas para las mafias que promuevan la ocupación ilegal de viviendas",
+      "categoria": "justicia",
+      "tipo": "legislativo",
+      "objetivo": "Reforma del Código Penal que aumente las penas a las organizaciones que promuevan la ocupación ilegal",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Endureceremos las penas para las mafias" }],
+      "metodologia": {
+        "que": "se publica una reforma del Código Penal que aumente las penas a quienes promuevan de forma organizada la ocupación ilegal de viviendas",
+        "cumplido": "Se publica en el BOE una reforma del Código Penal con penas más altas para esas conductas.",
+        "normas": [{ "boe_id": "BOE-A-1995-25444", "titulo": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal" }]
+      }
+    },
+    {
+      "codigo": "PP-FIS-0004",
+      "partidos": ["pp"],
+      "texto": "Aplicar un IVA superreducido del 4 % a la rehabilitación de vivienda habitual, con ayudas, financiación pública y avales preferentes",
+      "categoria": "fiscalidad",
+      "tipo": "legislativo",
+      "objetivo": "IVA del 4 % para la rehabilitación de vivienda habitual",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 54, "cita": "La rehabilitación de vivienda habitual tendrá un IVA superreducido del 4%" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 54, "cita": "FOMENTAREMOS LA REHABILITACIÓN" },
+        { "partido": "pp", "pagina": 54, "cita": "Queremos aprovechar mejor la vivienda" },
+        { "partido": "pp", "pagina": 54, "cita": "Cuando sea necesario para hacer viable una actuación" }
+      ],
+      "metodologia": {
+        "que": "se publica la modificación del IVA que aplica el tipo del 4 % a la rehabilitación de vivienda habitual",
+        "cumplido": "Se publica en el BOE y entra en vigor una norma que aplica el 4 % de IVA a la rehabilitación de vivienda habitual.",
+        "parcial": "Se rebaja el IVA de la rehabilitación a un tipo distinto del 4 %, o solo para algunos tipos de obra.",
+        "nota": "Las ayudas, la financiación y los avales que acompañan a la medida se mencionarán como contexto; la evaluación se centra en el IVA, que es lo comprobable.",
+        "normas": [{ "boe_id": "BOE-A-1992-28740", "titulo": "Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido" }]
+      }
+    },
+    {
+      "codigo": "PP-FIS-0005",
+      "partidos": ["pp"],
+      "texto": "Que los autónomos que facturen menos de 85.000 euros al año no tengan que cobrar ni declarar el IVA",
+      "categoria": "fiscalidad",
+      "tipo": "legislativo",
+      "objetivo": "Franquicia de IVA para autónomos con facturación inferior a 85.000 euros",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 59, "cita": "SI ERES AUTÓNOMO Y FACTURAS MENOS DE 85.000 EUROS", "tipo": "promesa_explicita" }],
+      "metodologia": {
+        "que": "se publica la norma que exime de cobrar y declarar el IVA a los autónomos con facturación anual inferior a 85.000 euros (régimen de franquicia)",
+        "cumplido": "Se publica en el BOE y entra en vigor un régimen que exime de repercutir y declarar el IVA a los autónomos que facturan menos de 85.000 euros al año.",
+        "parcial": "Se aprueba con un umbral inferior a 85.000 euros o solo para algunos sectores.",
+        "normas": [{ "boe_id": "BOE-A-1992-28740", "titulo": "Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido" }]
+      }
+    },
+    {
+      "codigo": "PP-EMP-0001",
+      "partidos": ["pp"],
+      "texto": "Bonificar el 100 % de las cotizaciones empresariales del primer trabajador contratado por un autónomo durante un año y el 50 % del segundo",
+      "categoria": "empleo",
+      "tipo": "legislativo",
+      "objetivo": "Bonificación del 100 % (primer trabajador) y 50 % (segundo) de las cotizaciones empresariales durante un año",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 59, "cita": "Contratar dejará de ser un salto al vacío" }],
+      "metodologia": {
+        "que": "se publica la bonificación de las cotizaciones empresariales por el primer y el segundo trabajador en los porcentajes comprometidos",
+        "cumplido": "Se publica en el BOE una bonificación del 100 % de las cotizaciones empresariales por el primer trabajador durante un año y del 50 % por el segundo.",
+        "parcial": "Se aprueba con porcentajes o duración inferiores, o solo para el primer trabajador.",
+        "nota": "La medida figura en el apartado del programa dedicado a los autónomos."
+      }
+    },
+    {
+      "codigo": "PP-FIS-0006",
+      "partidos": ["pp"],
+      "texto": "Permitir repartir entre varios años, a efectos fiscales, los ingresos extraordinarios de una cosecha, una venta de madera o una campaña pesquera, y crear una reserva para los años malos",
+      "categoria": "fiscalidad",
+      "tipo": "legislativo",
+      "objetivo": "Reparto plurianual de ingresos agrarios, forestales y pesqueros y reserva fiscal para años malos",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 64, "cita": "Permitiremos repartir entre varios años" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 64, "cita": "VIVIR EN EL MEDIO RURAL TENDRÁ FUTURO" },
+        { "partido": "pp", "pagina": 64, "cita": "Bajaremos los impuestos a quienes viven" }
+      ],
+      "metodologia": {
+        "que": "se publica una norma fiscal que permita repartir entre varios años los ingresos extraordinarios agrarios, forestales y pesqueros y crear una reserva para años malos",
+        "cumplido": "Se publica en el BOE una norma que permite ese reparto plurianual y la reserva.",
+        "parcial": "Se aprueba solo el reparto plurianual o solo la reserva, o solo para algunos de los sectores citados."
+      }
+    },
+    {
+      "codigo": "PP-AGR-0001",
+      "partidos": ["pp"],
+      "texto": "Hacer efectivo el Mecanismo Rural de Garantía para que ninguna norma se apruebe sin evaluar antes su impacto en el medio rural",
+      "categoria": "agricultura",
+      "tipo": "legislativo",
+      "objetivo": "Evaluación obligatoria del impacto en el medio rural de las normas antes de aprobarse",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 64, "cita": "Haremos efectivo el Mecanismo Rural de Garantía" }],
+      "metodologia": {
+        "que": "se establece con carácter obligatorio la evaluación del impacto en el medio rural de las normas antes de su aprobación",
+        "cumplido": "Se publica en el BOE una norma que obliga a evaluar el impacto en el medio rural de las normas del Gobierno antes de aprobarlas, y consta su aplicación.",
+        "parcial": "Se aprueba la obligación solo para algunos tipos de normas, o se aprueba pero no consta su aplicación.",
+        "nota": "Si al tomar posesión ya existiera una obligación así, se evaluará su aplicación efectiva y se explicará."
+      }
+    },
+    {
+      "codigo": "PP-SEG-0001",
+      "partidos": ["pp"],
+      "texto": "Ayudar a los ayuntamientos, especialmente a los medianos y pequeños, a financiar videovigilancia en los espacios de mayor riesgo",
+      "categoria": "seguridad",
+      "tipo": "administrativo",
+      "objetivo": "Línea estatal de ayudas a ayuntamientos para videovigilancia",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 19, "cita": "Ayudaremos a los ayuntamientos" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 19, "cita": "RECUPERAREMOS LA TRANQUILIDAD EN LOS BARRIOS" },
+        { "partido": "pp", "pagina": 19, "cita": "Actuaremos también para prevenir la degradación" },
+        { "partido": "pp", "pagina": 19, "cita": "Impulsaremos la formación profesional para los jóvenes en riesgo" }
+      ],
+      "metodologia": {
+        "que": "se aprueba una línea de ayudas del Estado para que los ayuntamientos financien videovigilancia en los espacios de mayor riesgo",
+        "cumplido": "Se publica la convocatoria o el reparto de una línea estatal de ayudas para videovigilancia municipal, abierta a ayuntamientos medianos y pequeños.",
+        "parcial": "Se anuncia oficialmente la línea pero no llega a convocarse, o solo llega a algunos municipios por un procedimiento no abierto."
+      }
+    },
+    {
+      "codigo": "PP-TER-0001",
+      "partidos": ["pp"],
+      "texto": "Establecer incentivos económicos en las zonas en declive demográfico para abrir negocios, relevo empresarial, inversión productiva y comprar o rehabilitar vivienda habitual",
+      "categoria": "politica-territorial",
+      "tipo": "legislativo",
+      "objetivo": "Incentivos económicos específicos para las zonas en declive demográfico",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 40, "cita": "Estableceremos incentivos económicos en las zonas en declive" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 40, "cita": "Impulsaremos el teletrabajo" },
+        { "partido": "pp", "pagina": 40, "cita": "En colaboración con las Comunidades Autónomas, fortaleceremos" }
+      ],
+      "metodologia": {
+        "que": "se aprueban incentivos económicos (fiscales o ayudas) específicos para las zonas en declive demográfico destinados a negocios, relevo empresarial, inversión productiva y vivienda habitual",
+        "cumplido": "Se publican en el BOE incentivos económicos específicos para las zonas en declive demográfico que cubren la actividad empresarial y la compra o rehabilitación de vivienda habitual.",
+        "parcial": "Los incentivos cubren solo una parte de los fines comprometidos (por ejemplo, solo negocios o solo vivienda)."
+      }
+    },
+    {
+      "codigo": "PP-SOC-0001",
+      "partidos": ["pp"],
+      "texto": "Hacer compatibles las pensiones de discapacidad con el empleo",
+      "categoria": "servicios-sociales",
+      "tipo": "legislativo",
+      "objetivo": "Compatibilidad de las pensiones por discapacidad con un trabajo",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 44, "cita": "Haremos compatibles las pensiones de discapacidad con el empleo" }],
+      "contexto": [{ "partido": "pp", "pagina": 44, "cita": "Aseguraremos una atención temprana de calidad" }],
+      "metodologia": {
+        "que": "se publica una norma que permita compatibilizar las pensiones por discapacidad con un empleo",
+        "cumplido": "Se publica en el BOE una norma que permite cobrar la pensión por discapacidad y trabajar a la vez (en los términos que fije la norma).",
+        "parcial": "La compatibilidad se aprueba solo para algunas de estas pensiones (por ejemplo, solo las no contributivas) o con límites que la hacen excepcional.",
+        "nota": "El programa no detalla a qué pensiones se refiere (no contributivas por invalidez o de incapacidad permanente); la evaluación lo indicará."
+      }
+    },
+    {
+      "codigo": "PP-SOC-0002",
+      "partidos": ["pp"],
+      "texto": "Ampliar el acceso a la jubilación anticipada de las personas con síndrome de Down",
+      "categoria": "servicios-sociales",
+      "tipo": "legislativo",
+      "objetivo": "Más acceso a la jubilación anticipada para personas con síndrome de Down",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "pp", "pagina": 44, "cita": "Ampliaremos el acceso a la jubilación anticipada" }],
+      "metodologia": {
+        "que": "se publica una norma que amplíe el acceso a la jubilación anticipada de las personas con síndrome de Down",
+        "cumplido": "Se publica en el BOE una norma que amplía las condiciones de acceso a la jubilación anticipada para las personas con síndrome de Down.",
+        "nota": "El apoyo específico a las personas con autismo que menciona la misma frase no tiene un objetivo comprobable y no se evalúa."
+      }
+    },
+    {
+      "codigo": "VOX-VIV-0002",
+      "partidos": ["vox"],
+      "texto": "Reformar la Ley del Suelo",
+      "categoria": "vivienda",
+      "tipo": "legislativo",
+      "objetivo": "Reforma de la legislación estatal del suelo publicada en el BOE",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 19, "cita": "Reforma de la Ley del Suelo" }],
+      "contexto": [
+        { "partido": "vox", "pagina": 19, "cita": "Volver a ver grúas" },
+        { "partido": "vox", "pagina": 19, "cita": "Incrementar de manera sustancial" }
+      ],
+      "metodologia": {
+        "que": "se publica una reforma de la legislación estatal del suelo",
+        "cumplido": "Se publica en el BOE una reforma (o una ley nueva) de la legislación estatal del suelo.",
+        "parcial": "Se aprueba en el Congreso o el Senado sin llegar a publicarse antes del fin de la legislatura.",
+        "nota": "El urbanismo es competencia autonómica: se evalúa solo la legislación estatal."
+      }
+    },
+    {
+      "codigo": "VOX-VIV-0003",
+      "partidos": ["vox"],
+      "texto": "Aumentar la inversión pública en vivienda por habitante",
+      "categoria": "vivienda",
+      "tipo": "presupuestario",
+      "objetivo": "Más gasto estatal en vivienda por habitante en los Presupuestos Generales del Estado",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 19, "cita": "Ampliación de la inversión pública en vivienda" }],
+      "contexto": [{ "partido": "vox", "pagina": 19, "cita": "Aumentar con urgencia la construcción de vivienda protegida" }],
+      "metodologia": {
+        "que": "los Presupuestos Generales del Estado aprobados aumentan el gasto en vivienda por habitante",
+        "cumplido": "Los Presupuestos Generales del Estado aprobados en la legislatura destinan a la política de acceso a la vivienda y fomento de la edificación más gasto por habitante que el último presupuesto en vigor al tomar posesión (en euros constantes).",
+        "parcial": "Aumenta el gasto total pero no el gasto por habitante, o solo en euros corrientes.",
+        "nota": "Se usarán los créditos aprobados en los Presupuestos (BOE) y la población del INE; si se prorrogan los presupuestos, se indicará.",
+        "hitos": ["El Gobierno presenta un proyecto de Presupuestos Generales del Estado.", "Las Cortes aprueban los Presupuestos y se publican en el BOE.", "Se comparan los créditos de vivienda por habitante con los del último presupuesto anterior a la toma de posesión."]
+      }
+    },
+    {
+      "codigo": "VOX-VIV-0004",
+      "partidos": ["vox"],
+      "texto": "Aprobar un Plan Nacional de Rehabilitación del Patrimonio Inmobiliario",
+      "categoria": "vivienda",
+      "tipo": "administrativo",
+      "objetivo": "Plan nacional de rehabilitación del patrimonio inmobiliario aprobado oficialmente",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 50, "cita": "Plan Nacional de Rehabilitación del Patrimonio Inmobiliario" }],
+      "metodologia": {
+        "que": "se aprueba oficialmente un plan nacional de rehabilitación del patrimonio inmobiliario",
+        "cumplido": "Consta la aprobación oficial (Consejo de Ministros o BOE) de un plan nacional de rehabilitación del patrimonio inmobiliario.",
+        "parcial": "Se aprueban ayudas a la rehabilitación sin un plan nacional."
+      }
+    },
+    {
+      "codigo": "VOX-JUS-0001",
+      "partidos": ["vox"],
+      "texto": "Endurecer el Código Penal contra la ocupación ilegal de viviendas",
+      "categoria": "justicia",
+      "tipo": "legislativo",
+      "objetivo": "Reforma del Código Penal que aumente las penas por ocupación ilegal de viviendas",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 20, "cita": "Endurecimiento del Código penal" }],
+      "contexto": [{ "partido": "vox", "pagina": 20, "cita": "Mano dura contra la okupación" }],
+      "metodologia": {
+        "que": "se publica una reforma del Código Penal que aumente las penas por ocupación ilegal de viviendas",
+        "cumplido": "Se publica en el BOE una reforma del Código Penal con penas más altas para la ocupación ilegal de viviendas.",
+        "normas": [{ "boe_id": "BOE-A-1995-25444", "titulo": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal" }]
+      }
+    },
+    {
+      "codigo": "VOX-INM-0003",
+      "partidos": ["vox"],
+      "texto": "Prohibir alquilar viviendas a inmigrantes en situación irregular, exigiendo verificar antes la residencia legal",
+      "categoria": "inmigracion",
+      "tipo": "legislativo",
+      "objetivo": "Norma que exija acreditar la residencia legal para firmar un contrato de alquiler",
+      "administracion": "estatal",
+      "declaraciones": [
+        { "partido": "vox", "pagina": 20, "cita": "Prohibición del arrendamiento a inmigrantes ilegales" },
+        { "partido": "vox", "pagina": 20, "cita": "Exigir la verificación previa de la residencia legal" }
+      ],
+      "metodologia": {
+        "que": "se publica una norma que prohíba alquilar viviendas a personas en situación irregular y exija verificar antes la residencia legal",
+        "cumplido": "Se publica en el BOE una norma que exige verificar la residencia legal antes de firmar un contrato de alquiler y prohíbe alquilar a personas en situación irregular.",
+        "parcial": "Se aprueba solo una parte (por ejemplo, controles del empadronamiento sin la prohibición de alquilar).",
+        "nota": "Si la norma fuera anulada por los tribunales (por ejemplo, por el Tribunal Constitucional), el estado se revisará y se explicará."
+      }
+    },
+    {
+      "codigo": "VOX-ENE-0001",
+      "partidos": ["vox"],
+      "texto": "Eliminar el tope a la inversión en redes eléctricas",
+      "categoria": "energia",
+      "tipo": "legislativo",
+      "objetivo": "Supresión del límite legal a la inversión en redes de transporte y distribución de electricidad",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 9, "cita": "Eliminar el tope a la inversión en redes" }],
+      "metodologia": {
+        "que": "se publica una norma que suprima el límite a la inversión en redes eléctricas",
+        "cumplido": "Se publica en el BOE una norma que elimina el límite máximo de inversión en las redes eléctricas.",
+        "parcial": "Se eleva el límite sin eliminarlo."
+      }
+    },
+    {
+      "codigo": "VOX-ENE-0002",
+      "partidos": ["vox"],
+      "texto": "Resolver las autorizaciones de líneas, subestaciones y puntos de conexión a la red eléctrica en plazos máximos cerrados y con silencio positivo",
+      "categoria": "energia",
+      "tipo": "legislativo",
+      "objetivo": "Plazos máximos cerrados y silencio positivo para las autorizaciones de red eléctrica",
+      "administracion": "estatal",
+      "declaraciones": [{ "partido": "vox", "pagina": 9, "cita": "Además, las autorizaciones para construir líneas" }],
+      "metodologia": {
+        "que": "se publica una norma que fije plazos máximos cerrados y silencio administrativo positivo para autorizar líneas, subestaciones y puntos de conexión a la red",
+        "cumplido": "Se publica en el BOE una norma que establece plazos máximos y silencio positivo para esas autorizaciones.",
+        "parcial": "Se fijan plazos máximos sin silencio positivo, o solo para algunos tipos de autorización."
+      }
+    }
+  ],
+  "existentes": [
+    { "partido": "pp", "pagina": 53, "cita": "CONSTRUIREMOS UN MILLÓN DE VIVIENDAS", "codigo": "PP-VIV-0001" },
+    { "partido": "pp", "pagina": 53, "cita": "DEROGAREMOS LA LEY DE VIVIENDA", "codigo": "PPVOX-VIV-0001" },
+    { "partido": "pp", "pagina": 53, "cita": "Eliminaremos las zonas tensionadas", "codigo": "PPVOX-VIV-0001", "nota": "Es parte de derogar la Ley de Vivienda (PPVOX-VIV-0001, ya publicada): confírmalo con «Es otra declaración de PPVOX-VIV-0001»" },
+    { "partido": "pp", "pagina": 54, "cita": "Reduciremos el IVA de la compra de primera vivienda", "codigo": "PP-FIS-0001" },
+    { "partido": "pp", "pagina": 55, "cita": "EL OCUPA SALDRÁ EN 48 HORAS", "codigo": "PP-VIV-0002" },
+    { "partido": "pp", "pagina": 55, "cita": "Aprobaremos una ley para que el propietario pueda recuperar", "codigo": "PP-VIV-0002" },
+    { "partido": "pp", "pagina": 42, "cita": "Reduciremos el déficit estructural y la deuda", "codigo": "PP-ECO-0001", "nota": "Coincide con PP-ECO-0001 (reducir la deuda, ya publicada); añade el déficit estructural. Confírmalo con «Es otra declaración de PP-ECO-0001»" },
+    { "partido": "vox", "pagina": 16, "cita": "Acceso preferente de los españoles", "codigo": "VOX-SOC-0001" },
+    { "partido": "vox", "pagina": 19, "cita": "Derogación de la Ley de Vivienda", "codigo": "PPVOX-VIV-0001" },
+    { "partido": "vox", "pagina": 20, "cita": "Desalojo de la vivienda okupada", "codigo": "VOX-VIV-0001" }
+  ],
+  "dudosas": [
+    { "partido": "pp", "pagina": 17, "cita": "Impulsaremos los juicios rápidos", "nota": "Mezcla varias acciones de justicia y policía poco concretas (juicios rápidos, tramitación conjunta de delitos leves, acceso a antecedentes). ¿Ficha «reforma para juzgar juntos los delitos leves relacionados»?" },
+    { "partido": "pp", "pagina": 19, "cita": "Lo haremos con una presencia policial", "nota": "Se solapa con PP-VIV-0002 (desalojo en 48 horas, ya publicada) y añade los narcopisos sin concretar la reforma. ¿Otra declaración de PP-VIV-0002 o descartar?" },
+    { "partido": "pp", "pagina": 55, "cita": "55 Acordaremos con las Comunidades Autónomas", "nota": "El impuesto (ITP) es autonómico: solo se podría comprobar si se alcanza un acuerdo con las comunidades. Además, la frase extraída arrastra el número de página." },
+    { "partido": "vox", "pagina": 21, "cita": "La recaudación resultante se destinará", "nota": "Es el final de la medida 35 (pág. 21): «fiscalidad agravada y disuasoria para compradores no comunitarios y operaciones especulativas», cuya recaudación iría a vivienda. El buscador no detectó esa frase principal. ¿Preparo una ficha «Fiscalidad agravada para compradores no comunitarios» con la medida completa?" }
+  ],
+  "vagas": [
+    { "partido": "pp", "pagina": 16, "cita": "Reforzaremos la plantilla del hospital público", "nota": "Intención para Ceuta sin objetivo comprobable (no dice cuánto)" },
+    { "partido": "pp", "pagina": 17, "cita": "Impediremos que nadie haga del hurto", "nota": "Declaración general sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 40, "cita": "Los servicios tienen que ser accesibles", "nota": "Fragmento que mezcla el final de una medida con el título de la sección siguiente" },
+    { "partido": "pp", "pagina": 40, "cita": "Reconoceremos sus necesidades reales", "nota": "Declaración general sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 42, "cita": "NO HIPOTECAREMOS A QUIENES VIENEN DETRÁS", "nota": "Título de la medida, sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 42, "cita": "Las grandes decisiones sobre vivienda", "nota": "Declaración general sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 53, "cita": "53 4.1 SE CONSTRUIRÁ UN MILLÓN", "nota": "Título de sección (la promesa ya está registrada como PP-VIV-0001)" },
+    { "partido": "pp", "pagina": 53, "cita": "Recuperaremos la seguridad jurídica", "nota": "Declaración general que acompaña a la derogación de la Ley de Vivienda (PPVOX-VIV-0001, ya publicada)" },
+    { "partido": "pp", "pagina": 53, "cita": "PROMOVEREMOS LA VIVIENDA INDUSTRIALIZADA", "nota": "Intención sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 53, "cita": "Suprimiremos las barreras normativas y financieras", "nota": "No concreta qué barreras: no es comprobable" },
+    { "partido": "pp", "pagina": 55, "cita": "Daremos a las familias que viven de alquiler", "nota": "Declaración general sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 19, "cita": "Recuperar la seguridad jurídica", "nota": "Declaración general que acompaña a la derogación de la Ley de Vivienda (PPVOX-VIV-0001, ya publicada)" }
+  ]
+}

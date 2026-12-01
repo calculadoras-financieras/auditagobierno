@@ -7,6 +7,7 @@ import { insertSql, sqlValue } from '@ag/indicators/sql';
 import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
 import { groupCandidates, groupOf, loadCandidates } from './candidates-review.ts';
 import { correctionPlan } from './corrections.ts';
+import { loadBatches, publishBatchItemSql } from './batches.ts';
 
 export type ActionName =
   | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
@@ -14,7 +15,7 @@ export type ActionName =
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
-  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato';
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote';
 
 export interface ActionInput {
   accion: string;
@@ -163,6 +164,29 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, 'corregir', plan.entity, plan.entityId, `${plan.whatWas} → ${plan.whatIs}. Motivo: ${nota.trim()}`),
         ]);
         return { ok: true, message: `Corrección publicada en ${plan.code}: ${plan.whatIs}.` };
+      }
+      case 'publicar_lote': {
+        // M-025: publica las fichas de un área que el propietario ha visto en la lista (solo esas y solo si siguen en revisión).
+        const deny = needApprover(); if (deny) return deny;
+        if (!SLUG.test(objetivo)) return { ok: false, message: 'Área no válida.' };
+        const seen = new Set((input.extra['codigos'] ?? '').split(',').map((c) => c.trim()).filter((c) => CODE.test(c)));
+        if (seen.size === 0) return { ok: false, message: 'No hay fichas seleccionadas.' };
+        const batch = (await loadBatches(db)).find((b) => b.categoryId === objetivo);
+        const items = (batch?.items ?? []).filter((i) => seen.has(i.public_code));
+        if (items.length === 0) return { ok: false, message: 'Esas fichas ya no están en revisión (¿se publicaron ya?).' };
+        const note = nota.trim() || 'Lote revisado y publicado desde el panel';
+        const done: string[] = [];
+        const failed: string[] = [];
+        for (const it of items) {
+          try {
+            await run(db, publishBatchItemSql(it.public_code, it.pending_methodology, user.id, note));
+            done.push(it.public_code);
+          } catch (e) {
+            failed.push(`${it.public_code}: ${(e as Error).message.replace(/^(D1_ERROR|Error):\s*/i, '').replace(/:\s*SQLITE_CONSTRAINT.*$/, '')}`);
+          }
+        }
+        const msg = `Publicada${done.length === 1 ? '' : 's'} ${done.length} de ${items.length} ficha${items.length === 1 ? '' : 's'} de ${batch!.categoryName}.`;
+        return failed.length ? { ok: false, message: `${msg} No se pudieron publicar: ${failed.join(' · ')}` } : { ok: true, message: msg };
       }
       case 'moderar_sugerencia': {
         // Buzón ciudadano: cualquier usuario activo modera (moderar no publica nada).

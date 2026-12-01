@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-VIV-0008",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Facilitar crédito para desarrollar suelo y construir vivienda asequible movilizando el ICO, el Banco Europeo de Inversiones y fondos europeos",
+  "categoria": "vivienda",
+  "tipo": "administrativo",
+  "objetivo": "Nueva línea de financiación pública (ICO, BEI o fondos europeos) para desarrollar suelo y construir vivienda asequible",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Para ello movilizaremos el ICO, el Banco Europeo de Inversiones, los fondos europeos y fondos propios.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 150)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 54,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
+}
