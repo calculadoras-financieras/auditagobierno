@@ -156,11 +156,11 @@ describe('Catálogo', () => {
   test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
     expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
     for (const c of CATALOG) {
-      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es)\//);
-      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es)\//);
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es)\//);
+      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
       // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).
-      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda' }[c.connector]).toBe(c.organism);
+      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE' }[c.connector]).toBe(c.organism);
     }
   });
   test('cada entrada se descarga con su conector', async () => {
@@ -169,5 +169,34 @@ describe('Catálogo', () => {
     const r = await fetchCatalogEntry(ine, 3, f);
     expect(r.connector).toBe('ine');
     expect(String((f as unknown as { mock: { calls: unknown[][] } }).mock.calls[0]![0])).toContain('nult=3');
+  });
+});
+
+// ── Seguridad Social y SEPE (datos FICTICIOS con el formato real de los ficheros) ──
+import { parseSegSocialAfiliados, parseSepeParo } from '../src/index.ts';
+describe('Seguridad Social: afiliados medios', () => {
+  const meta = { sourceUrl: 'https://w6.seg-social.es/x', fetchedAt: '2026-12-02T00:00:00Z', payloadSha256: 'a'.repeat(64) };
+  const csv = ['"Afiliados medios por Período, País, Régimen y Sexo"', '', '"Período";"País";"TOTAL REGIMEN TOTAL SEXO";"TOTAL REGIMEN No consta"',
+    '"202609";"TOTAL";1000.40;0', '"202609";"724. España";800.10;0', '"202609";"882. Samoa";5;0', '"202610";"TOTAL";1100.60;0', '"202610";"724. España";850;0'].join('\r\n');
+  test('total y extranjeros (total menos España), redondeados a la unidad y con el original', () => {
+    const t = parseSegSocialAfiliados(csv, 'total', meta);
+    expect(t.observations.map((o) => [o.period, o.valueNumeric, o.valueOriginal])).toEqual([['2026-09', 1000, '1000.40'], ['2026-10', 1101, '1100.60']]);
+    const e = parseSegSocialAfiliados(csv, 'extranjeros', meta);
+    expect(e.observations.map((o) => o.valueNumeric)).toEqual([200, 251]);
+  });
+  test('rechaza un formato distinto', () => {
+    expect(() => parseSegSocialAfiliados('"Otra tabla"\r\n"a";"b"', 'total', meta)).toThrow(/Título inesperado/);
+  });
+});
+describe('SEPE: paro registrado', () => {
+  const meta = { sourceUrl: 'https://sede.sepe.gob.es/x', fetchedAt: '2026-12-02T00:00:00Z', payloadSha256: 'b'.repeat(64) };
+  const csv = [';;;;PARO REGISTRADO POR MUNICIPIOS;;', 'Código mes ;mes;Código de CA;Comunidad Autónoma;Codigo Provincia;Provincia;Codigo Municipio; Municipio;total Paro Registrado;Paro hombre',
+    '202609;Septiembre de 2026;1;A;4;B;04001;X;65;0', '202609;Septiembre de 2026;1;A;4;B;04002;Y;<5;0', '202610;Octubre de 2026;1;A;4;B;04001;X;60;0', '202610;Octubre de 2026;1;A;4;B;04002;Y;7;0'].join('\r\n');
+  test('suma los municipios y anota cuántos tienen «<5»', () => {
+    const o = parseSepeParo(csv, meta);
+    expect(o.map((x) => [x.period, x.valueNumeric, x.sourceFlags[0]])).toEqual([['2026-09', 65, 'municipios_<5:1'], ['2026-10', 67, 'municipios_<5:0']]);
+  });
+  test('rechaza valores no reconocidos', () => {
+    expect(() => parseSepeParo(csv.replace(';65;', ';abc;'), meta)).toThrow(/no reconocido/);
   });
 });

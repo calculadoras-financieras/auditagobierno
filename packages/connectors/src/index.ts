@@ -11,6 +11,8 @@ import type { SeriesResult } from './types.ts';
 import { fetchIneSeries } from './ine.ts';
 import { eurostatSeriesCode, fetchEurostatSeries } from './eurostat.ts';
 import { fetchMivauSeries } from './mivau.ts';
+import { fetchSegSocialAfiliados } from './segsocial.ts';
+import { fetchSepeParo, SEPE_CODE } from './sepe.ts';
 
 /** Rango a descargar: los últimos N periodos, o todo desde una fecha (AAAA-MM-DD). */
 export type FetchRange = number | { from: string };
@@ -26,6 +28,18 @@ function eurostatSince(from: string, periodicity: CatalogEntry['periodicity']): 
 /** Descarga una entrada del catálogo con el conector que le corresponde. */
 export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchImpl?: typeof fetch): Promise<SeriesResult> {
   const extra = fetchImpl ? { fetchImpl } : {};
+  if ('segsocial' in entry.source) {
+    // Un único fichero con toda la serie desde 2012: se filtra desde la fecha pedida (o los últimos N meses, mínimo 24).
+    const from = typeof range === 'number' ? undefined : range.from;
+    return fetchSegSocialAfiliados(entry.source.segsocial, { ...extra, ...(from ? { from } : {}) }).then((s) =>
+      typeof range === 'number' ? { ...s, observations: s.observations.slice(-Math.max(range, 24)) } : s,
+    );
+  }
+  if ('sepe' in entry.source) {
+    // Un fichero por año: con «últimos N periodos» se descargan el año anterior y el actual.
+    const from = typeof range === 'number' ? `${new Date().getUTCFullYear() - 1}-01-01` : range.from;
+    return fetchSepeParo({ ...extra, from });
+  }
   if ('tables' in entry.source) {
     // El boletín del Ministerio solo ofrece la tabla completa: se descarga entera y se filtra desde la fecha pedida.
     // Con «últimos N periodos» se devuelven los últimos 24 meses (suficiente para detectar revisiones).
@@ -46,8 +60,12 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
 
 /** Código de serie que se guarda en la base de datos para una entrada del catálogo. */
 export function catalogSeriesCode(entry: CatalogEntry): string {
+  if ('segsocial' in entry.source) return `segsocial:afiliados-medios:${entry.source.segsocial}`;
+  if ('sepe' in entry.source) return SEPE_CODE;
   if ('tables' in entry.source) return entry.source.tables.join('+');
   return 'code' in entry.source ? entry.source.code : eurostatSeriesCode(entry.source.dataset, entry.source.filters);
 }
 export * from './xls.ts';
 export * from './mivau.ts';
+export * from './segsocial.ts';
+export * from './sepe.ts';

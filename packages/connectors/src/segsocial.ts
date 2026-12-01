@@ -1,0 +1,81 @@
+// Conector de la Seguridad Social: afiliados medios mensuales (datos abiertos, PX-Web).
+// Fichero: consulta guardada «Afiliados medios por Período, País, Régimen y Sexo» (CSV, Windows-1252, separado por «;»),
+// publicada en datos.gob.es. robots.txt de w6.seg-social.es: no restringe el acceso (comprobado el 02-12-2026).
+// No se modifica ninguna cifra: se toma la fila «TOTAL» (todas las nacionalidades) y, para los extranjeros,
+// TOTAL menos la fila de España (resta exacta, sin estimaciones). La media se redondea a la unidad en valueNumeric;
+// el valor original con decimales se conserva en valueOriginal.
+import { fetchBytes, type FetchOptions } from './http.ts';
+import { monthly } from './period.ts';
+import { ConnectorError, type NormalizedObservation, type SeriesResult } from './types.ts';
+
+export const SEGSOCIAL_AFILIADOS_URL = 'https://w6.seg-social.es/PXWeb/sq/af1913af-e475-4307-84c4-fbd228d2fc07';
+export type SegSocialSeries = 'total' | 'extranjeros';
+
+/** Separa una línea «;» respetando las comillas. */
+export function splitSemicolon(line: string): string[] {
+  const out: string[] = [];
+  let cur = '';
+  let q = false;
+  for (const ch of line) {
+    if (ch === '"') q = !q;
+    else if (ch === ';' && !q) { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim());
+}
+
+const num = (s: string) => {
+  const v = Number(s.replace(',', '.'));
+  if (!Number.isFinite(v)) throw new Error(`Cifra no numérica: «${s}»`);
+  return v;
+};
+
+export function parseSegSocialAfiliados(text: string, series: SegSocialSeries, meta: Pick<SeriesResult, 'sourceUrl' | 'fetchedAt' | 'payloadSha256'>): SeriesResult {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  const title = lines[0] ?? '';
+  if (!/Afiliados medios/i.test(title)) throw new ConnectorError(`Título inesperado: «${title.slice(0, 80)}»`, 'segsocial', meta.sourceUrl);
+  const header = splitSemicolon(lines[1] ?? '');
+  if (header[0] !== 'Período' || header[1] !== 'País' || header[2] !== 'TOTAL REGIMEN TOTAL SEXO') {
+    throw new ConnectorError(`Cabecera inesperada: ${header.slice(0, 3).join(' | ')}`, 'segsocial', meta.sourceUrl);
+  }
+  const total = new Map<string, number>();
+  const spain = new Map<string, number>();
+  const original = new Map<string, string>();
+  for (const l of lines.slice(2)) {
+    const c = splitSemicolon(l);
+    const p = c[0] ?? '';
+    if (!/^\d{6}$/.test(p)) continue;
+    const pais = (c[1] ?? '').toUpperCase();
+    if (pais === 'TOTAL') { total.set(p, num(c[2] ?? '')); original.set(p, c[2] ?? ''); }
+    else if (/^\d+\.\s*ESPAÑA$/.test(pais)) spain.set(p, num(c[2] ?? ''));
+  }
+  if (total.size === 0) throw new ConnectorError('No hay filas «TOTAL»', 'segsocial', meta.sourceUrl);
+  const code = `segsocial:afiliados-medios:${series}`;
+  const observations: NormalizedObservation[] = [];
+  for (const p of [...total.keys()].sort()) {
+    const t = total.get(p)!;
+    let value = t;
+    let valueOriginal = original.get(p)!;
+    if (series === 'extranjeros') {
+      const es = spain.get(p);
+      if (es === undefined) throw new ConnectorError(`Falta la fila de España en ${p}`, 'segsocial', meta.sourceUrl);
+      value = t - es;
+      valueOriginal = `${original.get(p)} − ${es}`;
+    }
+    const r = monthly(Number(p.slice(0, 4)), Number(p.slice(4)));
+    observations.push({ ...r, valueOriginal, valueNumeric: Math.round(value), unit: 'personas', dataStatus: 'desconocido', sourceFlags: [], sourceSeriesCode: code });
+  }
+  return {
+    connector: 'segsocial', sourceSeriesCode: code, sourceUrl: meta.sourceUrl,
+    seriesName: series === 'total' ? 'Afiliados medios a la Seguridad Social (total)' : 'Afiliados medios a la Seguridad Social de nacionalidad extranjera',
+    unit: 'personas', sourceUpdatedAt: null, fetchedAt: meta.fetchedAt, payloadSha256: meta.payloadSha256, observations,
+  };
+}
+
+export async function fetchSegSocialAfiliados(series: SegSocialSeries, opts: FetchOptions & { from?: string } = {}): Promise<SeriesResult> {
+  const res = await fetchBytes('segsocial', SEGSOCIAL_AFILIADOS_URL, { timeoutMs: 120_000, ...opts });
+  const text = new TextDecoder('windows-1252').decode(res.bytes);
+  const out = parseSegSocialAfiliados(text, series, { sourceUrl: res.url, fetchedAt: res.fetchedAt, payloadSha256: res.sha256 });
+  return opts.from ? { ...out, observations: out.observations.filter((o) => o.periodStart >= opts.from!) } : out;
+}

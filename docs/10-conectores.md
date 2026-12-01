@@ -62,3 +62,15 @@ Común a todos (`src/http.ts`):
 ## 6. Pruebas
 - Automáticas (`npm test`): usan respuestas **reales** grabadas el 30-11-2026 en `test/fixtures/` (sin conexión a Internet).
 - En vivo (`npm run smoke -w @ag/connectors`): consulta las APIs reales y muestra lo que se obtendría, sin escribir nada.
+
+## Seguridad Social — afiliados medios (02-12-2026)
+- Fuente: datos abiertos de la Seguridad Social (catálogo datos.gob.es), consulta guardada PX-Web `af1913af-…` en `w6.seg-social.es` (CSV en Windows-1252, separador «;»). robots.txt: sin restricciones.
+- `segsocial.ts`: toma la fila «TOTAL»; los extranjeros son TOTAL menos «724. España» (resta exacta). Media redondeada a la unidad en `valueNumeric`; el original con decimales se conserva.
+
+## SEPE — paro registrado (02-12-2026)
+- Fuente: datos abiertos «Paro registrado por municipio», un CSV por año (desde 2019) en `sede.sepe.gob.es`, cuya robots.txt permite esa ruta. La web `www.sepe.es` prohíbe a los asistentes de IA y sus .xls/.pdf a todos los agentes: no se usa.
+- `sepe.ts`: suma de los municipios; los municipios con «<5» (secreto estadístico) no se suman y su número se guarda en `sourceFlags`. El total puede quedar unos miles por debajo del de las notas del Ministerio. El fichero de 2020 no trae diciembre de 2020 (hueco, no se estima).
+
+## Llegadas irregulares — sin conector automático
+- `interior.gob.es` responde 403 a clientes automáticos y su robots.txt veta los robots de Anthropic; el Portal de Transparencia solo tiene un informe de 2025; el portal de ACNUR prohíbe su API en robots.txt. Queda pendiente una vía semiautomática (el propietario descarga el informe quincenal y un script lo lee tras su aprobación).
+

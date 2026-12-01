@@ -35,6 +35,9 @@
 | 28 | Precio de los carburantes: variación anual | Eurostat | mensual | % (tasa de variación anual) |
 | 29 | Inflación subyacente (sin energía ni alimentos) | Eurostat | mensual | % (tasa de variación anual) |
 | 30 | Salarios por hora trabajada: variación anual | Eurostat | trimestral | % (tasa de variación anual) |
+| 31 | Afiliados a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
+| 32 | Afiliados extranjeros a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
+| 33 | Paro registrado en las oficinas de empleo | SEPE | mensual | personas |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -489,6 +492,51 @@
 **Cómo se elabora y limitaciones.** Índice de Coste Laboral (componente de sueldos y salarios) que elabora el INE con el método común europeo. Mide el coste por hora efectivamente trabajada; puede variar por cambios en las horas trabajadas o en el calendario. Los últimos trimestres pueden revisarse.
 
 *Nota interna:* Eurostat lc_lci_r2_q, D11, B-S, PCH_SM, NSA. Comprobado el 02-12-2026 (2026-Q2 = 4,7).
+
+## 31. Afiliados a la Seguridad Social (media mensual)
+
+- **Identificador:** `segsocial-afiliados-medios`
+- **Organismo:** Seguridad Social · **Serie:** `segsocial:afiliados-medios:total`
+- **Periodicidad:** mensual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen
+- **Metodología oficial:** https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8
+
+**Qué mide.** Número medio de personas afiliadas y en alta en la Seguridad Social cada mes (asalariados, autónomos y demás regímenes). Es el dato de empleo más rápido: se publica a primeros del mes siguiente.
+
+**Cómo se elabora y limitaciones.** Datos abiertos de la Seguridad Social (afiliados medios por régimen, sexo y nacionalidad). Se toma la fila «TOTAL» de todas las nacionalidades y regímenes. Una persona con dos empleos puede contar dos veces. La media se redondea a la unidad; el valor original con decimales se conserva. No está desestacionalizado: en verano y en Navidad suele subir.
+
+*Nota interna:* Consulta guardada PX-Web af1913af-e475-4307-84c4-fbd228d2fc07 (CSV Windows-1252). Comprobado el 02-12-2026: oct-2026 = 22.624.165.
+
+## 32. Afiliados extranjeros a la Seguridad Social (media mensual)
+
+- **Identificador:** `segsocial-afiliados-extranjeros`
+- **Organismo:** Seguridad Social · **Serie:** `segsocial:afiliados-medios:extranjeros`
+- **Periodicidad:** mensual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen
+- **Metodología oficial:** https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8
+
+**Qué mide.** Número medio de personas de nacionalidad extranjera afiliadas y en alta en la Seguridad Social cada mes. Muestra cuántos inmigrantes trabajan de forma regular.
+
+**Cómo se elabora y limitaciones.** Datos abiertos de la Seguridad Social. Se calcula restando al total los afiliados de nacionalidad española (resta exacta de dos cifras oficiales; incluye la fila «no consta»). Mide nacionalidad, no país de nacimiento: quien obtiene la nacionalidad española deja de contar aquí. La media se redondea a la unidad.
+
+*Nota interna:* Mismo fichero que segsocial-afiliados-medios: TOTAL menos «724. España».
+
+## 33. Paro registrado en las oficinas de empleo
+
+- **Identificador:** `sepe-paro-registrado`
+- **Organismo:** SEPE · **Serie:** `sepe:paro-registrado:suma-municipios`
+- **Periodicidad:** mensual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2019-01
+- **Fuente oficial:** https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio
+- **Metodología oficial:** https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio
+
+**Qué mide.** Número de personas inscritas como demandantes de empleo en paro en los servicios públicos de empleo el último día de cada mes.
+
+**Cómo se elabora y limitaciones.** Datos abiertos del SEPE «Paro registrado por municipio». El total de España es la suma de todos los municipios. En los municipios con menos de 5 parados el SEPE no da la cifra exacta por secreto estadístico y no se suman, por lo que el total puede quedar unos miles de personas por debajo del que publica el Ministerio de Trabajo en sus notas de prensa (la ficha de cada dato indica cuántos municipios faltan). No es la tasa de paro de la EPA: mide inscripciones en las oficinas, no una encuesta. Los fijos discontinuos sin actividad no cuentan como parados.
+
+*Nota interna:* Ficheros anuales Paro_por_municipios_AAAA_csv.csv en sede.sepe.gob.es (robots.txt permite la ruta). Comprobado el 02-12-2026: oct-2026 = 2.419.035 (1.587 municipios con «<5»). Relacionado con PP-EMP-0012. El fichero de 2020 no incluye diciembre de 2020: ese mes queda sin dato (no se estima).
 
 ## Avisos que acompañarán siempre a estos datos
 

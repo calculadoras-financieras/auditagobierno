@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 02-12-2026 — Conectores de paro registrado y afiliación (pendientes de aprobación) y principio M-030
+- Principio del propietario M-030: toda la web se centra en cómo cambia el país entre un Gobierno y otro, con las promesas electorales en el centro y lo que más preocupa a la gente.
+- Conectores nuevos `segsocial` (afiliados medios: total y extranjeros, desde 2018) y `sepe` (paro registrado, suma de municipios, desde 2019), con pruebas. Ficheros descargados con autorización del propietario (fuera de Git). Probado en local: oct-2026 afiliados 22.624.165; paro registrado 2.419.035.
+- Llegadas irregulares: sin vía automática legítima (Interior bloquea a los robots; ACNUR prohíbe su API). Ver docs/10-conectores.md.
+- 274 pruebas; recorrido de 554 páginas sin problemas.
+
 ## 02-12-2026 — Estadísticas que el Gobierno puede mover (M-029)
 - Aprobadas por el propietario y publicadas en pruebas las 20 fichas del día (datos cargados; el Gini falló una vez por la red y se cargó al reintentar).
 - Criterio del propietario (M-029): datos que cambian rápido y preocupan. Desactivadas en pruebas (con registro en el historial) 4 de largo plazo y retiradas del catálogo. Añadidas y aprobadas 6 nuevas de Eurostat comprobadas en directo: precio de alimentos, alquiler, electricidad y carburantes (mensuales), inflación subyacente (mensual) y salarios por hora (trimestral).

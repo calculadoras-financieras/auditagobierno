@@ -5,13 +5,13 @@
 export interface CatalogEntry {
   id: string; // id del indicador en la base de datos
   name: string;
-  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda';
-  connector: 'ine' | 'eurostat' | 'mivau';
+  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Seguridad Social' | 'SEPE';
+  connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe';
   /**
    * INE: código de serie. Eurostat: dataset y filtros que fijan una única serie.
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
-  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] };
+  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' } | { sepe: 'paro-registrado' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
   unit: string;
@@ -564,5 +564,56 @@ export const CATALOG: CatalogEntry[] = [
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
     notes: "Eurostat lc_lci_r2_q, D11, B-S, PCH_SM, NSA. Comprobado el 02-12-2026 (2026-Q2 = 4,7).",
+  },
+  {
+    id: "segsocial-afiliados-medios",
+    name: "Afiliados a la Seguridad Social (media mensual)",
+    organism: "Seguridad Social",
+    connector: "segsocial",
+    source: { segsocial: 'total' },
+    periodicity: "mensual",
+    unit: "personas",
+    categoryId: "empleo",
+    definition: "Número medio de personas afiliadas y en alta en la Seguridad Social cada mes (asalariados, autónomos y demás regímenes). Es el dato de empleo más rápido: se publica a primeros del mes siguiente.",
+    methodology: "Datos abiertos de la Seguridad Social (afiliados medios por régimen, sexo y nacionalidad). Se toma la fila «TOTAL» de todas las nacionalidades y regímenes. Una persona con dos empleos puede contar dos veces. La media se redondea a la unidad; el valor original con decimales se conserva. No está desestacionalizado: en verano y en Navidad suele subir.",
+    methodologyUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8",
+    sourcePage: "https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen",
+    territorialCoverage: 'España',
+    historyFrom: "2018-01-01",
+    notes: "Consulta guardada PX-Web af1913af-e475-4307-84c4-fbd228d2fc07 (CSV Windows-1252). Comprobado el 02-12-2026: oct-2026 = 22.624.165.",
+  },
+  {
+    id: "segsocial-afiliados-extranjeros",
+    name: "Afiliados extranjeros a la Seguridad Social (media mensual)",
+    organism: "Seguridad Social",
+    connector: "segsocial",
+    source: { segsocial: 'extranjeros' },
+    periodicity: "mensual",
+    unit: "personas",
+    categoryId: "inmigracion",
+    definition: "Número medio de personas de nacionalidad extranjera afiliadas y en alta en la Seguridad Social cada mes. Muestra cuántos inmigrantes trabajan de forma regular.",
+    methodology: "Datos abiertos de la Seguridad Social. Se calcula restando al total los afiliados de nacionalidad española (resta exacta de dos cifras oficiales; incluye la fila «no consta»). Mide nacionalidad, no país de nacimiento: quien obtiene la nacionalidad española deja de contar aquí. La media se redondea a la unidad.",
+    methodologyUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8",
+    sourcePage: "https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen",
+    territorialCoverage: 'España',
+    historyFrom: "2018-01-01",
+    notes: "Mismo fichero que segsocial-afiliados-medios: TOTAL menos «724. España».",
+  },
+  {
+    id: "sepe-paro-registrado",
+    name: "Paro registrado en las oficinas de empleo",
+    organism: "SEPE",
+    connector: "sepe",
+    source: { sepe: 'paro-registrado' },
+    periodicity: "mensual",
+    unit: "personas",
+    categoryId: "empleo",
+    definition: "Número de personas inscritas como demandantes de empleo en paro en los servicios públicos de empleo el último día de cada mes.",
+    methodology: "Datos abiertos del SEPE «Paro registrado por municipio». El total de España es la suma de todos los municipios. En los municipios con menos de 5 parados el SEPE no da la cifra exacta por secreto estadístico y no se suman, por lo que el total puede quedar unos miles de personas por debajo del que publica el Ministerio de Trabajo en sus notas de prensa (la ficha de cada dato indica cuántos municipios faltan). No es la tasa de paro de la EPA: mide inscripciones en las oficinas, no una encuesta. Los fijos discontinuos sin actividad no cuentan como parados.",
+    methodologyUrl: "https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio",
+    sourcePage: "https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio",
+    territorialCoverage: 'España',
+    historyFrom: "2019-01-01",
+    notes: "Ficheros anuales Paro_por_municipios_AAAA_csv.csv en sede.sepe.gob.es (robots.txt permite la ruta). Comprobado el 02-12-2026: oct-2026 = 2.419.035 (1.587 municipios con «<5»). Relacionado con PP-EMP-0012. El fichero de 2020 no incluye diciembre de 2020: ese mes queda sin dato (no se estima).",
   },
 ];
