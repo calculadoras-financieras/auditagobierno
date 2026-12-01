@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 01-12-2026 — Viviendas terminadas: datos cargados y enlace preparado
+- El propietario aprobó y publicó las fichas `mivau-viviendas-terminadas` y `mivau-viviendas-libres-iniciadas`. Datos cargados en pruebas: 102 meses (2018-01 a 2026-06). Comprobación: 2024 terminadas = 100.980 y libres iniciadas = 112.220 (+ 23.967 protegidas iniciadas de la nota oficial = 136.187, la cifra del Ministerio).
+- Leyenda de las gráficas: «punto hueco» incluye también los datos estimados.
+- Script `npm run link-indicators`: añade enlaces de indicadores a compromisos ya publicados sin tocar su texto, citas ni estado, con registro en el historial. Ficha PP-VIV-0001 con «viviendas terminadas» (directa) e «iniciadas» (contexto). Probado en local; pendiente de la aprobación del propietario para aplicarlo en pruebas.
+
 ## 01-12-2026 — Limpieza de duplicados en la bandeja de candidatos (petición del propietario)
 - Criterio del propietario: no se registran dos medidas duplicadas; si una promesa se repite, se enlazan varias declaraciones.
 - Análisis con los programas reales: casi no hay repeticiones entre medidas distintas; el «ruido» era que el título de cada medida y sus frases salían como candidatos separados.

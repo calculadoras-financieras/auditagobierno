@@ -37,7 +37,7 @@ const hasProvisional = series.some((s) => s.points.some((p) => p.provisional && 
       <script type="application/json" class="chart-data" set:html={hoverJson} />
       {(hasProvisional || caption) && (
         <figcaption>
-          {hasProvisional && <span><span class="key-prov" aria-hidden="true"></span> Punto hueco: dato provisional o adelantado; el organismo puede corregirlo. </span>}
+          {hasProvisional && <span><span class="key-prov" aria-hidden="true"></span> Punto hueco: dato provisional, adelantado o estimado; el organismo puede corregirlo. </span>}
           {caption}
         </figcaption>
       )}

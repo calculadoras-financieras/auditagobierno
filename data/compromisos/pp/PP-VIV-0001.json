@@ -34,6 +34,17 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "mivau-viviendas-terminadas",
+      "relacion": "directa",
+      "nota": "Es el dato con el que se mide el compromiso (metodología PP-VIV-0001, M-015): viviendas terminadas libres (estimadas) + protegidas con calificación definitiva. Incluye toda la vivienda terminada, pública y privada."
+    },
+    {
+      "id": "mivau-viviendas-libres-iniciadas",
+      "relacion": "contextual",
+      "nota": "Contexto: las viviendas que se empiezan hoy serán las terminadas dentro de uno o dos años. Solo vivienda libre."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Sin plazo explícito: se evaluará al final de la legislatura. Falta decidir el indicador (viviendas terminadas o iniciadas; el propio programa dice que publicará ambas cifras cada año) y añadirlo al catálogo."
 }

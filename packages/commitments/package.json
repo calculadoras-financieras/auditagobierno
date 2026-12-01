@@ -22,7 +22,8 @@
     "boe-derogations": "node scripts/boe-derogations.ts",
     "report": "node scripts/report.ts",
     "candidates": "node scripts/candidates.ts",
-    "candidates-load": "node scripts/candidates-load.ts"
+    "candidates-load": "node scripts/candidates-load.ts",
+    "link-indicators": "node scripts/link-indicators.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

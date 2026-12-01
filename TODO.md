@@ -26,8 +26,8 @@
 - [x] Fases 7–8 (contenido): 2 evidencias (programas PP y VOX) y lote 1 de 20 compromisos, citas verificadas literalmente contra el PDF; importados en revisión en la base local.
 - [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
 - [x] Indicador de viviendas terminadas (MIVAU): conector y fichas preparados (01-12-2026).
-- [ ] Propietario: aprobar las fichas `mivau-viviendas-terminadas` y `mivau-viviendas-libres-iniciadas` en `/admin/indicadores`.
-- [ ] Después: enlazar el indicador con PP-VIV-0001 (cambio en un compromiso publicado: requiere corrección pública y aprobación).
+- [x] Fichas de vivienda aprobadas y publicadas por el propietario; datos cargados en pruebas (01-12-2026).
+- [ ] Enlazar los indicadores de vivienda con PP-VIV-0001 en pruebas (`npm run link-indicators`): preparado y probado en local; falta la aprobación del propietario.
 - [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
 - [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
 - [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
