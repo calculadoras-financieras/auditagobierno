@@ -24,15 +24,17 @@
 | 17 | Asalariados con contrato temporal | Eurostat | anual | % de los asalariados de 15 a 64 años |
 | 18 | Llegada de inmigrantes a España (al año) | Eurostat | anual | personas |
 | 19 | Solicitudes de asilo en España (al mes) | Eurostat | mensual | personas |
-| 20 | Gasto sanitario total (% del PIB) | Eurostat | anual | % del PIB |
-| 21 | Abandono temprano de la educación y la formación | Eurostat | anual | % de los jóvenes de 18 a 24 años |
-| 22 | Jóvenes de 25 a 34 años con estudios superiores | Eurostat | anual | % de la población de 25 a 34 años |
-| 23 | Déficit (o superávit) de las administraciones públicas (% del PIB) | Eurostat | anual | % del PIB (negativo = déficit) |
-| 24 | Renta por habitante (PIB per cápita en términos reales) | Eurostat | anual | euros por habitante (precios de 2020) |
-| 25 | Presión fiscal (impuestos y cotizaciones, % del PIB) | Eurostat | anual | % del PIB |
-| 26 | Hijos por mujer (fecundidad) | Eurostat | anual | hijos por mujer |
-| 27 | Precio de la electricidad para los hogares (con impuestos) | Eurostat | semestral | euros por kWh |
-| 28 | Gasto en investigación y desarrollo (% del PIB) | Eurostat | anual | % del PIB |
+| 20 | Abandono temprano de la educación y la formación | Eurostat | anual | % de los jóvenes de 18 a 24 años |
+| 21 | Déficit (o superávit) de las administraciones públicas (% del PIB) | Eurostat | anual | % del PIB (negativo = déficit) |
+| 22 | Renta por habitante (PIB per cápita en términos reales) | Eurostat | anual | euros por habitante (precios de 2020) |
+| 23 | Presión fiscal (impuestos y cotizaciones, % del PIB) | Eurostat | anual | % del PIB |
+| 24 | Precio de la electricidad para los hogares (con impuestos) | Eurostat | semestral | euros por kWh |
+| 25 | Precio de los alimentos: variación anual | Eurostat | mensual | % (tasa de variación anual) |
+| 26 | Precio del alquiler de vivienda: variación anual | Eurostat | mensual | % (tasa de variación anual) |
+| 27 | Precio de la electricidad: variación anual | Eurostat | mensual | % (tasa de variación anual) |
+| 28 | Precio de los carburantes: variación anual | Eurostat | mensual | % (tasa de variación anual) |
+| 29 | Inflación subyacente (sin energía ni alimentos) | Eurostat | mensual | % (tasa de variación anual) |
+| 30 | Salarios por hora trabajada: variación anual | Eurostat | trimestral | % (tasa de variación anual) |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -323,22 +325,7 @@
 
 *Nota interna:* Eurostat migr_asyappctzm, applicant=TOTAL. Comprobado el 02-12-2026 (2026-08 = 3.045). Relacionado con PP-INM-0007.
 
-## 20. Gasto sanitario total (% del PIB)
-
-- **Identificador:** `eurostat-gasto-sanitario-pib`
-- **Organismo:** Eurostat · **Serie:** `hlth_sha11_hf?geo=ES&icha11_hf=TOT_HF&unit=PC_GDP`
-- **Periodicidad:** anual · **Unidad:** % del PIB · **Cobertura:** España
-- **Histórico que se cargará:** desde 2010-01
-- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table
-- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/hlth_sha11_esms.htm
-
-**Qué mide.** Gasto total en sanidad en España (público y privado) en porcentaje del producto interior bruto.
-
-**Cómo se elabora y limitaciones.** Cuentas de Salud con el sistema común de la OCDE, Eurostat y la OMS. Incluye todo el gasto, público y privado. Se publica con unos dos años de retraso.
-
-*Nota interna:* Eurostat hlth_sha11_hf, icha11_hf=TOT_HF. Comprobado el 02-12-2026 (2024 = 9,25).
-
-## 21. Abandono temprano de la educación y la formación
+## 20. Abandono temprano de la educación y la formación
 
 - **Identificador:** `eurostat-abandono-escolar`
 - **Organismo:** Eurostat · **Serie:** `edat_lfse_14?age=Y18-24&geo=ES&sex=T&unit=PC&wstatus=POP`
@@ -353,22 +340,7 @@
 
 *Nota interna:* Eurostat edat_lfse_14. Comprobado el 02-12-2026 (2025 = 12,8).
 
-## 22. Jóvenes de 25 a 34 años con estudios superiores
-
-- **Identificador:** `eurostat-estudios-superiores-25-34`
-- **Organismo:** Eurostat · **Serie:** `edat_lfse_03?age=Y25-34&geo=ES&isced11=ED5-8&sex=T&unit=PC`
-- **Periodicidad:** anual · **Unidad:** % de la población de 25 a 34 años · **Cobertura:** España
-- **Histórico que se cargará:** desde 2010-01
-- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_03/default/table
-- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/edat1_esms.htm
-
-**Qué mide.** Porcentaje de personas de 25 a 34 años con estudios superiores (universidad o FP de grado superior).
-
-**Cómo se elabora y limitaciones.** Encuesta de Población Activa (INE) con el método común europeo, media anual.
-
-*Nota interna:* Eurostat edat_lfse_03, isced11=ED5-8. Comprobado el 02-12-2026 (2025 = 52,5).
-
-## 23. Déficit (o superávit) de las administraciones públicas (% del PIB)
+## 21. Déficit (o superávit) de las administraciones públicas (% del PIB)
 
 - **Identificador:** `eurostat-deficit-publico-pib`
 - **Organismo:** Eurostat · **Serie:** `gov_10dd_edpt1?geo=ES&na_item=B9&sector=S13&unit=PC_GDP`
@@ -383,7 +355,7 @@
 
 *Nota interna:* Eurostat gov_10dd_edpt1, na_item=B9. Comprobado el 02-12-2026 (2025 = -2,4).
 
-## 24. Renta por habitante (PIB per cápita en términos reales)
+## 22. Renta por habitante (PIB per cápita en términos reales)
 
 - **Identificador:** `eurostat-pib-per-capita`
 - **Organismo:** Eurostat · **Serie:** `sdg_08_10?geo=ES&na_item=B1GQ&unit=CLV20_EUR_HAB`
@@ -398,7 +370,7 @@
 
 *Nota interna:* Eurostat sdg_08_10, unit=CLV20_EUR_HAB. Comprobado el 02-12-2026 (2025 = 28.260).
 
-## 25. Presión fiscal (impuestos y cotizaciones, % del PIB)
+## 23. Presión fiscal (impuestos y cotizaciones, % del PIB)
 
 - **Identificador:** `eurostat-presion-fiscal`
 - **Organismo:** Eurostat · **Serie:** `gov_10a_taxag?geo=ES&na_item=D2_D5_D91_D61_M_D995&sector=S13_S212&unit=PC_GDP`
@@ -413,22 +385,7 @@
 
 *Nota interna:* Eurostat gov_10a_taxag. Comprobado el 02-12-2026 (2025 = 38,1).
 
-## 26. Hijos por mujer (fecundidad)
-
-- **Identificador:** `eurostat-fecundidad`
-- **Organismo:** Eurostat · **Serie:** `demo_find?geo=ES&indic_de=TOTFERRT`
-- **Periodicidad:** anual · **Unidad:** hijos por mujer · **Cobertura:** España
-- **Histórico que se cargará:** desde 2010-01
-- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table
-- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/demo_fer_esms.htm
-
-**Qué mide.** Número medio de hijos que tendría una mujer a lo largo de su vida si se mantuvieran las pautas de natalidad de ese año.
-
-**Cómo se elabora y limitaciones.** Estadística de nacimientos del INE difundida por Eurostat. Se publica con más de un año de retraso.
-
-*Nota interna:* Eurostat demo_find, TOTFERRT. Comprobado el 02-12-2026 (2024 = 1,1).
-
-## 27. Precio de la electricidad para los hogares (con impuestos)
+## 24. Precio de la electricidad para los hogares (con impuestos)
 
 - **Identificador:** `eurostat-precio-electricidad-hogares`
 - **Organismo:** Eurostat · **Serie:** `nrg_pc_204?currency=EUR&geo=ES&nrg_cons=KWH2500-4999&siec=E7000&tax=I_TAX&unit=KWH`
@@ -443,20 +400,95 @@
 
 *Nota interna:* Eurostat nrg_pc_204, banda DC, I_TAX, EUR. Comprobado el 02-12-2026 (2026-S1 = 0,2509).
 
-## 28. Gasto en investigación y desarrollo (% del PIB)
+## 25. Precio de los alimentos: variación anual
 
-- **Identificador:** `eurostat-gasto-id-pib`
-- **Organismo:** Eurostat · **Serie:** `rd_e_gerdtot?geo=ES&sectperf=TOTAL&unit=PC_GDP`
-- **Periodicidad:** anual · **Unidad:** % del PIB · **Cobertura:** España
-- **Histórico que se cargará:** desde 2010-01
-- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table
-- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/rd_esms.htm
+- **Identificador:** `eurostat-ipca-alimentos`
+- **Organismo:** Eurostat · **Serie:** `prc_hicp_minr?coicop18=CP011&geo=ES&unit=RCH_A`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
 
-**Qué mide.** Gasto total en investigación y desarrollo (empresas, administraciones, universidades e instituciones sin fines de lucro) en porcentaje del PIB.
+**Qué mide.** Cuánto han subido o bajado, en porcentaje, los precios de los alimentos en España respecto al mismo mes del año anterior.
 
-**Cómo se elabora y limitaciones.** Estadística de I+D del INE con el método común europeo (Manual de Frascati). Se publica con más de un año de retraso.
+**Cómo se elabora y limitaciones.** Índice de Precios de Consumo Armonizado (IPCA) que el INE elabora para Eurostat con el método común europeo. El último mes puede ser un dato adelantado y revisarse.
 
-*Nota interna:* Eurostat rd_e_gerdtot. Comprobado el 02-12-2026 (2024 = 1,5).
+*Nota interna:* Eurostat prc_hicp_minr, CP011. Comprobado el 02-12-2026 (2026-10 = 2,6). Relacionado con PP-FIS-0012 (IVA 0 % de los alimentos básicos).
+
+## 26. Precio del alquiler de vivienda: variación anual
+
+- **Identificador:** `eurostat-ipca-alquiler`
+- **Organismo:** Eurostat · **Serie:** `prc_hicp_minr?coicop18=CP0411&geo=ES&unit=RCH_A`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+
+**Qué mide.** Cuánto han cambiado, en porcentaje, los alquileres que pagan los inquilinos por su vivienda habitual respecto al mismo mes del año anterior.
+
+**Cómo se elabora y limitaciones.** Índice de Precios de Consumo Armonizado (IPCA) que el INE elabora para Eurostat con el método común europeo. El último mes puede ser un dato adelantado y revisarse. Incluye todos los contratos de alquiler en vigor, no solo los nuevos.
+
+*Nota interna:* Eurostat prc_hicp_minr, CP0411. Comprobado el 02-12-2026 (2026-10 = 2,7).
+
+## 27. Precio de la electricidad: variación anual
+
+- **Identificador:** `eurostat-ipca-electricidad`
+- **Organismo:** Eurostat · **Serie:** `prc_hicp_minr?coicop18=CP0451&geo=ES&unit=RCH_A`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+
+**Qué mide.** Cuánto ha cambiado, en porcentaje, el precio de la electricidad que pagan los hogares respecto al mismo mes del año anterior (con impuestos).
+
+**Cómo se elabora y limitaciones.** Índice de Precios de Consumo Armonizado (IPCA) que el INE elabora para Eurostat con el método común europeo. El último mes puede ser un dato adelantado y revisarse.
+
+*Nota interna:* Eurostat prc_hicp_minr, CP0451. Comprobado el 02-12-2026 (2026-10 = 11,1). Relacionado con PP-FIS-0015 y VOX-FIS-0006.
+
+## 28. Precio de los carburantes: variación anual
+
+- **Identificador:** `eurostat-ipca-carburantes`
+- **Organismo:** Eurostat · **Serie:** `prc_hicp_minr?coicop18=CP0722&geo=ES&unit=RCH_A`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+
+**Qué mide.** Cuánto ha cambiado, en porcentaje, el precio de la gasolina, el gasóleo y otros carburantes para vehículos respecto al mismo mes del año anterior.
+
+**Cómo se elabora y limitaciones.** Índice de Precios de Consumo Armonizado (IPCA) que el INE elabora para Eurostat con el método común europeo. El último mes puede ser un dato adelantado y revisarse.
+
+*Nota interna:* Eurostat prc_hicp_minr, CP0722. Comprobado el 02-12-2026 (2026-10 = 28,7).
+
+## 29. Inflación subyacente (sin energía ni alimentos)
+
+- **Identificador:** `eurostat-ipca-subyacente`
+- **Organismo:** Eurostat · **Serie:** `prc_hicp_minr?coicop18=TOT_X_NRG_FOOD&geo=ES&unit=RCH_A`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+
+**Qué mide.** Variación anual de los precios sin contar la energía, los alimentos, el alcohol y el tabaco, que son los más volátiles. Muestra la tendencia de fondo de la inflación.
+
+**Cómo se elabora y limitaciones.** Índice de Precios de Consumo Armonizado (IPCA) que el INE elabora para Eurostat con el método común europeo. El último mes puede ser un dato adelantado y revisarse.
+
+*Nota interna:* Eurostat prc_hicp_minr, TOT_X_NRG_FOOD. Comprobado el 02-12-2026 (2026-11 = 3,0).
+
+## 30. Salarios por hora trabajada: variación anual
+
+- **Identificador:** `eurostat-coste-salarial-variacion-anual`
+- **Organismo:** Eurostat · **Serie:** `lc_lci_r2_q?geo=ES&lcstruct=D11&nace_r2=B-S&s_adj=NSA&unit=PCH_SM`
+- **Periodicidad:** trimestral · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm
+
+**Qué mide.** Cuánto han subido, en porcentaje, los sueldos por hora trabajada en España (industria, construcción y servicios) respecto al mismo trimestre del año anterior. No descuenta la inflación: para saber si se gana poder adquisitivo hay que compararlo con la inflación.
+
+**Cómo se elabora y limitaciones.** Índice de Coste Laboral (componente de sueldos y salarios) que elabora el INE con el método común europeo. Mide el coste por hora efectivamente trabajada; puede variar por cambios en las horas trabajadas o en el calendario. Los últimos trimestres pueden revisarse.
+
+*Nota interna:* Eurostat lc_lci_r2_q, D11, B-S, PCH_SM, NSA. Comprobado el 02-12-2026 (2026-Q2 = 4,7).
 
 ## Avisos que acompañarán siempre a estos datos
 
