@@ -1,0 +1,56 @@
+{
+  "codigo": "VOX-TER-0001",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Actualizar el complemento de insularidad del personal del sector público estatal en las islas al coste de vida real",
+  "categoria": "politica-territorial",
+  "tipo": "administrativo",
+  "objetivo": "Complemento de insularidad actualizado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Actualizar el complemento de insularidad para el personal en activo del sector público estatal en los territorios insulares con el fin de adaptarlo al coste de vida real.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 4)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 8,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    },
+    {
+      "id": "c1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Mejora de las ayudas al transporte a la Península.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 4). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 8,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

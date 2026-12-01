@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-INM-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reconocer la nacionalidad por ascendencia solo a quienes acrediten de forma efectiva ser descendientes de exiliados españoles",
+  "categoria": "inmigracion",
+  "tipo": "legislativo",
+  "objetivo": "Requisitos de acreditación más estrictos para la nacionalidad de descendientes de exiliados",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Garantizaremos que la nacionalidad se reconozca únicamente a quienes acrediten de forma efectiva su condición de descendientes de exiliados españoles.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 143)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 50,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

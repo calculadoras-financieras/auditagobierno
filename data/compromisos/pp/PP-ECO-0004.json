@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ECO-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Presentar cada año los Presupuestos Generales del Estado en las Cortes",
+  "categoria": "economia",
+  "tipo": "institucional",
+  "objetivo": "Un proyecto de Presupuestos presentado en las Cortes cada año de la legislatura",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El Gobierno cumplirá con su obligación constitucional de presentar cada año los Presupuestos Generales del Estado para que las Cortes los debatan.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 65)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 30,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.55
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

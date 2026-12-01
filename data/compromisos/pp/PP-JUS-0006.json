@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-JUS-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reducir los aforamientos a una concepción limitada y justificada",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Menos aforamientos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Corregiremos la extensión excesiva de los aforamientos para devolverlos a una concepción limitada y justificada, conforme a la Constitución y a los estándares europeos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 61)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 29,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.7
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

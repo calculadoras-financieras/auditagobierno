@@ -12,7 +12,8 @@ import { CommitmentFileSchema } from '../src/schema.ts';
 import { MethodologyFileSchema } from '../src/methodology.ts';
 import { parseArgs, ROOT } from './common.ts';
 
-type Ref = { partido: string; pagina: number; cita: string };
+/** `recorte`: parte LITERAL de la frase que se publica (para quitar restos de títulos o números de página pegados). */
+type Ref = { partido: string; pagina: number; cita: string; recorte?: string };
 type Kind = 'promesa_explicita' | 'compromiso_condicionado' | 'objetivo_general';
 interface Ficha {
   codigo: string;
@@ -37,6 +38,8 @@ interface Ficha {
     nota?: string;
     hitos?: string[];
     normas?: { boe_id: string; titulo: string }[];
+    plazo_propio?: string; // si el compromiso fija su propio plazo («antes de 2029»)
+    fuentes_extra?: { nombre: string; url: string | null }[];
   };
   notas_revision?: string;
 }
@@ -81,9 +84,10 @@ function find(r: Ref, where: string): Raw & { id: string } {
   if (hits.length !== 1) throw new Error(`${where}: «${r.cita}» (p. ${r.pagina}, ${r.partido}) coincide con ${hits.length} frases; hace falta exactamente 1`);
   const c = hits[0]!;
   const id = candidateId(r.partido, c);
+  if (r.recorte !== undefined && !c.quote.includes(r.recorte)) throw new Error(`${where}: el recorte «${r.recorte}» no es una parte literal de la frase`);
   if (used.has(id)) throw new Error(`${where}: la frase «${r.cita}» ya se usó en ${used.get(id)}`);
   used.set(id, where);
-  return { ...c, id };
+  return { ...c, id, quote: r.recorte ?? c.quote };
 }
 
 const triage: { id: string; triage: 'clara' | 'dudosa' | 'vaga'; ficha: string | null; nota: string | null; existente?: string }[] = [];
@@ -129,11 +133,12 @@ for (const f of lote.fichas) {
     const methodology = MethodologyFileSchema.parse({
       codigo: f.codigo, version: 1, tipo: f.tipo,
       descripcion: `Compromiso ${TYPE_LABEL[f.tipo]}: se comprueba si ${m.que}${m.que.endsWith('.') ? '' : '.'}${m.nota ? ` ${m.nota}` : ''} ${TAIL}`,
-      periodo: { inicio: 'toma_de_posesion', fin: 'fin_legislatura', plazo_propio_texto: null },
+      periodo: m.plazo_propio ? { inicio: 'toma_de_posesion', fin: 'plazo_propio', plazo_propio_texto: m.plazo_propio } : { inicio: 'toma_de_posesion', fin: 'fin_legislatura', plazo_propio_texto: null },
       fuentes: [
         { nombre: 'Boletín Oficial del Estado (BOE)', url: 'https://www.boe.es' },
         ...(isLaw ? [{ nombre: 'Congreso de los Diputados (tramitación de iniciativas)', url: 'https://www.congreso.es' }] : []),
         { nombre: 'Referencias del Consejo de Ministros (La Moncloa)', url: 'https://www.lamoncloa.gob.es' },
+        ...(m.fuentes_extra ?? []),
       ],
       normas_afectadas: m.normas ?? [], indicadores: [],
       hitos: m.hitos ?? (isLaw
@@ -148,7 +153,7 @@ for (const f of lote.fichas) {
         cumplido: m.cumplido,
         parcialmente_cumplido: m.parcial ?? 'Se aprueba solo una parte de lo comprometido, o con un alcance claramente menor.',
         en_ejecucion: isLaw ? 'Consta al menos el primer paso (proyecto, real decreto-ley o proposición de ley registrada) y la legislatura no ha terminado.' : 'Consta el anuncio oficial o el inicio de la tramitación y la legislatura no ha terminado.',
-        incumplido: isLaw ? 'Termina la legislatura sin que se haya publicado en el BOE una norma con ese contenido.' : 'Termina la legislatura sin que conste oficialmente lo comprometido.',
+        incumplido: m.plazo_propio ? `Vence el plazo comprometido (${m.plazo_propio}) sin que conste oficialmente lo comprometido.` : isLaw ? 'Termina la legislatura sin que se haya publicado en el BOE una norma con ese contenido.' : 'Termina la legislatura sin que conste oficialmente lo comprometido.',
         sin_avances_acreditados: 'No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.',
         no_evaluable: 'Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.',
         suspendido_retirado: 'El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.',

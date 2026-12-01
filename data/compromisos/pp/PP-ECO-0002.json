@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ECO-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Ampliar las competencias de la AIReF para evaluar el gasto y la sostenibilidad de la deuda y controlar las reglas fiscales en todas las administraciones",
+  "categoria": "economia",
+  "tipo": "legislativo",
+  "objetivo": "Reforma legal que amplíe las competencias de la AIReF",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Además, ampliaremos las competencias de la AIReF para evaluar el gasto y la sostenibilidad de la deuda y reforzar su papel de control en el cumplimiento de las reglas fiscales en todas las administraciones.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 4)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

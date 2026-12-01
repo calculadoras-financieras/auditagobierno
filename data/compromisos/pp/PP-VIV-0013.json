@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-VIV-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Crear la «Hucha Hogar Joven»: cuenta de ahorro para la primera vivienda de los menores de 40 años con deducción del 20 % y aval",
+  "categoria": "vivienda",
+  "tipo": "legislativo",
+  "objetivo": "Cuenta de ahorro-vivienda joven con aportaciones de hasta 2.000 euros al año, deducción del 20 %, límite de 40.000 euros y aval equivalente",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Los jóvenes menores de 40 años podrán aportar hasta 2.000 euros al año a una cuenta de ahorro para la compra de su primera vivienda, con una deducción fiscal del 20% de lo aportado.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 155)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 55,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.5
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

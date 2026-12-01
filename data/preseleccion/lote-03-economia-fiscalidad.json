@@ -1,0 +1,579 @@
+{
+  "lote": "03-economia-fiscalidad",
+  "fichas": [
+    {
+      "codigo": "PP-ECO-0002", "partidos": ["pp"], "categoria": "economia", "tipo": "legislativo",
+      "texto": "Ampliar las competencias de la AIReF para evaluar el gasto y la sostenibilidad de la deuda y controlar las reglas fiscales en todas las administraciones",
+      "objetivo": "Reforma legal que amplíe las competencias de la AIReF",
+      "declaraciones": [{ "partido": "pp", "pagina": 13, "cita": "Además, ampliaremos las competencias de la AIReF", "recorte": "Además, ampliaremos las competencias de la AIReF para evaluar el gasto y la sostenibilidad de la deuda y reforzar su papel de control en el cumplimiento de las reglas fiscales en todas las administraciones." }],
+      "metodologia": { "que": "se publica una reforma que amplíe las competencias de la Autoridad Independiente de Responsabilidad Fiscal (AIReF) en evaluación del gasto, sostenibilidad de la deuda y control de las reglas fiscales", "cumplido": "Se publica en el BOE una norma que amplía esas competencias de la AIReF." }
+    },
+    {
+      "codigo": "PP-ECO-0003", "partidos": ["pp"], "categoria": "economia", "tipo": "administrativo",
+      "texto": "Evaluar cada año, antes del presupuesto, programas de gasto con criterios independientes y publicar las conclusiones con el proyecto de presupuestos",
+      "objetivo": "Evaluaciones independientes anuales de programas de gasto publicadas con el proyecto de Presupuestos",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Las conclusiones se publicarán con el proyecto de presupuestos" }],
+      "tambien": [{ "partido": "pp", "pagina": 13, "cita": "Cada año, antes de aprobar el presupuesto" }],
+      "metodologia": { "que": "cada año, antes del presupuesto, se evalúan programas de gasto con criterios independientes y sus conclusiones se publican con el proyecto de Presupuestos", "cumplido": "Cada proyecto de Presupuestos Generales del Estado de la legislatura se presenta acompañado de las conclusiones publicadas de evaluaciones independientes de programas de gasto.", "parcial": "Se hacen y publican evaluaciones solo algunos años, o no se publican junto al proyecto de Presupuestos.", "hitos": ["Se encarga la primera evaluación independiente de programas de gasto.", "Se publican sus conclusiones junto al proyecto de Presupuestos.", "Se repite cada año de la legislatura."] }
+    },
+    {
+      "codigo": "PP-ECO-0004", "partidos": ["pp"], "categoria": "economia", "tipo": "institucional",
+      "texto": "Presentar cada año los Presupuestos Generales del Estado en las Cortes",
+      "objetivo": "Un proyecto de Presupuestos presentado en las Cortes cada año de la legislatura",
+      "declaraciones": [{ "partido": "pp", "pagina": 30, "cita": "El Gobierno cumplirá con su obligación constitucional" }],
+      "metodologia": { "que": "el Gobierno presenta en las Cortes un proyecto de Presupuestos Generales del Estado cada año de la legislatura", "cumplido": "Consta en el Congreso un proyecto de Presupuestos Generales del Estado presentado por el Gobierno para cada ejercicio de la legislatura.", "parcial": "Se presentan los Presupuestos solo algunos años.", "hitos": ["Presentación en el Congreso del proyecto de Presupuestos de cada ejercicio."], "fuentes_extra": [{ "nombre": "Congreso de los Diputados (tramitación de iniciativas)", "url": "https://www.congreso.es" }] }
+    },
+    {
+      "codigo": "PP-ECO-0005", "partidos": ["pp"], "categoria": "economia", "tipo": "institucional",
+      "texto": "Que el Senado examine cada año la ejecución de los Presupuestos y controle los fondos europeos y las transferencias a las comunidades autónomas",
+      "objetivo": "Examen anual en el Senado de la ejecución presupuestaria, los fondos europeos y las transferencias autonómicas",
+      "declaraciones": [{ "partido": "pp", "pagina": 30, "cita": "El Senado examinará cada año la ejecución" }],
+      "metodologia": { "que": "el Senado examina cada año la ejecución de los Presupuestos y controla los fondos europeos y las transferencias a las comunidades autónomas", "cumplido": "Consta cada año de la legislatura, en el Diario de Sesiones del Senado, un examen específico de la ejecución presupuestaria que incluye los fondos europeos y las transferencias a las comunidades autónomas.", "parcial": "El examen se hace solo algunos años o sin abarcar los tres aspectos.", "nota": "Depende del Senado, no del Gobierno: se indica la responsabilidad electoral del partido.", "hitos": ["El Senado acuerda el procedimiento de examen anual.", "Se celebra el examen de cada ejercicio."], "fuentes_extra": [{ "nombre": "Senado de España (Diario de Sesiones)", "url": "https://www.senado.es" }] }
+    },
+    {
+      "codigo": "PP-ECO-0006", "partidos": ["pp"], "categoria": "economia", "tipo": "administrativo",
+      "texto": "Implantar un test de productividad que evalúe, antes de aprobar cualquier nueva regulación económica, su impacto en el empleo, la productividad y la competitividad exterior",
+      "objetivo": "Evaluación obligatoria del impacto en productividad de la nueva regulación económica",
+      "declaraciones": [{ "partido": "pp", "pagina": 62, "cita": "Implantaremos un test de productividad" }],
+      "contexto": [{ "partido": "pp", "pagina": 62, "cita": "Revisaremos la normativa que frene la productividad" }],
+      "metodologia": { "que": "se establece con carácter obligatorio un test de productividad previo a la aprobación de la regulación económica", "cumplido": "Se publica en el BOE una norma que obliga a evaluar el impacto en el empleo, la productividad y la competitividad exterior antes de aprobar nueva regulación económica, y consta su aplicación." }
+    },
+    {
+      "codigo": "PP-ADM-0001", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "administrativo",
+      "texto": "Por cada norma nueva que se apruebe, eliminar tres vigentes",
+      "objetivo": "Regla de «una norma nueva, tres derogadas» aplicada",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "La tecnología liberará a los empleados públicos", "recorte": "PARA APROBAR UNA NORMA NUEVA, ELIMINAREMOS TRES VIGENTES." }],
+      "metodologia": { "que": "se adopta y se aplica la regla de eliminar tres normas vigentes por cada norma nueva", "cumplido": "Se adopta oficialmente la regla y los datos oficiales muestran que, en el conjunto de la legislatura, se derogan al menos tres normas por cada norma nueva del ámbito al que se aplique.", "parcial": "Se adopta la regla pero se deroga menos de tres normas por cada nueva, o solo en algunos ámbitos.", "nota": "El programa no detalla qué rango de normas abarca; la evaluación lo indicará con los datos oficiales que se publiquen.", "hitos": ["Se adopta oficialmente la regla (acuerdo, real decreto o ley).", "Se publican datos de normas aprobadas y derogadas."] }
+    },
+    {
+      "codigo": "PP-ADM-0002", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "administrativo",
+      "texto": "Aprobar un decreto de simplificación para eliminar burocracia a ciudadanos y empresas",
+      "objetivo": "Real decreto de simplificación administrativa publicado",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Aprobaremos un decreto de simplificación" }],
+      "metodologia": { "que": "se aprueba un decreto de simplificación administrativa", "cumplido": "Se publica en el BOE un real decreto (o real decreto-ley) de simplificación que elimina trámites a ciudadanos y empresas." }
+    },
+    {
+      "codigo": "PP-ADM-0003", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "cuantitativo",
+      "texto": "Reducir antes de 2029 las cargas administrativas un 25 % en general y un 35 % para las pymes",
+      "objetivo": "−25 % de cargas administrativas generales y −35 % para pymes antes de 2029",
+      "plazo_texto": "Antes de 2029",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Antes de 2029 reduciremos las cargas administrativas" }],
+      "metodologia": { "que": "las cargas administrativas se reducen antes de 2029 un 25 % en general y un 35 % para las pymes, según una medición oficial", "cumplido": "Una medición oficial publicada acredita, antes de 2029, una reducción de al menos el 25 % de las cargas administrativas generales y del 35 % de las de las pymes respecto al inicio.", "parcial": "La medición oficial acredita reducciones menores que las comprometidas.", "nota": "Si el Gobierno no publica una medición oficial con método conocido, el compromiso será «No evaluable» y se explicará: no se calculará con estimaciones propias.", "plazo_propio": "antes de 2029", "hitos": ["Se publica la medición oficial de partida.", "Se publica la medición final antes de 2029."] }
+    },
+    {
+      "codigo": "PP-ADM-0004", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Reformar la normativa estatal para que más actividades de bajo riesgo puedan iniciarse con una declaración responsable",
+      "objetivo": "Más actividades que se inician con declaración responsable",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Reformaremos la normativa estatal para que más actividades" }],
+      "metodologia": { "que": "se publica una reforma estatal que amplíe las actividades de bajo riesgo que pueden iniciarse con declaración responsable", "cumplido": "Se publica en el BOE una norma estatal que amplía las actividades que pueden iniciarse con declaración responsable." }
+    },
+    {
+      "codigo": "PP-ADM-0005", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Ampliar los casos de silencio administrativo positivo",
+      "objetivo": "Más supuestos de silencio positivo en la normativa",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Ampliaremos los supuestos de silencio administrativo positivo" }],
+      "contexto": [{ "partido": "pp", "pagina": 14, "cita": "Facilitaremos la subsanación de errores" }],
+      "metodologia": { "que": "se publica una norma que amplíe los supuestos de silencio administrativo positivo", "cumplido": "Se publica en el BOE una norma que amplía los procedimientos en los que el silencio administrativo es positivo.", "nota": "Lo que dependa de las comunidades autónomas y los ayuntamientos se mencionará como contexto." }
+    },
+    {
+      "codigo": "PP-ADM-0006", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Tramitar en un mismo expediente todas las autorizaciones e informes que necesite un proyecto, pidiendo a la vez los que no dependan unos de otros",
+      "objetivo": "Expediente único y tramitación simultánea de autorizaciones e informes",
+      "declaraciones": [{ "partido": "pp", "pagina": 15, "cita": "Integraremos en un mismo expediente" }],
+      "metodologia": { "que": "se publica una norma que integre en un solo expediente las autorizaciones e informes de un proyecto y obligue a pedir a la vez los independientes", "cumplido": "Se publica en el BOE una norma que establece el expediente único y la tramitación simultánea.", "parcial": "Se aprueba solo para algunos tipos de proyectos o solo en el ámbito estatal sin integrar los informes autonómicos y locales." }
+    },
+    {
+      "codigo": "PP-ADM-0007", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Reformar las reglas de suspensión para que los informes no vinculantes que llegan tarde no paralicen los expedientes",
+      "objetivo": "Los informes no vinculantes fuera de plazo dejan de suspender los expedientes",
+      "declaraciones": [{ "partido": "pp", "pagina": 15, "cita": "Reformaremos las reglas de suspensión" }],
+      "metodologia": { "que": "se publica una reforma de las reglas de suspensión de los procedimientos para que los informes no vinculantes fuera de plazo no los paralicen", "cumplido": "Se publica en el BOE una reforma con ese contenido." }
+    },
+    {
+      "codigo": "PP-ADM-0008", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Prorrogar las subvenciones solo tras una evaluación positiva de resultados y repartir las ayudas con baremos públicos e indicadores obligatorios",
+      "objetivo": "Prórroga de subvenciones condicionada a evaluación; baremos públicos e indicadores de resultado en las de mayor importe",
+      "declaraciones": [
+        { "partido": "pp", "pagina": 15, "cita": "Las subvenciones sólo se prorrogarán" },
+        { "partido": "pp", "pagina": 15, "cita": "Las ayudas se repartirán con baremos públicos" }
+      ],
+      "tambien": [{ "partido": "pp", "pagina": 15, "cita": "NINGUNA SUBVENCIÓN SE PRORROGARÁ" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 15, "cita": "Reforzaremos con más recursos aquellas" },
+        { "partido": "pp", "pagina": 15, "cita": "Sustituiremos las ayudas directas" },
+        { "partido": "pp", "pagina": 15, "cita": "También priorizaremos las reducciones", "recorte": "También priorizaremos las reducciones, exenciones o créditos fiscales sobre la subvención, para incentivar que el beneficiario se haga responsable de su éxito." }
+      ],
+      "metodologia": { "que": "se publica una norma por la que las subvenciones solo se prorrogan con evaluación positiva de resultados, se reparten con baremos públicos y las de mayor importe llevan indicadores obligatorios de resultado", "cumplido": "Se publica en el BOE una norma con las tres reglas.", "parcial": "La norma recoge solo una o dos de las tres reglas." }
+    },
+    {
+      "codigo": "PP-ADM-0009", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "legislativo",
+      "texto": "Dotar a la Junta Electoral Central de medios propios y estables y de capacidad efectiva para hacer cumplir sus acuerdos",
+      "objetivo": "Medios propios y estables y capacidad de ejecución para la Junta Electoral Central",
+      "declaraciones": [{ "partido": "pp", "pagina": 29, "cita": "Reforzaremos la Junta Electoral Central" }],
+      "tambien": [{ "partido": "pp", "pagina": 29, "cita": "LAS DECISIONES DE LA JUNTA ELECTORAL" }],
+      "metodologia": { "que": "se publica una norma que dote a la Junta Electoral Central de medios propios y estables y de capacidad efectiva para hacer cumplir sus acuerdos", "cumplido": "Se publica en el BOE una norma (previsiblemente, reforma de la ley electoral) con ese contenido.", "parcial": "Se aumentan los medios sin darle capacidad para hacer cumplir sus acuerdos, o al revés." }
+    },
+    {
+      "codigo": "PP-ADM-0010", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "institucional",
+      "texto": "Reformar los Reglamentos del Congreso y del Senado: limitar las prórrogas de plazos, no admitir enmiendas ajenas a cada ley y fijar plazos para las proposiciones del Senado",
+      "objetivo": "Reforma de los Reglamentos de las Cámaras con esas tres reglas",
+      "declaraciones": [
+        { "partido": "pp", "pagina": 35, "cita": "Reformaremos los Reglamentos del Congreso y del Senado" },
+        { "partido": "pp", "pagina": 35, "cita": "No se admitirán enmiendas ajenas" },
+        { "partido": "pp", "pagina": 35, "cita": "Fijaremos, además, plazos máximos" }
+      ],
+      "contexto": [
+        { "partido": "pp", "pagina": 35, "cita": "LAS LEYES SE DEBATIRÁN SIN TRAMPAS" },
+        { "partido": "pp", "pagina": 35, "cita": "Reforzaremos los servicios jurídicos de las Cámaras" }
+      ],
+      "metodologia": { "que": "se reforman los Reglamentos del Congreso y del Senado para limitar las prórrogas de plazos, inadmitir las enmiendas ajenas al contenido de cada ley y fijar plazos máximos para las proposiciones de ley del Senado", "cumplido": "Se publican en el BOE las reformas de los Reglamentos con las tres reglas.", "parcial": "La reforma recoge solo una o dos de las reglas, o solo en una de las Cámaras.", "nota": "Depende de las Cortes, no del Gobierno: se indica la responsabilidad electoral del partido.", "fuentes_extra": [{ "nombre": "Congreso de los Diputados (tramitación de iniciativas)", "url": "https://www.congreso.es" }, { "nombre": "Senado de España", "url": "https://www.senado.es" }] }
+    },
+    {
+      "codigo": "PP-ADM-0011", "partidos": ["pp"], "categoria": "administracion-publica", "tipo": "institucional",
+      "texto": "Celebrar el debate sobre el estado de la Nación cada año completo de legislatura",
+      "objetivo": "Un debate sobre el estado de la Nación por año completo de legislatura",
+      "declaraciones": [{ "partido": "pp", "pagina": 35, "cita": "El debate sobre el Estado de la Nación" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 35, "cita": "Aseguraremos que el presidente y los miembros del Gobierno" },
+        { "partido": "pp", "pagina": 35, "cita": "Cualquier imposibilidad de asistencia" }
+      ],
+      "metodologia": { "que": "se celebra un debate sobre el estado de la Nación en cada año completo de la legislatura", "cumplido": "Consta en el Diario de Sesiones del Congreso un debate sobre el estado de la Nación en cada año completo de la legislatura.", "parcial": "Se celebra solo algunos años.", "hitos": ["Debate de cada año completo de legislatura."], "fuentes_extra": [{ "nombre": "Congreso de los Diputados (Diario de Sesiones)", "url": "https://www.congreso.es" }] }
+    },
+    {
+      "codigo": "PP-EUR-0001", "partidos": ["pp"], "categoria": "union-europea", "tipo": "institucional",
+      "texto": "Sumarse a la petición de varios países europeos de una pausa de un año en las nuevas normas de la UE para revisar las existentes",
+      "objetivo": "España se suma oficialmente a esa petición",
+      "declaraciones": [{ "partido": "pp", "pagina": 14, "cita": "Nos sumaremos a la petición" }],
+      "metodologia": { "que": "el Gobierno de España se suma oficialmente a la petición de una pausa de un año en la aprobación de nuevas normas europeas", "cumplido": "Consta una declaración, carta o posición oficial del Gobierno de España sumándose a esa petición en las instituciones europeas.", "parcial": "El Gobierno expresa apoyo sin sumarse formalmente a la petición.", "hitos": ["Posición oficial del Gobierno en el Consejo de la UE o carta conjunta."], "fuentes_extra": [{ "nombre": "Consejo de la Unión Europea", "url": "https://www.consilium.europa.eu" }] }
+    },
+    {
+      "codigo": "PP-FIS-0007", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Acortar los plazos legales de devolución de impuestos",
+      "objetivo": "Plazos legales de devolución de impuestos más cortos",
+      "declaraciones": [{ "partido": "pp", "pagina": 15, "cita": "Acortaremos los plazos legales de devolución" }],
+      "metodologia": { "que": "se publica una norma que acorte los plazos legales de devolución de impuestos", "cumplido": "Se publica en el BOE una norma que reduce los plazos legales de devolución de los principales impuestos.", "parcial": "Se acortan los plazos solo de algún impuesto.", "nota": "La mejora del pago de ayudas que menciona la misma frase no tiene un objetivo comprobable y no se evalúa." }
+    },
+    {
+      "codigo": "PP-FIS-0008", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "cualitativo",
+      "texto": "No fragmentar más la gestión de los tributos del Estado: mantener la unidad de la Agencia Tributaria",
+      "objetivo": "Ninguna cesión de la gestión de tributos estatales que rompa la unidad de la Agencia Tributaria",
+      "declaraciones": [{ "partido": "pp", "pagina": 17, "cita": "La gestión de los tributos del Estado no se fragmentará" }],
+      "tambien": [{ "partido": "pp", "pagina": 17, "cita": "BLINDAREMOS LA UNIDAD DE LA AGENCIA TRIBUTARIA" }],
+      "contexto": [{ "partido": "pp", "pagina": 17, "cita": "Reforzaremos la participación de las Comunidades Autónomas" }],
+      "metodologia": { "que": "durante la legislatura no se aprueba ninguna norma o acuerdo que traspase a otras administraciones la gestión de tributos del Estado", "cumplido": "Termina la legislatura sin que se haya publicado ninguna norma o acuerdo que fragmente la gestión de los tributos del Estado.", "parcial": "Se aprueba una cesión limitada de gestión de algún tributo estatal.", "nota": "Es un compromiso de no hacer: se evalúa al final de la legislatura; mientras tanto figura «Sin avances acreditados» salvo que conste un incumplimiento.", "hitos": ["Revisión del BOE y de los acuerdos de las comisiones mixtas de traspasos durante la legislatura."] }
+    },
+    {
+      "codigo": "PP-PEN-0002", "partidos": ["pp"], "categoria": "pensiones", "tipo": "legislativo",
+      "texto": "Blindar legalmente la caja única de la Seguridad Social",
+      "objetivo": "Norma que refuerce legalmente la caja única de la Seguridad Social",
+      "declaraciones": [{ "partido": "pp", "pagina": 17, "cita": "Blindaremos legalmente la caja única", "recorte": "Blindaremos legalmente la caja única de la Seguridad Social: las cotizaciones seguirán financiando las pensiones y prestaciones en toda España, sin dividir los recursos por territorios." }],
+      "metodologia": { "que": "se publica una norma que refuerce legalmente la caja única de la Seguridad Social", "cumplido": "Se publica en el BOE una norma que establece expresamente la unidad de caja de la Seguridad Social e impide dividir sus recursos por territorios.", "parcial": "Se aprueba una norma que la menciona sin impedir expresamente su división." }
+    },
+    {
+      "codigo": "PP-PEN-0003", "partidos": ["pp"], "categoria": "pensiones", "tipo": "legislativo",
+      "texto": "Incentivar la jubilación activa con deducciones en el IRPF",
+      "objetivo": "Deducción en el IRPF para la jubilación activa",
+      "declaraciones": [{ "partido": "pp", "pagina": 43, "cita": "Incentivaremos la jubilación activa" }],
+      "metodologia": { "que": "se publica una deducción en el IRPF para quienes compatibilizan pensión y trabajo (jubilación activa)", "cumplido": "Se publica en el BOE una deducción en el IRPF vinculada a la jubilación activa." }
+    },
+    {
+      "codigo": "PP-SEG-0002", "partidos": ["pp"], "categoria": "seguridad", "tipo": "legislativo",
+      "texto": "Elevar a 3.000 euros la multa mínima por participar en actos de vandalismo durante desórdenes que alteren gravemente la seguridad ciudadana",
+      "objetivo": "Multa mínima de 3.000 euros por vandalismo en desórdenes graves",
+      "declaraciones": [{ "partido": "pp", "pagina": 18, "cita": "Elevaremos la multa mínima a 3.000 euros" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 18, "cita": "VANDALIZAR EL ESPACIO PÚBLICO" },
+        { "partido": "pp", "pagina": 18, "cita": "Agilizaremos la valoración de los daños" }
+      ],
+      "metodologia": { "que": "se publica una reforma que fije en 3.000 euros la multa mínima por vandalismo durante desórdenes graves", "cumplido": "Se publica en el BOE una norma que fija una multa mínima de 3.000 euros para esas conductas.", "parcial": "Se eleva la multa mínima por debajo de 3.000 euros." }
+    },
+    {
+      "codigo": "PP-JUS-0003", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Crear órganos judiciales especializados en ciberdelincuencia, delitos fiscales y delitos medioambientales",
+      "objetivo": "Juzgados o secciones especializados en esas materias",
+      "declaraciones": [{ "partido": "pp", "pagina": 21, "cita": "Especializaremos órganos en ciberdelincuencia" }],
+      "metodologia": { "que": "se crean o especializan órganos judiciales en ciberdelincuencia, delitos fiscales y delitos medioambientales", "cumplido": "Se publica en el BOE la creación o especialización de órganos judiciales en las tres materias.", "parcial": "Se especializan órganos solo en una o dos de las materias." }
+    },
+    {
+      "codigo": "PP-JUS-0004", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Regular la especialización de jueces y magistrados, sobre todo en violencia sobre la mujer, familia, infancia y capacidad",
+      "objetivo": "Norma que regule los procesos de especialización judicial",
+      "declaraciones": [{ "partido": "pp", "pagina": 21, "cita": "Se regularán con urgencia los procesos", "recorte": "Se regularán con urgencia los procesos de especialización de jueces y magistrados prioritariamente en materia de violencia sobre la mujer, familia, infancia y capacidad." }],
+      "metodologia": { "que": "se publica una norma que regule la especialización de jueces y magistrados en esas materias", "cumplido": "Se publica en el BOE una norma que regula los procesos de especialización en violencia sobre la mujer, familia, infancia y capacidad.", "parcial": "La norma abarca solo alguna de esas materias." }
+    },
+    {
+      "codigo": "PP-JUS-0005", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Reformar el suplicatorio para que no pueda convertirse en un instrumento de impunidad",
+      "objetivo": "Reforma de la regulación del suplicatorio",
+      "declaraciones": [{ "partido": "pp", "pagina": 29, "cita": "REFORMAREMOS EL SUPLICATORIO" }],
+      "tambien": [{ "partido": "pp", "pagina": 29, "cita": "Evitaremos que el suplicatorio" }],
+      "metodologia": { "que": "se publica una reforma de la regulación del suplicatorio", "cumplido": "Se publica una reforma (de los Reglamentos de las Cámaras o de la ley que lo regula) que limita el uso del suplicatorio." }
+    },
+    {
+      "codigo": "PP-JUS-0006", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Reducir los aforamientos a una concepción limitada y justificada",
+      "objetivo": "Menos aforamientos",
+      "declaraciones": [{ "partido": "pp", "pagina": 29, "cita": "Corregiremos la extensión excesiva de los aforamientos" }],
+      "metodologia": { "que": "se publica una reforma que reduce los aforamientos", "cumplido": "Se publica una reforma (constitucional, de los Estatutos o de las leyes orgánicas) que reduce de forma significativa los aforamientos.", "parcial": "Se reduce el aforamiento solo de algunos cargos.", "nota": "Una parte de los aforamientos está en la Constitución: su reforma exige mayorías reforzadas." }
+    },
+    {
+      "codigo": "PP-JUS-0007", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Aprobar un nuevo Estatuto del Ministerio Fiscal",
+      "objetivo": "Nuevo Estatuto Orgánico del Ministerio Fiscal publicado en el BOE",
+      "declaraciones": [{ "partido": "pp", "pagina": 31, "cita": "Aprobaremos un nuevo Estatuto del Ministerio Fiscal" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 32, "cita": "Reforzaremos el Consejo Fiscal" },
+        { "partido": "pp", "pagina": 32, "cita": "Regularemos el reparto de asuntos" }
+      ],
+      "metodologia": { "que": "se publica un nuevo Estatuto del Ministerio Fiscal", "cumplido": "Se publica en el BOE un nuevo Estatuto Orgánico del Ministerio Fiscal.", "parcial": "Se publica solo una reforma parcial del Estatuto vigente." }
+    },
+    {
+      "codigo": "PP-JUS-0008", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Hacer efectiva la prohibición de los homenajes a terroristas y responsabilizar a la autoridad que los permita o financie",
+      "objetivo": "Norma que haga responsable a la autoridad que permita o financie homenajes a terroristas",
+      "declaraciones": [{ "partido": "pp", "pagina": 47, "cita": "Haremos efectiva la prohibición de los homenajes" }],
+      "tambien": [{ "partido": "pp", "pagina": 47, "cita": "IMPEDIREMOS LOS HOMENAJES A ETARRAS" }],
+      "metodologia": { "que": "se publica una norma que haga responsable a la autoridad que permita o financie homenajes a terroristas", "cumplido": "Se publica en el BOE una norma que establece esa responsabilidad." }
+    },
+    {
+      "codigo": "PP-JUS-0009", "partidos": ["pp"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Que los condenados por terrorismo no accedan al tercer grado ni a la libertad condicional sin arrepentimiento veraz y colaboración efectiva con la Justicia",
+      "objetivo": "Norma que exija arrepentimiento y colaboración efectiva para el tercer grado y la libertad condicional en terrorismo",
+      "declaraciones": [{ "partido": "pp", "pagina": 47, "cita": "Además, reforzaremos la exigencia de colaboración" }],
+      "contexto": [{ "partido": "pp", "pagina": 47, "cita": "Daremos a la Audiencia Nacional" }],
+      "metodologia": { "que": "se publica una norma que endurezca los requisitos de colaboración con la Justicia para el tercer grado y la libertad condicional de los condenados por terrorismo", "cumplido": "Se publica en el BOE una norma con esos requisitos más estrictos.", "nota": "Si la norma fuera anulada por los tribunales, el estado se revisará y se explicará." }
+    },
+    {
+      "codigo": "PP-INM-0002", "partidos": ["pp"], "categoria": "inmigracion", "tipo": "legislativo",
+      "texto": "Reconocer la nacionalidad por ascendencia solo a quienes acrediten de forma efectiva ser descendientes de exiliados españoles",
+      "objetivo": "Requisitos de acreditación más estrictos para la nacionalidad de descendientes de exiliados",
+      "declaraciones": [{ "partido": "pp", "pagina": 50, "cita": "Garantizaremos que la nacionalidad se reconozca" }],
+      "tambien": [{ "partido": "pp", "pagina": 50, "cita": "DAREMOS SEGURIDAD JURÍDICA" }],
+      "metodologia": { "que": "se publica una norma que exija acreditar de forma efectiva la condición de descendiente de exiliados para obtener la nacionalidad por esa vía", "cumplido": "Se publica en el BOE una norma con requisitos de acreditación más estrictos para esa vía de nacionalidad." }
+    },
+    {
+      "codigo": "PP-FIS-0009", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Ampliar a cuatro años el plazo para reinvertir lo obtenido con la venta de la vivienda habitual sin perder la exención en el IRPF",
+      "objetivo": "Plazo de reinversión de cuatro años en la exención por venta de vivienda habitual",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Ampliaremos a cuatro años el plazo para reinvertir" }],
+      "metodologia": { "que": "se publica la ampliación a cuatro años del plazo de reinversión en vivienda habitual", "cumplido": "Se publica en el BOE una norma que amplía a cuatro años ese plazo.", "parcial": "Se amplía el plazo, pero a menos de cuatro años." }
+    },
+    {
+      "codigo": "PP-VIV-0013", "partidos": ["pp"], "categoria": "vivienda", "tipo": "legislativo",
+      "texto": "Crear la «Hucha Hogar Joven»: cuenta de ahorro para la primera vivienda de los menores de 40 años con deducción del 20 % y aval",
+      "objetivo": "Cuenta de ahorro-vivienda joven con aportaciones de hasta 2.000 euros al año, deducción del 20 %, límite de 40.000 euros y aval equivalente",
+      "declaraciones": [{ "partido": "pp", "pagina": 55, "cita": "Los jóvenes menores de 40 años podrán aportar" }],
+      "tambien": [
+        { "partido": "pp", "pagina": 55, "cita": "CREAREMOS LA HUCHA HOGAR JOVEN" },
+        { "partido": "pp", "pagina": 55, "cita": "El límite de aportaciones acumuladas" },
+        { "partido": "pp", "pagina": 55, "cita": "Además, podrán acceder a un aval" }
+      ],
+      "metodologia": { "que": "se crea la cuenta de ahorro para la primera vivienda de los menores de 40 años con las condiciones comprometidas", "cumplido": "Se publica en el BOE la cuenta con aportaciones de hasta 2.000 euros al año, deducción del 20 %, límite acumulado de 40.000 euros y acceso a un aval equivalente al ahorro.", "parcial": "Se crea la cuenta con condiciones menos favorables o sin el aval." }
+    },
+    {
+      "codigo": "PP-FIS-0010", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Elevar los mínimos personales y familiares del IRPF y bajar el IRPF de las rentas medias y bajas y de las familias",
+      "objetivo": "Mínimos personales y familiares más altos y rebaja del IRPF para rentas medias y bajas",
+      "declaraciones": [{ "partido": "pp", "pagina": 60, "cita": "Elevaremos los mínimos personales y familiares" }],
+      "metodologia": { "que": "se publica una reforma del IRPF que eleva los mínimos personales y familiares y rebaja el impuesto a las rentas medias y bajas", "cumplido": "Se publica en el BOE una reforma del IRPF que eleva los mínimos personales y familiares y reduce la cuota de las rentas medias y bajas.", "parcial": "Solo se elevan los mínimos o solo se rebaja la tarifa." }
+    },
+    {
+      "codigo": "PP-FIS-0011", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Deflactar la tarifa del IRPF y actualizar sus principales parámetros con la inflación",
+      "objetivo": "Tarifa y parámetros del IRPF actualizados con la inflación",
+      "declaraciones": [{ "partido": "pp", "pagina": 60, "cita": "Deflactaremos la tarifa" }],
+      "metodologia": { "que": "se publica la deflactación de la tarifa del IRPF y la actualización de sus principales parámetros", "cumplido": "Se publica en el BOE la actualización de la tarifa y de los principales parámetros del IRPF con la inflación.", "parcial": "Se actualiza solo la tarifa o solo algunos parámetros, o una sola vez si la inflación sigue siendo significativa." }
+    },
+    {
+      "codigo": "PP-FIS-0012", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Aplicar un IVA del 0 % a los alimentos básicos, incluidos la carne, el pescado y las conservas, mientras persista la crisis de inflación",
+      "objetivo": "IVA del 0 % a los alimentos básicos (con carne, pescado y conservas)",
+      "condicion": "Mientras persista la crisis de inflación y de poder adquisitivo",
+      "declaraciones": [{ "partido": "pp", "pagina": 61, "cita": "Mientras persista la actual crisis", "condicion": "Mientras persista la crisis de inflación y de poder adquisitivo" }],
+      "tambien": [{ "partido": "pp", "pagina": 61, "cita": "REBAJAREMOS EL IVA DE LOS ALIMENTOS" }],
+      "metodologia": { "que": "se publica la aplicación del IVA del 0 % a los alimentos básicos, incluidos la carne, el pescado y las conservas", "cumplido": "Se publica en el BOE y entra en vigor un IVA del 0 % para los alimentos básicos que incluya la carne, el pescado y las conservas.", "parcial": "El IVA del 0 % se aplica a menos alimentos de los comprometidos (por ejemplo, sin la carne o el pescado).", "nota": "El compromiso está condicionado a que persista la crisis de inflación; si el Gobierno no lo aplica alegando que ya no hay crisis, se mostrará la inflación oficial del INE como contexto, sin interpretar." }
+    },
+    {
+      "codigo": "PP-FIS-0013", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Que los profesionales que vengan a trabajar en grandes proyectos tecnológicos tributen al 20 % durante seis años",
+      "objetivo": "Tipo del 20 % durante seis años para esos profesionales",
+      "declaraciones": [{ "partido": "pp", "pagina": 62, "cita": "Y los profesionales que vengan a trabajar" }],
+      "contexto": [{ "partido": "pp", "pagina": 62, "cita": "Agilizaremos la incorporación de investigadores" }],
+      "metodologia": { "que": "se publica un régimen fiscal del 20 % durante seis años para los profesionales que vengan a trabajar en grandes proyectos tecnológicos", "cumplido": "Se publica en el BOE ese régimen especial (tipo del 20 % durante seis años).", "parcial": "Se aprueba con un tipo o una duración distintos." }
+    },
+    {
+      "codigo": "PP-FIS-0014", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Que las familias con un enfermo de cáncer, ELA u otra enfermedad grave se deduzcan en el IRPF los gastos de tratamiento y cuidados",
+      "objetivo": "Deducción en el IRPF de los gastos acreditados de tratamiento y cuidados de enfermedades graves",
+      "declaraciones": [{ "partido": "pp", "pagina": 70, "cita": "Las familias con un enfermo de cáncer" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 70, "cita": "ALIVIAREMOS EL COSTE DE LA ENFERMEDAD" },
+        { "partido": "pp", "pagina": 70, "cita": "Mantendremos la prestación CUME" },
+        { "partido": "pp", "pagina": 70, "cita": "Extenderemos a los funcionarios" }
+      ],
+      "metodologia": { "que": "se publica una deducción en el IRPF de los gastos acreditados de tratamiento y cuidados de familias con un enfermo de cáncer, ELA u otra enfermedad grave", "cumplido": "Se publica en el BOE esa deducción.", "parcial": "La deducción se limita a algunas enfermedades o a algunos gastos." }
+    },
+    {
+      "codigo": "PP-FIS-0015", "partidos": ["pp"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Eliminar de inmediato el impuesto del 7 % a la producción eléctrica y reducir la carga fiscal del recibo de la luz",
+      "objetivo": "Supresión del impuesto del 7 % sobre la producción de electricidad",
+      "plazo_texto": "De inmediato",
+      "declaraciones": [{ "partido": "pp", "pagina": 71, "cita": "Eliminaremos de inmediato el impuesto del 7%" }],
+      "tambien": [{ "partido": "pp", "pagina": 71, "cita": "REDUCIREMOS LA CARGA FISCAL DEL RECIBO" }],
+      "metodologia": { "que": "se publica la supresión del impuesto del 7 % sobre el valor de la producción de energía eléctrica", "cumplido": "Se publica en el BOE la supresión de ese impuesto.", "parcial": "Se suspende temporalmente o se reduce sin suprimirse.", "nota": "El programa dice «de inmediato»: se indicará cuánto tiempo pasa desde la toma de posesión hasta su publicación." }
+    },
+    {
+      "codigo": "PP-ENE-0001", "partidos": ["pp"], "categoria": "energia", "tipo": "administrativo",
+      "texto": "Aplicar un plan de choque para abaratar los servicios de ajuste del sistema eléctrico",
+      "objetivo": "Plan de choque aprobado sobre los servicios de ajuste",
+      "declaraciones": [{ "partido": "pp", "pagina": 71, "cita": "Aplicaremos un plan de choque" }],
+      "metodologia": { "que": "se aprueba un plan de choque para abaratar los servicios de ajuste del sistema eléctrico", "cumplido": "Consta la aprobación oficial (Consejo de Ministros, BOE o resolución de la autoridad competente) de un plan de medidas para reducir el coste de los servicios de ajuste.", "nota": "La evolución del coste de los servicios de ajuste se podrá mostrar como contexto, sin atribuirla automáticamente al plan." }
+    },
+    {
+      "codigo": "PP-ENE-0002", "partidos": ["pp"], "categoria": "energia", "tipo": "legislativo",
+      "texto": "Aprobar un Estatuto del Consumidor Energético que refuerce los derechos de información de los consumidores",
+      "objetivo": "Estatuto del Consumidor Energético publicado",
+      "declaraciones": [{ "partido": "pp", "pagina": 71, "cita": "Para el conjunto de los consumidores", "recorte": "Para el conjunto de los consumidores, aprobaremos un Estatuto del Consumidor Energético" }],
+      "metodologia": { "que": "se publica un Estatuto del Consumidor Energético", "cumplido": "Se publica en el BOE una norma que aprueba el Estatuto del Consumidor Energético." }
+    },
+    {
+      "codigo": "PP-AGR-0002", "partidos": ["pp"], "categoria": "agricultura", "tipo": "legislativo",
+      "texto": "Reformar la Ley de Montes para facilitar la prevención de incendios",
+      "objetivo": "Reforma de la Ley de Montes orientada a la prevención",
+      "declaraciones": [{ "partido": "pp", "pagina": 66, "cita": "Reformaremos la Ley de Montes" }],
+      "contexto": [{ "partido": "pp", "pagina": 66, "cita": "Adaptaremos la fiscalidad al ciclo del monte" }],
+      "metodologia": { "que": "se publica una reforma de la Ley de Montes para facilitar la prevención", "cumplido": "Se publica en el BOE una reforma de la Ley de Montes con medidas de prevención." }
+    },
+    {
+      "codigo": "PP-SOC-0003", "partidos": ["pp"], "categoria": "servicios-sociales", "tipo": "legislativo",
+      "texto": "Dar prioridad en el acceso a determinadas ayudas y prestaciones a quienes tengan arraigo real, duradero y verificable en España",
+      "objetivo": "Criterios de prioridad por arraigo en ayudas y prestaciones",
+      "declaraciones": [{ "partido": "pp", "pagina": 40, "cita": "Estableceremos criterios de prioridad" }],
+      "tambien": [{ "partido": "pp", "pagina": 40, "cita": "Estos criterios se aplicarán dentro de los límites" }],
+      "metodologia": { "que": "se publican criterios de prioridad por arraigo en el acceso a determinadas ayudas y prestaciones", "cumplido": "Se publica en el BOE una norma que establece criterios de prioridad por arraigo en el acceso a ayudas, prestaciones o recursos públicos.", "nota": "El programa precisa que no se basarán solo en la nacionalidad. Si la norma fuera anulada por los tribunales, el estado se revisará y se explicará." }
+    },
+    {
+      "codigo": "PP-SOC-0004", "partidos": ["pp"], "categoria": "servicios-sociales", "tipo": "presupuestario",
+      "texto": "Que el Estado aporte el 50 % del coste público del sistema de dependencia, con un Pacto de Estado y financiación plurianual",
+      "objetivo": "Aportación estatal del 50 % del coste público de la dependencia",
+      "declaraciones": [{ "partido": "pp", "pagina": 44, "cita": "Impulsaremos un Pacto de Estado por la Dependencia" }],
+      "metodologia": { "que": "la aportación del Estado alcanza el 50 % del coste público del sistema de dependencia", "cumplido": "Los datos oficiales del sistema de dependencia muestran que la aportación estatal alcanza el 50 % del coste público.", "parcial": "La aportación estatal aumenta sin llegar al 50 %, o se firma el Pacto de Estado sin alcanzar esa aportación.", "nota": "Se usarán los datos oficiales de financiación del sistema (IMSERSO o los que publique el Gobierno); si no hay datos con método conocido, se indicará." }
+    },
+    {
+      "codigo": "PP-SOC-0005", "partidos": ["pp"], "categoria": "servicios-sociales", "tipo": "legislativo",
+      "texto": "Deducción del 40 % de lo pagado por la atención profesional de un mayor dependiente y cotización del Estado por quien cuide a un familiar dependiente",
+      "objetivo": "Deducción del 40 % y cotización estatal por los cuidadores familiares",
+      "declaraciones": [{ "partido": "pp", "pagina": 44, "cita": "Las familias se deducirán el 40%" }],
+      "metodologia": { "que": "se publican la deducción del 40 % por la atención profesional de un mayor dependiente y la cotización del Estado por los cuidadores familiares", "cumplido": "Se publican en el BOE las dos medidas.", "parcial": "Se publica solo una de las dos medidas, o la deducción con un porcentaje menor." }
+    },
+    {
+      "codigo": "PP-TER-0002", "partidos": ["pp"], "categoria": "politica-territorial", "tipo": "administrativo",
+      "texto": "Aprobar el Plan de Reactivación de Ceuta",
+      "objetivo": "Plan de Reactivación de Ceuta aprobado",
+      "declaraciones": [{ "partido": "pp", "pagina": 16, "cita": "Aprobaremos el Plan de Reactivación de Ceuta" }],
+      "metodologia": { "que": "se aprueba oficialmente el Plan de Reactivación de Ceuta", "cumplido": "Consta la aprobación oficial (Consejo de Ministros o BOE) del Plan de Reactivación de Ceuta." }
+    },
+    {
+      "codigo": "PP-TER-0003", "partidos": ["pp"], "categoria": "politica-territorial", "tipo": "legislativo",
+      "texto": "Aprobar un nuevo modelo de financiación para Ceuta y Melilla, blindando su marco fiscal e inversor y las bonificaciones de cotizaciones de las actividades esenciales",
+      "objetivo": "Nuevo modelo de financiación de Ceuta y Melilla",
+      "declaraciones": [{ "partido": "pp", "pagina": 16, "cita": "Aprobaremos un nuevo modelo de financiación" }],
+      "contexto": [
+        { "partido": "pp", "pagina": 16, "cita": "DEFENDEREMOS LA ESPAÑOLIDAD" },
+        { "partido": "pp", "pagina": 16, "cita": "Fortaleceremos los servicios estatales" },
+        { "partido": "pp", "pagina": 16, "cita": "Impulsaremos su incorporación al Comité" }
+      ],
+      "metodologia": { "que": "se publica un nuevo modelo de financiación para Ceuta y Melilla", "cumplido": "Se publica en el BOE un nuevo modelo de financiación de Ceuta y Melilla que mantiene su marco fiscal y las bonificaciones de cotizaciones.", "parcial": "El nuevo modelo se aprueba solo para una de las dos ciudades." }
+    },
+    {
+      "codigo": "PP-TER-0004", "partidos": ["pp"], "categoria": "politica-territorial", "tipo": "administrativo",
+      "texto": "Retirar gradualmente los mecanismos extraordinarios de financiación autonómica a medida que las comunidades vuelvan a financiarse en los mercados",
+      "objetivo": "Retirada gradual de los mecanismos extraordinarios de financiación",
+      "condicion": "A medida que las comunidades autónomas recuperen su autonomía financiera y vuelvan a los mercados",
+      "declaraciones": [{ "partido": "pp", "pagina": 41, "cita": "Retiraremos de forma gradual", "condicion": "A medida que las comunidades autónomas recuperen su autonomía financiera y vuelvan a los mercados" }],
+      "contexto": [{ "partido": "pp", "pagina": 41, "cita": "Trabajaremos de forma multilateral" }],
+      "metodologia": { "que": "se aprueba un calendario o norma de retirada gradual de los mecanismos extraordinarios de financiación autonómica", "cumplido": "Consta oficialmente la retirada gradual de esos mecanismos para las comunidades que vuelven a financiarse en los mercados.", "nota": "Es un compromiso condicionado: se indicará en cada caso si la comunidad cumple la condición." }
+    },
+    {
+      "codigo": "VOX-SOC-0002", "partidos": ["vox"], "categoria": "servicios-sociales", "tipo": "presupuestario",
+      "texto": "Reforzar el presupuesto de la dependencia, las ayudas para el cuidado en el hogar y el apoyo a familiares a cargo",
+      "objetivo": "Más crédito estatal para la dependencia en los Presupuestos",
+      "declaraciones": [{ "partido": "vox", "pagina": 45, "cita": "Reforzar el presupuesto en dependencia" }],
+      "metodologia": { "que": "los Presupuestos Generales del Estado aprobados aumentan el crédito estatal para la dependencia", "cumplido": "Los Presupuestos aprobados en la legislatura aumentan el crédito estatal destinado a la dependencia respecto al último presupuesto en vigor al tomar posesión (en euros constantes).", "parcial": "Aumenta solo en euros corrientes o solo alguna de las partidas.", "hitos": ["Presentación del proyecto de Presupuestos.", "Aprobación y publicación en el BOE.", "Comparación con el último presupuesto anterior a la toma de posesión."] }
+    },
+    {
+      "codigo": "VOX-ECO-0001", "partidos": ["vox"], "categoria": "economia", "tipo": "cuantitativo",
+      "texto": "Reducir la deuda pública",
+      "objetivo": "Deuda pública (% del PIB) menor al final de la legislatura que al inicio",
+      "declaraciones": [{ "partido": "vox", "pagina": 7, "cita": "Reducción de la deuda pública" }],
+      "metodologia": { "que": "la deuda pública, en porcentaje del PIB, es menor al final de la legislatura que al inicio", "cumplido": "La deuda de las administraciones públicas (protocolo de déficit excesivo, % del PIB, Banco de España o Eurostat) es menor en el último dato de la legislatura que en el último dato anterior a la toma de posesión.", "parcial": "Baja la deuda en porcentaje del PIB pero sube en euros, o baja solo algunos años.", "nota": "Correlación no es causalidad: la deuda depende también del crecimiento económico y de otras administraciones.", "hitos": ["Último dato de deuda anterior a la toma de posesión.", "Datos trimestrales durante la legislatura.", "Último dato de la legislatura."] }
+    },
+    {
+      "codigo": "VOX-FIS-0003", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Reducir el tipo del IRPF de cada contribuyente o familia según el número de hijos",
+      "objetivo": "Tipos de IRPF reducidos en función del número de hijos",
+      "declaraciones": [{ "partido": "vox", "pagina": 7, "cita": "Reducción del tipo aplicable del IRPF" }],
+      "metodologia": { "que": "se publica una reforma del IRPF que reduzca el tipo aplicable en función del número de hijos", "cumplido": "Se publica en el BOE una reforma del IRPF que reduce el tipo aplicable según el número de hijos.", "parcial": "Se aumentan deducciones o mínimos por hijo sin reducir el tipo aplicable." }
+    },
+    {
+      "codigo": "VOX-FIS-0004", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Reducir el tipo del Impuesto de Sociedades",
+      "objetivo": "Tipo general del Impuesto de Sociedades más bajo",
+      "declaraciones": [{ "partido": "vox", "pagina": 7, "cita": "Reducir el tipo del Impuesto de Sociedades" }],
+      "metodologia": { "que": "se publica una rebaja del tipo general del Impuesto de Sociedades", "cumplido": "Se publica en el BOE una rebaja del tipo general del Impuesto de Sociedades.", "parcial": "Se rebajan solo tipos especiales (por ejemplo, pymes) y no el general." }
+    },
+    {
+      "codigo": "VOX-FIS-0005", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Rebaja general del IGIC y supresión del Arbitrio sobre Importaciones y Entregas de Mercancías (AIEM) en Canarias",
+      "objetivo": "IGIC más bajo y AIEM suprimido",
+      "administracion": "compartida",
+      "declaraciones": [{ "partido": "vox", "pagina": 8, "cita": "Rebaja general del Impuesto General Indirecto Canario" }],
+      "metodologia": { "que": "se publican la rebaja general del IGIC y la supresión del AIEM", "cumplido": "Se publican la rebaja general del IGIC y la supresión del AIEM.", "parcial": "Se publica solo una de las dos medidas.", "nota": "Los tipos del IGIC los fija Canarias dentro del Régimen Económico y Fiscal estatal: se indicará qué administración aprueba cada cambio." }
+    },
+    {
+      "codigo": "VOX-TER-0001", "partidos": ["vox"], "categoria": "politica-territorial", "tipo": "administrativo",
+      "texto": "Actualizar el complemento de insularidad del personal del sector público estatal en las islas al coste de vida real",
+      "objetivo": "Complemento de insularidad actualizado",
+      "declaraciones": [{ "partido": "vox", "pagina": 8, "cita": "Actualizar el complemento de insularidad" }],
+      "contexto": [{ "partido": "vox", "pagina": 8, "cita": "Mejora de las ayudas al transporte" }],
+      "metodologia": { "que": "se actualiza el complemento de insularidad del personal del sector público estatal", "cumplido": "Se publica la actualización de la cuantía del complemento de insularidad del personal del sector público estatal en los territorios insulares." }
+    },
+    {
+      "codigo": "VOX-FIS-0006", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Bajar los impuestos de la electricidad a familias, empresas e industrias",
+      "objetivo": "Menor carga fiscal en la factura eléctrica",
+      "declaraciones": [{ "partido": "vox", "pagina": 9, "cita": "Bajada masiva de los impuestos de la energía" }],
+      "metodologia": { "que": "se publican rebajas de los impuestos que gravan la electricidad (IVA, impuesto especial o impuesto sobre la producción)", "cumplido": "Se publican en el BOE rebajas permanentes de los impuestos que gravan la electricidad para hogares y empresas.", "parcial": "Las rebajas son temporales o solo para algunos consumidores.", "nota": "El programa habla de una bajada «masiva» sin cifra: se informará de cuánto baja cada impuesto." }
+    },
+    {
+      "codigo": "VOX-ENE-0003", "partidos": ["vox"], "categoria": "energia", "tipo": "administrativo",
+      "texto": "Aprobar un Plan Nacional de Soberanía Energética",
+      "objetivo": "Plan Nacional de Soberanía Energética aprobado",
+      "declaraciones": [{ "partido": "vox", "pagina": 9, "cita": "Plan Nacional de Soberanía Energética" }],
+      "metodologia": { "que": "se aprueba oficialmente un Plan Nacional de Soberanía Energética", "cumplido": "Consta la aprobación oficial (Consejo de Ministros o BOE) de ese plan." }
+    },
+    {
+      "codigo": "VOX-IND-0001", "partidos": ["vox"], "categoria": "industria", "tipo": "legislativo",
+      "texto": "Eliminar las restricciones para explorar, investigar y explotar los recursos naturales y yacimientos minerales",
+      "objetivo": "Supresión de las prohibiciones legales de exploración y explotación de recursos",
+      "declaraciones": [{ "partido": "vox", "pagina": 10, "cita": "Fin a las restricciones para poder explorar" }],
+      "metodologia": { "que": "se publica una norma que suprima las prohibiciones y restricciones legales a la exploración, investigación y explotación de recursos naturales y yacimientos minerales", "cumplido": "Se publica en el BOE una norma que levanta esas prohibiciones.", "parcial": "Se levantan solo para algunos recursos." }
+    },
+    {
+      "codigo": "VOX-FIS-0007", "partidos": ["vox"], "categoria": "fiscalidad", "tipo": "legislativo",
+      "texto": "Recuperar la deducción por inversión en vivienda habitual en el IRPF",
+      "objetivo": "Deducción estatal por inversión en vivienda habitual",
+      "declaraciones": [{ "partido": "vox", "pagina": 20, "cita": "Recuperación de la deducción por inversión", "recorte": "Recuperación de la deducción por inversión en vivienda habitual." }],
+      "metodologia": { "que": "se publica la recuperación de la deducción estatal por inversión en vivienda habitual en el IRPF", "cumplido": "Se publica en el BOE la recuperación de esa deducción para nuevas adquisiciones.", "parcial": "Se recupera solo para algunos colectivos." }
+    },
+    {
+      "codigo": "VOX-AGR-0001", "partidos": ["vox"], "categoria": "agricultura", "tipo": "administrativo",
+      "texto": "Crear un fondo de compensación para los sectores productivos frente a normas de Bruselas, desastres naturales u otras circunstancias adversas",
+      "objetivo": "Fondo de compensación creado y dotado",
+      "declaraciones": [{ "partido": "vox", "pagina": 28, "cita": "Creación de un fondo de compensación", "recorte": "Creación de un fondo de compensación destinado a mitigar el impacto negativo de las imposiciones normativas de Bruselas, desastres naturales o circunstancias adversas sobrevenidas, para proteger a nuestros sectores productivos." }],
+      "metodologia": { "que": "se crea y dota un fondo de compensación para los sectores productivos", "cumplido": "Se publica en el BOE la creación del fondo con dotación presupuestaria.", "parcial": "Se crea el fondo sin dotación o solo para un tipo de circunstancia." }
+    },
+    {
+      "codigo": "VOX-CUL-0001", "partidos": ["vox"], "categoria": "cultura", "tipo": "legislativo",
+      "texto": "Reducir los impuestos del arte y los espectáculos en vivo",
+      "objetivo": "Menor tributación del arte y los espectáculos en vivo",
+      "declaraciones": [{ "partido": "vox", "pagina": 37, "cita": "Reducción de impuestos para el arte" }],
+      "metodologia": { "que": "se publica una rebaja de los impuestos que gravan el arte y los espectáculos en vivo", "cumplido": "Se publica en el BOE una rebaja de los impuestos (por ejemplo, el IVA) del arte o los espectáculos en vivo." }
+    },
+    {
+      "codigo": "VOX-JUS-0002", "partidos": ["vox"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Aprobar una ley que impida el enaltecimiento del terrorismo, los homenajes a terroristas y la humillación de las víctimas",
+      "objetivo": "Ley contra el enaltecimiento del terrorismo y los homenajes a terroristas",
+      "declaraciones": [{ "partido": "vox", "pagina": 50, "cita": "Aprobación de una ley que impida" }],
+      "metodologia": { "que": "se publica una ley contra el enaltecimiento del terrorismo, los homenajes a terroristas y la humillación de las víctimas", "cumplido": "Se publica en el BOE una ley con ese contenido.", "nota": "Si la ley fuera anulada por los tribunales, el estado se revisará y se explicará." }
+    },
+    {
+      "codigo": "VOX-JUS-0003", "partidos": ["vox"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Hacer imprescriptibles todos los delitos de terrorismo",
+      "objetivo": "Imprescriptibilidad de todos los delitos de terrorismo en el Código Penal",
+      "declaraciones": [{ "partido": "vox", "pagina": 50, "cita": "Garantizar la efectiva imprescriptibilidad" }],
+      "contexto": [{ "partido": "vox", "pagina": 50, "cita": "Promover la investigación de todos los crímenes" }],
+      "metodologia": { "que": "se publica una reforma del Código Penal que haga imprescriptibles todos los delitos de terrorismo", "cumplido": "Se publica en el BOE una reforma del Código Penal que declara imprescriptibles todos los delitos de terrorismo.", "parcial": "Se amplía la imprescriptibilidad solo a algunos delitos de terrorismo más." }
+    },
+    {
+      "codigo": "VOX-JUS-0004", "partidos": ["vox"], "categoria": "justicia", "tipo": "legislativo",
+      "texto": "Suprimir los beneficios penitenciarios específicos de los condenados por terrorismo",
+      "objetivo": "Norma que restrinja los beneficios penitenciarios de los condenados por terrorismo",
+      "declaraciones": [{ "partido": "vox", "pagina": 50, "cita": "Fin de los privilegios penitenciarios", "recorte": "Fin de los privilegios penitenciarios de los condenados por terrorismo." }],
+      "metodologia": { "que": "se publica una norma que restrinja los beneficios penitenciarios de los condenados por terrorismo", "cumplido": "Se publica en el BOE una norma que suprime o restringe esos beneficios.", "nota": "El programa habla de «privilegios penitenciarios» sin concretarlos: se evaluará cualquier norma que restrinja los beneficios penitenciarios de estos condenados, explicando su alcance." }
+    },
+    {
+      "codigo": "VOX-AMB-0001", "partidos": ["vox"], "categoria": "medio-ambiente", "tipo": "legislativo",
+      "texto": "Aprobar un Plan Nacional del Agua",
+      "objetivo": "Plan Nacional del Agua aprobado",
+      "declaraciones": [{ "partido": "vox", "pagina": 53, "cita": "Plan Nacional del Agua" }],
+      "metodologia": { "que": "se aprueba un Plan Nacional del Agua", "cumplido": "Se publica en el BOE la aprobación de un Plan Nacional (o Hidrológico Nacional) del Agua.", "parcial": "Se aprueba en el Consejo de Ministros como proyecto sin llegar a publicarse antes del fin de la legislatura." }
+    }
+  ],
+  "existentes": [
+    { "partido": "pp", "pagina": 13, "cita": "Por eso, reduciremos la deuda", "codigo": "PP-ECO-0001" },
+    { "partido": "vox", "pagina": 7, "cita": "Rebaja del tipo reducido y del tipo general del IVA", "codigo": "VOX-FIS-0001" },
+    { "partido": "vox", "pagina": 20, "cita": "Tipo 0% de IVA para la compra", "codigo": "VOX-FIS-0002" }
+  ],
+  "dudosas": [
+    { "partido": "pp", "pagina": 13, "cita": "Ningún gasto nuevo se aprobará", "nota": "Es un principio; solo sería comprobable si se aprueba una regla legal. ¿Ficha «regla legal de financiación de todo gasto nuevo»?" },
+    { "partido": "pp", "pagina": 30, "cita": "Promoveremos las reformas necesarias para que una segunda prórroga", "nota": "Exigiría reformar la Constitución; «promoveremos» solo obliga a impulsarla. ¿Ficha «proponer la reforma»?" },
+    { "partido": "pp", "pagina": 35, "cita": "Exigiremos que toda denegación de información", "nota": "La Ley de Transparencia ya exige motivar las denegaciones; no está claro qué cambiaría." },
+    { "partido": "vox", "pagina": 9, "cita": "Revertir las normativas que atacan frontalmente", "nota": "Frase cortada en el salto de página; parece referirse a la prohibición europea de motores de combustión (competencia de la UE)." },
+    { "partido": "vox", "pagina": 44, "cita": "Bonificación del 100% de la ayuda en el hogar", "nota": "No concreta qué se bonifica (¿las cotizaciones de las personas empleadas del hogar?)." },
+    { "partido": "vox", "pagina": 44, "cita": "El plan incluirá todo tipo medidas", "nota": "Lista de medidas de un plan de familia; la única concreta es la gratuidad de la educación de 0 a 3 años: ¿ficha propia?" }
+  ],
+  "vagas": [
+    { "partido": "pp", "pagina": 13, "cita": "DEJAREMOS UN PAÍS MEJOR", "nota": "Título de la medida, sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 13, "cita": "Gobernar no da derecho", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 45, "cita": "Daremos prioridad al mantenimiento", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 45, "cita": "Evaluaremos la eficiencia de las inversiones", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 45, "cita": "Además, corregiremos las ineficiencias", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 74, "cita": "NO NOS LEVANTAREMOS DE LA MESA", "nota": "Posición negociadora sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 74, "cita": "Defenderemos que la PAC", "nota": "Intención (posición negociadora)" },
+    { "partido": "pp", "pagina": 74, "cita": "Iremos a Bruselas", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 14, "cita": "Casi la mitad de los empleados", "nota": "Es una descripción, no una promesa" },
+    { "partido": "pp", "pagina": 14, "cita": "Protegeremos a los funcionarios", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 16, "cita": "Fortaleceremos físicamente la frontera", "nota": "No concreta qué obras ni cuánto" },
+    { "partido": "pp", "pagina": 33, "cita": "Afianzaremos su independencia", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 35, "cita": "Devolveremos a las Cortes su posición central", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 35, "cita": "Gobernaremos con lealtad institucional", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 35, "cita": "Las que no cumplan su objetivo", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 43, "cita": "cada año con el IPC", "nota": "Fragmento cortado (la promesa ya está registrada como PP-PEN-0001)" },
+    { "partido": "pp", "pagina": 43, "cita": "Aseguraremos a los más jóvenes", "nota": "Declaración general relacionada con PP-PEN-0001" },
+    { "partido": "pp", "pagina": 43, "cita": "Proteger a quienes han sostenido el sistema", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 45, "cita": "TAMBIÉN RECUPERAREMOS LA FIABILIDAD", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 45, "cita": "Actuaremos progresivamente", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 45, "cita": "Renovaremos las vías, los trenes", "nota": "No concreta cuánto ni dónde" },
+    { "partido": "pp", "pagina": 60, "cita": "Reconoceremos el papel estratégico", "nota": "Declaración general" },
+    { "partido": "pp", "pagina": 60, "cita": "Favoreceremos el crecimiento", "nota": "Intención" },
+    { "partido": "pp", "pagina": 60, "cita": "Garantizaremos un marco normativo estable", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 61, "cita": "ELIMINAREMOS LOS IMPUESTOS QUE FRENAN", "nota": "No dice qué impuestos" },
+    { "partido": "pp", "pagina": 61, "cita": "Queremos evitar que su coste", "nota": "Intención" },
+    { "partido": "pp", "pagina": 61, "cita": "Intensificaremos la lucha contra el fraude", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 61, "cita": "Los ingresos que recuperemos", "nota": "Sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 61, "cita": "Queremos ayudar a que los españoles ahorren", "nota": "Intención" },
+    { "partido": "pp", "pagina": 65, "cita": "EXIGIREMOS A LAS IMPORTACIONES", "nota": "Competencia europea, sin objetivo comprobable" },
+    { "partido": "pp", "pagina": 65, "cita": "Intensificaremos los controles en frontera", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 7, "cita": "Rebaja masiva de impuestos", "nota": "Título general (las rebajas concretas tienen sus fichas)" },
+    { "partido": "vox", "pagina": 7, "cita": "Compatibilizar la rebaja de impuestos", "nota": "Frase cortada y sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 9, "cita": "Fin de la doble imposición", "nota": "No concreta qué doble imposición" },
+    { "partido": "vox", "pagina": 10, "cita": "Protección de España frente a la dependencia", "nota": "Intención" },
+    { "partido": "vox", "pagina": 11, "cita": "Adoptar medidas fiscales y de promoción", "nota": "No concreta qué medidas" },
+    { "partido": "vox", "pagina": 20, "cita": "Reducción drástica de los impuestos", "nota": "No concreta qué impuestos ni cuánto" },
+    { "partido": "vox", "pagina": 23, "cita": "Simplificar al mínimo la burocracia", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 25, "cita": "Para compensar la bajada masiva", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 25, "cita": "Reducir al mínimo estrictamente necesario", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 26, "cita": "Superación de las divisivas leyes", "nota": "«Superación de…» es ambigua (criterio M-014)" },
+    { "partido": "vox", "pagina": 29, "cita": "Garantizar su autonomía presupuestaria", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 30, "cita": "Favorecer el relevo generacional", "nota": "Intención" },
+    { "partido": "vox", "pagina": 30, "cita": "Impulso de la Formación Profesional", "nota": "Intención" },
+    { "partido": "vox", "pagina": 32, "cita": "Mejorar las condiciones laborales", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 32, "cita": "Mejora progresiva de retribuciones", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 37, "cita": "Protección de nuestro patrimonio histórico", "nota": "Intención" },
+    { "partido": "vox", "pagina": 37, "cita": "Impulso de becas a deportistas", "nota": "Intención" },
+    { "partido": "vox", "pagina": 40, "cita": "Reforzar la prevención, la protección policial", "nota": "Sin objetivo comprobable" },
+    { "partido": "vox", "pagina": 44, "cita": "Impulso de los servicios de apoyo", "nota": "Intención" },
+    { "partido": "vox", "pagina": 51, "cita": "Garantizar la libertad de expresión", "nota": "Declaración general" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0012",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aplicar un IVA del 0 % a los alimentos básicos, incluidos la carne, el pescado y las conservas, mientras persista la crisis de inflación",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "IVA del 0 % a los alimentos básicos (con carne, pescado y conservas)",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": "Mientras persista la crisis de inflación y de poder adquisitivo",
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Mientras persista la actual crisis de inflación y de poder adquisitivo, aplicaremos un IVA del 0% a los alimentos básicos, incluidos la carne, el pescado y las conservas.",
+      "tipo": "compromiso_condicionado",
+      "condicion": "Mientras persista la crisis de inflación y de poder adquisitivo",
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 180)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 61,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.75
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ECO-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Evaluar cada año, antes del presupuesto, programas de gasto con criterios independientes y publicar las conclusiones con el proyecto de presupuestos",
+  "categoria": "economia",
+  "tipo": "administrativo",
+  "objetivo": "Evaluaciones independientes anuales de programas de gasto publicadas con el proyecto de Presupuestos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Las conclusiones se publicarán con el proyecto de presupuestos, para que los españoles sepan qué se financia, qué no y por qué.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 14,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

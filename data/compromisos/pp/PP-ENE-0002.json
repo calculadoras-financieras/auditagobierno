@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ENE-0002",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aprobar un Estatuto del Consumidor Energético que refuerce los derechos de información de los consumidores",
+  "categoria": "energia",
+  "tipo": "legislativo",
+  "objetivo": "Estatuto del Consumidor Energético publicado",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Para el conjunto de los consumidores, aprobaremos un Estatuto del Consumidor Energético",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 229)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

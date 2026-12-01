@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EUR-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Sumarse a la petición de varios países europeos de una pausa de un año en las nuevas normas de la UE para revisar las existentes",
+  "categoria": "union-europea",
+  "tipo": "institucional",
+  "objetivo": "España se suma oficialmente a esa petición",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Nos sumaremos a la petición de varios países europeos de hacer una pausa de un año para que la Unión no genere nuevas normas hasta revisar todas las existentes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 6)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 14,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

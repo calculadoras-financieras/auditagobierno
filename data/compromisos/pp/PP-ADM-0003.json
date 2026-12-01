@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Reducir antes de 2029 las cargas administrativas un 25 % en general y un 35 % para las pymes",
+  "categoria": "administracion-publica",
+  "tipo": "cuantitativo",
+  "objetivo": "−25 % de cargas administrativas generales y −35 % para pymes antes de 2029",
+  "plazo_fecha": null,
+  "plazo_texto": "Antes de 2029",
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Antes de 2029 reduciremos las cargas administrativas generales un 25% y un 35% para las pymes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 6)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 14,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.85
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

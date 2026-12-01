@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-TER-0004",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Retirar gradualmente los mecanismos extraordinarios de financiación autonómica a medida que las comunidades vuelvan a financiarse en los mercados",
+  "categoria": "politica-territorial",
+  "tipo": "administrativo",
+  "objetivo": "Retirada gradual de los mecanismos extraordinarios de financiación",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": "A medida que las comunidades autónomas recuperen su autonomía financiera y vuelvan a los mercados",
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Retiraremos de forma gradual los mecanismos extraordinarios de financiación a medida que las Comunidades recuperen su autonomía financiera y vuelvan a acudir a los mercados.",
+      "tipo": "compromiso_condicionado",
+      "condicion": "A medida que las comunidades autónomas recuperen su autonomía financiera y vuelvan a los mercados",
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 102)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 41,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Trabajaremos de forma multilateral, en el Consejo de Política Fiscal y Financiera y con las mismas reglas para todas, en una reestructuración de la deuda de las Comunidades Autónomas.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 102). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 41,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.3
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

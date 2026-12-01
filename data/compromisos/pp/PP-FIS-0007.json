@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0007",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Acortar los plazos legales de devolución de impuestos",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Plazos legales de devolución de impuestos más cortos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Acortaremos los plazos legales de devolución de impuestos, optimizaremos la diferencia entre retención y recaudación y agilizaremos el pago de las ayudas reconocidas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 11)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 15,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

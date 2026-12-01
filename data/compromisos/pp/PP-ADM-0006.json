@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0006",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Tramitar en un mismo expediente todas las autorizaciones e informes que necesite un proyecto, pidiendo a la vez los que no dependan unos de otros",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Expediente único y tramitación simultánea de autorizaciones e informes",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Integraremos en un mismo expediente la tramitación de todas las autorizaciones o informes que necesite un proyecto o prestación (estatales, autonómicos y locales) y los que no dependan unos de otros se solicitarán simultáneamente.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 11)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 15,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,49 @@
+{
+  "codigo": "VOX-IND-0001",
+  "version": 1,
+  "tipo": "legislativo",
+  "descripcion": "Compromiso legislativo: se comprueba si se publica una norma que suprima las prohibiciones y restricciones legales a la exploración, investigación y explotación de recursos naturales y yacimientos minerales. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Congreso de los Diputados (tramitación de iniciativas)",
+      "url": "https://www.congreso.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "El Consejo de Ministros aprueba un proyecto de ley o un real decreto-ley con ese contenido, o un grupo parlamentario del partido registra una proposición de ley.",
+    "La iniciativa se tramita en las Cortes (toma en consideración o convalidación).",
+    "Las Cortes la aprueban y se publica en el BOE.",
+    "La norma entra en vigor."
+  ],
+  "formula": {
+    "tipo": "publicacion_norma",
+    "descripcion": "Se comprueba en el BOE si se ha publicado una norma con el contenido comprometido y en qué paso de su tramitación está. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Se publica en el BOE una norma que levanta esas prohibiciones.",
+    "parcialmente_cumplido": "Se levantan solo para algunos recursos.",
+    "en_ejecucion": "Consta al menos el primer paso (proyecto, real decreto-ley o proposición de ley registrada) y la legislatura no ha terminado.",
+    "incumplido": "Termina la legislatura sin que se haya publicado en el BOE una norma con ese contenido.",
+    "sin_avances_acreditados": "No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": null
+}

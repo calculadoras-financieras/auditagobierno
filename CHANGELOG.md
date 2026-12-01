@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 03 (economía y fiscalidad) preparado en local
+- 165 frases clasificadas → 63 fichas nuevas en revisión (fiscalidad, administración pública, justicia, economía, servicios sociales, política territorial, energía, pensiones y otras), 3 frases de promesas ya publicadas, 6 dudosas y 80 vagas. Las medidas parecidas se agrupan (p. ej., la reforma de los Reglamentos de las Cámaras reúne tres frases; las subvenciones, dos).
+- `prepare-batch`: `recorte` (parte literal de la frase, para quitar títulos o números de página pegados), plazo propio («antes de 2029») y fuentes adicionales (Congreso, Senado, Consejo de la UE).
+- Comprobado en local: recorrido de 70 páginas y 245 pantallas del panel sin problemas. Lote 02 ya está en la web de pruebas (versión c752a40e).
+
 ## 01-12-2026 — Preselección de candidatos y publicación por lotes (M-025, M-026)
 - Migración 0017: clasificación de las frases pendientes por el asistente (clara / dudosa / vaga), con reglas: una clara apunta a una ficha del mismo partido aún no publicada; dudosa y vaga sin ficha exigen motivo; nada cambia tras la revisión humana.
 - Scripts `prepare-batch` (lote → fichas + metodologías con citas copiadas literalmente de las frases extraídas) y `triage-load`.

@@ -1,0 +1,42 @@
+{
+  "codigo": "PP-FIS-0008",
+  "version": 1,
+  "tipo": "cualitativo",
+  "descripcion": "Compromiso cualitativo: se comprueba si durante la legislatura no se aprueba ninguna norma o acuerdo que traspase a otras administraciones la gestión de tributos del Estado. Es un compromiso de no hacer: se evalúa al final de la legislatura; mientras tanto figura «Sin avances acreditados» salvo que conste un incumplimiento. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "Revisión del BOE y de los acuerdos de las comisiones mixtas de traspasos durante la legislatura."
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Termina la legislatura sin que se haya publicado ninguna norma o acuerdo que fragmente la gestión de los tributos del Estado.",
+    "parcialmente_cumplido": "Se aprueba una cesión limitada de gestión de algún tributo estatal.",
+    "en_ejecucion": "Consta el anuncio oficial o el inicio de la tramitación y la legislatura no ha terminado.",
+    "incumplido": "Termina la legislatura sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": null
+}

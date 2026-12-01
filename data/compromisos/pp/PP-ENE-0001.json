@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ENE-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aplicar un plan de choque para abaratar los servicios de ajuste del sistema eléctrico",
+  "categoria": "energia",
+  "tipo": "administrativo",
+  "objetivo": "Plan de choque aprobado sobre los servicios de ajuste",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Aplicaremos un plan de choque para abaratar los servicios que ajustan la producción al consumo y mantienen estable el sistema eléctrico, cuyos costes se han multiplicado por ocho en los últimos años.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 229)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 71,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ECO-0005",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que el Senado examine cada año la ejecución de los Presupuestos y controle los fondos europeos y las transferencias a las comunidades autónomas",
+  "categoria": "economia",
+  "tipo": "institucional",
+  "objetivo": "Examen anual en el Senado de la ejecución presupuestaria, los fondos europeos y las transferencias autonómicas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El Senado examinará cada año la ejecución de los Presupuestos Generales del Estado y controlará la ejecución de los fondos europeos y las transferencias a las Comunidades Autónomas.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 66)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 30,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}

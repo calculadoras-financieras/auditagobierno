@@ -1,0 +1,43 @@
+{
+  "codigo": "PP-ADM-0003",
+  "version": 1,
+  "tipo": "cuantitativo",
+  "descripcion": "Compromiso cuantitativo: se comprueba si las cargas administrativas se reducen antes de 2029 un 25 % en general y un 35 % para las pymes, según una medición oficial. Si el Gobierno no publica una medición oficial con método conocido, el compromiso será «No evaluable» y se explicará: no se calculará con estimaciones propias. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "plazo_propio",
+    "plazo_propio_texto": "antes de 2029"
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "Se publica la medición oficial de partida.",
+    "Se publica la medición final antes de 2029."
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Una medición oficial publicada acredita, antes de 2029, una reducción de al menos el 25 % de las cargas administrativas generales y del 35 % de las de las pymes respecto al inicio.",
+    "parcialmente_cumplido": "La medición oficial acredita reducciones menores que las comprometidas.",
+    "en_ejecucion": "Consta el anuncio oficial o el inicio de la tramitación y la legislatura no ha terminado.",
+    "incumplido": "Vence el plazo comprometido (antes de 2029) sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": null
+}

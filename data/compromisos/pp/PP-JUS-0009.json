@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-JUS-0009",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que los condenados por terrorismo no accedan al tercer grado ni a la libertad condicional sin arrepentimiento veraz y colaboración efectiva con la Justicia",
+  "categoria": "justicia",
+  "tipo": "legislativo",
+  "objetivo": "Norma que exija arrepentimiento y colaboración efectiva para el tercer grado y la libertad condicional en terrorismo",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Además, reforzaremos la exigencia de colaboración con la Justicia para acceder a los beneficios penitenciarios: no habrá tercer grado ni libertad condicional para los condenados por terrorismo sin arrepentimiento veraz y sin una colaboración efectiva y verificable con la Justicia para esclarecer los asesinatos aún sin resolver.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 131)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.45
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Daremos a la Audiencia Nacional, a la Policía Nacional y a la Guardia Civil los medios para revisar todos los casos, uno por uno.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 131). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
+}
