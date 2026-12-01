@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SAN-0015",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Facilitar la congelación de óvulos a mujeres jóvenes y mejorar el acceso a la reproducción asistida en la sanidad pública, revisando los límites de edad",
+  "categoria": "sanidad",
+  "tipo": "administrativo",
+  "objetivo": "Congelación de óvulos y acceso ampliado a la reproducción asistida en el Sistema Nacional de Salud",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Ofreceremos orientación e información a quien lo necesite, favoreceremos la prevención y el diagnóstico precoz de los problemas de fertilidad entre los jóvenes y facilitaremos la congelación de óvulos para mujeres jóvenes, mejorando las oportunidades de acceso a la reproducción asistida en el Sistema Nacional de Salud, incluida la revisión de los límites de edad conforme a criterios médicos y de seguridad.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 159)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 56,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
+}

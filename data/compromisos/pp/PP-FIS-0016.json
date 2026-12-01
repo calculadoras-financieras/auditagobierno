@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0016",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Unificar las deducciones familiares del IRPF en una sola, reembolsable y cobrada cada mes, que llegue también a quien no paga suficiente IRPF",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Deducción familiar única, reembolsable y de abono mensual",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Refundiremos las deducciones familiares del IRPF en una sola, reembolsable, con un único trámite y abono mensual.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 158)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 56,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-FAM-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Que el hijo concebido y no nacido cuente para las ayudas y beneficios de la familia",
+  "categoria": "familia-natalidad",
+  "tipo": "legislativo",
+  "objetivo": "Cómputo del concebido no nacido en ayudas y beneficios familiares",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "El concebido no nacido computará para determinar las ayudas y beneficios que correspondan a la familia.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 159)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 56,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "c1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "CUALQUIER MUJER QUE QUIERA SER MADRE SERÁ AYUDADA.",
+      "tipo": "intencion_politica",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 159). Declaración relacionada: no forma parte del compromiso",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 56,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.4
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
+}

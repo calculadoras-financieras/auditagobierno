@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-SEG-0013",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Integrar en VioGen los servicios asistenciales autonómicos y municipales de atención a las víctimas de violencia de género",
+  "categoria": "seguridad",
+  "tipo": "administrativo",
+  "objetivo": "Servicios asistenciales integrados en el sistema VioGen",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Integraremos los servicios asistenciales autonómicos y municipales en VioGen para que Policía, Justicia y asistencia actúen sin dejar espacios de desprotección.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 28)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 19,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "regla",
+      "confianza": 0.6
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
+}

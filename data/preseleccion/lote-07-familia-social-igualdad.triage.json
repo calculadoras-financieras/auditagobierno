@@ -1,0 +1,415 @@
+{
+  "lote": "07-familia-social-igualdad",
+  "frases": [
+    {
+      "id": "cand-pp-8ac7b20033824745",
+      "triage": "clara",
+      "ficha": "PP-INM-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1d9cb4c4cdcf7baa",
+      "triage": "vaga",
+      "ficha": "PP-INM-0021",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-9a73730f8679dc11",
+      "triage": "clara",
+      "ficha": "PP-JUS-0014",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-94bcd8241a51e892",
+      "triage": "clara",
+      "ficha": "PP-INM-0022",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-136c479a30a13c54",
+      "triage": "clara",
+      "ficha": "PP-FIS-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3abbb6b1958e41c9",
+      "triage": "clara",
+      "ficha": "PP-FIS-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-332aa9235f92b3b3",
+      "triage": "clara",
+      "ficha": "PP-FIS-0017",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c4551bd87d7489db",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3b97b4a3d187d681",
+      "triage": "clara",
+      "ficha": "PP-SAN-0015",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-42401b109857414b",
+      "triage": "clara",
+      "ficha": "PP-EMP-0015",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-97e810757a900c54",
+      "triage": "vaga",
+      "ficha": "PP-EMP-0015",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d4bb9333b927085e",
+      "triage": "clara",
+      "ficha": "PP-FAM-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-ef6e643e96bed550",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b52d6378012b6d96",
+      "triage": "vaga",
+      "ficha": "PP-FAM-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-1f8fe10247a17834",
+      "triage": "clara",
+      "ficha": "PP-SOC-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5c11aa646f3ed328",
+      "triage": "clara",
+      "ficha": "PP-SOC-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e8ad7e32397e7e76",
+      "triage": "vaga",
+      "ficha": "PP-SOC-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-35657ba96f0b3e0e",
+      "triage": "vaga",
+      "ficha": "VOX-FAM-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7c9b53576dbeec2a",
+      "triage": "clara",
+      "ficha": "PP-ADM-0014",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2725d86283766c62",
+      "triage": "clara",
+      "ficha": "PP-ADM-0014",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-111e721b13be41f6",
+      "triage": "clara",
+      "ficha": "PP-ADM-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2572620c0197e84b",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7f3bfda3188e5706",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0016",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-2d2084ca3e983b43",
+      "triage": "clara",
+      "ficha": "PP-ADM-0017",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-7d1ce6182b7a68b3",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0017",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-8c6d639ed6aa1cd4",
+      "triage": "clara",
+      "ficha": "PP-ADM-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-b37c20d80186f471",
+      "triage": "vaga",
+      "ficha": "PP-ADM-0018",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-0ca2cca893575ce4",
+      "triage": "clara",
+      "ficha": "VOX-JUS-0006",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-f5c317a1eca20550",
+      "triage": "clara",
+      "ficha": "PP-SEG-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-71a0ea3e22522b32",
+      "triage": "clara",
+      "ficha": "PP-SEG-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-cac812f006a2017a",
+      "triage": "vaga",
+      "ficha": "PP-SEG-0012",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5774ebc2fca87773",
+      "triage": "clara",
+      "ficha": "PP-SEG-0013",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-130b272da5d11d43",
+      "triage": "clara",
+      "ficha": "PP-IGU-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d7dc7e4239f9667d",
+      "triage": "vaga",
+      "ficha": "PP-IGU-0001",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-6285ac527f2078fe",
+      "triage": "clara",
+      "ficha": "PP-IGU-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-5dc4af76ae6d6b6c",
+      "triage": "vaga",
+      "ficha": "PP-IGU-0002",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c4a1d56ccaf74c89",
+      "triage": "clara",
+      "ficha": "PP-IGU-0003",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-d6c4fa39bbbdfc77",
+      "triage": "clara",
+      "ficha": "PP-IGU-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-e6b56724b81fa8ff",
+      "triage": "vaga",
+      "ficha": "PP-IGU-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-c217702c1f7da6ab",
+      "triage": "vaga",
+      "ficha": "PP-IGU-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-3c42bb9cc4883a3f",
+      "triage": "clara",
+      "ficha": "PP-IGU-0005",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-570d5aff3602b48c",
+      "triage": "clara",
+      "ficha": "PP-PEN-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-pp-586d2a10ca44d6a5",
+      "triage": "vaga",
+      "ficha": "PP-PEN-0004",
+      "nota": null
+    },
+    {
+      "id": "cand-vox-5a802f8f3fd5c5de",
+      "triage": "dudosa",
+      "ficha": null,
+      "nota": "Título que propongo: «Derogar las leyes de violencia de género». Duda: el programa no dice qué leyes son; en el texto de la medida habla de «las leyes de género» en general. Si me confirmas cuáles (por ejemplo, la Ley Integral de Violencia de Género de 2004), preparo la ficha."
+    },
+    {
+      "id": "cand-pp-f31e48256747e9db",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-FIS-0010",
+      "nota": "Coincide con PP-FIS-0010 (elevar los mínimos personales y familiares): confírmalo con «Es otra declaración de PP-FIS-0010»"
+    },
+    {
+      "id": "cand-pp-36f4a7ce45f62369",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-FIS-0011",
+      "nota": "Coincide con PP-FIS-0011 (actualizar los parámetros del IRPF con la inflación): confírmalo con «Es otra declaración de PP-FIS-0011»"
+    },
+    {
+      "id": "cand-pp-61409cf994a1e7f0",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "PP-PEN-0001",
+      "nota": "Ya registrada como PP-PEN-0001: confírmalo con «Es otra declaración de PP-PEN-0001»"
+    },
+    {
+      "id": "cand-vox-c589aacbf2448f4f",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-TER-0002",
+      "nota": "Ya registrada como VOX-TER-0002: confírmalo con «Es otra declaración de VOX-TER-0002»"
+    },
+    {
+      "id": "cand-vox-6678e54dc64bf2df",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-EDU-0005",
+      "nota": "Ya registrada como VOX-EDU-0005: confírmalo con «Es otra declaración de VOX-EDU-0005»"
+    },
+    {
+      "id": "cand-vox-df340cd5d99f5849",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-FAM-0003",
+      "nota": "Ya registrada como VOX-FAM-0003: confírmalo con «Es otra declaración de VOX-FAM-0003»"
+    },
+    {
+      "id": "cand-vox-8ad76a55380cbd5b",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-FAM-0001",
+      "nota": "Ya registrada como VOX-FAM-0001: confírmalo con «Es otra declaración de VOX-FAM-0001»"
+    },
+    {
+      "id": "cand-vox-d8185885607334a4",
+      "triage": "vaga",
+      "ficha": null,
+      "existente": "VOX-FAM-0002",
+      "nota": "Acompaña a la cotización por cuidado de hijos (VOX-FAM-0002): confírmalo con «Es otra declaración de VOX-FAM-0002»"
+    },
+    {
+      "id": "cand-pp-a0cc1177ca40ac07",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Es una descripción, no una promesa"
+    },
+    {
+      "id": "cand-pp-7bde702e519422b6",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-5141c0bbbc041716",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-700aa2451296f8cf",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    },
+    {
+      "id": "cand-pp-64b78b6d630e8408",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-d4de7c36bff14cfc",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta en qué se refuerza"
+    },
+    {
+      "id": "cand-pp-b7fef6ee05647a45",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    },
+    {
+      "id": "cand-pp-24d1f852e1828736",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-e9296fda76f41be0",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-ba259a97b448c8dc",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-43af85ee1ec5ed8c",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "No concreta cuánto ni cuáles"
+    },
+    {
+      "id": "cand-vox-d58d54a4353ad8d9",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-pp-f201746bd2bd4873",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Frase de introducción"
+    },
+    {
+      "id": "cand-vox-1a7d3bf83f27a608",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Sin objetivo comprobable"
+    },
+    {
+      "id": "cand-vox-e95882d1d9ac91f0",
+      "triage": "vaga",
+      "ficha": null,
+      "nota": "Declaración general"
+    }
+  ]
+}

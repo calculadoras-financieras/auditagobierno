@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 01-12-2026 — Lote 07 (familia, servicios sociales, igualdad y pensiones) preparado en local
+- 67 frases clasificadas → 25 fichas nuevas en revisión (6 con frases del programa no detectadas), 8 frases de promesas ya registradas (entre ellas, dos que coinciden con PP-FIS-0010 y PP-FIS-0011), 1 dudosa (VOX: qué «leyes» derogar) y 40 vagas.
+- Pendiente para el lote «sin área»: la medida PP 168 (redes sociales y menores) y la PP 110 (mayores).
+
 ## 01-12-2026 — Lote 06 (sanidad y educación) preparado en local
 - 74 frases clasificadas → 41 fichas nuevas en revisión (18 citan frases del programa no detectadas por el buscador, comprobadas literalmente), 1 frase de promesa ya publicada (VOX-SAN-0001) y 36 vagas; sin dudosas.
 - Para los lotes siguientes: las medidas PP 224 y 226 y VOX 67, 69, 71, 72 y 73 están en otras áreas; la libre elección de centro de VOX (67) deberá enlazarse con VOX-EDU-0005.

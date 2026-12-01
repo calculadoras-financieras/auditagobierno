@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-ADM-0015",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Auditar la actividad del CIS desde 2018, recuperar sus series históricas y dar más transparencia a sus métodos, muestras y datos",
+  "categoria": "administracion-publica",
+  "tipo": "administrativo",
+  "objetivo": "Auditoría publicada y series históricas recuperadas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Auditaremos su actividad desde 2018, recuperaremos las series históricas y daremos mayor transparencia a sus métodos, muestras y datos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 75)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 33,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
+}

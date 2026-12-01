@@ -1,0 +1,48 @@
+{
+  "codigo": "PP-PEN-0004",
+  "version": 1,
+  "tipo": "institucional",
+  "descripcion": "Compromiso institucional: se comprueba si el Pleno del Congreso aprueba un nuevo informe de recomendaciones del Pacto de Toledo. Depende también de los demás grupos parlamentarios: se indica la responsabilidad del partido. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura",
+    "plazo_propio_texto": null
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    },
+    {
+      "nombre": "Congreso de los Diputados",
+      "url": "https://www.congreso.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "Constitución de la Comisión del Pacto de Toledo.",
+    "Aprobación del informe en la Comisión.",
+    "Aprobación en el Pleno."
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "El Pleno del Congreso aprueba durante la legislatura un nuevo informe de recomendaciones de la Comisión del Pacto de Toledo.",
+    "parcialmente_cumplido": "Se aprueba solo una parte de lo comprometido, o con un alcance claramente menor.",
+    "en_ejecucion": "Consta el anuncio oficial o el inicio de la tramitación y la legislatura no ha terminado.",
+    "incumplido": "Termina la legislatura sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": null
+}
