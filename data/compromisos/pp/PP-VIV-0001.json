@@ -44,6 +44,11 @@
       "id": "mivau-viviendas-libres-iniciadas",
       "relacion": "contextual",
       "nota": "Contexto: las viviendas que se empiezan hoy serán las terminadas dentro de uno o dos años. Solo vivienda libre."
+    },
+    {
+      "id": "mitms-visados-viviendas-obra-nueva",
+      "relacion": "contextual",
+      "nota": "Viviendas en proyectos de obra nueva con visado de dirección de obra, el paso anterior a empezar a construir; anticipan las viviendas que se iniciarán en los meses siguientes. Un visado no es una vivienda terminada y algunos proyectos no llegan a construirse. Incluye vivienda libre y protegida."
     }
   ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Sin plazo explícito: se evaluará al final de la legislatura. Falta decidir el indicador (viviendas terminadas o iniciadas; el propio programa dice que publicará ambas cifras cada año) y añadirlo al catálogo."

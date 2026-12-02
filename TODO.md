@@ -106,7 +106,7 @@
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [x] Visados de obra nueva (Ministerio de Transportes): columnas confirmadas el 02-12-2026 con la tabla del Centro Regional de Estadística de Murcia y las cifras de 2024 del Ministerio (127.721); ficha y conector hechos, 104 meses cargados y probados en local.
 - [x] Visados de obra nueva: aprobada por el propietario y publicada en pruebas (02-12-2026; 104 meses, 51 estadísticas públicas).
-- [ ] (Opcional) Enlazar los visados con PP-VIV-0001 como contexto, si el propietario lo autoriza.
+- [x] Visados de obra nueva enlazados con PP-VIV-0001 como contexto; aprobado por el propietario («Sí, enlázala») y publicado en pruebas (02-12-2026). 47 enlaces.
 - [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) aprobadas por el propietario y publicadas en pruebas (02-12-2026).
 - [ ] 03-12-2026: comprobar que la tarea «Datos diarios» de GitHub actualiza la pensión media (primera vez que GitHub consulta www.seg-social.es); si falla, ver el motivo en el panel › Datos.
 - [x] Pensión media (total y jubilación) enlazada con PP-PEN-0001 como contexto; aprobado por el propietario y publicado en pruebas (02-12-2026).

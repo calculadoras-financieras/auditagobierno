@@ -6,7 +6,7 @@
 ## Cifras en la web de pruebas (02-12-2026)
 - 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).
 - 51 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Transportes, Ministerio de Sanidad), cada una con su control de actualización propio; las últimas, la pensión media (total y jubilación), el 02-12-2026.
-- 46 enlaces entre promesas y estadísticas (los dos últimos, PP-PEN-0001 con la pensión media, el 02-12-2026).
+- 47 enlaces entre promesas y estadísticas (el último, PP-VIV-0001 con los visados de obra nueva como contexto, el 02-12-2026).
 - Frases candidatas del buscador: 0 sin clasificar; 3 dudosas esperan el criterio del propietario; 281 marcadas como vagas (no son promesas).
 
 ## Terminado y probado
@@ -41,4 +41,5 @@
 - Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas (última versión b0cedcb8).
 - No se ha comprobado todavía que GitHub (Datos diarios) pueda descargar de www.seg-social.es: la primera ejecución con el conector de pensiones será la del 03-12-2026. Si fallara, el panel › Datos lo avisará y se estudiará (sin eludir bloqueos).
 - En la base LOCAL las dos fichas de pensión media y su enlace a PP-PEN-0001 se aprobaron con el usuario de prueba `u-prueba-local` (solo para probar; en pruebas constan a nombre del propietario).
+- En la base LOCAL el enlace de PP-VIV-0001 con los visados conserva la nota de prueba anterior («Contexto: …»); en pruebas está la definitiva.
 - En la base LOCAL hay una evaluación «no evaluable» de prueba en PP-ADM-0016 (solo local).
