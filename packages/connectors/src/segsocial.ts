@@ -9,7 +9,9 @@ import { monthly } from './period.ts';
 import { ConnectorError, type NormalizedObservation, type SeriesResult } from './types.ts';
 
 export const SEGSOCIAL_AFILIADOS_URL = 'https://w6.seg-social.es/PXWeb/sq/af1913af-e475-4307-84c4-fbd228d2fc07';
-export type SegSocialSeries = 'total' | 'extranjeros';
+export type SegSocialSeries = 'total' | 'extranjeros' | 'autonomos';
+/** Columnas del Régimen Especial de Trabajadores Autónomos (RETA): general (NO SETA) y agrarios por cuenta propia (SETA). */
+const RETA_COLS = [/^R.GIMEN ESPECIAL TRABAJADORES AUT.NOMOS\(NO SETA\) TOTAL SEXO$/i, /^R.GIMEN ESPECIAL TRABAJADORES AUT.NOMOS\(SETA\) TOTAL SEXO$/i];
 
 /** Separa una línea «;» respetando las comillas. */
 export function splitSemicolon(line: string): string[] {
@@ -42,12 +44,23 @@ export function parseSegSocialAfiliados(text: string, series: SegSocialSeries, m
   const total = new Map<string, number>();
   const spain = new Map<string, number>();
   const original = new Map<string, string>();
+  // Autónomos: suma exacta de las dos columnas del RETA en la fila TOTAL (todas las nacionalidades).
+  const retaIdx = RETA_COLS.map((re) => header.findIndex((h) => re.test(h)));
+  if (series === 'autonomos' && retaIdx.some((i) => i < 0)) throw new ConnectorError('No se encuentran las columnas del RETA', 'segsocial', meta.sourceUrl);
+  const reta = new Map<string, { v: number; o: string }>();
   for (const l of lines.slice(2)) {
     const c = splitSemicolon(l);
     const p = c[0] ?? '';
     if (!/^\d{6}$/.test(p)) continue;
     const pais = (c[1] ?? '').toUpperCase();
-    if (pais === 'TOTAL') { total.set(p, num(c[2] ?? '')); original.set(p, c[2] ?? ''); }
+    if (pais === 'TOTAL') {
+      total.set(p, num(c[2] ?? ''));
+      original.set(p, c[2] ?? '');
+      if (series === 'autonomos') {
+        const parts = retaIdx.map((i) => c[i] ?? '');
+        reta.set(p, { v: parts.reduce((s, x) => s + num(x), 0), o: parts.join(' + ') });
+      }
+    }
     else if (/^\d+\.\s*ESPAÑA$/.test(pais)) spain.set(p, num(c[2] ?? ''));
   }
   if (total.size === 0) throw new ConnectorError('No hay filas «TOTAL»', 'segsocial', meta.sourceUrl);
@@ -57,6 +70,12 @@ export function parseSegSocialAfiliados(text: string, series: SegSocialSeries, m
     const t = total.get(p)!;
     let value = t;
     let valueOriginal = original.get(p)!;
+    if (series === 'autonomos') {
+      const r = reta.get(p);
+      if (!r) throw new ConnectorError(`Faltan las columnas del RETA en ${p}`, 'segsocial', meta.sourceUrl);
+      value = r.v;
+      valueOriginal = r.o;
+    }
     if (series === 'extranjeros') {
       const es = spain.get(p);
       if (es === undefined) throw new ConnectorError(`Falta la fila de España en ${p}`, 'segsocial', meta.sourceUrl);
@@ -68,7 +87,9 @@ export function parseSegSocialAfiliados(text: string, series: SegSocialSeries, m
   }
   return {
     connector: 'segsocial', sourceSeriesCode: code, sourceUrl: meta.sourceUrl,
-    seriesName: series === 'total' ? 'Afiliados medios a la Seguridad Social (total)' : 'Afiliados medios a la Seguridad Social de nacionalidad extranjera',
+    seriesName: series === 'total' ? 'Afiliados medios a la Seguridad Social (total)'
+      : series === 'autonomos' ? 'Afiliados medios al Régimen Especial de Trabajadores Autónomos (RETA, incluido el SETA)'
+      : 'Afiliados medios a la Seguridad Social de nacionalidad extranjera',
     unit: 'personas', sourceUpdatedAt: null, fetchedAt: meta.fetchedAt, payloadSha256: meta.payloadSha256, observations,
   };
 }

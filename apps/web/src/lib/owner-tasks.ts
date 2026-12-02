@@ -1,4 +1,5 @@
 import { formatPeriod } from './format.ts';
+import { deadlineState, todayMadrid, type Plazo } from './legislature.ts';
 
 // Tareas periódicas del propietario (petición del 02-12-2026): todo lo que necesita su participación de forma regular
 // aparece en el panel (Tareas) con instrucciones paso a paso, cuándo toca y un botón «Hecho» que queda registrado
@@ -18,6 +19,8 @@ export interface TaskContext {
   dataProblems: number;
   /** Último dato publicado de las listas de espera (periodo), para que el propietario sepa qué buscar. */
   waitingListLatest: string | null;
+  /** Promesas con un plazo propio ya vencido que aún no tienen un estado final (M-031: un plazo vencido no cambia el estado solo). */
+  expiredDeadlines: string[];
 }
 
 export interface OwnerTask {
@@ -116,6 +119,20 @@ export const OWNER_TASKS: OwnerTask[] = [
     count: (c) => c.pendingAlerts,
   },
   {
+    id: 'plazos-vencidos',
+    title: 'Revisar las promesas cuyo plazo ha vencido',
+    everyDays: 7,
+    why: 'Un plazo vencido no cambia el estado de la promesa automáticamente (M-031): una persona debe revisarlo con las fuentes oficiales.',
+    steps: (c) => [
+      `Promesas con el plazo vencido: ${c.expiredDeadlines.join(', ')}.`,
+      'Abra cada una en la web (Compromisos › buscar el código) y mire si consta en el BOE o en otra fuente oficial que se haya cumplido.',
+      'Escriba a Claude: «Revisa las promesas con plazo vencido». Claude preparará la evaluación con sus fuentes para que usted la apruebe.',
+    ],
+    link: { href: '/compromisos', label: 'Ir a Compromisos' },
+    active: (c) => c.expiredDeadlines.length > 0,
+    count: (c) => c.expiredDeadlines.length,
+  },
+  {
     id: 'datos-con-aviso',
     title: 'Avisar a Claude de las estadísticas con retraso o error',
     everyDays: 7,
@@ -170,16 +187,32 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
 export const needsAttention = (v: TaskView[]) => v.filter((t) => t.status !== 'proxima').length;
 
 export async function loadTaskContext(db: D1Database, dataProblems: number): Promise<TaskContext> {
-  const [r, a, d, i, w] = await db.batch([
+  const [r, a, d, i, w, ins, pl] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_review'),
     db.prepare(`SELECT COUNT(*) AS n FROM boe_alerts WHERE status = 'pendiente'`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente' AND triage = 'dudosa'`),
     db.prepare(`SELECT COUNT(*) AS n FROM v_public_legislature_events e WHERE e.kind = 'toma_posesion' AND e.status = 'ocurrido'
                   AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),
     db.prepare(`SELECT MAX(period_end) AS p FROM v_observations_current WHERE indicator_id = 'sanidad-lista-espera-quirurgica'`),
+    db.prepare(`SELECT e.event_date AS d FROM v_public_legislature_events e WHERE e.kind = 'toma_posesion' AND e.status = 'ocurrido'
+                  AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),
+    db.prepare(`SELECT c.public_code, c.evaluation_status, m.formula_json FROM v_public_methodologies m JOIN commitments c ON c.id = m.commitment_id
+                 WHERE m.formula_json LIKE '%"plazos"%' AND c.evaluation_status NOT IN ('cumplido', 'incumplido', 'suspendido_retirado')`),
   ]);
   const n = (x: unknown) => ((x as { results?: { n: number }[] })?.results?.[0]?.n ?? 0);
+  const inauguration = ((ins as { results?: { d: string }[] })?.results?.[0]?.d ?? null);
+  const today = todayMadrid();
+  const expiredDeadlines = ((pl as { results?: { public_code: string; formula_json: string }[] })?.results ?? [])
+    .filter((row) => {
+      try {
+        const plazos = (JSON.parse(row.formula_json) as { plazos?: Plazo[] }).plazos ?? [];
+        return plazos.some((p) => deadlineState(p, inauguration, today).expired);
+      } catch { return false; }
+    })
+    .map((row) => row.public_code)
+    .sort();
   return {
+    expiredDeadlines,
     pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: n(i) > 0, dataProblems,
     waitingListLatest: ((w as { results?: { p: string | null }[] })?.results?.[0]?.p ?? null),
   };

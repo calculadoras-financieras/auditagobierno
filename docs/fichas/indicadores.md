@@ -47,6 +47,7 @@
 | 40 | Pacientes en lista de espera para una operación | Ministerio de Sanidad | semestral | pacientes |
 | 41 | Tiempo medio de espera para una operación | Ministerio de Sanidad | semestral | días |
 | 42 | Pacientes que llevan más de 6 meses esperando una operación | Ministerio de Sanidad | semestral | % de los pacientes en espera |
+| 43 | Trabajadores autónomos afiliados a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -681,6 +682,21 @@
 **Cómo se elabora y limitaciones.** Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).
 
 *Nota interna:* Fila TOTAL, columna «Porcentaje más de 6 meses». Comprobado el 02-12-2026: dic-2025 = 21,6. Relacionado con PP-SAN-0004 y VOX-SAN-0001.
+
+## 43. Trabajadores autónomos afiliados a la Seguridad Social (media mensual)
+
+- **Identificador:** `segsocial-autonomos`
+- **Organismo:** Seguridad Social · **Serie:** `segsocial:afiliados-medios:autonomos`
+- **Periodicidad:** mensual · **Unidad:** personas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen
+- **Metodología oficial:** https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8
+
+**Qué mide.** Número medio de personas afiliadas cada mes al Régimen Especial de Trabajadores Autónomos (RETA), es decir, trabajadores por cuenta propia: autónomos, socios de algunas sociedades y familiares colaboradores.
+
+**Cómo se elabora y limitaciones.** Datos abiertos de la Seguridad Social (afiliados medios por régimen, sexo y nacionalidad). Es la suma exacta de las dos columnas oficiales del RETA en la fila «TOTAL»: régimen general de autónomos y trabajadores agrarios por cuenta propia (SETA), que forman parte del RETA. No incluye a los trabajadores del mar por cuenta propia, que tienen su propio régimen. La media se redondea a la unidad; el valor original con decimales se conserva. No está desestacionalizado.
+
+*Nota interna:* Mismo fichero que segsocial-afiliados-medios: fila TOTAL, columnas «RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(NO SETA)» + «(SETA)». Comprobado el 02-12-2026: oct-2026 = 3.501.598 (3.344.364,95 + 157.232,57). Relacionado con PP-EMP-0007, VOX-EMP-0001 y PP-EMP-0001.
 
 ## Avisos que acompañarán siempre a estos datos
 

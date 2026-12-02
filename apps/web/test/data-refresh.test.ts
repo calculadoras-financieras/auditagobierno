@@ -1,7 +1,7 @@
 // Registro de actualización y tareas del propietario. Datos FICTICIOS.
 import { describe, expect, test } from 'vitest';
 import { assessRefresh, schedulerHealth, sortAssessments, type RefreshRow } from '../src/lib/data-refresh.ts';
-import { needsAttention, planTasks, type OwnerTask, type TaskContext } from '../src/lib/owner-tasks.ts';
+import { needsAttention, OWNER_TASKS, planTasks, type OwnerTask, type TaskContext } from '../src/lib/owner-tasks.ts';
 
 const now = new Date('2031-03-10T12:00:00Z');
 const row = (o: Partial<RefreshRow>): RefreshRow => ({
@@ -36,7 +36,7 @@ describe('registro de actualización', () => {
 });
 
 describe('tareas del propietario', () => {
-  const ctx: TaskContext = { pendingReview: 3, pendingAlerts: 0, doubtfulCandidates: 0, hasInauguration: false, dataProblems: 0, waitingListLatest: null };
+  const ctx: TaskContext = { pendingReview: 3, pendingAlerts: 0, doubtfulCandidates: 0, hasInauguration: false, dataProblems: 0, waitingListLatest: null, expiredDeadlines: [] };
   const T: OwnerTask[] = [
     { id: 'quincenal', title: 'Q', everyDays: 15, why: 'w', steps: () => ['s'] },
     { id: 'si-hay', title: 'S', everyDays: 7, why: 'w', steps: () => ['s'], active: (c) => c.pendingReview > 0, count: (c) => c.pendingReview },
@@ -53,5 +53,12 @@ describe('tareas del propietario', () => {
   });
   test('la tarea única desaparece cuando ocurre lo esperado', () => {
     expect(planTasks({ ...ctx, hasInauguration: true }, new Map(), now, T).some((x) => x.task.id === 'unica')).toBe(false);
+  });
+  test('la tarea de plazos vencidos solo aparece si hay alguno y los nombra', () => {
+    const t = OWNER_TASKS.find((x) => x.id === 'plazos-vencidos')!;
+    expect(t.active!(ctx)).toBe(false);
+    const c2 = { ...ctx, expiredDeadlines: ['PP-ENE-0005', 'PP-ADM-0016'] };
+    expect(t.active!(c2)).toBe(true);
+    expect(t.steps(c2)[0]).toContain('PP-ENE-0005, PP-ADM-0016');
   });
 });

@@ -187,6 +187,13 @@ describe('Seguridad Social: afiliados medios', () => {
   test('rechaza un formato distinto', () => {
     expect(() => parseSegSocialAfiliados('"Otra tabla"\r\n"a";"b"', 'total', meta)).toThrow(/Título inesperado/);
   });
+  test('autónomos: suma exacta de las columnas del RETA (general + SETA) en la fila TOTAL', () => {
+    const csv2 = ['"Afiliados medios por Período, País, Régimen y Sexo"', '', '"Período";"País";"TOTAL REGIMEN TOTAL SEXO";"TOTAL REGIMEN No consta";"RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(NO SETA) TOTAL SEXO";"RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(SETA) TOTAL SEXO"',
+      '"202610";"TOTAL";1000;0;300.40;20.20', '"202610";"724. España";800;0;250;15'].join('\r\n');
+    const a = parseSegSocialAfiliados(csv2, 'autonomos', meta);
+    expect(a.observations.map((o) => [o.period, o.valueNumeric, o.valueOriginal])).toEqual([['2026-10', 321, '300.40 + 20.20']]);
+    expect(() => parseSegSocialAfiliados(csv, 'autonomos', meta)).toThrow(/RETA/);
+  });
 });
 describe('SEPE: paro registrado', () => {
   const meta = { sourceUrl: 'https://sede.sepe.gob.es/x', fetchedAt: '2026-12-02T00:00:00Z', payloadSha256: 'b'.repeat(64) };

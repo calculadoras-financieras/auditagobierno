@@ -11,7 +11,7 @@ export interface CatalogEntry {
    * INE: código de serie. Eurostat: dataset y filtros que fijan una única serie.
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
-  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' } | { sepe: 'paro-registrado' }
+  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' | 'autonomos' } | { sepe: 'paro-registrado' }
     | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
@@ -818,5 +818,23 @@ export const CATALOG: CatalogEntry[] = [
     historyFrom: '2021-01-01',
     refresh: { check: "semanal", calendar: "El Ministerio publica cada informe semestral varios meses después del corte, solo en PDF; lo procesa una tarea del propietario.", maxAgeDays: 400, ownerTask: 'sanidad-listas-espera' },
     notes: "Fila TOTAL, columna «Porcentaje más de 6 meses». Comprobado el 02-12-2026: dic-2025 = 21,6. Relacionado con PP-SAN-0004 y VOX-SAN-0001.",
+  },
+  {
+    id: "segsocial-autonomos",
+    name: "Trabajadores autónomos afiliados a la Seguridad Social (media mensual)",
+    organism: "Seguridad Social",
+    connector: "segsocial",
+    source: { segsocial: 'autonomos' },
+    periodicity: "mensual",
+    unit: "personas",
+    categoryId: "empleo",
+    definition: "Número medio de personas afiliadas cada mes al Régimen Especial de Trabajadores Autónomos (RETA), es decir, trabajadores por cuenta propia: autónomos, socios de algunas sociedades y familiares colaboradores.",
+    methodology: "Datos abiertos de la Seguridad Social (afiliados medios por régimen, sexo y nacionalidad). Es la suma exacta de las dos columnas oficiales del RETA en la fila «TOTAL»: régimen general de autónomos y trabajadores agrarios por cuenta propia (SETA), que forman parte del RETA. No incluye a los trabajadores del mar por cuenta propia, que tienen su propio régimen. La media se redondea a la unidad; el valor original con decimales se conserva. No está desestacionalizado.",
+    methodologyUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8",
+    sourcePage: "https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen",
+    territorialCoverage: 'España',
+    historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "El segundo día hábil del mes siguiente.", maxAgeDays: 45 },
+    notes: "Mismo fichero que segsocial-afiliados-medios: fila TOTAL, columnas «RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(NO SETA)» + «(SETA)». Comprobado el 02-12-2026: oct-2026 = 3.501.598 (3.344.364,95 + 157.232,57). Relacionado con PP-EMP-0007, VOX-EMP-0001 y PP-EMP-0001.",
   },
 ];
