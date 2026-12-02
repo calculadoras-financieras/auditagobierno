@@ -18,10 +18,10 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 11 | Gráficas e históricos | ✅ Completada y probada (30-11-2026): páginas de indicadores con gráficas accesibles, comparación INE/Eurostat, versión móvil · publicada en la web de pruebas |
 | — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |
 | 12 | Comparador PP y Vox | ✅ Completada, aprobada y publicada en pruebas (01-12-2026) |
-| 13 | Investigador automático de compromisos | 🔶 Buscador por reglas hecho; todas las frases clasificadas y 419 promesas publicadas (02-12-2026). Vigilancia diaria del Consejo de Ministros hecha; falta vigilar las webs de los partidos |
+| 13 | Investigador automático de compromisos | 🔶 Buscador por reglas hecho; todas las frases clasificadas y 438 promesas publicadas (02-12-2026). Vigilancia diaria del BOE y del Consejo de Ministros hecha; las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058) |
 | 14 | Bandeja de revisión humana | ✅ Hecha y usada (02-12-2026): 0 frases sin clasificar, 3 dudosas para el propietario |
 | 15 | Buzón ciudadano | ✅ Completada y comprobada por el propietario en pruebas (01-12-2026) |
-| 16 | Automatizaciones programadas | ✅ Hechas y probadas a mano en GitHub; control de actualización propio por estadística (02-12-2026). ejecutándose solas desde el 02-12-2026 |
+| 16 | Automatizaciones programadas | ✅ Hechas y probadas a mano en GitHub; control de actualización propio por estadística (02-12-2026); ejecutándose solas desde el 02-12-2026. 50 estadísticas, la última la pensión media (actualización semanal; primera ejecución desde GitHub el 03-12-2026) |
 | 17 | Seguridad y pruebas integrales | ✅ CSP, cabeceras, recorrido completo (también del panel en local), auditoría de citas (710/710), prueba de carga sin errores y optimización (T-059). Solo queda que el propietario recorra el panel con su sesión en la web de pruebas |
 | — | Evaluación de promesas (T-057) | ✅ Sistema hecho y publicado en pruebas (02-12-2026); empieza con la toma de posesión |
 | 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) |

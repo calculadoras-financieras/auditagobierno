@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — Cierre de la sesión
+- Criminalidad: el Portal Estadístico de Criminalidad de Interior también bloquea a los clientes automáticos (403); no se elude y queda sin conector (T-061).
+- Decisiones registradas: T-060 (pensión media) y T-061 (criminalidad). Actualizados PROJECT_STATUS, ROADMAP y TODO.
+
 ## 02-12-2026 — Pensión media de la Seguridad Social (publicada en pruebas, versión 777a8ee7)
 - Lector propio de Excel moderno (.xlsx) sin dependencias (`xlsx.ts`).
 - Conector `pensiones.ts`: lee la tabla por régimen y clase de los Excel mensuales «REG<AAAAMM>.xlsx» de la Seguridad Social, localizando todo por su texto (tres disposiciones distintas desde 2020). Programa `pensiones-extract` (descarga autorizada por el propietario): 76 meses, de agosto de 2020 a noviembre de 2026, con enlace y huella de cada Excel en `data/series/segsocial-pensiones.json`. El conector añade solo cada mes nuevo desde la página del último mes.

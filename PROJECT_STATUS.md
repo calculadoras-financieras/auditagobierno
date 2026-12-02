@@ -14,7 +14,8 @@
 - **Reloj de la legislatura, plazos y barra de ritmo** (M-031): fechas oficiales del Real Decreto 806/2026; la cuenta del Gobierno, los plazos y la barra del millón de viviendas empiezan el día de la toma de posesión, que el propietario anota en el panel › Legislatura.
 - **Sistema de evaluación** (T-057): propuestas con pruebas oficiales, panel › Evaluaciones (aprobar o rechazar), historial público en cada ficha. La base de datos impide evaluar antes de la toma de posesión y aprobar estados sin prueba.
 - **Registro de actualización de datos** (panel › Datos, T-056) y **tareas periódicas del propietario** (panel › Tareas).
-- **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario).
+- **Pensión media** (Seguridad Social, T-060): lector .xlsx propio, histórico de 76 meses y actualización semanal automática del mes nuevo; dos fichas publicadas en pruebas y enlazadas a PP-PEN-0001 como contexto. Probado en local y comprobado en la base de pruebas. Pendiente de ver la primera ejecución desde GitHub (03-12-2026).
+- **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario). Criminalidad: sin vía automática (Interior bloquea, T-061).
 - Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055). Las tareas programadas (datos diarios, copia de seguridad, comprobaciones mensuales) se ejecutan solas desde el 02-12-2026.
 
 ## Parcial
@@ -33,5 +34,7 @@
 - Para la Fase 18: dominio (gasto de 10–20 €/año), nombre del titular y correo para los textos legales, revisión legal y autorización de publicación.
 
 ## Avisos
-- Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas.
+- Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas (última versión 777a8ee7).
+- No se ha comprobado todavía que GitHub (Datos diarios) pueda descargar de www.seg-social.es: la primera ejecución con el conector de pensiones será la del 03-12-2026. Si fallara, el panel › Datos lo avisará y se estudiará (sin eludir bloqueos).
+- En la base LOCAL las dos fichas de pensión media y su enlace a PP-PEN-0001 se aprobaron con el usuario de prueba `u-prueba-local` (solo para probar; en pruebas constan a nombre del propietario).
 - En la base LOCAL hay una evaluación «no evaluable» de prueba en PP-ADM-0016 (solo local).
