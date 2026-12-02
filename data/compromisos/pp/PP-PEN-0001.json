@@ -40,6 +40,16 @@
       "id": "ine-ipc-variacion-anual",
       "relacion": "directa",
       "nota": "La fórmula legal de revalorización usa la media del IPC; la metodología de evaluación debe fijar qué dato del IPC se compara."
+    },
+    {
+      "id": "segsocial-pension-media",
+      "relacion": "contextual",
+      "nota": "Pensión media de todas las pensiones contributivas en vigor (€/mes, brutos). Muestra cuánto suben de hecho; no mide por sí sola si la subida iguala al IPC, ya que también cambia por las pensiones que empiezan y terminan cada mes."
+    },
+    {
+      "id": "segsocial-pension-media-jubilacion",
+      "relacion": "contextual",
+      "nota": "Pensión media de jubilación (€/mes, brutos). Contexto de la revalorización de cada enero; no mide por sí sola si la subida iguala al IPC."
     }
   ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. La cita se refiere a «las pensiones» (sujeto del párrafo de la medida 108). Empieza en la página 42 y termina en la 43."

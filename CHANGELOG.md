@@ -6,6 +6,7 @@
 - Dos fichas nuevas (sin aprobar): pensión media contributiva del sistema (nov-2026 = 1.379,05 €/mes) y pensión media de jubilación (1.580,58 €/mes). Comprobación semanal; aviso si el último dato tiene más de 45 días.
 - 12 pruebas nuevas (334 en total); typecheck sin errores; ficha y gráfica comprobadas en la web local.
 - Publicada en pruebas con autorización del propietario («Sí, publícalas»): las dos fichas aprobadas a su nombre, 76 meses cada una; la web de pruebas tiene 50 indicadores.
+- Enlace aprobado por el propietario («Sí, enlázala») y publicado en pruebas: PP-PEN-0001 («que las pensiones suban cada año con el IPC») muestra las dos pensiones medias como contexto, con la advertencia de que no miden por sí solas si la subida iguala al IPC. Registrado en el historial a su nombre; 46 enlaces en total.
 
 ## 02-12-2026 — Cierre de lo pendiente del plan sin aprobaciones (publicado en pruebas)
 - Auditoría de citas `npm run verify-quotes -w @ag/commitments`: las 710 citas publicadas aparecen literalmente en su página del programa y la huella de los dos PDF es correcta.
