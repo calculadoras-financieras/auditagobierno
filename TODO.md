@@ -125,7 +125,7 @@
 
 ## Lanzamiento (docs/16 y 17, propuestos el 02-12-2026)
 - [ ] Propietario: aprobar o cambiar el plan de lanzamiento y la marca. Al aprobarlos, Claude convierte P1–P8 en tareas del panel con instrucciones (reservar nombres en redes, correo con el dominio, Search Console y Bing, prueba previa, segunda persona revisora, lista de contactos, nota de prensa, alerta de Google).
-- [ ] Publicar en pruebas (con autorización) la caché, el icono, la vista previa, el RSS, /prensa y /preguntas-frecuentes. La caché solo se podrá comprobar de verdad con el dominio propio (en workers.dev no actúa).
+- [ ] La caché de páginas (publicada en pruebas el 02-12-2026, versión d8750a52) solo se podrá comprobar de verdad con el dominio propio (en workers.dev no actúa).
 - [ ] Pendiente técnico del plan: T2 (prueba de carga con caché y vigilancia del consumo), T5 (botones de compartir sin rastreadores), T10 (analítica sin cookies, M-024), T11 (vuelta atrás probada), T12 (publicaciones sugeridas en el panel); imagen para compartir de cada ficha (idea 1 del doc. 17).
 - [ ] Propietario: texto de financiación (`OWNER.funding` en `lib/legal.ts`) para Preguntas frecuentes y Prensa; va con la tarea «datos-titular».
 
@@ -137,4 +137,3 @@
 - [ ] Con el dominio: regla gratuita de límite de peticiones (tarea «limite-peticiones»).
 - [ ] Antes del 31-10-2027: renovar la fecha de caducidad de `security.txt` (una prueba lo recuerda).
 - [ ] Propietario: recorrer el panel de la web de pruebas con su sesión (último punto de la Fase 17). Tarea del panel «recorrer-panel-pruebas».
-- [ ] Publicar en pruebas las tres tareas nuevas del panel (recorrer el panel, comparaciones, copias): solo en local, a falta de autorización de despliegue.
