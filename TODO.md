@@ -106,7 +106,7 @@
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
 - [ ] Pensión media (Seguridad Social, Excel mensual «REG<AAAAMM>.xlsx» en seg-social.es, robots.txt lo permite): requiere permiso de descarga y un lector de .xlsx.
-- [x] Salario medio (INE ETCL1527) añadido el 02-12-2026 (pendiente de aprobación).
+- [x] Salario medio (INE ETCL1527): aprobado y publicado en pruebas el 02-12-2026.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
