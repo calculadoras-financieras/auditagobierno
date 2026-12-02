@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — Aviso de seguridad en una dependencia de las herramientas (ws) corregido
+- Las comprobaciones de GitHub fallaban desde el 01-12-2026 por un aviso alto en `ws` (≤ 8.22.2), que usan por dentro wrangler y miniflare. Con autorización del propietario se fuerza `ws` 8.23.0 (T-055).
+- Comprobado: `npm ci`, 291 pruebas, fichas válidas, tipos, compilación, `npm audit` sin avisos, servidor local, recorrido de 563 páginas y despliegue en pruebas (versión 2c19c703).
+
 ## 02-12-2026 — Listas de espera quirúrgica (Ministerio de Sanidad), aprobadas por el propietario y publicadas en pruebas
 - Descargados con autorización del propietario 10 informes semestrales SISLE-SNS (jun-2021 a dic-2025 rectificado) y la nota aclaratoria de la rectificación (fuera de Git).
 - Programa `sanidad-extract`: lee la fila TOTAL de cada informe, cruza 8 informes con el del año anterior (todo cuadra) y guarda las cifras con enlace, página y huella del PDF en `data/series/sanidad-listas-espera.json`. Segunda lectura independiente con otra biblioteca: coinciden las 10 filas.

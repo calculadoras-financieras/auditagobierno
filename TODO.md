@@ -72,7 +72,7 @@
 - [x] Copia de seguridad externa decidida: diaria, cifrada, en GitHub (T-053). Tarea `copia-seguridad.yml` preparada y probada en local (exportar, cifrar, descifrar, restaurar).
 - [x] Clave `BACKUP_PASSPHRASE` creada por el propietario; primera copia correcta el 01-12-2026.
 - [x] wrangler 4.164.0 aplicado (01-12-2026; propuesta #6 de Dependabot). #3 y #5 las cerró Dependabot.
-- [ ] Dependencias indirectas con menos de 14 días: `@astrojs/cloudflare` arrastra wrangler 4.169.1 (29-11) y `@cloudflare/vite-plugin` 1.70.2 (25-11, con wrangler 4.168.0). Se intentó fijarlas con «overrides» y npm reescribió miles de líneas del fichero de versiones: se deshizo. Cumplirán la regla solas el 13-12-2026; entonces, revisar.
+- [ ] Dependencias indirectas con menos de 14 días: `@astrojs/cloudflare` arrastra wrangler 4.169.1 (29-11) y `@cloudflare/vite-plugin` 1.70.2 (25-11, con wrangler 4.168.0). Se intentó fijarlas con «overrides» y npm reescribió miles de líneas del fichero de versiones: se deshizo. Cumplirán la regla solas el 13-12-2026; entonces, revisar (y comprobar si las nuevas versiones ya traen `ws` ≥ 8.23.0 para poder quitar la regla «overrides», T-055).
 - [x] Exportación pública de datos en CSV/JSON (RNF-6): `/datos`, publicada en pruebas el 01-12-2026.
 - [x] Legal: texto precisado sobre encuestas (M-019, 01-12-2026). Pendiente: revisión por un profesional antes de la Fase 18.
 - [x] Las alertas del BOE se revisan en el panel (`/admin/alertas`).
