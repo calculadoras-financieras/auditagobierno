@@ -41,6 +41,9 @@
 | 34 | Producción industrial: variación anual | INE | mensual | % (tasa de variación anual) |
 | 35 | Compraventa de viviendas (número al mes) | INE | mensual | viviendas |
 | 36 | Hipotecas sobre viviendas (número al mes) | INE | mensual | hipotecas |
+| 37 | Trámites con la Administración por internet | Eurostat | anual | % de la población |
+| 38 | Empresas que usan inteligencia artificial | Eurostat | anual | % de las empresas |
+| 39 | Especialistas en tecnologías de la información (% del empleo) | Eurostat | anual | % del empleo |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -585,6 +588,51 @@
 **Cómo se elabora y limitaciones.** Estadística de Hipotecas del INE, elaborada con la información de los registros de la propiedad. Cuenta las hipotecas cuando se inscriben en el registro, algún tiempo después de la firma. Incluye todas las hipotecas constituidas sobre viviendas, no solo las de compra. Varía mucho según la época del año, por lo que conviene comparar cada mes con el mismo mes del año anterior. El último mes es provisional.
 
 *Nota interna:* INE HPT, tabla 3200, Viviendas, Número de hipotecas, Total Nacional, «Base nueva», mensual. Comprobado el 02-12-2026: sep-2026 = 46.469 (provisional). Relacionado con PP-VIV-0010 (aval para la compra).
+
+## 37. Trámites con la Administración por internet
+
+- **Identificador:** `eurostat-administracion-electronica`
+- **Organismo:** Eurostat · **Serie:** `isoc_ciegi_ac?geo=ES&ind_type=IND_TOTAL&indic_is=I_IUGOV1&unit=PC_IND`
+- **Periodicidad:** anual · **Unidad:** % de la población · **Cobertura:** España
+- **Histórico que se cargará:** desde 2022-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/isoc_ciegi_ac/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm
+
+**Qué mide.** Porcentaje de personas que en los últimos 12 meses se han relacionado con alguna administración pública por internet (web o aplicación): pedir cita, consultar datos personales, presentar formularios, pedir certificados, etc.
+
+**Cómo se elabora y limitaciones.** Encuesta europea sobre uso de las tecnologías de la información en los hogares, que en España realiza el INE. Mide si la gente usa la administración electrónica, no si los trámites funcionan bien. En 2022 Eurostat cambió la definición de este indicador; la serie empieza ese año para no mezclar las dos definiciones.
+
+*Nota interna:* Eurostat isoc_ciegi_ac, I_IUGOV1 («as of 2022»), PC_IND, IND_TOTAL. La serie anterior I_IUGOV12 termina en 2021 y no se enlaza (distinta definición). Comprobado el 02-12-2026: 2025 = 62,63. Relacionado con PP-ADM-0003 (cargas administrativas).
+
+## 38. Empresas que usan inteligencia artificial
+
+- **Identificador:** `eurostat-empresas-ia`
+- **Organismo:** Eurostat · **Serie:** `isoc_eb_ai?geo=ES&indic_is=E_AI_TANY&nace_r2=C10-S951_X_K&size_emp=GE10&unit=PC_ENT`
+- **Periodicidad:** anual · **Unidad:** % de las empresas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm
+
+**Qué mide.** Porcentaje de empresas de 10 o más trabajadores que usan al menos una tecnología de inteligencia artificial (análisis de textos, reconocimiento de voz o de imágenes, generación de textos o imágenes, aprendizaje automático, automatización, etc.).
+
+**Cómo se elabora y limitaciones.** Encuesta europea sobre uso de las tecnologías de la información en las empresas, que en España realiza el INE. Incluye la industria y los servicios, sin el sector financiero ni la agricultura. No hay dato de 2022 porque la pregunta no se hizo ese año.
+
+*Nota interna:* Eurostat isoc_eb_ai, E_AI_TANY, PC_ENT, GE10, C10-S951_X_K. Comprobado el 02-12-2026: 2021 = 7,67; 2023 = 9,18; 2024 = 11,31; 2025 = 20,27 (sin dato en 2022).
+
+## 39. Especialistas en tecnologías de la información (% del empleo)
+
+- **Identificador:** `eurostat-especialistas-tic`
+- **Organismo:** Eurostat · **Serie:** `isoc_sks_itspt?geo=ES&unit=PC_EMP`
+- **Periodicidad:** anual · **Unidad:** % del empleo · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspt/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/isoc_skslf_esms.htm
+
+**Qué mide.** Porcentaje de las personas ocupadas que trabajan como especialistas en tecnologías de la información y las comunicaciones (programadores, técnicos de sistemas y redes, analistas, etc.).
+
+**Cómo se elabora y limitaciones.** Calculado por Eurostat a partir de la Encuesta de Población Activa (EPA) del INE. En 2021 hay un corte de serie, por lo que la serie empieza ese año. Eurostat señala que la definición aplicada a España difiere en algún aspecto de la común (marca «d»), lo que debe tenerse en cuenta al comparar con otros países.
+
+*Nota interna:* Eurostat isoc_sks_itspt, PC_EMP. Marcas: 2021 «bd», 2022-2025 «d»; antes de 2021, «e» (estimado). Comprobado el 02-12-2026: 2025 = 4,8.
 
 ## Avisos que acompañarán siempre a estos datos
 
