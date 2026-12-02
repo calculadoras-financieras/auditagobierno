@@ -115,6 +115,17 @@ export const OWNER_TASKS: OwnerTask[] = [
     ],
   },
   {
+    id: 'barometro-cis',
+    title: 'Pedir a Claude el barómetro del CIS del mes',
+    everyDays: 30,
+    why: 'La portada ordena los temas por lo que más preocupa según el último barómetro del CIS; hay uno nuevo cada mes.',
+    steps: () => [
+      'Cuando el CIS publique el barómetro del mes (suele ser a mediados de mes, en www.cis.es), escriba a Claude: «Añade el barómetro del CIS de <mes>».',
+      'Claude preparará los datos con su fuente y le pedirá aprobarlos en el chat; hasta entonces la portada sigue con el anterior.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
     id: 'sanidad-listas-espera',
     title: 'Comprobar si hay un informe nuevo de listas de espera (Ministerio de Sanidad)',
     everyDays: 30,

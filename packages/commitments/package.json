@@ -33,7 +33,8 @@
     "publish-delegated": "node scripts/publish-delegated.ts",
     "legislature": "node scripts/legislature.ts",
     "evaluations-load": "node scripts/evaluations-load.ts",
-    "cm-daily": "node scripts/cm-daily.ts"
+    "cm-daily": "node scripts/cm-daily.ts",
+    "verify-quotes": "node scripts/verify-quotes.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

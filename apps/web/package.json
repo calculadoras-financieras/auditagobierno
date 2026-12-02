@@ -11,7 +11,8 @@
     "typecheck": "wrangler types && astro check",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "check-site": "node scripts/check-site.ts",
-    "preflight-production": "node scripts/preflight-production.ts"
+    "preflight-production": "node scripts/preflight-production.ts",
+    "load-test": "node scripts/load-test.ts"
   },
   "dependencies": {
     "@ag/commitments": "*",

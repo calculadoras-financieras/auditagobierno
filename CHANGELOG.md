@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 02-12-2026 — Cierre de lo pendiente del plan sin aprobaciones (en local, pendiente de publicar)
+- Auditoría de citas `npm run verify-quotes -w @ag/commitments`: las 710 citas publicadas aparecen literalmente en su página del programa y la huella de los dos PDF es correcta.
+- Fase 17 · pruebas de carga (`npm run load-test -w @ag/web`, solo contra la web local): sin errores con 20 visitas simultáneas. Optimizaciones (T-059): migración 0024 (vista de observaciones con índices, equivalencia comprobada dato a dato), recuento en una pasada y minigráficas de 7 años. «Indicadores»: 65 → 25 ms por visita; con 20 simultáneas, p95 1.037 → 479 ms.
+- Nueva estadística (sin aprobar): salario medio por trabajador y mes (INE, Encuesta Trimestral de Coste Laboral; 2026-T2 = 2.512,68 €).
+- Tarea mensual del panel «Pedir a Claude el barómetro del CIS del mes».
+- Pendiente de decisión del propietario: pensión media (Excel mensual de la Seguridad Social; requiere permiso de descarga y un lector de .xlsx). Evidencias de partida (calendario nuclear, contratación en origen): no se pudieron identificar con certeza en el BOE; se registrarán al preparar la primera evaluación de esas promesas.
+- Dependabot: no hay propuestas abiertas.
+- 322 pruebas; recorrido de las páginas sin problemas.
+
 ## 02-12-2026 — Preparación para abrir la web al público (Fase 18; publicada en pruebas, versión a3c69c43; producción sin tocar)
 - Entorno de la web (`SITE_STAGE`): solo en producción se deja indexar y desaparece «Versión de desarrollo». Nuevos `/robots.txt` (fuera de producción lo bloquea todo; en producción solo el panel y la API) y `/sitemap.xml` (solo en producción). La web de pruebas y la local siguen igual (comprobado).
 - Programa `preflight-production` (solo lee): lista de 10 puntos para abrir la web, con quién debe hacer cada uno. Hoy: 1 de 10 listo (marca de entorno de producción).

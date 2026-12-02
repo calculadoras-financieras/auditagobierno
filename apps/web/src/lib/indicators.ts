@@ -57,9 +57,11 @@ export async function listIndicators(db: D1Database): Promise<IndicatorSummary[]
       `SELECT ${INDICATOR_COLUMNS},
               last.period AS last_period, last.value_original AS last_value, last.data_status AS last_status,
               last.captured_at AS last_captured_at,
-              (SELECT COUNT(*) FROM v_observations_current o WHERE o.indicator_id = i.id) AS observations
+              IFNULL(cnt.n, 0) AS observations
          FROM v_public_indicators i
          LEFT JOIN categories c ON c.id = i.category_id
+         -- Recuento en una sola pasada (antes se recalculaba la vista completa para cada indicador).
+         LEFT JOIN (SELECT indicator_id, COUNT(*) AS n FROM v_observations_current GROUP BY indicator_id) cnt ON cnt.indicator_id = i.id
          LEFT JOIN (
            SELECT * FROM (
              SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.indicator_id ORDER BY o.period_end DESC) AS k

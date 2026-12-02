@@ -52,6 +52,7 @@
 | 45 | Paro de larga duración (más de un año buscando empleo) | Eurostat | trimestral | % de la población activa |
 | 46 | Personas que no reciben la atención médica que necesitan por las listas de espera | Eurostat | anual | % de la población de 16 años o más |
 | 47 | Poder adquisitivo de los hogares (renta disponible real por habitante) | Eurostat | trimestral | índice (2010 = 100) |
+| 48 | Salario medio por trabajador y mes | INE | trimestral | euros al mes |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -761,6 +762,21 @@
 **Cómo se elabora y limitaciones.** Cuentas nacionales por sectores (cuentas trimestrales del INE con el método común europeo), corregidas de estacionalidad y calendario. «Real» significa descontada la subida de los precios del consumo de los hogares. Los últimos trimestres son provisionales y se revisan.
 
 *Nota interna:* Eurostat nasq_10_ki, B6G_R_HAB_2010, S14_S15, SCA. Comprobado el 02-12-2026: 2026-Q2 = 108,67 (provisional).
+
+## 48. Salario medio por trabajador y mes
+
+- **Identificador:** `ine-salario-medio-mensual`
+- **Organismo:** INE · **Serie:** `ETCL1527`
+- **Periodicidad:** trimestral · **Unidad:** euros al mes · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://www.ine.es/consul/serie.do?s=ETCL1527
+- **Metodología oficial:** https://www.ine.es/dyngs/IOE/es/operacion.htm?numinv=30187
+
+**Qué mide.** Coste salarial medio por trabajador y mes: lo que cobra de media cada trabajador en bruto (antes de impuestos y cotizaciones del trabajador), sumando sueldo ordinario y pagas extraordinarias, en la industria, la construcción y los servicios.
+
+**Cómo se elabora y limitaciones.** Encuesta Trimestral de Coste Laboral del INE (empresas de la industria, la construcción y los servicios, sin el empleo del hogar ni la agricultura). Incluye jornada completa y parcial, por lo que la media baja si aumenta el trabajo a tiempo parcial. Varía mucho según el trimestre (las pagas extraordinarias de verano y Navidad se cobran en el 2.º y el 4.º): conviene comparar cada trimestre con el mismo del año anterior. No descuenta la inflación.
+
+*Nota interna:* INE ETCL, tabla 6038, ambas jornadas, industria, construcción y servicios, coste salarial total, euros. Comprobado el 02-12-2026: 2026-T2 = 2.512,68 €; 2025-T2 = 2.416,50 €.
 
 ## Avisos que acompañarán siempre a estos datos
 

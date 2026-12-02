@@ -23,14 +23,23 @@ export async function loadIndicatorSparks(db: D1Database): Promise<Map<string, S
   const [inds, obs] = await db.batch([
     db.prepare('SELECT id, name, organism, unit, periodicity, category_id FROM v_public_indicators'),
     db.prepare(
+      // Solo hacen falta los últimos 5 años de cada serie: se piden 7 de margen (el corte exacto se aplica abajo).
       `SELECT indicator_id, period, period_start, period_end, value_numeric
-         FROM v_observations_current WHERE value_numeric IS NOT NULL ORDER BY indicator_id, period_start`,
+         FROM v_observations_current
+        WHERE value_numeric IS NOT NULL AND period_end >= date('now', '-7 years')
+        ORDER BY indicator_id, period_start`,
     ),
   ]);
   const rows = (obs?.results ?? []) as { indicator_id: string; period: string; period_start: string; period_end: string; value_numeric: number }[];
+  // Agrupar una sola vez por indicador (antes se recorría la lista completa para cada indicador).
+  const byIndicator = new Map<string, typeof rows>();
+  for (const r of rows) {
+    const list = byIndicator.get(r.indicator_id);
+    if (list) list.push(r); else byIndicator.set(r.indicator_id, [r]);
+  }
   const out = new Map<string, SparkInfo>();
   for (const i of (inds?.results ?? []) as { id: string; name: string; organism: string; unit: string; periodicity: string; category_id: string | null }[]) {
-    const series = rows.filter((r) => r.indicator_id === i.id);
+    const series = byIndicator.get(i.id) ?? [];
     const last = series.at(-1);
     if (!last) continue;
     const cutoff = `${Number(last.period_end.slice(0, 4)) - 5}${last.period_end.slice(4)}`;

@@ -22,7 +22,7 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 14 | Bandeja de revisión humana | ✅ Hecha y usada (02-12-2026): 0 frases sin clasificar, 3 dudosas para el propietario |
 | 15 | Buzón ciudadano | ✅ Completada y comprobada por el propietario en pruebas (01-12-2026) |
 | 16 | Automatizaciones programadas | ✅ Hechas y probadas a mano en GitHub; control de actualización propio por estadística (02-12-2026). ejecutándose solas desde el 02-12-2026 |
-| 17 | Seguridad y pruebas integrales | 🔶 CSP, cabeceras, recorrido completo y aviso de dependencias corregido; faltan pruebas del panel con sesión y de carga |
+| 17 | Seguridad y pruebas integrales | ✅ CSP, cabeceras, recorrido completo (también del panel en local), auditoría de citas (710/710), prueba de carga sin errores y optimización (T-059). Solo queda que el propietario recorra el panel con su sesión en la web de pruebas |
 | — | Evaluación de promesas (T-057) | ✅ Sistema hecho y publicado en pruebas (02-12-2026); empieza con la toma de posesión |
 | 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) |
-| 19 | Monitorización y mantenimiento | 🔶 Registro de datos y tareas del propietario en el panel (02-12-2026); faltan avisos al propietario cuando algo falle |
+| 19 | Monitorización y mantenimiento | ✅ Registro de datos, tareas del propietario, avisos en el panel y guía 07 de avisos por correo (el propietario solo tiene que activarlos) |

@@ -19,8 +19,8 @@
 
 ## Parcial
 - **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058).
-- **Fase 17 (seguridad)**: cabeceras, CSP y recorrido completo hechos; faltan pruebas del panel con sesión iniciada y de carga.
-- **Fase 19 (mantenimiento)**: registro de datos, tareas y guía de avisos por correo de GitHub (guía 07) hechos; falta que el propietario active el aviso.
+- **Fase 17 (seguridad y pruebas)**: completada salvo el recorrido del panel con la sesión del propietario en la web de pruebas (cabeceras, CSP, recorrido completo, auditoría de 710 citas, prueba de carga sin errores, optimización T-059).
+- **Fase 19 (mantenimiento)**: hecha; falta que el propietario active el aviso por correo de GitHub (guía 07).
 - **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
 ## Preparación de la Fase 18

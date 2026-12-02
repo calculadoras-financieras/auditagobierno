@@ -17,42 +17,42 @@
 - [x] Fase 11 hecha; el propietario eligió continuar con las Fases 7–8.
 - [x] Descarga autorizada; programas de PP y VOX descargados (fuera del repositorio), con huella y copia archivada.
 - [x] Lote 1 aprobado (30-11-2026), con las nucleares como compromiso compartido; publicado en la web de pruebas.
-- [ ] Validar las Fases 7–8 en https://auditagobierno-staging.ag-web.workers.dev/compromisos y elegir la siguiente fase.
+- [x] Fases 7–8 validadas por el propietario (01-12-2026).
 - [ ] Revisar los textos de comparación INE/Eurostat añadidos a las fichas (`docs/fichas/indicadores.md`).
 - [ ] (Opcional) Cambiar el subdominio "ag-web" de workers.dev en el panel de Cloudflare → Workers → Subdominio.
 
 ## Técnico (siguiente fase)
 - [x] Fases 7–8 (sistema): fichas JSON validadas, importación en revisión, aprobación con auditoría, migración 0009, herramientas de evidencias, páginas públicas, 131 pruebas.
 - [x] Fases 7–8 (contenido): 2 evidencias (programas PP y VOX) y lote 1 de 20 compromisos, citas verificadas literalmente contra el PDF; importados en revisión en la base local.
-- [ ] Llevar al repositorio la herramienta de verificación de citas contra el PDF (hoy es un script de trabajo; requiere pdftotext).
+- [x] Herramienta `npm run verify-quotes -w @ag/commitments`: 710 de 710 citas comprobadas y huella de los dos PDF correcta (02-12-2026). Requiere data/raw/<partido>.raw.txt (pdftotext).
 - [x] Indicador de viviendas terminadas (MIVAU): conector y fichas preparados (01-12-2026).
 - [x] Fichas de vivienda aprobadas y publicadas por el propietario; datos cargados en pruebas (01-12-2026).
 - [x] Indicadores de vivienda enlazados con PP-VIV-0001 en pruebas (aprobado por el propietario, 01-12-2026).
-- [ ] Permitir citas que ocupan dos páginas (página final) y mostrarlo en la ficha (caso PP-PEN-0001, páginas 42–43).
+- [x] Citas de dos páginas (migración 0016, «págs. 42–43» en la ficha).
 - [x] Metodologías del lote 1 redactadas (20), validadas y probadas en local.
 - [x] 20 metodologías aprobadas por el propietario (01-12-2026): viviendas terminadas, IPC de la fórmula legal, umbrales 50 % y mayoría de años. Publicadas en la web de pruebas.
 - [x] Indicador de viviendas terminadas en el catálogo (pendiente de aprobación).
 - [ ] Evaluaciones: empezarán cuando se publique en el BOE la toma de posesión del Gobierno (registrar la legislatura XVI como verificada).
 - [x] Comprobación mensual automática de derogaciones en la API del BOE (Fase 16, verificada).
-- [ ] Registrar como evidencias de partida: calendario de cierre nuclear vigente y mecanismo de contratación en origen vigente.
-- [ ] Lote 2 de compromisos (resto de medidas de ambos programas; entrevistas, debates y Diario de Sesiones más adelante).
+- [ ] Registrar como evidencias de partida el calendario de cierre nuclear y el mecanismo de contratación en origen vigentes: no se pudieron identificar con certeza en el BOE el 02-12-2026 (la API de legislación consolidada no los devuelve); hacerlo al preparar la primera evaluación de PPVOX-ENE-0001 y PP-INM-0001.
+- [x] Lotes 2 a 11 de compromisos (438 publicados). Entrevistas y debates: se añadirán a mano con fuente, para los dos partidos por igual (T-058).
 - [x] Flujo de corrección pública de compromisos ya publicados y de sus citas (panel, migración 0016). Probado en local. Falta aplicarlo en pruebas y que el propietario haga la corrección de PP-PEN-0001 (página 42 → 42–43).
-- [ ] Fase 6 (panel): sustituir los scripts de aprobación por pantallas.
+- [x] Panel: aprobación de compromisos, metodologías, indicadores, evaluaciones, hitos, tareas y alertas con pantallas; las cargas masivas siguen como programas que lanza Claude con autorización en el chat.
 - [x] Revisión de datos personales antes de publicar el repositorio (M-011): autor reescrito y sin correo personal en el historial.
 - [x] Fase 5: aviso "Iniciativa independiente y no gubernamental" en cabecera y pie (M-012), comprobado en local el 01-12-2026.
 - [x] Fase 5: cifras del CIS (estudio 3587), relación problema → área y texto de metodología aprobados por el propietario (01-12-2026).
 - [x] Fase 12 y cifras v2 del CIS aprobadas y publicadas en pruebas (01-12-2026).
 - [x] Fase 14: candidatos cargados en la base de pruebas y bandeja `/admin/candidatos` publicada (01-12-2026).
-- [ ] Revisar los candidatos en el panel, empezando por vivienda, economía, empleo, inmigración y sanidad (propietario).
-- [ ] Preparar las fichas de compromiso (lote 2) de los candidatos aceptados, con la cita comprobada contra el PDF.
+- [x] Candidatos clasificados (0 sin clasificar; 3 dudosos para el propietario).
+- [x] Fichas de los candidatos aceptados preparadas y publicadas (lotes 2–10).
 - [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (publicada en pruebas el 02-12-2026).
 - [x] Fase 13 (resto): descartada la vigilancia automática de las webs de los partidos y del Congreso (bloqueos y trato desigual, T-058).
-- [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
+- [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación (tarea mensual del panel «barometro-cis» desde el 02-12-2026).
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
 - [x] Fase 4 (parte local): monorepo, Astro + Cloudflare, D1 local, Vitest, comprobación de tipos, CI y Dependabot. Probado.
 - [x] Fase 4 (parte remota): sesiones `gh`/`wrangler`, autor noreply, repositorio público, CI verde en GitHub, D1 staging/prod con migraciones, web de pruebas desplegada y comprobada.
-- [ ] Dependabot: no fusionar TypeScript 7 (rompe `astro check`) ni @types/node 26; el resto, según la política de 14 días (ver la línea de #3, #5 y #6).
+- [x] Dependabot: no hay propuestas abiertas (02-12-2026). Seguir sin fusionar TypeScript 7 ni @types/node 26.
 - [ ] Cargar la legislatura XVI cuando el BOE publique la proclamación de electos (estado `hipotesis` hasta entonces).
 - [x] URL oficiales de los programas 2026 de PP y VOX registradas como evidencias (lote 1).
 - [x] Primeras 6 series verificadas (IPC, EPA, PIB, paro mensual Eurostat, IPCA, deuda) — `docs/10-conectores.md`.
@@ -61,9 +61,9 @@
 - [ ] Fase 18: seguir la guía 08 y `npm run preflight-production -w @ag/web` (16 migraciones pendientes en producción; se aplican con autorización).
 - [x] Captura automática diaria de indicadores en GitHub Actions (Fase 16).
 - [x] Rupturas de serie IPC/IPCA: el INE mantuvo las tasas anuales (comprobado 2025) y las series nuevas traen histórico desde 2018 → no hace falta enlace.
-- [ ] Ampliar a 10–15 indicadores (afiliación Seguridad Social, vivienda, déficit…).
-- [ ] BOE: decidir qué disposiciones guardar (tabla nueva) para vigilar compromisos legislativos (Fase 10/16).
-- [ ] Investigar acceso a datos abiertos del Congreso (descargas directas) y Seguridad Social.
+- [x] Estadísticas ampliadas: 47 publicadas en pruebas (02-12-2026).
+- [x] Vigilancia del BOE y del Consejo de Ministros con alertas para revisión humana (boe_alerts, cm_alerts).
+- [x] Seguridad Social: conector de afiliación (02-12-2026). Congreso: bloquea a los clientes automáticos (T-058).
 - [ ] Confirmar en Fase 13 las condiciones de la YouTube Data API sobre subtítulos.
 
 ## Revisión frente al plan maestro (01-12-2026)
@@ -91,8 +91,8 @@
 - [ ] Revisar las fichas publicadas por delegación (panel › Compromisos › «Publicadas pendientes de tu revisión») — propietario.
 - [x] Todas las frases candidatas clasificadas (lotes 02-10): 419 compromisos publicados en pruebas.
 - [x] Repaso de los programas completos (02-12-2026): 19 promesas nuevas (lote 11). Las medidas restantes sin ficha son declaraciones generales sin objetivo comprobable.
-- [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
-- [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
+- [x] Repaso de las medidas completas de ambos programas hecho (lote 11).
+- [x] Lotes por orden del CIS completados (todas las frases clasificadas).
 - [x] Estado del país: 30 indicadores publicados en pruebas (02-12-2026, criterio M-029).
 - [x] Paro registrado (SEPE) y afiliación a la Seguridad Social (total y extranjeros): publicados en pruebas (02-12-2026); 33 indicadores.
 - [x] Llegadas irregulares: vía semiautomática decidida (guía 06 y tarea del panel, 02-12-2026).
@@ -105,6 +105,8 @@
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
+- [ ] Pensión media (Seguridad Social, Excel mensual «REG<AAAAMM>.xlsx» en seg-social.es, robots.txt lo permite): requiere permiso de descarga y un lector de .xlsx.
+- [x] Salario medio (INE ETCL1527) añadido el 02-12-2026 (pendiente de aprobación).
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
