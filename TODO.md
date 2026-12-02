@@ -98,7 +98,7 @@
 - [ ] Propietario: cuando se publique en el BOE, anotar en el panel › Legislatura la toma de posesión (y la investidura). Asistente: anotar los resultados oficiales de la Junta Electoral Central cuando se publiquen, con aprobación del propietario.
 - [x] Aviso en el panel cuando venza un plazo (tarea «plazos vencidos», 02-12-2026).
 - [ ] Más adelante: mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
-- [x] Sistema de evaluación hecho en local (02-12-2026, T-057). Pendiente: publicarlo en pruebas (migración 0022 y despliegue).
+- [x] Sistema de evaluación publicado en pruebas (02-12-2026, T-057).
 - [ ] Tras la toma de posesión: proponer en bloque «sin avances acreditados» o el estado que corresponda a cada promesa, con sus pruebas.
 - [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
