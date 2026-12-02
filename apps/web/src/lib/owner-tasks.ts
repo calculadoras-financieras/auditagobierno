@@ -26,8 +26,10 @@ export interface TaskContext {
 export interface OwnerTask {
   id: string;
   title: string;
-  /** Cada cuántos días toca; null si es una tarea única que se cierra sola. */
+  /** Cada cuántos días toca; null si es una tarea única. */
   everyDays: number | null;
+  /** Tarea única que se cierra con «Hecho» (desaparece en cuanto consta una vez en el registro). */
+  doneOnce?: boolean;
   why: string;
   steps: (ctx: TaskContext) => string[];
   link?: { href: string; label: string };
@@ -54,11 +56,26 @@ export const OWNER_TASKS: OwnerTask[] = [
     active: (c) => !c.hasInauguration,
   },
   {
+    id: 'visados-columnas',
+    title: 'Confirmar los títulos de las columnas de la tabla de visados de obra',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Los títulos de las columnas están en una imagen dentro del archivo del Ministerio y Claude no puede leerlos; sin su confirmación no se publica la estadística de construcción.',
+    steps: () => [
+      'Abra el Explorador de archivos y entre en Escritorio › AuditaGobierno › data › raw › mivau-visados.',
+      'Haga doble clic en 09010600.xls: se abre en Excel (si aparece «Vista protegida», puede dejarlo así).',
+      'Mire los títulos que hay encima de las columnas D a J (o haga una captura con la tecla Windows + Mayúsculas + S).',
+      'Escriba a Claude esos títulos o pegue la captura en el chat.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
     id: 'interior-llegadas',
     title: 'Descargar el informe quincenal de llegadas irregulares (Ministerio del Interior)',
     everyDays: 15,
     why: 'La web del Ministerio del Interior no deja descargar a los programas automáticos: sin su descarga, el dato no se actualiza.',
     steps: () => [
+      'La PRIMERA vez descargue además el último informe de cada año de 2021 a 2025 (el que llega al 31 de diciembre), para tener la serie completa (guía 06 del proyecto).',
       'Abra www.interior.gob.es con su navegador y busque el «Informe quincenal de inmigración irregular» más reciente (si no lo encuentra, busque en Google «informe quincenal inmigración irregular interior.gob.es» y abra solo resultados de interior.gob.es).',
       'Descárguelo sin cambiarle el nombre.',
       'Muévalo a la carpeta Escritorio › AuditaGobierno › data › raw › interior.',
@@ -169,6 +186,7 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
   for (const task of tasks) {
     if (task.active && !task.active(ctx)) continue;
     const last = lastDone.get(task.id) ?? null;
+    if (task.doneOnce && last) continue;
     let due: string | null = null;
     let status: TaskStatus = 'cuando_ocurra';
     let daysToDue: number | null = null;

@@ -29,17 +29,17 @@ const title = (id: string) => OWNER_TASKS.find((t) => t.id === id)?.title ?? id;
     <section class:list={['panel', 'task', `t-${v.status}`]} id={v.task.id}>
       <div class="task-head">
         <h2>{v.task.title}{v.count !== null && <span class="count"> · {v.count} pendiente{v.count === 1 ? '' : 's'}</span>}</h2>
-        <span class:list={['badge', `s-${v.status}`]}>{STATUS[v.status]}</span>
+        <span class:list={['badge', `s-${v.status}`]}>{v.task.doneOnce ? 'Cuando pueda' : STATUS[v.status]}</span>
       </div>
       <p class="muted">
-        {v.task.everyDays ? <>Cada {v.task.everyDays} días · </> : <>Tarea única · </>}
-        {v.due ? <>toca el {formatPeriod(v.due)}{v.daysToDue !== null && v.daysToDue > 0 && ` (dentro de ${v.daysToDue} días)`}{v.daysToDue !== null && v.daysToDue < 0 && ` (hace ${-v.daysToDue} días)`}</> : 'cuando ocurra'}
+        {v.task.everyDays ? <>Cada {v.task.everyDays} días · </> : <>Tarea única{v.task.doneOnce ? ' (pulse «Hecho» al terminar)' : ''} · </>}
+        {v.due ? <>toca el {formatPeriod(v.due)}{v.daysToDue !== null && v.daysToDue > 0 && ` (dentro de ${v.daysToDue} días)`}{v.daysToDue !== null && v.daysToDue < 0 && ` (hace ${-v.daysToDue} días)`}</> : v.task.doneOnce ? 'cuando pueda' : 'cuando ocurra'}
         {v.lastDone && <> · última vez: {fmt(v.lastDone)}</>}
       </p>
       <p><strong>Por qué:</strong> {v.task.why}</p>
       <ol>{v.task.steps(ctx).map((s) => <li>{s}</li>)}</ol>
       {v.task.link && <p><a href={v.task.link.href}>{v.task.link.label} →</a></p>}
-      {canDo && v.task.everyDays !== null && (
+      {canDo && (v.task.everyDays !== null || v.task.doneOnce) && (
         <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="volver" value="/admin/tareas" /><input type="hidden" name="objetivo" value={v.task.id} />
           <input type="text" name="nota" maxlength="500" placeholder="Nota (opcional)" />

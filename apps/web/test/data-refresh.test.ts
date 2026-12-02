@@ -61,4 +61,9 @@ describe('tareas del propietario', () => {
     expect(t.active!(c2)).toBe(true);
     expect(t.steps(c2)[0]).toContain('PP-ENE-0005, PP-ADM-0016');
   });
+  test('una tarea única cerrable desaparece al marcarla como hecha', () => {
+    const once: OwnerTask[] = [{ id: 'una-vez', title: 'U', everyDays: null, doneOnce: true, why: 'w', steps: () => ['s'] }];
+    expect(planTasks(ctx, new Map(), now, once).map((v) => v.status)).toEqual(['cuando_ocurra']);
+    expect(planTasks(ctx, new Map([['una-vez', '2031-03-01T00:00:00Z']]), now, once)).toEqual([]);
+  });
 });

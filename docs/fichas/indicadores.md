@@ -48,6 +48,10 @@
 | 41 | Tiempo medio de espera para una operación | Ministerio de Sanidad | semestral | días |
 | 42 | Pacientes que llevan más de 6 meses esperando una operación | Ministerio de Sanidad | semestral | % de los pacientes en espera |
 | 43 | Trabajadores autónomos afiliados a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
+| 44 | Jóvenes que ni estudian ni trabajan (15 a 29 años) | Eurostat | anual | % de los jóvenes de 15 a 29 años |
+| 45 | Paro de larga duración (más de un año buscando empleo) | Eurostat | trimestral | % de la población activa |
+| 46 | Personas que no reciben la atención médica que necesitan por las listas de espera | Eurostat | anual | % de la población de 16 años o más |
+| 47 | Poder adquisitivo de los hogares (renta disponible real por habitante) | Eurostat | trimestral | índice (2010 = 100) |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -697,6 +701,66 @@
 **Cómo se elabora y limitaciones.** Datos abiertos de la Seguridad Social (afiliados medios por régimen, sexo y nacionalidad). Es la suma exacta de las dos columnas oficiales del RETA en la fila «TOTAL»: régimen general de autónomos y trabajadores agrarios por cuenta propia (SETA), que forman parte del RETA. No incluye a los trabajadores del mar por cuenta propia, que tienen su propio régimen. La media se redondea a la unidad; el valor original con decimales se conserva. No está desestacionalizado.
 
 *Nota interna:* Mismo fichero que segsocial-afiliados-medios: fila TOTAL, columnas «RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(NO SETA)» + «(SETA)». Comprobado el 02-12-2026: oct-2026 = 3.501.598 (3.344.364,95 + 157.232,57). Relacionado con PP-EMP-0007, VOX-EMP-0001 y PP-EMP-0001.
+
+## 44. Jóvenes que ni estudian ni trabajan (15 a 29 años)
+
+- **Identificador:** `eurostat-ninis`
+- **Organismo:** Eurostat · **Serie:** `edat_lfse_20?age=Y15-29&geo=ES&sex=T&training=NO_FE_NO_NFE&unit=PC&wstatus=NEMP`
+- **Periodicidad:** anual · **Unidad:** % de los jóvenes de 15 a 29 años · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/edat1_esms.htm
+
+**Qué mide.** Porcentaje de jóvenes de 15 a 29 años que no tienen empleo y no están estudiando ni recibiendo ninguna formación.
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (EPA) del INE, con el método común europeo. Incluye tanto a quienes buscan empleo como a quienes no lo buscan. En 2021 la EPA cambió de método (corte de serie): la serie empieza ese año para no mezclar métodos. Eurostat señala que la definición aplicada a España difiere en algún aspecto de la común (marca «d»).
+
+*Nota interna:* Eurostat edat_lfse_20, T, Y15-29, NO_FE_NO_NFE, NEMP, PC. 2021 «bd», después «d». Comprobado el 02-12-2026: 2025 = 11,5.
+
+## 45. Paro de larga duración (más de un año buscando empleo)
+
+- **Identificador:** `eurostat-paro-larga-duracion`
+- **Organismo:** Eurostat · **Serie:** `une_ltu_q?age=Y15-74&geo=ES&indic_em=LTU&s_adj=NSA&sex=T&unit=PC_ACT`
+- **Periodicidad:** trimestral · **Unidad:** % de la población activa · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/une_ltu_q/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/lfsi_esms.htm
+
+**Qué mide.** Porcentaje de la población activa (personas que trabajan o buscan trabajo) que lleva doce meses o más en paro buscando empleo.
+
+**Cómo se elabora y limitaciones.** Encuesta de Población Activa (EPA) del INE, con el método común europeo; datos sin desestacionalizar. En 2021 la EPA cambió de método: la serie empieza ese año. Eurostat marca la serie de España con «d» (definición diferente en algún aspecto).
+
+*Nota interna:* Eurostat une_ltu_q, LTU, Y15-74, PC_ACT, NSA, T. Comprobado el 02-12-2026: 2026-Q2 = 3,2.
+
+## 46. Personas que no reciben la atención médica que necesitan por las listas de espera
+
+- **Identificador:** `eurostat-necesidades-medicas-lista-espera`
+- **Organismo:** Eurostat · **Serie:** `hlth_silc_08?age=Y_GE16&geo=ES&quant_inc=TOTAL&reason=WLIST&sex=T&unit=PC`
+- **Periodicidad:** anual · **Unidad:** % de la población de 16 años o más · **Cobertura:** España
+- **Histórico que se cargará:** desde 2015-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/hlth_silc_08/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/hlth_silc_01_esms.htm
+
+**Qué mide.** Porcentaje de personas de 16 años o más que dicen que en los últimos 12 meses necesitaron una consulta o un tratamiento médico y no lo recibieron porque la lista de espera era demasiado larga.
+
+**Cómo se elabora y limitaciones.** Encuesta de Condiciones de Vida (ECV) del INE, con el método común europeo (EU-SILC). Es lo que declaran las personas encuestadas, no un registro de los servicios de salud; complementa las listas de espera oficiales del Ministerio de Sanidad. Por ser un porcentaje pequeño, puede variar por el margen de error de la encuesta.
+
+*Nota interna:* Eurostat hlth_silc_08, WLIST, TOTAL, Y_GE16, T, PC. Comprobado el 02-12-2026: 2020 = 0,4; 2025 = 1,5. Relacionado con PP-SAN-0004 y VOX-SAN-0001.
+
+## 47. Poder adquisitivo de los hogares (renta disponible real por habitante)
+
+- **Identificador:** `eurostat-renta-real-hogares`
+- **Organismo:** Eurostat · **Serie:** `nasq_10_ki?geo=ES&na_item=B6G_R_HAB_2010&s_adj=SCA&sector=S14_S15&unit=PC`
+- **Periodicidad:** trimestral · **Unidad:** índice (2010 = 100) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table
+- **Metodología oficial:** https://ec.europa.eu/eurostat/cache/metadata/en/nasq_10_nf_tr_esms.htm
+
+**Qué mide.** Evolución de la renta de la que disponen los hogares por habitante, una vez pagados impuestos y cotizaciones y descontada la inflación. Si sube, los hogares pueden comprar más con lo que ingresan; 100 es el nivel de 2010.
+
+**Cómo se elabora y limitaciones.** Cuentas nacionales por sectores (cuentas trimestrales del INE con el método común europeo), corregidas de estacionalidad y calendario. «Real» significa descontada la subida de los precios del consumo de los hogares. Los últimos trimestres son provisionales y se revisan.
+
+*Nota interna:* Eurostat nasq_10_ki, B6G_R_HAB_2010, S14_S15, SCA. Comprobado el 02-12-2026: 2026-Q2 = 108,67 (provisional).
 
 ## Avisos que acompañarán siempre a estos datos
 

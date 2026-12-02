@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — 4 estadísticas nuevas de Eurostat y tarea de los visados (en local, pendientes de aprobación)
+- Jóvenes que ni estudian ni trabajan (15-29 años; desde 2021 por el corte de la EPA; 2025 = 11,5 %), paro de larga duración (desde 2021; 2026-T2 = 3,2 % de la población activa), personas sin atención médica por listas de espera (2025 = 1,5 %) y poder adquisitivo de los hogares (renta disponible real por habitante, 2026-T2 = 108,67 con 2010 = 100). Cada una con su control de actualización. Fichas SIN aprobar (probadas en local).
+- Panel › Tareas: nueva tarea única «Confirmar los títulos de las columnas de la tabla de visados» y las tareas únicas se pueden cerrar con «Hecho»; la de Interior recuerda descargar también los informes de 2021-2025 la primera vez.
+
 ## 02-12-2026 — Construcción: lector de visados de obra (pendiente de confirmar las columnas)
 - Descargada con autorización la tabla 6 de visados de dirección de obra (09010600.xls, 1,1 MB; fuera de Git). Lector nuevo (`visados.ts`): valida el título y, en cada mes, las sumas de la tabla (total = obra nueva + ampliación + reforma; obra nueva = sus tres destinos). 418 meses (nov-1991 a ago-2026), todas las sumas cuadran y los meses de cada año suman la fila anual. 2025: 166.426 viviendas en total; 139.016 en la columna que por las sumas es «obra nueva».
 - Las cabeceras de las columnas están en una imagen del fichero: no se registra ninguna ficha hasta que el propietario confirme los títulos.
