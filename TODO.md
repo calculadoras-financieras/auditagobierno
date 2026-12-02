@@ -95,6 +95,9 @@
 - [x] Estado del país: 30 indicadores publicados en pruebas (02-12-2026, criterio M-029).
 - [x] Paro registrado (SEPE) y afiliación a la Seguridad Social (total y extranjeros): publicados en pruebas (02-12-2026); 33 indicadores.
 - [ ] Llegadas irregulares: sin vía automática legítima; decidir con el propietario una vía semiautomática.
+- [ ] El propietario debe aprobar M-031 (reloj, plazos y ritmo) y las metodologías v2 de PP-VIV-0001, PP-ADM-0003, PP-ADM-0016, PP-AMB-0002, PP-ENE-0004 y PP-ENE-0005; después: migración 0020 en pruebas, cargar los hitos con su aprobación y desplegar.
+- [ ] Cuando se publique: anotar como hitos los resultados oficiales (Junta Electoral Central), la constitución de las Cortes, la investidura y la toma de posesión (BOE).
+- [ ] Más adelante: aviso en el panel cuando venza un plazo; mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral), listas de espera sanitarias (Sanidad, semestral, solo PDF; último dato dic-2025). Después: digitalización (Eurostat). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario

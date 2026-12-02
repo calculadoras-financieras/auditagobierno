@@ -1,0 +1,50 @@
+{
+  "codigo": "PP-AMB-0002",
+  "version": 2,
+  "tipo": "presupuestario",
+  "descripcion": "Compromiso presupuestario: se comprueba si se movilizan hasta 40.000 millones en inversiones hidráulicas antes de 2030. La cifra incluye colaboración privada: se distinguirá la inversión pública de la privada. La evaluación empieza con la toma de posesión del nuevo Gobierno (fecha oficial publicada en el BOE). Si el partido no forma parte del Gobierno, se evalúa igual el resultado, indicando que su responsabilidad es electoral. Si una norma publicada es anulada después por los tribunales, el estado se revisa y se explica.",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "plazo_propio",
+    "plazo_propio_texto": "hasta 2030"
+  },
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "url": "https://www.boe.es"
+    },
+    {
+      "nombre": "Referencias del Consejo de Ministros (La Moncloa)",
+      "url": "https://www.lamoncloa.gob.es"
+    }
+  ],
+  "normas_afectadas": [],
+  "indicadores": [],
+  "hitos": [
+    "El Gobierno anuncia oficialmente la medida o la lleva al Consejo de Ministros.",
+    "La medida se aprueba oficialmente (Consejo de Ministros o BOE).",
+    "La medida se pone en marcha."
+  ],
+  "plazos": [
+    {
+      "que": "Movilizar hasta 40.000 millones en infraestructuras hidráulicas",
+      "fecha": "2030-12-31"
+    }
+  ],
+  "formula": {
+    "tipo": "hitos",
+    "descripcion": "Se comprueba qué pasos oficiales constan en el BOE o en las referencias del Consejo de Ministros. No se calculan porcentajes."
+  },
+  "criterios": {
+    "cumplido": "Los datos oficiales de inversión (Presupuestos y ejecución, con la parte privada que se acredite) suman hasta 40.000 millones comprometidos o ejecutados antes de 2030.",
+    "parcialmente_cumplido": "Se moviliza una parte significativa sin llegar a la cifra.",
+    "en_ejecucion": "Consta el anuncio oficial o el inicio de la tramitación y la legislatura no ha terminado.",
+    "incumplido": "Vence el plazo comprometido (hasta 2030) sin que conste oficialmente lo comprometido.",
+    "sin_avances_acreditados": "No consta ninguno de los pasos y la legislatura no ha terminado. No significa incumplido.",
+    "no_evaluable": "Solo si las fuentes oficiales no permitieran determinar qué se ha aprobado; se explicará el motivo.",
+    "suspendido_retirado": "El partido o el Gobierno anuncia oficialmente que no lo hará, con evidencia documental.",
+    "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
+  },
+  "comprobacion_automatica": null,
+  "notas_revision": "Versión 2 (02-12-2026, pendiente de aprobación del propietario): añade el plazo en forma de fecha calculable para mostrar la cuenta atrás. El resto no cambia."
+}

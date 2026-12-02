@@ -1,4 +1,5 @@
 // Consultas públicas de compromisos (solo vistas v_public_*).
+import type { Objetivo, Plazo } from './legislature.ts';
 
 export interface CommitmentListItem {
   id: string;
@@ -200,6 +201,8 @@ export interface MethodologyDetail {
   hitos: string[];
   formula: { tipo: string; descripcion: string };
   comprobacion_automatica: string | null;
+  plazos?: Plazo[];
+  objetivo?: Objetivo;
 }
 
 function parseJson<T>(s: string | null): T | null {

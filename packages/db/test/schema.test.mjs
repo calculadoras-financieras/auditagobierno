@@ -621,3 +621,31 @@ describe('Publicación delegada', () => {
     rejects(() => run(db, `UPDATE commitment_reviews SET note = 'x'`), /no se modifica/);
   });
 });
+
+// ── Hitos de la legislatura (migración 0020) — datos FICTICIOS ──
+describe('Hitos de la legislatura', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb();
+    seedUsers(db);
+    run(db, `INSERT INTO legislatures (id, number) VALUES ('L-PRUEBA', 99)`);
+  });
+  const ins = (id, kind, status, rev = null, user = 'u-editor') => run(db,
+    `INSERT INTO legislature_events (id, legislature_id, kind, event_date, status, description, source_title, source_url, revision_of, approved_by, approved_at)
+     VALUES (?, 'L-PRUEBA', ?, '2030-01-15', ?, 'Hito ficticio de prueba', 'Fuente ficticia de prueba', 'https://example.invalid/x', ?, ?, '2030-01-01')`, id, kind, status, rev, user);
+  test('solo editores; un registro vigente por hito; revisiones encadenadas; sin cambios ni borrados', () => {
+    rejects(() => ins('a', 'elecciones', 'previsto', null, 'u-revisor'), /editor o administrador/);
+    rejects(() => ins('a', 'elecciones', 'previsto', null, 'u-inactivo'), /editor o administrador/);
+    ins('a', 'elecciones', 'previsto');
+    rejects(() => ins('b', 'elecciones', 'ocurrido'), /revisión/);
+    rejects(() => ins('b', 'toma_posesion', 'ocurrido', 'a'), /mismo hito/);
+    ins('b', 'elecciones', 'ocurrido', 'a');
+    rejects(() => ins('c', 'elecciones', 'ocurrido', 'a'), /ya tiene una revisión/);
+    const v = all(db, `SELECT id, status FROM v_public_legislature_events`);
+    assert.deepEqual(v.map((r) => [r.id, r.status]), [['b', 'ocurrido']]);
+    rejects(() => run(db, `UPDATE legislature_events SET status = 'previsto'`), /no se modifican/);
+    rejects(() => run(db, `DELETE FROM legislature_events`), /no se borran/);
+    rejects(() => run(db, `INSERT INTO legislature_events (id, legislature_id, kind, event_date, status, description, source_title, source_url, approved_by, approved_at)
+      VALUES ('d', 'L-PRUEBA', 'investidura', '2030-1-5', 'previsto', 'Hito ficticio de prueba', 'Fuente ficticia de prueba', 'https://example.invalid/x', 'u-editor', '2030-01-01')`), /CHECK/);
+  });
+});

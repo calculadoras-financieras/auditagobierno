@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 02-12-2026 — Reloj de la legislatura, plazos y barra de ritmo (en local, pendiente de aprobación)
+- Ideas tomadas de otra web de seguimiento de promesas, adaptadas a nuestras reglas (sin «medidas estrella» elegidas a mano ni datos de prensa).
+- Fechas oficiales comprobadas en el BOE: Real Decreto 806/2026 (BOE-A-2026-20742): elecciones el 29-11-2026 y constitución de las Cortes el 23-12-2026.
+- Migración 0020 (hitos de la legislatura con fuente propia, solo inserción) y programa `npm run legislature -w @ag/commitments`.
+- Portada: «El reloj de la legislatura». Fichas: cuenta atrás del plazo y, en el millón de viviendas, barra de avance hacia la meta con referencia lineal y contexto de los últimos 12 meses.
+- Metodologías versión 2 de 6 compromisos (plazos calculables y meta numérica). Aprobadas solo en local con el usuario de prueba.
+- 284 pruebas; recorrido de 563 páginas sin problemas; móvil sin desplazamiento lateral.
+
 ## 02-12-2026 — Producción industrial, compraventa de viviendas e hipotecas (aprobadas por el propietario y publicadas en pruebas)
 - 3 series mensuales del INE comprobadas en directo (datos hasta septiembre de 2026, provisional): producción industrial, variación anual corregida de calendario (IPI14424, 2,1 %); compraventa de viviendas (ETDP1510, 54.548); hipotecas sobre viviendas (HPT34618, 46.469). Usan el conector del INE que ya existía.
 - Probado en local: 274 pruebas; recorrido de 563 páginas sin problemas. Aprobadas por el propietario y cargadas en pruebas (105 meses cada una, ene-2018 a sep-2026; las hipotecas fallaron una vez por la red y se cargaron al reintentar). La web de pruebas tiene 36 indicadores publicados.

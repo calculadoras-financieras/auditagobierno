@@ -1,0 +1,39 @@
+{
+  "legislatura": {
+    "id": "XVI",
+    "numero": 16,
+    "notas": "Legislatura que sigue a las elecciones generales del 29-11-2026. Cada fecha lleva su propia fuente oficial en los hitos."
+  },
+  "hitos": [
+    {
+      "id": "xvi-convocatoria",
+      "tipo": "convocatoria",
+      "fecha": "2026-10-06",
+      "estado": "ocurrido",
+      "descripcion": "Disolución del Congreso y del Senado y convocatoria de elecciones generales. El real decreto se firmó el 5 de octubre de 2026 y entró en vigor al publicarse en el BOE el 6 de octubre.",
+      "fuente_titulo": "Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones",
+      "fuente_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742",
+      "fuente_ref": "BOE-A-2026-20742"
+    },
+    {
+      "id": "xvi-elecciones",
+      "tipo": "elecciones",
+      "fecha": "2026-11-29",
+      "estado": "previsto",
+      "descripcion": "Elecciones generales al Congreso y al Senado, fijadas para el domingo 29 de noviembre de 2026 (artículo 2 del Real Decreto 806/2026). Los resultados oficiales los publica la Junta Electoral Central en el BOE.",
+      "fuente_titulo": "Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones",
+      "fuente_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742",
+      "fuente_ref": "BOE-A-2026-20742"
+    },
+    {
+      "id": "xvi-constitucion-cortes",
+      "tipo": "constitucion_cortes",
+      "fecha": "2026-12-23",
+      "estado": "previsto",
+      "descripcion": "Sesiones constitutivas del Congreso y del Senado, fijadas para el 23 de diciembre de 2026 a las diez horas (artículo 5 del Real Decreto 806/2026).",
+      "fuente_titulo": "Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones",
+      "fuente_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742",
+      "fuente_ref": "BOE-A-2026-20742"
+    }
+  ]
+}

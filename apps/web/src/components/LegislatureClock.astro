@@ -1,0 +1,101 @@
+---
+// Reloj de la legislatura: días desde las elecciones, fin natural del mandato, estado del Gobierno y próximos hitos.
+// Solo usa fechas con fuente oficial (tabla legislature_events, aprobadas por una persona). Cálculo en lib/legislature.ts.
+import { EVENT_LABEL, type Clock } from '../lib/legislature.ts';
+import { formatPeriod } from '../lib/format.ts';
+
+interface Props { clock: Clock; today: string }
+const { clock, today } = Astro.props;
+const n = (v: number) => v.toLocaleString('es-ES');
+const fmt = (d: string) => formatPeriod(d);
+const start = clock.election?.event_date ?? null;
+const end = clock.dissolution?.event_date ?? clock.naturalEnd;
+const pct = (d: string) => (start && end ? Math.max(0, Math.min(100, ((Date.parse(d) - Date.parse(start)) / (Date.parse(end) - Date.parse(start))) * 100)) : 0);
+const years = start && end ? Array.from({ length: Number(end.slice(0, 4)) - Number(start.slice(0, 4)) }, (_, i) => `${Number(start.slice(0, 4)) + i + 1}-01-01`) : [];
+const next = clock.upcoming[0] ?? null;
+const sources = [...new Map([...clock.past, ...clock.upcoming].map((e) => [e.source_url, e])).values()];
+const electionPending = clock.election && clock.election.status === 'previsto' && clock.election.event_date <= today;
+---
+<section class="panel clock" aria-labelledby="legislatura">
+  <div class="clock-head">
+    <p class="kicker">{clock.legislatureId} Legislatura</p>
+    <h2 id="legislatura">El reloj de la legislatura</h2>
+  </div>
+  <div class="clock-grid">
+    <div class="cell">
+      <span class="label">Desde las elecciones</span>
+      {clock.daysSinceElection !== null ? (
+        <span class="value"><b>{n(clock.daysSinceElection)}</b> {clock.daysSinceElection === 1 ? 'día' : 'días'}</span>
+      ) : <span class="value">—</span>}
+      {clock.totalDays !== null && <span class="sub">de {n(clock.totalDays)} del mandato{clock.daysToEnd !== null && <> · quedan {n(clock.daysToEnd)}</>}</span>}
+    </div>
+    <div class="cell">
+      <span class="label">Gobierno</span>
+      {clock.inauguration ? (
+        <>
+          <span class="value"><b>Formado</b></span>
+          <span class="sub">Toma de posesión: {fmt(clock.inauguration)}.</span>
+          <span class="sub">Los plazos de las promesas cuentan desde ese día.</span>
+        </>
+      ) : (
+        <>
+          <span class="value"><b>Sin formar</b></span>
+          <span class="sub">Sigue en funciones el Gobierno saliente (art. 101.2 de la Constitución). Los plazos de las promesas empezarán a contar con la toma de posesión publicada en el BOE.</span>
+        </>
+      )}
+    </div>
+    <div class="cell">
+      <span class="label">Próximo hito con fecha oficial</span>
+      {next ? (
+        <>
+          <span class="value"><b>{EVENT_LABEL[next.kind]}</b></span>
+          <span class="sub">{fmt(next.event_date)}</span>
+        </>
+      ) : (
+        <>
+          <span class="value"><b>Sin fecha oficial</b></span>
+          <span class="sub">La investidura y la toma de posesión se anotarán cuando se publiquen.</span>
+        </>
+      )}
+    </div>
+  </div>
+  {start && end && (
+    <div class="track" role="img" aria-label={`Mandato del ${fmt(start)} al ${fmt(end)}. Hoy: ${fmt(today)}.`}>
+      <div class="bar"><span class="fill" style={`width: ${pct(today)}%`}></span>
+        {years.map((y) => <span class="yr" style={`left: ${pct(y)}%`}></span>)}
+      </div>
+      <div class="ticks" aria-hidden="true">
+        <span class="edge-l">{fmt(start)}</span>
+        {years.filter((y) => pct(y) > 8 && pct(y) < 92).map((y) => <span style={`left: ${pct(y)}%`}>{y.slice(0, 4)}</span>)}
+        <span class="edge-r">{fmt(end)}</span>
+      </div>
+    </div>
+  )}
+  <p class="small muted note">
+    {end && <>Fin natural del mandato: {fmt(end)} (las Cortes se eligen por cuatro años, art. 68.4 de la Constitución), salvo disolución anticipada. </>}
+    {electionPending && <>Fecha de las elecciones fijada en el BOE; los resultados oficiales los publica la Junta Electoral Central. </>}
+    Fuentes: {sources.map((e, i) => <>{i > 0 && ' · '}<a href={e.source_url} rel="noopener" target="_blank">{e.source_ref ?? e.source_title}</a></>)}.
+  </p>
+</section>
+
+<style>
+  .clock { margin: 24px 0; }
+  .clock-head h2 { margin: 2px 0 14px; }
+  .clock-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .value { font-size: 1.05rem; }
+  .value b { font-size: 1.35rem; }
+  .sub { font-size: 0.88rem; color: var(--muted); }
+  .track { margin: 18px 0 6px; }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--accent); min-width: 4px; }
+  .yr { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--surface); }
+  .ticks { position: relative; height: 20px; font-size: 0.78rem; color: var(--muted); }
+  .ticks span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+  .ticks .edge-l { left: 0; transform: none; }
+  .ticks .edge-r { right: 0; transform: none; }
+  @media (max-width: 520px) { .ticks span:not(.edge-l):not(.edge-r) { display: none; } }
+  .note { margin: 8px 0 0; }
+  @media (max-width: 720px) { .clock-grid { grid-template-columns: 1fr; } }
+</style>

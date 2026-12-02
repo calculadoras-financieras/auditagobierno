@@ -27,6 +27,19 @@ export const MethodologyFileSchema = z.object({
   }).strict()),
   indicadores: z.array(z.object({ id: z.string(), uso: text(10) }).strict()),
   hitos: z.array(text(10)),
+  /** Plazos con fecha calculable (opcional): días o meses desde la toma de posesión, o una fecha fija. */
+  plazos: z.array(z.union([
+    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), dias: z.number().int().min(1).max(1500) }).strict(),
+    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), meses: z.number().int().min(1).max(60) }).strict(),
+    z.object({ que: text(5), fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
+  ])).optional(),
+  /** Meta numérica (opcional) para la barra de ritmo: suma del indicador desde la toma de posesión. */
+  objetivo: z.object({
+    valor: z.number().positive(),
+    unidad: text(3),
+    indicador: z.string(),
+    calculo: z.literal('suma_desde_toma'),
+  }).strict().optional(),
   formula: z.object({
     tipo: z.enum(['hitos', 'progreso_hacia_objetivo', 'comparacion_inicio_fin', 'cumplimiento_anual', 'publicacion_norma']),
     descripcion: text(20),
@@ -49,6 +62,7 @@ function rowOf(m: MethodologyFile) {
     formula_json: JSON.stringify({
       periodo: m.periodo, fuentes: m.fuentes, normas_afectadas: m.normas_afectadas, indicadores: m.indicadores,
       hitos: m.hitos, formula: m.formula, comprobacion_automatica: m.comprobacion_automatica,
+      ...(m.plazos ? { plazos: m.plazos } : {}), ...(m.objetivo ? { objetivo: m.objetivo } : {}),
     }),
     criteria_json: JSON.stringify(m.criterios),
   };
@@ -71,6 +85,7 @@ export async function syncMethodologies(db: Db, items: MethodologyFile[]): Promi
     if (!c) { rep.errors.push(`${m.codigo}: el compromiso no existe en la base de datos (importe antes los compromisos)`); continue; }
     if (c.commitment_type !== m.tipo) { rep.errors.push(`${m.codigo}: tipo ${m.tipo} distinto del compromiso (${c.commitment_type})`); continue; }
     for (const i of m.indicadores) if (!indicators.has(i.id)) rep.errors.push(`${m.codigo}: indicador desconocido ${i.id}`);
+    if (m.objetivo && !m.indicadores.some((i) => i.id === m.objetivo!.indicador)) rep.errors.push(`${m.codigo}: el indicador de la meta debe figurar en «indicadores»`);
     const id = methodologyId(m.codigo, m.version);
     const row = rowOf(m);
     const cur = existing.get(id);

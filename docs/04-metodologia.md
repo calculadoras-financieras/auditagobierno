@@ -107,13 +107,20 @@ Compromisos **sin plazo** (decidido 30-11-2026, M-005): se evalúan respecto al 
 
 | Dato | Estado |
 |---|---|
-| Elecciones generales | Según la prensa, celebradas el **29-11-2026**. **Pendiente de verificación oficial** (escrutinio definitivo y proclamación de electos por la Junta Electoral). |
+| Elecciones generales | Convocadas para el **29-11-2026** por el Real Decreto 806/2026, de 5 de octubre (BOE-A-2026-20742, comprobado el 02-12-2026). Resultados oficiales **pendientes** (Junta Electoral Central). |
 | Resultado PP + Vox | Medios informan de mayoría absoluta conjunta, pero **con cifras de escaños que no coinciden entre medios**. No se usará ninguna cifra hasta su publicación oficial. |
-| Constitución de las Cortes | No ocurrida. |
+| Constitución de las Cortes | Fijada para el **23-12-2026** a las 10:00 (art. 5 del mismo real decreto). |
 | Investidura / toma de posesión / composición del Gobierno | No ocurridas. **Hipótesis de trabajo**: Gobierno PP (principal) + Vox (socio). |
 | Acuerdo de coalición | No existe evidencia. |
 
 El sistema almacenará estas fechas con estado `hipótesis` hasta que se publiquen en el BOE.
+
+### 10.1 Reloj de la legislatura y plazos (propuesto el 02-12-2026, M-031, pendiente de aprobación)
+- Cada fecha de la legislatura (convocatoria, elecciones, constitución de las Cortes, investidura, toma de posesión, disolución) se guarda como **hito** con su propia fuente oficial y aprobación humana. Una fecha «prevista» (fijada por una norma) pasa a «ocurrida» con un registro nuevo; nada se modifica ni se borra.
+- **Días del mandato**: se cuentan desde la fecha de las elecciones. Fin natural: cuatro años después de la elección (art. 68.4 de la Constitución), salvo disolución anticipada.
+- **Gobierno**: «sin formar» hasta que la toma de posesión se publique en el BOE. Mientras tanto sigue en funciones el Gobierno saliente (art. 101.2 de la Constitución).
+- **Plazos de los compromisos**: cuentan desde la toma de posesión. «N días» vence N días naturales después; «N meses» vence el mismo día N meses después (o el último día del mes si ese día no existe). Un plazo con fecha fija vence ese día. Un plazo vencido **no cambia el estado automáticamente**: se avisa y una persona lo revisa con las fuentes oficiales.
+- **Barra de ritmo** (§4.1): se suman los meses del indicador que **empiezan el día de la toma de posesión o después**; el mes en que se toma posesión no se cuenta si empezó antes. La referencia lineal es la parte de la meta que correspondería al último mes publicado si el ritmo fuese constante hasta el final de la legislatura (no es una predicción). Antes de la toma de posesión se muestran solo la meta y, como contexto, los últimos 12 meses publicados.
 
 ## 11. Limitaciones conocidas (se publicarán)
 

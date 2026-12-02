@@ -21,6 +21,8 @@ Convenciones: claves `id` de texto (ULID), fechas en ISO 8601 UTC, `created_at`/
 | `ministries` | id, gobierno_id, nombre, titular, partido_titular, competencias, fecha_inicio/fin, fuente BOE |
 | `coalition_agreements` | id, gobierno_id, título, fecha, documento, partidos firmantes |
 
+| `legislature_events` (0020) | hitos de la legislatura con fuente oficial propia: tipo, fecha, previsto/ocurrido, fuente, `revision_of`, aprobación. Solo inserción; la vista `v_public_legislature_events` da la versión vigente |
+
 ## 2. Compromisos
 
 **`commitments`**

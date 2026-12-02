@@ -30,7 +30,8 @@
     "triage-load": "node scripts/triage-load.ts",
     "apply-corrections": "node scripts/apply-corrections.ts",
     "criteria": "node scripts/criteria.ts",
-    "publish-delegated": "node scripts/publish-delegated.ts"
+    "publish-delegated": "node scripts/publish-delegated.ts",
+    "legislature": "node scripts/legislature.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

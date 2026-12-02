@@ -11,8 +11,10 @@ import {
   ADMIN_LABEL, changedFields, EVIDENCE_KIND_LABEL, getCommitment, isPromise, pagesLabel, ORIGIN_LABEL, RESPONSIBILITY_LABEL, TYPE_LABEL,
 } from '../../lib/commitments.ts';
 import { getSeries, getVerifiedLegislatureStart, toChartPoints } from '../../lib/indicators.ts';
-import { formatDate } from '../../lib/format.ts';
+import { formatDate, formatPeriod, isProvisional } from '../../lib/format.ts';
 import Quote from '../../components/StatementQuote.astro';
+import PaceBar from '../../components/PaceBar.astro';
+import { deadlineState, legislatureClock, loadLegislatureEvents, paceState, todayMadrid } from '../../lib/legislature.ts';
 
 const code = Astro.params.codigo ?? '';
 const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.DB, code) : null;
@@ -28,10 +30,24 @@ const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean
 
 // Gráfica del indicador principal (relación directa primero): últimos 5 años.
 const main = indicators.find((i) => i.relation === 'directa') ?? indicators[0];
-const [series, legislature] = await Promise.all([
+const objetivo = methodology?.detail?.objetivo;
+const [series, legislature, legEvents, targetSeries] = await Promise.all([
   main ? getSeries(env.DB, main.id) : Promise.resolve([]),
   getVerifiedLegislatureStart(env.DB),
+  loadLegislatureEvents(env.DB).catch(() => []),
+  objetivo ? getSeries(env.DB, objetivo.indicador) : Promise.resolve([]),
 ]);
+// Plazos y ritmo: fechas oficiales de la legislatura (hitos con fuente) y cálculo determinista (lib/legislature.ts).
+const today = todayMadrid();
+const clock = legislatureClock(legEvents, today);
+const inauguration = clock?.inauguration ?? null;
+const legEnd = clock?.dissolution?.event_date ?? clock?.naturalEnd ?? null;
+const deadlines = (methodology?.detail?.plazos ?? []).map((p) => deadlineState(p, inauguration, today));
+const targetIndicator = objetivo ? indicators.find((i) => i.id === objetivo.indicador) : undefined;
+const pace = objetivo && targetIndicator
+  ? paceState(objetivo, targetSeries.filter((r) => r.value_numeric !== null).map((r) => ({ period: r.period, period_start: r.period_start, period_end: r.period_end, value: r.value_numeric!, provisional: isProvisional(r.data_status) })), inauguration, legEnd)
+  : null;
+const fmtDay = (d: string) => formatPeriod(d);
 const lastEnd = series.at(-1)?.period_end;
 const cutoff = lastEnd ? `${Number(lastEnd.slice(0, 4)) - 5}${lastEnd.slice(4)}` : null;
 const marker = legislature ? { date: legislature.start_date, label: 'Inicio del Gobierno' } : undefined;
@@ -65,13 +81,25 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   </section>
 
   <div class="stats">
-    <div class="stat"><span class="stat-label">Plazo</span><span class="stat-text">{deadline}</span></div>
+    <div class="stat"><span class="stat-label">Plazo</span><span class="stat-text">{deadline}</span>
+      {deadlines.length > 0 ? deadlines.map((d) => (
+        <span class:list={['countdown', { expired: d.expired }]}>
+          {d.expired ? <>Venció el {fmtDay(d.due!)}: el estado se revisará con las fuentes oficiales</>
+            : d.due ? <>Vence el {fmtDay(d.due)} · {d.daysLeft === 0 ? 'hoy' : `quedan ${d.daysLeft!.toLocaleString('es-ES')} días`}</>
+            : <>Empezará a contar con la toma de posesión del Gobierno (BOE)</>}
+        </span>
+      )) : legEnd && (
+        <span class="countdown">Fin natural de la legislatura: {fmtDay(legEnd)}{clock?.daysToEnd != null && ` · quedan ${clock.daysToEnd.toLocaleString('es-ES')} días`}</span>
+      )}
+    </div>
     <div class="stat"><span class="stat-label">Tipo de compromiso</span><span class="stat-text">{TYPE_LABEL[c.commitment_type]}</span></div>
     <div class="stat"><span class="stat-label">Quién debe hacerlo</span><span class="stat-text">{ADMIN_LABEL[c.competent_administration]}</span></div>
     {firstSource && (
       <div class="stat"><span class="stat-label">Fuente</span><span class="stat-text">{EVIDENCE_KIND_LABEL[firstSource.ev_kind]}{firstSource.page_number ? `, ${pagesLabel(firstSource.page_number, firstSource.page_end, true)}` : ''}</span></div>
     )}
   </div>
+
+  {pace && targetIndicator && <PaceBar pace={pace} indicatorId={targetIndicator.id} indicatorName={targetIndicator.name} organism={targetIndicator.organism} />}
 
   <div class:list={['two', { single: !main }]}>
     <section class="panel said" aria-labelledby="dijo">
@@ -122,6 +150,14 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
           <dl class="ficha">
             <dt>Periodo</dt>
             <dd>Desde la toma de posesión del nuevo Gobierno (fecha oficial del BOE) {methodology.detail.periodo.fin === 'plazo_propio' ? `hasta ${methodology.detail.periodo.plazo_propio_texto}` : 'hasta el final de la legislatura'}.</dd>
+            {deadlines.length > 0 && (<>
+              <dt>Plazo que se aplica</dt>
+              <dd>{deadlines.map((d, i) => <>{i > 0 && '; '}{d.que}: {d.rule}{d.due && ` (vence el ${fmtDay(d.due)})`}</>)}.</dd>
+            </>)}
+            {methodology.detail.objetivo && (<>
+              <dt>Meta numérica</dt>
+              <dd>{methodology.detail.objetivo.valor.toLocaleString('es-ES')} {methodology.detail.objetivo.unidad}, sumando el indicador oficial desde la toma de posesión.</dd>
+            </>)}
             {methodology.detail.normas_afectadas.length > 0 && (<>
               <dt>Normas afectadas</dt>
               <dd>{methodology.detail.normas_afectadas.map((n, i) => <>{i > 0 && '; '}<a href={`https://www.boe.es/buscar/act.php?id=${n.boe_id}`} rel="noopener" target="_blank">{n.titulo}</a></>)}</dd>
@@ -204,6 +240,8 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   .hero-status p { margin: 0; color: var(--muted); max-width: 60ch; font-size: 0.95rem; }
   .corrected { padding: 8px 12px; border-left: 3px solid var(--accent); border-radius: 0; }
   .stat-text { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; margin-top: 4px; }
+  .countdown { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+  .countdown.expired { color: var(--err); }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; margin-top: 14px; }
   .two.single { grid-template-columns: 1fr; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
