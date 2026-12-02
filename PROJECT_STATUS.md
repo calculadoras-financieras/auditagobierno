@@ -5,7 +5,7 @@
 
 ## Cifras en la web de pruebas (02-12-2026)
 - 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).
-- 48 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Sanidad), cada una con su control de actualización propio. Preparadas y probadas en local, pendientes de aprobación: pensión media (total y jubilación).
+- 50 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Sanidad), cada una con su control de actualización propio; las últimas, la pensión media (total y jubilación), el 02-12-2026.
 - 44 enlaces entre promesas y estadísticas.
 - Frases candidatas del buscador: 0 sin clasificar; 3 dudosas esperan el criterio del propietario; 281 marcadas como vagas (no son promesas).
 

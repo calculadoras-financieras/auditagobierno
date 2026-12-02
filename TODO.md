@@ -105,8 +105,8 @@
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
-- [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) probadas en local (02-12-2026).
-- [ ] Propietario: aprobar la publicación de las dos fichas de pensión media (y, si quiere, enlazarlas con PP-PEN-0001).
+- [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) aprobadas por el propietario y publicadas en pruebas (02-12-2026).
+- [ ] Opcional, con aprobación del propietario: enlazar la pensión media con PP-PEN-0001.
 - [x] Salario medio (INE ETCL1527): aprobado y publicado en pruebas el 02-12-2026.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
