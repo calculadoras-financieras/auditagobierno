@@ -1,10 +1,10 @@
 # Registro de cambios
 
-## 02-12-2026 — Autónomos y tarea de plazos vencidos (en local, pendientes de aprobación)
-- Nueva serie de la Seguridad Social: trabajadores autónomos afiliados (RETA, incluido el SETA), suma exacta de dos columnas oficiales del fichero que ya se usaba. Oct-2026 = 3.501.598; desde 2018. Ficha SIN aprobar (probada en local).
+## 02-12-2026 — Autónomos y tarea de plazos vencidos (aprobados por el propietario y publicados en pruebas)
+- Nueva serie de la Seguridad Social: trabajadores autónomos afiliados (RETA, incluido el SETA), suma exacta de dos columnas oficiales del fichero que ya se usaba. Oct-2026 = 3.501.598; desde 2018. Aprobada por el propietario y cargada en pruebas (106 meses); versión ea503b52. La web de pruebas tiene 43 indicadores.
 - Nueva tarea del panel «Revisar las promesas cuyo plazo ha vencido»: aparece cuando, tras la toma de posesión, vence el plazo propio de una promesa sin estado final (M-031: un plazo vencido no cambia el estado solo).
 - Comprobada la actualización diaria en GitHub con el código nuevo (ejecución manual): cada estadística respeta su ritmo; entró el avance del IPCA de noviembre. Los horarios programados de GitHub siguen sin ejecutarse (0 ejecuciones programadas en el repositorio).
-- Construcción: localizada la tabla de visados de obra nueva del Ministerio (09010600.xls, 1,1 MB); falta permiso para descargarla y escribir su lector.
+- Construcción: localizada la tabla de visados de obra nueva del Ministerio (09010600.xls, 1,1 MB); el propietario autorizó descargarla.
 
 ## 02-12-2026 — Registro de actualización de los datos y tareas del propietario en el panel (publicado en pruebas)
 - Petición del propietario: cada estadística tiene ahora su propio control (ritmo de comprobación según su organismo, calendario de publicación y antigüedad máxima antes de avisar), calibrado con el retraso real de las 42 series.
