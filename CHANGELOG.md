@@ -1,11 +1,11 @@
 # Registro de cambios
 
-## 02-12-2026 — Registro de actualización de los datos y tareas del propietario en el panel (en local, pendiente de publicar)
+## 02-12-2026 — Registro de actualización de los datos y tareas del propietario en el panel (publicado en pruebas)
 - Petición del propietario: cada estadística tiene ahora su propio control (ritmo de comprobación según su organismo, calendario de publicación y antigüedad máxima antes de avisar), calibrado con el retraso real de las 42 series.
 - Panel › **Datos**: registro de todas las estadísticas con su estado (al día, posible retraso, error…), último dato, última y próxima comprobación, y aviso si la actualización automática deja de ejecutarse.
 - Panel › **Tareas**: tareas periódicas del propietario con instrucciones paso a paso y botón «Hecho» (informe quincenal de Interior, comprobar el informe de listas de espera, revisar fichas, frases dudosas, alertas del BOE, estadísticas con aviso y la toma de posesión, que se cierra sola). El resumen del panel muestra cuántas tocan.
 - Migración 0021. Hallazgo: la actualización diaria programada de GitHub no se ha ejecutado sola ninguna vez (solo a mano el 01-12-2026); el nuevo aviso del panel lo vigilará.
-- 299 pruebas; recorrido de 563 páginas sin problemas.
+- 299 pruebas; recorrido de 563 páginas sin problemas. Publicado en pruebas con autorización del propietario: migración 0021, 42 controles cargados (todos «al día»), versión 54668fdd; subido a GitHub.
 
 ## 02-12-2026 — 40 enlaces nuevos entre promesas y estadísticas (aprobados por el propietario y publicados en pruebas)
 - 32 promesas enlazadas con su estadística oficial (2 de relación directa y 38 de contexto, cada una con una nota de qué mide). Mismo trato a PP y Vox cuando prometen lo mismo.
