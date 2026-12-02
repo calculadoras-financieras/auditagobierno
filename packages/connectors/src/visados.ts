@@ -1,11 +1,12 @@
 // Visados de dirección de obra de los Colegios de Arquitectos Técnicos (boletín estadístico del Ministerio, tabla 6:
 // «Obra nueva, ampliación y/o reforma. N.º de viviendas y superficie media según tipo de obra y destino principal»).
 // Fichero .xls del CDN del Ministerio (mismo servidor que el conector mivau; robots.txt no prohíbe nada, 02-12-2026).
-// Las cabeceras de las columnas están en una imagen dentro del fichero, no como texto. Por eso el lector:
+// El fichero no trae los títulos de las columnas (la única imagen es el logotipo del Ministerio). Por eso el lector:
 //  · solo acepta la tabla si el título coincide;
 //  · comprueba en CADA mes las sumas que definen la estructura: col.3 = col.4 + col.8 + col.9 y col.4 = col.5 + col.6 + col.7;
 //    si el Ministerio cambia la tabla, falla en vez de leer otra columna.
-// Qué es cada columna lo confirma una persona viendo la imagen de cabecera (ver VISADOS_COLUMNS).
+// Qué es cada columna se confirmó el 02-12-2026 con la misma tabla publicada con títulos por el Centro Regional de
+// Estadística de Murcia y con las cifras de 2024 difundidas por el Ministerio (ver VISADOS_COLUMNS y la ficha del catálogo).
 import { fetchBytes, type FetchOptions } from './http.ts';
 import { monthly } from './period.ts';
 import { ConnectorError, type NormalizedObservation, type SeriesResult } from './types.ts';
@@ -14,9 +15,8 @@ import { readFirstSheet, type CellValue } from './xls.ts';
 export const VISADOS_URL = 'https://cdn.transportes.gob.es/estadistica/BoletinOnline/09010600.xls';
 export const VISADOS_TITLE = /VISADOS DE DIRECCI.N DE OBRA\. OBRA NUEVA, AMPLIACI.N Y\/O REFORMA DE EDIFICIOS/i;
 /**
- * Columnas de viviendas (índice de columna en la hoja). Interpretación por las sumas de la tabla:
- * 3 = total; 4 = obra nueva (= 5 + 6 + 7, sus destinos); 8 y 9 = ampliación y reforma. PENDIENTE de que el propietario
- * confirme los títulos en la imagen de cabecera antes de registrar ninguna ficha.
+ * Columnas de viviendas (índice de columna en la hoja), confirmadas el 02-12-2026: 3 = total; 4 = obra nueva
+ * (= 5 unifamiliares + 6 en bloque + 7 en otros edificios); 8 = ampliación; 9 = a reformar y/o restaurar.
  */
 export const VISADOS_COLUMNS = { total: 3, 'obra-nueva': 4 } as const;
 export type VisadosSeries = keyof typeof VISADOS_COLUMNS;
@@ -61,14 +61,16 @@ export function parseVisados(cells: Map<string, CellValue>): VisadosRow[] {
   return out;
 }
 
+export const visadosCode = (series: VisadosSeries) => `mivau:visados:09010600:col${VISADOS_COLUMNS[series]}`;
+
 export function visadosSeries(rows: VisadosRow[], series: VisadosSeries, meta: Pick<SeriesResult, 'sourceUrl' | 'fetchedAt' | 'payloadSha256'>, from?: string): SeriesResult {
   const col = VISADOS_COLUMNS[series];
-  const code = `mivau:visados:09010600:col${col}`;
+  const code = visadosCode(series);
   const observations: NormalizedObservation[] = rows
     .map((r) => ({ ...monthly(r.year, r.month), valueOriginal: String(r.cols[col]), valueNumeric: r.cols[col]!, unit: 'viviendas', dataStatus: 'desconocido' as const, sourceFlags: [], sourceSeriesCode: code }))
     .filter((o) => !from || o.periodStart >= from);
   return {
-    connector: 'mivau', sourceSeriesCode: code, sourceUrl: meta.sourceUrl, seriesName: `Visados de dirección de obra: viviendas (${series})`, unit: 'viviendas',
+    connector: 'mivau', sourceSeriesCode: code, sourceUrl: meta.sourceUrl, seriesName: series === 'obra-nueva' ? 'Visados de dirección de obra: viviendas de obra nueva' : 'Visados de dirección de obra: viviendas (total: obra nueva, ampliación y reforma)', unit: 'viviendas',
     sourceUpdatedAt: null, fetchedAt: meta.fetchedAt, payloadSha256: meta.payloadSha256, observations,
   };
 }

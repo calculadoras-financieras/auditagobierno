@@ -10,7 +10,7 @@
 | CSRF en el panel | La web no crea cookies propias; la sesión es la de Cloudflare Access. Toda acción de escritura comprueba que el formulario viene de la propia web (cabecera `Origin`). La tecla Intro no envía formularios de acción (T-050). |
 | Spam en el buzón | Turnstile + límite de envíos por IP (hash temporal) + longitud máxima + moderación manual. |
 | Contenido malicioso en documentos descargados | Se procesan como texto; nunca se ejecutan; tamaño máximo; tipos MIME permitidos. |
-| Dependencias vulnerables | `npm audit` en cada cambio; Dependabot semanal; versiones fijadas en `package-lock.json`. |
+| Dependencias vulnerables | `npm audit` en cada cambio; `.github/dependabot.yml` semanal; versiones fijadas en `package-lock.json`. Avisos y actualizaciones de seguridad de Dependabot: los activa el propietario (tarea del panel «seguridad-github»). |
 | Pérdida de datos | D1 Time Travel (restauración a un punto anterior, días limitados en plan gratuito) + copia diaria cifrada en GitHub Actions (T-053, 90 días, con prueba de restauración) + exportación pública abierta (`/datos`). |
 | Borrado accidental | Sin borrado físico de datos publicados; `archived_at`. Comandos destructivos solo con autorización expresa. |
 | Manipulación del historial | `audit_log` y `observations` de solo inserción (disparadores que impiden UPDATE/DELETE). |
@@ -20,7 +20,7 @@
 
 - **Políticos**: se tratan declaraciones públicas de cargos públicos en ejercicio de su actividad pública (interés público / libertad de información). Solo datos relacionados con su actividad política.
 - **Ciudadanos (buzón)**: correo opcional, finalidad única (responder), conservación limitada (propuesta: 6 meses), sin cesión a terceros. IP almacenada solo como hash temporal para antispam.
-- **Analítica**: Cloudflare Web Analytics (sin cookies). Si no se usan cookies no técnicas, no es necesario banner de consentimiento (a confirmar en revisión legal).
+- **Analítica**: ninguna (comprobado el 02-12-2026: no hay ningún script de medición y la CSP lo bloquearía). Sin cookies no técnicas no hace falta aviso de cookies (a confirmar en la revisión legal). Si algún día se activa una analítica, hay que actualizar antes `/privacidad`.
 - Registro de actividades de tratamiento sencillo en `docs/legal/` antes del lanzamiento.
 
 ## Estado real (01-12-2026)
@@ -45,3 +45,41 @@
     Con `--admin` (solo en el ordenador de desarrollo) recorre además todo el panel sin enviar nada: 128 pantallas y 1.717
     formularios correctos; `/admin/accion` rechaza formularios de otra web (403) y peticiones GET (405).
   - `npm audit` (dependencias de producción): 0 vulnerabilidades.
+
+## Auditoría integral de seguridad (02-12-2026)
+
+Revisión completa del código, la configuración y la web compilada. Comprobado, sin cambios necesarios:
+- **Panel**: autenticación (token de Access verificado: firma RS256, AUD, emisor, caducidad; usuario activo y rol), permisos por
+  acción (revisor / editor / admin), protección CSRF en todos los formularios, respuestas `no-store` y `noindex`.
+- **Rutas camufladas**: `/%61dmin`, `//admin`, `/./admin`, `/x/../admin`, `/admin/%74areas`… acaban todas en la protección del
+  panel (503 sin Access); `/Admin`, `/admin%2F`, `/admin;x` dan 404. Astro normaliza la ruta antes del middleware.
+- **Inyección SQL**: consultas con parámetros; los valores de las acciones del panel pasan por `sqlValue()` y las columnas
+  dinámicas salen de listas cerradas. **XSS**: todo `set:html` es contenido propio escapado (SVG de gráficas, iconos, JSON con
+  `<` escapado). **Descargas** `/datos/…`: nombre validado con lista cerrada.
+- **Secretos**: ninguno en el repositorio ni en su historial (la única coincidencia es la clave pública de Turnstile, que es
+  pública por diseño). Escaneo de secretos y bloqueo al subir activados en GitHub.
+- **GitHub Actions**: acciones fijadas por huella, permisos mínimos, sin `pull_request_target`, solo en el repositorio original.
+- **Dependencias**: `npm audit` 0 vulnerabilidades (todas y solo producción).
+- **Prueba integral** (`check-site`): 627 páginas y 9 descargas sin problemas; panel en local: 400 pantallas y 1.921 formularios.
+
+Corregido:
+1. **Carga de código incompatible con Cloudflare** (`sanidad.ts`, `pensiones.ts`): calculaban al cargarse una ruta de fichero con
+   `import.meta.url`, que en Cloudflare Workers puede no existir. En una de las pruebas locales de la web compilada provocó un
+   error 500 en `/admin/accion` (los botones del panel); no se volvió a reproducir, pero ahora la ruta solo se calcula fuera de la web.
+   Prueba nueva `workers-safe.test.ts` que lo impide en todo el paquete, y `check-site` comprueba que el panel sin acceso
+   nunca responde 500.
+2. **Comprobación de origen** (`sameOrigin`): una cabecera `Referer` mal formada provocaba un error 500; ahora se rechaza (403).
+3. **Turnstile**: además de la respuesta correcta, se comprueba que el desafío se resolvió en esta misma web (recomendación de Cloudflare).
+4. **Páginas de error propias** en español (404 y 500): ya no se muestra la página genérica del programa (en inglés).
+5. **`/.well-known/security.txt`** (RFC 9116) y **`SECURITY.md`**: cómo avisar en privado de un fallo. Una prueba avisa 30 días antes de que caduque.
+
+Riesgos que quedan (decisión o acción del propietario, todas con tarea en el panel):
+- Verificación en dos pasos en GitHub y Cloudflare (tareas «seguridad-2fa-github» y «seguridad-2fa-cloudflare").
+- Repositorio público: activar aviso privado de vulnerabilidades, avisos de Dependabot y la regla que impide borrar o reescribir
+  `main` (tarea «seguridad-github»). La rama `main` no tiene ninguna protección hoy.
+- **Copias de seguridad**: el repositorio es público, así que cualquier persona con cuenta de GitHub puede descargar los ficheros de
+  copia (90 días). Están cifrados (AES-256, clave derivada con PBKDF2 de 600.000 iteraciones) y sin la clave no se pueden leer;
+  la seguridad depende de que la clave `BACKUP_PASSPHRASE` sea larga y solo la tenga el propietario (guía 04). Alternativa más
+  privada: guardarlas en Cloudflare R2 (exige registrar un medio de pago aunque el uso sea gratuito): decisión del propietario.
+- Límite de peticiones en el borde (regla gratuita de Cloudflare) cuando exista el dominio público (tarea «limite-peticiones»).
+- El token `CLOUDFLARE_API_TOKEN` (D1:Edit) alcanza las dos bases; producción exige `--confirm-production`.

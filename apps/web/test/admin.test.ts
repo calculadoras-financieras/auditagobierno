@@ -84,6 +84,8 @@ describe('Autorización del panel', () => {
     expect(sameOrigin(new Request(u, { method: 'POST', headers: { origin: 'https://web.example' } }))).toBe(true);
     expect(sameOrigin(new Request(u, { method: 'POST', headers: { origin: 'https://atacante.example' } }))).toBe(false);
     expect(sameOrigin(new Request(u, { method: 'POST' }))).toBe(false);
+    expect(sameOrigin(new Request(u, { method: 'POST', headers: { referer: 'https://web.example/admin/tareas' } }))).toBe(true);
+    expect(sameOrigin(new Request(u, { method: 'POST', headers: { referer: 'no es una dirección' } }))).toBe(false);
   });
 });
 

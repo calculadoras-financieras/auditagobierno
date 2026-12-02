@@ -104,7 +104,8 @@
 - [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
-- [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
+- [x] Visados de obra nueva (Ministerio de Transportes): columnas confirmadas el 02-12-2026 con la tabla del Centro Regional de Estadística de Murcia y las cifras de 2024 del Ministerio (127.721); ficha y conector hechos, 104 meses cargados y probados en local.
+- [ ] Visados de obra nueva: aprobación del propietario para publicarla en pruebas (y, si quiere, enlazarla a PP-VIV-0001 como contexto).
 - [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) aprobadas por el propietario y publicadas en pruebas (02-12-2026).
 - [ ] 03-12-2026: comprobar que la tarea «Datos diarios» de GitHub actualiza la pensión media (primera vez que GitHub consulta www.seg-social.es); si falla, ver el motivo en el panel › Datos.
 - [x] Pensión media (total y jubilación) enlazada con PP-PEN-0001 como contexto; aprobado por el propietario y publicado en pruebas (02-12-2026).
@@ -114,6 +115,17 @@
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
 - [x] Turnstile creado y buzón activado en pruebas (01-12-2026).
 - [x] Envío de prueba del propietario en el buzón de pruebas: recibido, moderado (spam) y registrado (01-12-2026).
-- [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022).
-- [ ] Revisión de los textos legales por un profesional.
+- [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022). Tarea del panel «datos-titular».
+- [ ] Revisión de los textos legales por un profesional. Tarea del panel «revision-legal».
+- [ ] Licencia del código (el repositorio no tiene ninguna). Tarea del panel «licencia-codigo».
+- [x] Textos legales completos en borrador (02-12-2026): aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón, pie con enlaces (docs/08-legal.md § 4).
+- [ ] Si se activa Cloudflare Web Analytics (M-024): actualizar antes /privacidad (hoy dice, con verdad, que no hay analítica) y permitir su script en la CSP.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.
+
+## Seguridad (auditoría integral del 02-12-2026, docs/06-seguridad.md)
+- [x] Revisión completa: panel, rutas camufladas, SQL, XSS, secretos e historial, GitHub Actions, dependencias, cabeceras y CSP.
+- [x] Corregidos: carga de código incompatible con Cloudflare (posible error 500 en los botones del panel), `Referer` mal formado (500 → 403), Turnstile ligado al dominio, páginas 404/500 propias, `security.txt` y `SECURITY.md`. Pruebas nuevas en cada caso.
+- [ ] Propietario (tareas del panel): verificación en dos pasos en GitHub y Cloudflare; avisos de seguridad y regla de protección de `main` en GitHub.
+- [ ] Propietario (decisión): las copias cifradas son descargables por cualquiera con cuenta de GitHub (repositorio público). Mantenerlas así (cifradas) o pasarlas a Cloudflare R2 (exige medio de pago registrado).
+- [ ] Con el dominio: regla gratuita de límite de peticiones (tarea «limite-peticiones»).
+- [ ] Antes del 31-10-2027: renovar la fecha de caducidad de `security.txt` (una prueba lo recuerda).

@@ -13,7 +13,11 @@ import { semester } from './period.ts';
 import { ConnectorError, type NormalizedObservation, type SeriesResult } from './types.ts';
 
 export type SanidadSeries = 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses';
-export const SANIDAD_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'series', 'sanidad-listas-espera.json');
+export const SANIDAD_FILE =
+  // En la web (Cloudflare Workers) no hay import.meta.url ni ficheros: allí esta ruta no se usa y no debe romper la carga.
+  typeof import.meta.url === 'string' && import.meta.url.startsWith('file:')
+    ? resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'series', 'sanidad-listas-espera.json')
+    : 'data/series/sanidad-listas-espera.json';
 export const SANIDAD_PAGE = 'https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm';
 
 /** Número español: «853.740» → 853740; «17,70» → 17.7; «-2.952» → -2952. */

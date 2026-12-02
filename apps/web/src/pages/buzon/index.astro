@@ -57,6 +57,13 @@ const error = errorCode === 'datos' ? (q.get('motivo') ?? 'Revise los datos del 
       <div class="cf-turnstile" data-sitekey={siteKey} data-language="es"></div>
       <button type="submit" class="btn-primary">Enviar</button>
       <p class="hint">No publicamos su mensaje ni sus datos. Las promesas y correcciones aceptadas se publican con la fuente original, nunca con su nombre.</p>
+      <p class="hint rgpd">
+        <strong>Protección de datos.</strong> Responsable: el titular de AuditaGobierno (ver <a href="/aviso-legal#titular">aviso legal</a>).
+        Finalidad: comprobar la información enviada y, si deja su correo, responderle. Base: interés legítimo y, para el correo, su consentimiento.
+        No se ceden datos; Cloudflare aloja la web. El correo se borra a los 180 días. Puede ejercer sus derechos de acceso, rectificación, supresión
+        y otros como se explica en la <a href="/privacidad">política de privacidad</a>. No incluya datos personales de otras personas ni datos sensibles.
+        Si tiene menos de 14 años, no deje su correo.
+      </p>
     </form>
   )}
   {available && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}

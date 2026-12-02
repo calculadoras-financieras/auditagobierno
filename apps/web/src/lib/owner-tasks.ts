@@ -39,6 +39,8 @@ export interface OwnerTask {
   active?: (ctx: TaskContext) => boolean;
   /** Texto con la cantidad pendiente, si aplica. */
   count?: (ctx: TaskContext) => number;
+  /** Solo aparece cuando estas otras tareas ya constan como hechas (p. ej., primero el dominio, después su protección). */
+  after?: string[];
 }
 
 export const OWNER_TASKS: OwnerTask[] = [
@@ -57,19 +59,197 @@ export const OWNER_TASKS: OwnerTask[] = [
     link: { href: '/admin/legislatura', label: 'Ir a Legislatura' },
     active: (c) => !c.hasInauguration,
   },
+  // ── Seguridad de las cuentas (auditoría de seguridad del 02-12-2026) ──────────────────────────────────────────────
   {
-    id: 'decisiones-publicacion',
-    title: 'Decidir lo necesario para abrir la web al público',
+    id: 'seguridad-2fa-github',
+    title: 'Activar la verificación en dos pasos en GitHub',
     everyDays: null,
     doneOnce: true,
-    why: 'Sin estas decisiones la web solo existe en la versión de pruebas, protegida con contraseña.',
+    why: 'Quien entre en su cuenta de GitHub podría cambiar el código de la web. Con la verificación en dos pasos, además de la contraseña hace falta un código de su móvil.',
     steps: () => [
-      'Lea la guía 08 del proyecto (docs/guias/08-abrir-la-web-al-publico.md) o pídale a Claude que se la resuma.',
-      'Elija y compre el dominio (gasto anual: autorícelo en el chat y dígale a Claude cuál es).',
-      'Escriba a Claude el nombre del titular y el correo de contacto público.',
-      'Encargue la revisión legal del aviso legal y la política de privacidad.',
-      'Decida si se abre con las fichas pendientes de revisión (llevan el aviso) o si las revisa antes.',
-      'Pulse «Hecho» cuando lo haya comunicado todo a Claude.',
+      'Instale en su móvil una aplicación de códigos: «Microsoft Authenticator» o «Google Authenticator» (gratuitas, en la tienda de su móvil).',
+      'En el ordenador, entre en https://github.com con la cuenta del proyecto.',
+      'Pulse su foto (arriba a la derecha) › Settings › en el menú de la izquierda, «Password and authentication».',
+      'En «Two-factor authentication», pulse «Enable two-factor authentication». Si ya pone «Enabled», ya lo tiene: pulse «Hecho» aquí.',
+      'Elija «Authenticator app», abra la aplicación del móvil, pulse «+» o «Añadir cuenta» y escanee el código QR de la pantalla.',
+      'Escriba en GitHub el código de 6 cifras que muestra el móvil y pulse «Continue».',
+      'GitHub le enseña unos «recovery codes» (códigos de recuperación): pulse «Download» y guarde el archivo FUERA de la carpeta AuditaGobierno (por ejemplo, en un USB o impreso en papel). Sirven si pierde el móvil. No los envíe por el chat.',
+      'Pulse «I have saved my recovery codes» y después «Hecho» aquí.',
+    ],
+  },
+  {
+    id: 'seguridad-2fa-cloudflare',
+    title: 'Activar la verificación en dos pasos en Cloudflare',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Cloudflare guarda la web, la base de datos y sus claves. Es la cuenta más importante del proyecto.',
+    steps: () => [
+      'Entre en https://dash.cloudflare.com con su cuenta.',
+      'Pulse el icono de su perfil (arriba a la derecha) › «My Profile» › pestaña «Authentication».',
+      'En «Two-Factor Authentication», pulse «Set up» (o «Enable»). Si ya aparece activada, pulse «Hecho» aquí.',
+      'Elija la aplicación del móvil (la misma de GitHub sirve), escanee el código QR y escriba el código de 6 cifras.',
+      'Guarde los «backup codes» igual que los de GitHub: fuera de la carpeta del proyecto y nunca en el chat.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
+    id: 'seguridad-github',
+    title: 'Activar los avisos de seguridad del repositorio de GitHub',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Permite que quien encuentre un fallo de seguridad le avise en privado, le avisa si alguna pieza de software que usa la web tiene un fallo conocido, e impide borrar por error el historial del código. No cambia nada de la web.',
+    steps: () => [
+      'Entre en https://github.com/calculadoras-financieras/auditagobierno y pulse la pestaña «Settings» (arriba, la del engranaje).',
+      'En el menú de la izquierda pulse «Advanced Security» (en algunas cuentas se llama «Code security»).',
+      'Pulse «Enable» en estas tres opciones: «Private vulnerability reporting», «Dependabot alerts» y «Dependabot security updates». (Dependabot puede proponer actualizaciones; no cambian la web hasta que Claude las revise y usted lo autorice.)',
+      'Ahora, en el menú de la izquierda, pulse «Rules» › «Rulesets» › «New ruleset» › «New branch ruleset».',
+      'Ruleset name: «proteger-main». Enforcement status: «Active».',
+      'En «Target branches» pulse «Add target» › «Include default branch».',
+      'En «Rules» deje marcadas SOLO «Restrict deletions» y «Block force pushes» (suelen venir marcadas). No marque «Require a pull request»: impediría a Claude subir los cambios como ahora.',
+      'Pulse «Create» abajo del todo y después «Hecho» aquí.',
+    ],
+  },
+  // ── Abrir la web al público (guía 08). Cada paso es pequeño; los técnicos aparecen cuando toca. ─────────────────────
+  {
+    id: 'elegir-dominio',
+    title: 'Elegir y comprar el dominio de la web',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Es la dirección pública de la web (por ejemplo, algo.es). Sin dominio no se puede abrir al público. Es un gasto anual.',
+    steps: () => [
+      'Piense un nombre neutral, sin referencias a partidos ni apariencia de organismo oficial (no use «gob», «ministerio» ni escudos).',
+      'Entre en https://dash.cloudflare.com › menú izquierdo «Domain Registration» › «Register Domains».',
+      'Escriba el nombre y mire si está libre y su precio anual (aparece antes de pagar). Si duda entre varios, pregunte a Claude.',
+      'Escriba a Claude en el chat: «Autorizo comprar el dominio X por Y € al año». La compra la hace usted en esa misma pantalla con su tarjeta (Claude no puede introducir datos de pago).',
+      'Cuando esté comprado, escriba a Claude: «Ya tengo el dominio X» y pulse «Hecho» aquí.',
+    ],
+  },
+  {
+    id: 'datos-titular',
+    title: 'Dar a Claude el nombre del titular y el correo de contacto público',
+    everyDays: null,
+    doneOnce: true,
+    why: 'La ley (LSSI-CE) obliga a que el aviso legal identifique al titular de la web y un correo de contacto. Mientras falten, las páginas legales muestran «[pendiente]».',
+    steps: () => [
+      'Cree, si quiere, un correo nuevo solo para la web (por ejemplo en Gmail u Outlook): será PÚBLICO y recibirá peticiones de rectificación y de protección de datos.',
+      'Escriba a Claude en el chat: «Titular: nombre y apellidos. Correo público: …». Si el profesional que revise los textos le dice que debe figurar su NIF, añádalo también.',
+      'Claude lo pondrá en el aviso legal y en la política de privacidad y se lo enseñará antes de publicarlo.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
+    id: 'licencia-codigo',
+    title: 'Decidir la licencia del código de la web',
+    everyDays: null,
+    doneOnce: true,
+    why: 'El código está a la vista en GitHub, pero sin licencia nadie puede reutilizarlo legalmente. Los datos ya tienen la suya (CC BY 4.0, decisión M-009).',
+    steps: () => [
+      'Opciones habituales: «MIT» (cualquiera puede reutilizarlo, también con fines comerciales, citando la autoría); «AGPL-3.0» (quien lo use en otra web debe publicar también sus cambios); o «sin licencia» (todos los derechos reservados; entonces la web no dirá «código abierto»).',
+      'Si tiene dudas, pida a Claude que le explique las diferencias o consúltelo en la revisión legal.',
+      'Escriba a Claude: «Licencia del código: …». Claude añadirá el archivo LICENSE y ajustará el aviso legal.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
+    id: 'revision-legal',
+    title: 'Encargar la revisión legal de los textos de la web',
+    everyDays: null,
+    doneOnce: true,
+    why: 'El aviso legal y la política de privacidad son borradores redactados con cuidado, pero no los ha revisado un abogado. Una revisión profesional reduce el riesgo legal antes de abrir la web.',
+    steps: () => [
+      'Busque un abogado o abogada con experiencia en protección de datos y derecho de la información (es un gasto: autorícelo usted).',
+      'Envíele las páginas /aviso-legal y /privacidad (puede guardarlas en PDF desde el navegador con Ctrl + P › «Guardar como PDF») y el documento docs/08-legal.md del proyecto.',
+      'Pídale que revise sobre todo: si el NIF del titular debe figurar; la base legal para publicar declaraciones de cargos públicos; las transferencias de datos a Cloudflare y GitHub (EE. UU.); los periodos electorales (art. 69 de la LOREG); el derecho de réplica; y la licencia del código.',
+      'Cuando tenga sus comentarios, péguelos en el chat: Claude hará los cambios y le enseñará el resultado.',
+      'Pulse «Hecho» aquí cuando los textos estén revisados.',
+    ],
+  },
+  {
+    id: 'decidir-fichas-apertura',
+    title: 'Decidir si se abre la web con fichas «pendientes de revisión»',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Muchas fichas se publicaron por delegación (M-028) con el aviso «pendiente de revisión». Es transparente, pero usted decide si abrir con ellas o revisarlas antes.',
+    steps: () => [
+      'Mire en el panel (Compromisos › «Publicadas pendientes de tu revisión») cuántas quedan.',
+      'Escriba a Claude una de estas dos frases: «Abrimos con las fichas pendientes y su aviso» o «Quiero revisarlas antes de abrir».',
+      'Pulse «Hecho» aquí.',
+    ],
+    link: { href: '/admin/compromisos', label: 'Ir a Compromisos' },
+  },
+  {
+    id: 'access-produccion',
+    title: 'Proteger el panel del dominio nuevo con Cloudflare Access',
+    everyDays: null,
+    doneOnce: true,
+    after: ['autorizar-apertura'],
+    why: 'En la web pública el panel (/admin) debe pedir identificación, igual que en la de pruebas. Sin esto la web bloquea el panel de producción y usted no podría usarlo.',
+    steps: () => [
+      'Espere a que Claude le diga que el dominio ya está conectado a la web.',
+      'Entre en https://one.dash.cloudflare.com (Zero Trust) › menú izquierdo «Access» › «Applications» › «Add an application» › «Self-hosted».',
+      'Application name: «AuditaGobierno panel». En «Application domain» escriba su dominio y, en «Path», escriba: admin',
+      'Pulse «Next». En la política: Policy name «Solo propietario», Action «Allow»; en «Include» elija «Emails» y escriba su correo (el mismo con el que entra en el panel de pruebas).',
+      'Pulse «Next» y «Add application» (o «Save»). No cambie nada más.',
+      'Escriba a Claude: «Access de producción hecho». Claude leerá los dos datos técnicos que necesita la web (no son secretos) y comprobará que /admin pide identificación.',
+      'Pulse «Hecho» aquí. (Si las pantallas no coinciden, pida a Claude las instrucciones actualizadas; la guía 03 explica lo mismo para la web de pruebas.)',
+    ],
+  },
+  {
+    id: 'turnstile-produccion',
+    title: 'Activar la protección antispam del buzón en el dominio nuevo',
+    everyDays: null,
+    doneOnce: true,
+    after: ['autorizar-apertura'],
+    why: 'El buzón solo funciona con la protección Turnstile; hay que autorizar el dominio nuevo y guardar la clave secreta en la web de producción.',
+    steps: () => [
+      'Entre en https://dash.cloudflare.com › menú izquierdo «Turnstile» › pulse el widget «AuditaGobierno buzón» › «Settings» (o «Edit»).',
+      'En «Hostname management» pulse «Add hostnames», escriba su dominio (sin https://) y pulse «Add» y «Save».',
+      'Copie la «Secret Key» (botón «Copy»). NO la pegue en el chat.',
+      'Vaya a «Workers & Pages» › pulse «auditagobierno» (la de producción, sin «staging») › «Settings» › «Variables and Secrets» › «Add».',
+      'Type: «Secret». Variable name: TURNSTILE_SECRET (exactamente así). Value: pegue la clave. Pulse «Deploy» (o «Save»).',
+      'Escriba a Claude: «Turnstile de producción hecho» y pulse «Hecho» aquí. (Guía 05.)',
+    ],
+  },
+  {
+    id: 'autorizar-apertura',
+    title: 'Autorizar la apertura de la web al público',
+    everyDays: null,
+    doneOnce: true,
+    after: ['elegir-dominio', 'datos-titular', 'licencia-codigo', 'revision-legal', 'decidir-fichas-apertura'],
+    why: 'Es el último paso: la web deja de ser de pruebas, los buscadores pueden encontrarla y cualquiera puede leerla.',
+    steps: () => [
+      'Escriba a Claude: «Autorizo abrir la web al público».',
+      'Claude comprobará que todo está listo (sin cambiar nada), le enseñará la lista y, con su permiso, preparará la base de datos de producción y publicará la web (guía 08, apartado B).',
+      'Pulse «Hecho» aquí en cuanto haya escrito la autorización: aparecerán las dos tareas de Cloudflare que tiene que hacer usted (proteger el panel y activar el antispam del buzón) cuando Claude le avise de que el dominio está conectado.',
+    ],
+  },
+  {
+    id: 'limite-peticiones',
+    title: 'Poner un límite de peticiones contra abusos (Cloudflare)',
+    everyDays: null,
+    doneOnce: true,
+    after: ['autorizar-apertura'],
+    why: 'Evita que un programa abuse del buzón o de las descargas de datos haciendo miles de peticiones seguidas. El plan gratuito de Cloudflare incluye una regla; no tiene coste.',
+    steps: () => [
+      'Entre en https://dash.cloudflare.com y pulse su dominio.',
+      'Menú izquierdo: «Security» › «Security rules» (o «WAF») › «Rate limiting rules» › «Create rule».',
+      'Rule name: «Límite buzón y datos».',
+      'En «If incoming requests match…»: Field «URI Path», Operator «starts with», Value: /buzon/enviar. Pulse «Or» y añada otra línea: Field «URI Path», Operator «starts with», Value: /datos/',
+      'En «With the same characteristics» deje «IP». Cuando se superen 20 peticiones en 10 segundos, acción «Block» durante 10 segundos.',
+      'Pulse «Deploy». Escriba a Claude «Límite de peticiones hecho»: comprobará que la web sigue funcionando con normalidad.',
+      'Pulse «Hecho» aquí. (Si las opciones de la pantalla no coinciden, pida a Claude las instrucciones actualizadas.)',
+    ],
+  },
+  {
+    id: 'renovar-dominio',
+    title: 'Comprobar la renovación automática del dominio',
+    everyDays: 365,
+    after: ['elegir-dominio'],
+    why: 'Si el dominio caduca, la web deja de funcionar y otra persona podría comprarlo.',
+    steps: () => [
+      'Entre en https://dash.cloudflare.com › «Domain Registration» › «Manage Domains».',
+      'Compruebe que su dominio tiene «Auto-renew» activado y que la tarjeta guardada sigue vigente.',
+      'Pulse «Hecho» aquí (volverá dentro de un año).',
     ],
   },
   {
@@ -83,20 +263,6 @@ export const OWNER_TASKS: OwnerTask[] = [
       'Pulse su foto (arriba a la derecha) › Settings › Notifications.',
       'En el apartado «System», busque «Actions»: marque Email y «Only notify for failed workflows».',
       'Si llega un correo de fallo, escriba a Claude «Ha fallado la tarea X de GitHub». (Guía 07 del proyecto.)',
-      'Pulse «Hecho» aquí.',
-    ],
-  },
-  {
-    id: 'visados-columnas',
-    title: 'Confirmar los títulos de las columnas de la tabla de visados de obra',
-    everyDays: null,
-    doneOnce: true,
-    why: 'Los títulos de las columnas están en una imagen dentro del archivo del Ministerio y Claude no puede leerlos; sin su confirmación no se publica la estadística de construcción.',
-    steps: () => [
-      'Abra el Explorador de archivos y entre en Escritorio › AuditaGobierno › data › raw › mivau-visados.',
-      'Haga doble clic en 09010600.xls: se abre en Excel (si aparece «Vista protegida», puede dejarlo así).',
-      'Mire los títulos que hay encima de las columnas D a J (o haga una captura con la tecla Windows + Mayúsculas + S).',
-      'Escriba a Claude esos títulos o pegue la captura en el chat.',
       'Pulse «Hecho» aquí.',
     ],
   },
@@ -243,6 +409,7 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
     if (task.active && !task.active(ctx)) continue;
     const last = lastDone.get(task.id) ?? null;
     if (task.doneOnce && last) continue;
+    if (task.after?.some((id) => !lastDone.has(id))) continue;
     let due: string | null = null;
     let status: TaskStatus = 'cuando_ocurra';
     let daysToDue: number | null = null;

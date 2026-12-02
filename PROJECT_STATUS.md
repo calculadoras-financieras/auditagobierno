@@ -18,20 +18,24 @@
 - **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario). Criminalidad: sin vía automática (Interior bloquea, T-061).
 - Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055). Las tareas programadas (datos diarios, copia de seguridad, comprobaciones mensuales) se ejecutan solas desde el 02-12-2026.
 
+- **Auditoría integral de seguridad (02-12-2026)**: código, configuración y web compilada revisados; cinco fallos corregidos con sus pruebas (docs/06-seguridad.md). 355 pruebas; recorrido completo de la web compilada (627 páginas, 9 descargas) y del panel en local (400 pantallas, 1.921 formularios) sin problemas. Solo en local: falta publicarlo en pruebas con autorización.
+- **Textos legales (02-12-2026)**: aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón y pie con enlaces. Borrador a falta de los datos del titular, la licencia del código y la revisión profesional.
+
 ## Parcial
 - **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058).
 - **Fase 17 (seguridad y pruebas)**: completada salvo el recorrido del panel con la sesión del propietario en la web de pruebas (cabeceras, CSP, recorrido completo, auditoría de 710 citas, prueba de carga sin errores, optimización T-059).
 - **Fase 19 (mantenimiento)**: hecha; falta que el propietario active el aviso por correo de GitHub (guía 07).
-- **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
+- **Visados de obra nueva (construcción)**: columnas confirmadas (02-12-2026), ficha y conector hechos, 104 meses probados en local (2024 = 127.721, igual que la cifra oficial). Falta la aprobación del propietario para publicarla en pruebas.
 
 ## Preparación de la Fase 18
 - Lista automática `npm run preflight-production -w @ag/web` (solo lee) y guía 08. Hoy: 1 de 10 puntos listos; lo demás depende de las decisiones del propietario (dominio, titular, correo, revisión legal).
 
 ## Pendiente del propietario (también en el panel › Tareas)
 - Revisar las 328 fichas publicadas por delegación y decidir las 3 frases dudosas.
-- Descargar los informes de llegadas irregulares (Interior) y confirmar las columnas de los visados.
+- Descargar los informes de llegadas irregulares (Interior).
+- Seguridad de las cuentas: verificación en dos pasos en GitHub y Cloudflare y avisos de seguridad de GitHub (tres tareas nuevas en el panel).
 - Cuando ocurra: anotar la toma de posesión (panel › Legislatura) y aprobar las primeras evaluaciones.
-- Para la Fase 18: dominio (gasto de 10–20 €/año), nombre del titular y correo para los textos legales, revisión legal y autorización de publicación.
+- Para la Fase 18 (cada paso es una tarea del panel con instrucciones; las técnicas aparecen cuando toca): dominio (gasto anual), nombre del titular y correo, licencia del código, revisión legal, decisión sobre las fichas pendientes y autorización de apertura; después, Access y Turnstile del dominio nuevo y el límite de peticiones.
 
 ## Avisos
 - Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas (última versión 777a8ee7).

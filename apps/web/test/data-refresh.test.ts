@@ -66,4 +66,21 @@ describe('tareas del propietario', () => {
     expect(planTasks(ctx, new Map(), now, once).map((v) => v.status)).toEqual(['cuando_ocurra']);
     expect(planTasks(ctx, new Map([['una-vez', '2031-03-01T00:00:00Z']]), now, once)).toEqual([]);
   });
+  test('una tarea con requisitos solo aparece cuando esos requisitos constan como hechos', () => {
+    const chain: OwnerTask[] = [
+      { id: 'dominio', title: 'D', everyDays: null, doneOnce: true, why: 'w', steps: () => ['s'] },
+      { id: 'proteger', title: 'P', everyDays: null, doneOnce: true, after: ['dominio'], why: 'w', steps: () => ['s'] },
+    ];
+    expect(planTasks(ctx, new Map(), now, chain).map((v) => v.task.id)).toEqual(['dominio']);
+    expect(planTasks(ctx, new Map([['dominio', '2031-03-01T00:00:00Z']]), now, chain).map((v) => v.task.id)).toEqual(['proteger']);
+  });
+  test('todas las tareas reales tienen instrucciones y sus requisitos existen', () => {
+    const ids = new Set(OWNER_TASKS.map((t) => t.id));
+    expect(ids.size).toBe(OWNER_TASKS.length);
+    for (const t of OWNER_TASKS) {
+      expect(t.steps(ctx).length, t.id).toBeGreaterThanOrEqual(2);
+      expect(t.why.length, t.id).toBeGreaterThan(20);
+      for (const a of t.after ?? []) expect(ids.has(a), `${t.id} → ${a}`).toBe(true);
+    }
+  });
 });

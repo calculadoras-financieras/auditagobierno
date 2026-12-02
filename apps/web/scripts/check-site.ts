@@ -49,6 +49,20 @@ let adminForms = 0;
 if (!withAdmin) {
   // El panel nunca debe abrirse sin identificación (en la versión compilada no existe el atajo de desarrollo).
   if (admin.status === 200) problems.push('/admin: se abre sin identificación');
+  // Sin acceso, las páginas y los botones del panel deben rechazar la petición (401/403/503), nunca fallar (500):
+  // un fallo al cargar el código de una página (02-12-2026, /admin/accion) solo se ve así.
+  for (const [path, init] of [
+    ['/admin/accion', { method: 'POST' }],
+    ['/admin/tareas', {}],
+    ['/%61dmin', {}],
+  ] as const) {
+    const r = await fetch(`${base}${path}`, { redirect: 'manual', ...init });
+    if (![401, 403, 503].includes(r.status)) problems.push(`${path} sin acceso: debería rechazarse (401/403/503) y responde ${r.status}`);
+  }
+  const missing = await fetch(`${base}/no-existe-esta-pagina`, { redirect: 'manual' });
+  if (missing.status !== 404 || !(await missing.text()).includes('lang="es"')) problems.push('Página inexistente: debería mostrar la página 404 propia en español');
+  const sec = await fetch(`${base}/.well-known/security.txt`);
+  if (sec.status !== 200 || !(await sec.text()).includes('Contact:')) problems.push('/.well-known/security.txt: falta o no tiene contacto');
 } else {
   // Recorrido del panel (solo lectura: nunca se envía ningún formulario).
   const aq = ['/admin'];

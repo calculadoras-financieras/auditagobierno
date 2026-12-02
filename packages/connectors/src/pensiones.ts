@@ -18,7 +18,11 @@ import { ConnectorError, type NormalizedObservation, type SeriesResult } from '.
 import { readXlsxSheet, splitRef, type XlsxSheet } from './xlsx.ts';
 
 export type PensionesSeries = 'media-total' | 'media-jubilacion';
-export const PENSIONES_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'series', 'segsocial-pensiones.json');
+export const PENSIONES_FILE =
+  // En la web (Cloudflare Workers) no hay import.meta.url ni ficheros: allí esta ruta no se usa y no debe romper la carga.
+  typeof import.meta.url === 'string' && import.meta.url.startsWith('file:')
+    ? resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'series', 'segsocial-pensiones.json')
+    : 'data/series/segsocial-pensiones.json';
 export const PENSIONES_BASE = 'https://www.seg-social.es';
 /** Página con las estadísticas del último mes publicado. */
 export const PENSIONES_PAGE = `${PENSIONES_BASE}/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24`;

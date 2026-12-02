@@ -1,0 +1,16 @@
+---
+// Página de error propia: nunca muestra detalles técnicos (rutas, versiones, trazas) a quien visita la web.
+// El detalle queda solo en los registros de Cloudflare, que ve el propietario.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Error · AuditaGobierno" description="Se ha producido un error al cargar la página.">
+  <section class="err">
+    <h1>No se ha podido cargar la página</h1>
+    <p>Ha habido un error en nuestro lado. Inténtelo de nuevo dentro de unos minutos. Si sigue ocurriendo, puede avisarnos por el <a href="/buzon">buzón</a>.</p>
+    <p><a href="/">Ir al inicio</a></p>
+  </section>
+</Base>
+
+<style>
+  .err { padding: 32px 0; max-width: 70ch; }
+</style>

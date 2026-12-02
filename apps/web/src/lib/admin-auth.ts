@@ -63,5 +63,10 @@ export function sameOrigin(request: Request): boolean {
   const self = new URL(request.url).origin;
   if (origin) return origin === self;
   const referer = request.headers.get('referer');
-  return referer !== null && new URL(referer).origin === self;
+  if (referer === null) return false;
+  try {
+    return new URL(referer).origin === self;
+  } catch {
+    return false; // cabecera mal formada: se rechaza en vez de provocar un error 500
+  }
 }

@@ -40,6 +40,10 @@ describe('antispam', () => {
     expect(await verifyTurnstile('tok', 'sec', '203.0.113.7', yes as unknown as typeof fetch)).toBe(true);
     expect(await verifyTurnstile('tok', 'sec', null, no as unknown as typeof fetch)).toBe(false);
     expect(await verifyTurnstile('', 'sec', null, yes as unknown as typeof fetch)).toBe(false);
+    const other = vi.fn(async () => new Response(JSON.stringify({ success: true, hostname: 'otra-web.example' })));
+    const same = vi.fn(async () => new Response(JSON.stringify({ success: true, hostname: 'auditagobierno.example' })));
+    expect(await verifyTurnstile('tok', 'sec', null, other as unknown as typeof fetch, 'auditagobierno.example')).toBe(false);
+    expect(await verifyTurnstile('tok', 'sec', null, same as unknown as typeof fetch, 'auditagobierno.example')).toBe(true);
   });
 });
 

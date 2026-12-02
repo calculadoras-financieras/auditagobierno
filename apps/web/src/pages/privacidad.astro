@@ -1,59 +1,98 @@
 ---
-// Política de privacidad (RGPD / LOPDGDD). Borrador: datos del responsable pendientes (M-022) y revisión profesional.
+// Política de privacidad y de cookies (RGPD, LOPDGDD, LSSI-CE art. 22.2). Borrador: datos del responsable pendientes (M-022)
+// y revisión profesional antes de abrir la web al público. Todo lo que dice debe ser cierto del sistema actual: si se activa
+// algo nuevo (analítica, otro proveedor, otro uso de datos), hay que actualizar esta página ANTES.
 import Base from '../layouts/Base.astro';
-import { filled, LEGAL_DRAFT, OWNER } from '../lib/legal.ts';
+import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
 ---
-<Base title="Privacidad · AuditaGobierno" description="Qué datos personales trata AuditaGobierno, para qué, durante cuánto tiempo y cómo ejercer sus derechos.">
+<Base title="Privacidad · AuditaGobierno" description="Qué datos personales trata AuditaGobierno, para qué, durante cuánto tiempo, qué cookies usa y cómo ejercer sus derechos.">
   <article class="legal">
-    <h1>Privacidad</h1>
+    <h1>Privacidad y cookies</h1>
     {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: faltan los datos del responsable y la revisión por un profesional antes de abrir la web al público.</p>}
+    <p class="muted">Última actualización: {LEGAL_UPDATED}.</p>
 
     <h2>En pocas palabras</h2>
     <ul>
-      <li>Para leer la web <strong>no hace falta dar ningún dato</strong> y no usamos cookies de seguimiento.</li>
+      <li>Para leer la web <strong>no hace falta dar ningún dato</strong>. No usamos cookies de seguimiento ni de publicidad, ni herramientas de analítica.</li>
       <li>Si escribe al <a href="/buzon">buzón</a>, su correo es <strong>opcional</strong> y solo sirve para responderle; se borra a los <strong>180 días</strong>.</li>
-      <li>Nunca publicamos los mensajes del buzón ni los datos de quien los envía.</li>
+      <li>Nunca publicamos los mensajes del buzón ni los datos de quien los envía. No vendemos ni cedemos datos.</li>
     </ul>
 
     <h2>Responsable</h2>
     <p>{filled(OWNER.name, 'nombre y apellidos del responsable')} · contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.</p>
 
-    <h2>Qué datos tratamos y para qué</h2>
+    <h2>Qué datos tratamos, para qué y durante cuánto tiempo</h2>
     <dl class="rows">
       <dt>Buzón ciudadano</dt>
       <dd>
-        El texto y el enlace que envíe, para comprobar la información. Su correo, solo si lo deja y acepta que lo usemos para responderle
-        (base: su consentimiento, que puede retirar en cualquier momento). Una huella cifrada de su conexión, que no permite conocer su
-        dirección IP, para limitar los envíos automáticos (base: interés legítimo en proteger el servicio). El correo y la huella se borran
-        automáticamente a los 180 días, o antes si lo pide.
+        <p>
+          <strong>El texto y el enlace</strong> que envíe, para comprobar la información (base: interés legítimo en verificar lo que se publica).
+          El texto se conserva para documentar la revisión; no escriba en él datos personales de otras personas ni datos sensibles (salud, ideología, etc.).
+        </p>
+        <p>
+          <strong>Su correo</strong>, solo si lo deja y marca la casilla, para responderle (base: su consentimiento, que puede retirar en cualquier momento
+          escribiéndonos). Si tiene menos de 14 años, no deje su correo.
+        </p>
+        <p>
+          <strong>Una huella cifrada de su conexión</strong>, calculada con una clave secreta y la fecha del día, que no permite conocer su dirección IP,
+          para limitar los envíos automáticos (base: interés legítimo en proteger el servicio).
+        </p>
+        <p>El correo y la huella se borran automáticamente a los 180 días, o antes si lo pide.</p>
       </dd>
       <dt>Protección contra envíos automáticos</dt>
       <dd>
-        El formulario usa Cloudflare Turnstile, que analiza señales técnicas del navegador para distinguir personas de programas.
-        Consulte la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">política de privacidad de Cloudflare</a>.
+        Solo en la página del buzón, el formulario usa Cloudflare Turnstile, que analiza señales técnicas del navegador para distinguir personas de programas
+        (base: interés legítimo en evitar el correo basura). Consulte la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">política de privacidad de Cloudflare</a>.
       </dd>
-      <dt>Estadísticas de visitas</dt>
-      <dd>Recuento de visitas sin cookies ni seguimiento de personas (Cloudflare Web Analytics).</dd>
-      <dt>Declaraciones de cargos públicos</dt>
+      <dt>Registros técnicos</dt>
       <dd>
-        Publicamos declaraciones públicas de partidos y cargos públicos realizadas en el ejercicio de su actividad política, con su fuente,
-        por interés público y libertad de información. Solo datos relacionados con esa actividad.
+        Como cualquier servidor, Cloudflare registra datos técnicos de las peticiones (por ejemplo, la dirección IP, la página pedida y el navegador) para que la web
+        funcione y para protegerla de ataques. Esos registros se conservan unos pocos días, según las condiciones de Cloudflare (base: interés legítimo en la seguridad).
+      </dd>
+      <dt>Declaraciones de partidos y cargos públicos</dt>
+      <dd>
+        Publicamos declaraciones públicas de partidos y cargos públicos hechas en el ejercicio de su actividad política, con su fuente
+        (base: interés legítimo y libertad de información, art. 85 del RGPD). Solo datos relacionados con esa actividad pública.
+        Las personas aludidas pueden pedir la corrección u oponerse escribiéndonos.
       </dd>
       <dt>Panel privado</dt>
-      <dd>El correo de las personas que revisan los contenidos, para su acceso (Cloudflare Access) y para registrar quién aprueba cada cambio.</dd>
+      <dd>
+        El correo y el nombre de las personas que revisan los contenidos, para su acceso (Cloudflare Access) y para registrar quién aprueba cada cambio.
+        Ese registro se conserva mientras exista la web, porque garantiza que cada publicación tiene un responsable.
+      </dd>
     </dl>
 
-    <h2>Quién más accede</h2>
+    <h2>Quién más accede: encargados del tratamiento</h2>
+    <ul>
+      <li><strong>Cloudflare, Inc.</strong>: aloja la web y su base de datos, y presta la protección antispam y el inicio de sesión del panel.</li>
+      <li><strong>GitHub, Inc.</strong>: guarda el código y ejecuta las tareas automáticas, entre ellas una <strong>copia de seguridad diaria cifrada</strong> de la base de datos,
+        que se conserva 90 días. Por eso un dato borrado puede seguir hasta 90 días dentro de esas copias, cifrado y sin ningún uso.</li>
+    </ul>
     <p>
-      La web se aloja en Cloudflare, que actúa como encargado del tratamiento. No cedemos datos a terceros ni los usamos con fines comerciales.
-      El código es abierto; los datos personales del buzón nunca se publican ni se incluyen en las copias de seguridad sin cifrar.
+      Ambas empresas tienen sede en Estados Unidos, por lo que puede haber transferencias internacionales de datos, amparadas por las garantías del RGPD
+      (Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo). No cedemos datos a nadie más ni los usamos con fines comerciales.
+      El código de la web puede consultarse públicamente, pero los datos personales del buzón nunca se publican.
     </p>
+
+    <h2 id="cookies">Cookies y almacenamiento en su navegador</h2>
+    <p>No usamos cookies de análisis, de publicidad ni de seguimiento. Por eso no le pedimos consentimiento con un aviso de cookies. Solo usamos lo estrictamente necesario:</p>
+    <table class="cookies">
+      <thead><tr><th scope="col">Nombre</th><th scope="col">Qué es</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr></thead>
+      <tbody>
+        <tr><td><code>ag-tema</code></td><td>Almacenamiento local de su navegador (no es una cookie y no se envía a ningún servidor)</td><td>Recordar si eligió el modo claro u oscuro</td><td>Hasta que lo borre</td></tr>
+        <tr><td>Cloudflare Turnstile</td><td>Comprobación técnica, solo en la página del buzón</td><td>Distinguir personas de programas automáticos</td><td>La de la comprobación</td></tr>
+        <tr><td><code>CF_Authorization</code></td><td>Cookie técnica de Cloudflare Access, solo para quien entra en el panel privado</td><td>Mantener la sesión del panel</td><td>La de la sesión</td></tr>
+      </tbody>
+    </table>
+    <p>Puede borrar el almacenamiento y las cookies desde la configuración de su navegador; la web seguirá funcionando.</p>
 
     <h2>Sus derechos</h2>
     <p>
-      Puede pedir el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento de sus datos escribiendo al correo de contacto.
-      Si cree que no se han respetado sus derechos, puede reclamar ante la <a href="https://www.aepd.es" rel="noopener" target="_blank">Agencia Española de Protección de Datos</a>.
+      Puede pedir el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento de sus datos y retirar su consentimiento
+      escribiendo al correo de contacto. Le responderemos en el plazo de un mes. Si cree que no se han respetado sus derechos, puede reclamar ante la
+      <a href="https://www.aepd.es" rel="noopener noreferrer" target="_blank">Agencia Española de Protección de Datos</a>.
     </p>
+    <p>No tomamos decisiones automatizadas sobre usted ni elaboramos perfiles.</p>
   </article>
 </Base>
 
@@ -62,4 +101,7 @@ import { filled, LEGAL_DRAFT, OWNER } from '../lib/legal.ts';
   .draft { border-color: var(--st-suspendido_retirado); }
   .rows dt { font-weight: 600; margin-top: 12px; }
   .rows dd { margin: 4px 0 0; }
+  .rows dd p { margin: 0 0 8px; }
+  .cookies { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
+  .cookies th, .cookies td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
 </style>

@@ -34,3 +34,25 @@
 | Uso indebido de marcas de partidos | No se usan logotipos; solo nombres y siglas. |
 | Incumplimiento de condiciones de uso de webs | Respetar robots.txt, agente identificado, frecuencias bajas, uso de APIs públicas. |
 | Normativa electoral (periodos de campaña) | La plataforma no publica estimaciones ni intención de voto y no pide el voto. Sí muestra datos del barómetro del CIS sobre los problemas que preocupan (con fuente y fecha; decisión del propietario del 01-12-2026). Revisar con un profesional antes del lanzamiento público y si se publica en periodo electoral. |
+
+## 4. Estado de los textos legales (02-12-2026)
+
+Redactados y publicados como **borrador** (marca visible) en `/aviso-legal` y `/privacidad`, con fecha de última actualización
+(`LEGAL_UPDATED` en `apps/web/src/lib/legal.ts`). Todo lo que dicen se ha comprobado contra el sistema real.
+- **Aviso legal y condiciones de uso**: titular (LSSI-CE art. 10, con hueco para el NIF si la revisión lo exige), naturaleza no oficial,
+  naturaleza de las evaluaciones (análisis propio; correlación ≠ causalidad; hipótesis de Gobierno hasta el BOE; fichas «pendiente de
+  revisión»; PP y Vox por separado), uso de herramientas automáticas e IA con aprobación humana (y cálculos deterministas),
+  fuentes y cita breve (art. 32 LPI), prevalencia del dato oficial, enlaces externos, licencia CC BY 4.0 de los datos propios
+  (M-009; no cubre contenidos de terceros), condiciones de uso, rectificación y réplica, responsabilidad, ley aplicable.
+- **Privacidad y cookies**: datos del buzón con base jurídica de cada uno, menores de 14 años, huella de conexión, registros
+  técnicos de Cloudflare, declaraciones de cargos públicos (art. 85 RGPD), panel y registro de aprobaciones, encargados
+  (Cloudflare y GitHub, copias cifradas 90 días), transferencias a EE. UU., tabla de cookies y almacenamiento (solo técnicos:
+  `ag-tema`, Turnstile en el buzón, `CF_Authorization` en el panel), derechos y AEPD. No hay analítica.
+- **Buzón**: primera capa informativa junto al formulario (responsable, finalidad, base, derechos, conservación).
+- **Pie de todas las páginas**: enlaces a aviso legal, privacidad y cookies; aviso de que prevalece el dato oficial y de que las
+  evaluaciones son análisis propios.
+
+Pendiente (tareas del panel): datos del titular y correo («datos-titular»), licencia del código («licencia-codigo»; hoy el
+repositorio no tiene licencia, así que el aviso legal no lo llama «código abierto») y revisión profesional («revision-legal»).
+Normativa electoral: la web no publica sondeos ni intención de voto; si alguna vez se hiciera, respetar la prohibición de los cinco
+días anteriores a la votación (art. 69.7 LOREG).

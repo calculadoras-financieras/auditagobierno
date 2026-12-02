@@ -5,14 +5,14 @@
 export interface CatalogEntry {
   id: string; // id del indicador en la base de datos
   name: string;
-  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Seguridad Social' | 'SEPE' | 'Ministerio de Sanidad';
+  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Ministerio de Transportes' | 'Seguridad Social' | 'SEPE' | 'Ministerio de Sanidad';
   connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe' | 'sanidad';
   /**
    * INE: código de serie. Eurostat: dataset y filtros que fijan una única serie.
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
   source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' | 'autonomos' } | { sepe: 'paro-registrado' }
-    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' } | { pensiones: 'media-total' | 'media-jubilacion' };
+    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' } | { pensiones: 'media-total' | 'media-jubilacion' } | { visados: 'obra-nueva' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
   unit: string;
@@ -186,6 +186,24 @@ export const CATALOG: CatalogEntry[] = [
     historyFrom: '2018-01-01',
     refresh: { check: "semanal", calendar: "Boletín estadístico del Ministerio de Vivienda, con varios meses de retraso.", maxAgeDays: 200 },
     notes: 'Tablas 3.2 (32101000.xls, libres terminadas, estimadas) y 1.6 (31205000.xls, protegidas, calificaciones definitivas). Metodología de la protegida: …/2025-02_metodologia_vivienda_protegida.pdf. www.mivau.gob.es bloquea clientes automáticos; los ficheros se leen del CDN del boletín.',
+  },
+  {
+    id: "mitms-visados-viviendas-obra-nueva",
+    name: "Viviendas en proyectos de obra nueva (visados de dirección de obra)",
+    organism: "Ministerio de Transportes",
+    connector: "mivau",
+    source: { visados: 'obra-nueva' },
+    periodicity: "mensual",
+    unit: "viviendas",
+    categoryId: "vivienda",
+    definition: "Número de viviendas incluidas cada mes en los proyectos de obra nueva que reciben el visado de dirección de obra, el trámite que se hace antes de empezar a construir. Anticipa las viviendas que se empezarán a construir en los meses siguientes.",
+    methodology: "Estadística de Visados de Dirección de Obra del Ministerio de Transportes y Movilidad Sostenible, elaborada con los visados de los colegios profesionales de la arquitectura técnica (boletín estadístico, tabla «Obra nueva, ampliación y/o reforma. N.º de viviendas y superficie media según tipo de obra y destino principal», total nacional). Es la columna «Obra nueva», que suma las viviendas unifamiliares, en bloque y en otros edificios; no incluye ampliaciones ni reformas. Incluye vivienda libre y protegida, pública y privada. Un visado es un proyecto, no una vivienda empezada ni terminada: algunos proyectos se retrasan o no llegan a construirse. Se publica con unos tres meses de retraso y el último dato puede revisarse. Correlación no es causalidad: no toda la construcción depende del Gobierno.",
+    methodologyUrl: "https://www.ine.es/dyngs/IOE/operacion.htm?numinv=20006",
+    sourcePage: "https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=32000000",
+    territorialCoverage: 'España',
+    historyFrom: "2018-01-01",
+    refresh: { check: "semanal", calendar: "Boletín estadístico del Ministerio de Transportes, mensual, con unos tres meses de retraso.", maxAgeDays: 150 },
+    notes: "Fichero https://cdn.transportes.gob.es/estadistica/BoletinOnline/09010600.xls (hoja APAREJA_6), columna 4. El fichero no trae los títulos de las columnas (la única imagen es el logotipo); se confirmaron el 02-12-2026 con la misma tabla reproducida por el Centro Regional de Estadística de Murcia (econet.carm.es, PU1129, sec4.pdf, «Fecha de actualización: 27/11/2026», fuente «Ministerio de Transportes y Movilidad Sostenible. Estadística de Visados de Dirección de Obra»: Total · Obra nueva · En edificios de viviendas (Unifamiliares, En bloque) · En otros edificios · Ampliación · A reformar y/o restaurar) y con las cifras de 2024 difundidas por el Ministerio (127.721 viviendas de obra nueva: 25.341 unifamiliares y 102.251 en bloque), idénticas a las columnas 4, 5 y 6. El lector comprueba cada mes las sumas (col.3 = 4 + 8 + 9; col.4 = 5 + 6 + 7). Relacionado con PP-VIV-0001 (contexto: anticipa las viviendas que se empezarán).",
   },
   {
     id: 'mivau-viviendas-libres-iniciadas',

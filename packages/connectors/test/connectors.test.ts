@@ -160,7 +160,9 @@ describe('Catálogo', () => {
       expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es|www\.boe\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
       // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).
-      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE', sanidad: 'Ministerio de Sanidad' }[c.connector]).toBe(c.organism);
+      // Excepción documentada: los visados de obra se leen del mismo CDN del boletín (conector mivau) pero son del Ministerio de Transportes.
+      const expected = 'visados' in c.source ? 'Ministerio de Transportes' : { ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE', sanidad: 'Ministerio de Sanidad' }[c.connector];
+      expect(expected).toBe(c.organism);
     }
   });
   test('cada entrada se descarga con su conector', async () => {

@@ -1,0 +1,16 @@
+---
+// Página «no encontrada» propia, en español (sustituye a la genérica del programa, que no daba pistas útiles al lector).
+import Base from '../layouts/Base.astro';
+Astro.response.status = 404;
+---
+<Base title="Página no encontrada · AuditaGobierno" description="La página que busca no existe o ha cambiado de dirección.">
+  <section class="err">
+    <h1>Página no encontrada</h1>
+    <p>La dirección no existe o ha cambiado. Puede que el compromiso o el indicador ya no esté publicado con ese código.</p>
+    <p><a href="/">Ir al inicio</a> · <a href="/compromisos">Ver los compromisos</a> · <a href="/indicadores">Ver los indicadores</a></p>
+  </section>
+</Base>
+
+<style>
+  .err { padding: 32px 0; max-width: 70ch; }
+</style>

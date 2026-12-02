@@ -59,13 +59,23 @@ export async function connectionHash(ip: string, secret: string, day: string): P
 }
 
 /** Comprueba con Cloudflare que quien envía es una persona (Turnstile). */
-export async function verifyTurnstile(token: string, secret: string, ip: string | null, fetchImpl: typeof fetch = fetch): Promise<boolean> {
+export async function verifyTurnstile(
+  token: string,
+  secret: string,
+  ip: string | null,
+  fetchImpl: typeof fetch = fetch,
+  expectedHostname?: string,
+): Promise<boolean> {
   if (!token || token.length > 2048) return false;
   const body = new URLSearchParams({ secret, response: token, ...(ip ? { remoteip: ip } : {}) });
   try {
     const res = await fetchImpl('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-    const json = (await res.json()) as { success?: boolean };
-    return json.success === true;
+    const json = (await res.json()) as { success?: boolean; hostname?: string };
+    if (json.success !== true) return false;
+    // Recomendación de Cloudflare: el desafío debe haberse resuelto en esta misma web, no en otra que use la misma clave.
+    // Las claves de prueba (solo en local) devuelven «example.com»: allí no se exige.
+    if (expectedHostname && json.hostname && json.hostname !== 'example.com' && json.hostname !== expectedHostname) return false;
+    return true;
   } catch {
     return false;
   }

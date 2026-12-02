@@ -33,3 +33,22 @@ describe('scripts en línea autorizados por huella', () => {
     }
   });
 });
+
+describe('security.txt (RFC 9116)', () => {
+  test('tiene contacto, caducidad vigente (renovar antes de 30 días) y dirección canónica', async () => {
+    const { securityTxt, SECURITY_TXT_EXPIRES } = await import('../src/lib/security-txt.ts');
+    const txt = securityTxt('https://web.example');
+    expect(txt).toMatch(/^Contact: https:\/\/github\.com\/.+\/security\/advisories\/new$/m);
+    expect(txt).toContain('Canonical: https://web.example/.well-known/security.txt');
+    const days = (Date.parse(SECURITY_TXT_EXPIRES) - Date.now()) / 86_400_000;
+    expect(days, 'Renovar SECURITY_TXT_EXPIRES en apps/web/src/lib/security-txt.ts (máximo un año)').toBeGreaterThan(30);
+    expect(days).toBeLessThanOrEqual(366);
+  });
+});
+
+describe('protección del panel', () => {
+  test('el middleware protege /admin y todo lo que cuelga de él', () => {
+    const src = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
+    expect(src).toContain("path === '/admin' || path.startsWith('/admin/')");
+  });
+});

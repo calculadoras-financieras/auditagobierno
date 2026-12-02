@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request }) => {
   const form = await request.formData();
   const get = (k: string) => String(form.get(k) ?? '').slice(0, 4000);
   const ip = request.headers.get('cf-connecting-ip');
-  if (!(await verifyTurnstile(get('cf-turnstile-response'), secret, ip))) return back('error=humano');
+  if (!(await verifyTurnstile(get('cf-turnstile-response'), secret, ip, fetch, new URL(request.url).hostname))) return back('error=humano');
 
   const v = validateSuggestion(get);
   if (!v.ok) return back(`error=datos&motivo=${encodeURIComponent(v.message)}`);

@@ -15,6 +15,7 @@ import { fetchSegSocialAfiliados } from './segsocial.ts';
 import { fetchSepeParo, SEPE_CODE } from './sepe.ts';
 import { fetchSanidadListas, sanidadCode } from './sanidad.ts';
 import { fetchPensiones, pensionesCode } from './pensiones.ts';
+import { fetchVisados, visadosCode } from './visados.ts';
 
 /** Rango a descargar: los últimos N periodos, o todo desde una fecha (AAAA-MM-DD). */
 export type FetchRange = number | { from: string };
@@ -40,6 +41,13 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
   if ('sanidad' in entry.source) {
     // Cifras extraídas de los informes PDF del Ministerio y guardadas en data/series/ (ver sanidad.ts).
     return fetchSanidadListas(entry.source.sanidad, typeof range === 'number' ? {} : { from: range.from });
+  }
+  if ('visados' in entry.source) {
+    // Tabla completa (desde 1991) en un solo fichero: se filtra desde la fecha pedida (o los últimos N meses, mínimo 24).
+    const from = typeof range === 'number' ? undefined : range.from;
+    return fetchVisados(entry.source.visados, { ...extra, ...(from ? { from } : {}) }).then((s) =>
+      typeof range === 'number' ? { ...s, observations: s.observations.slice(-Math.max(range, 24)) } : s,
+    );
   }
   if ('pensiones' in entry.source) {
     // Histórico guardado en data/series/ + el Excel del último mes publicado (ver pensiones.ts).
@@ -74,6 +82,7 @@ export function catalogSeriesCode(entry: CatalogEntry): string {
   if ('sepe' in entry.source) return SEPE_CODE;
   if ('sanidad' in entry.source) return sanidadCode(entry.source.sanidad);
   if ('pensiones' in entry.source) return pensionesCode(entry.source.pensiones);
+  if ('visados' in entry.source) return visadosCode(entry.source.visados);
   if ('tables' in entry.source) return entry.source.tables.join('+');
   return 'code' in entry.source ? entry.source.code : eurostatSeriesCode(entry.source.dataset, entry.source.filters);
 }
