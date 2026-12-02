@@ -94,11 +94,12 @@
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [x] Estado del país: 30 indicadores publicados en pruebas (02-12-2026, criterio M-029).
 - [x] Paro registrado (SEPE) y afiliación a la Seguridad Social (total y extranjeros): publicados en pruebas (02-12-2026); 33 indicadores.
-- [ ] Llegadas irregulares: sin vía automática legítima; decidir con el propietario una vía semiautomática.
+- [x] Llegadas irregulares: vía semiautomática decidida (guía 06 y tarea del panel, 02-12-2026).
 - [ ] Propietario: cuando se publique en el BOE, anotar en el panel › Legislatura la toma de posesión (y la investidura). Asistente: anotar los resultados oficiales de la Junta Electoral Central cuando se publiquen, con aprobación del propietario.
-- [ ] Más adelante: aviso en el panel cuando venza un plazo; mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
+- [x] Aviso en el panel cuando venza un plazo (tarea «plazos vencidos», 02-12-2026).
+- [ ] Más adelante: mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
+- [ ] Sistema de evaluación: no existe todavía ninguna pantalla ni programa para registrar evaluaciones (estado + evidencias + aprobación humana). Necesario antes de la toma de posesión.
 - [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
-- [ ] Subir a GitHub los cambios guardados (con autorización del propietario): la carga diaria automática usa el código de GitHub; hasta entonces no actualiza los indicadores añadidos el 02-12-2026.
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
 - [ ] Averiguar por qué la tarea programada «Datos diarios» de GitHub no se ejecuta sola (solo hay ejecuciones manuales); el panel › Datos avisa si pasan más de 36 h.
 - [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
