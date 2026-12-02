@@ -5,6 +5,7 @@ import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
 import '../styles/theme.css';
 import ThemeInit from '../components/ThemeInit.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import { isPublicSite } from '../lib/site.ts';
 
 interface Props {
   title: string;
@@ -12,6 +13,7 @@ interface Props {
   current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'datos' | 'buzon' | 'metodologia' | 'fuentes' | 'correcciones';
 }
 const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
+const publicSite = isPublicSite();
 const NAV = [
   ['inicio', '/', 'Inicio'],
   ['compromisos', '/compromisos', 'Compromisos'],
@@ -26,7 +28,7 @@ const NAV = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
+    {!publicSite && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <ThemeInit />
@@ -42,7 +44,7 @@ const NAV = [
         <ThemeToggle />
       </div>
       <div class="notice-top">
-        <div class="wrap">{INDEPENDENCE_NOTICE} · Sin afiliación a ningún partido · No es una web oficial · Versión de desarrollo</div>
+        <div class="wrap">{INDEPENDENCE_NOTICE} · Sin afiliación a ningún partido · No es una web oficial{!publicSite && ' · Versión de desarrollo'}</div>
       </div>
     </header>
     <main id="contenido" class="wrap">

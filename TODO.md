@@ -58,7 +58,7 @@
 - [x] Primeras 6 series verificadas (IPC, EPA, PIB, paro mensual Eurostat, IPCA, deuda) — `docs/10-conectores.md`.
 - [x] Fase 10 (motor): fichas redactadas, migración 0008, captura con revisiones, motor de evaluación determinista, 101 pruebas, prueba real en D1 local.
 - [x] Fase 10 (cierre): 0008 en staging, usuario propietario, fichas aprobadas, histórico cargado (422 observaciones).
-- [ ] Aplicar la migración 0008 en producción (base vacía) cuando se prepare el despliegue público.
+- [ ] Fase 18: seguir la guía 08 y `npm run preflight-production -w @ag/web` (16 migraciones pendientes en producción; se aplican con autorización).
 - [x] Captura automática diaria de indicadores en GitHub Actions (Fase 16).
 - [x] Rupturas de serie IPC/IPCA: el INE mantuvo las tasas anuales (comprobado 2025) y las series nuevas traen histórico desde 2018 → no hace falta enlace.
 - [ ] Ampliar a 10–15 indicadores (afiliación Seguridad Social, vivienda, déficit…).

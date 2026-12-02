@@ -58,6 +58,21 @@ export const OWNER_TASKS: OwnerTask[] = [
     active: (c) => !c.hasInauguration,
   },
   {
+    id: 'decisiones-publicacion',
+    title: 'Decidir lo necesario para abrir la web al público',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Sin estas decisiones la web solo existe en la versión de pruebas, protegida con contraseña.',
+    steps: () => [
+      'Lea la guía 08 del proyecto (docs/guias/08-abrir-la-web-al-publico.md) o pídale a Claude que se la resuma.',
+      'Elija y compre el dominio (gasto anual: autorícelo en el chat y dígale a Claude cuál es).',
+      'Escriba a Claude el nombre del titular y el correo de contacto público.',
+      'Encargue la revisión legal del aviso legal y la política de privacidad.',
+      'Decida si se abre con las fichas pendientes de revisión (llevan el aviso) o si las revisa antes.',
+      'Pulse «Hecho» cuando lo haya comunicado todo a Claude.',
+    ],
+  },
+  {
     id: 'avisos-github',
     title: 'Activar el correo de aviso de GitHub cuando falle una tarea automática',
     everyDays: null,

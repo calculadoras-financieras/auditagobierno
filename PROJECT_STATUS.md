@@ -23,6 +23,9 @@
 - **Fase 19 (mantenimiento)**: registro de datos, tareas y guía de avisos por correo de GitHub (guía 07) hechos; falta que el propietario active el aviso.
 - **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
+## Preparación de la Fase 18
+- Lista automática `npm run preflight-production -w @ag/web` (solo lee) y guía 08. Hoy: 1 de 10 puntos listos; lo demás depende de las decisiones del propietario (dominio, titular, correo, revisión legal).
+
 ## Pendiente del propietario (también en el panel › Tareas)
 - Revisar las 328 fichas publicadas por delegación y decidir las 3 frases dudosas.
 - Descargar los informes de llegadas irregulares (Interior) y confirmar las columnas de los visados.

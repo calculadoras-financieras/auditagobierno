@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 02-12-2026 — Preparación para abrir la web al público (Fase 18, sin desplegar nada)
+- Entorno de la web (`SITE_STAGE`): solo en producción se deja indexar y desaparece «Versión de desarrollo». Nuevos `/robots.txt` (fuera de producción lo bloquea todo; en producción solo el panel y la API) y `/sitemap.xml` (solo en producción). La web de pruebas y la local siguen igual (comprobado).
+- Programa `preflight-production` (solo lee): lista de 10 puntos para abrir la web, con quién debe hacer cada uno. Hoy: 1 de 10 listo (marca de entorno de producción).
+- Guía 08 y tarea única del panel «Decidir lo necesario para abrir la web al público» (dominio, titular, correo, revisión legal y qué hacer con las fichas pendientes de revisión).
+- 322 pruebas; recorrido de las páginas sin problemas.
+
 ## 02-12-2026 — Vigilancia de los partidos descartada (T-058) y avisos por correo (publicado en pruebas, versión 6fbf9cd3)
 - Comprobado: www.voxespana.es y www.congreso.es bloquean a los programas automáticos en todas sus páginas; www.pp.es lo permite. Vigilar solo al PP sería desigual: se descarta (T-058). La vigilancia automática queda en fuentes oficiales comunes (BOE y Consejo de Ministros).
 - Guía 07 y tarea única del panel: activar el correo de aviso de GitHub cuando falle una tarea automática (gratis).

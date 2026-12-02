@@ -38,7 +38,9 @@
         "CF_ACCESS_TEAM_DOMAIN": "https://dark-dream-97f3.cloudflareaccess.com",
         "CF_ACCESS_AUD": "25a10f54ca12f2dc3de544bc178455a6ea976a386502c48616e6d5c3951b4b33",
         // Turnstile (buzón): clave PÚBLICA. La secreta (TURNSTILE_SECRET) la guardó el propietario en Cloudflare (guía 05).
-        "TURNSTILE_SITE_KEY": "0x4AAAAAAGbmtUIJZIWz-QLG"
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGbmtUIJZIWz-QLG",
+        // Entorno (lib/site.ts): fuera de «production» la web no se deja indexar y muestra «Versión de desarrollo».
+        "SITE_STAGE": "staging"
       },
       "d1_databases": [
         {
@@ -53,6 +55,10 @@
       "name": "auditagobierno",
       "workers_dev": false,
       "preview_urls": false,
+      // Web pública: se deja indexar y no muestra «Versión de desarrollo» (lib/site.ts). Faltan Access y Turnstile (guía 08).
+      "vars": {
+        "SITE_STAGE": "production"
+      },
       "d1_databases": [
         {
           "binding": "DB",

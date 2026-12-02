@@ -49,7 +49,7 @@ Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron 
 Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación
-`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo) · `SOURCES.md` (raíz).
+`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo, 08 abrir la web al público) · `SOURCES.md` (raíz).
 
 ## Contexto político
 Elecciones generales del 29-11-2026 según prensa; resultados oficiales, investidura y composición del Gobierno **no verificados**. Hipótesis de trabajo: Gobierno PP (principal) + Vox (socio). Guardar fechas con estado `hipótesis` hasta su publicación en el BOE.
