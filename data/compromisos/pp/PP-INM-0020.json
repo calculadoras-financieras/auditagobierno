@@ -34,6 +34,12 @@
       "confianza": 0.7
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-inmigracion-anual",
+      "relacion": "contextual",
+      "nota": "Llegadas de inmigrantes de todas las nacionalidades (estadística europea)."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
 }

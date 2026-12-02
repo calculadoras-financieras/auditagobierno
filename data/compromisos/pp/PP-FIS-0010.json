@@ -34,6 +34,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-presion-fiscal",
+      "relacion": "contextual",
+      "nota": "Todos los impuestos y cotizaciones de todas las administraciones, en % del PIB."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
 }

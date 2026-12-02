@@ -51,6 +51,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-administracion-electronica",
+      "relacion": "contextual",
+      "nota": "Uso de la administración electrónica por la población (todas las administraciones)."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 09-areas-restantes); citas copiadas de las frases extraídas del programa."
 }

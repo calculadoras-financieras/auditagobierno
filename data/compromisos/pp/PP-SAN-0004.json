@@ -51,6 +51,22 @@
       "confianza": 0.3
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "sanidad-lista-espera-quirurgica",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    },
+    {
+      "id": "sanidad-tiempo-espera-quirurgica",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    },
+    {
+      "id": "sanidad-espera-mas-6-meses",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 06-sanidad-educacion); citas copiadas de las frases extraídas del programa."
 }

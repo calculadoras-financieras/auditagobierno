@@ -52,6 +52,12 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-ipca-alquiler",
+      "relacion": "contextual",
+      "nota": "Evolución de los alquileres en vigor; la Ley de Vivienda regula, entre otras cosas, el alquiler."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. Equivalencia propuesta: ambos programas prometen por separado la derogación de la Ley de Vivienda; confirmar al aprobar. Identificación de la ley (Ley 12/2023) por contexto: ninguno de los dos textos cita su número."
 }

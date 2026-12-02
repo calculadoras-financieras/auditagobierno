@@ -85,6 +85,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-produccion-industrial-variacion-anual",
+      "relacion": "contextual",
+      "nota": "Producción de toda la industria, corregida de efectos de calendario."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
 }

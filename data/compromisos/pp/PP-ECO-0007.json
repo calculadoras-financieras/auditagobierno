@@ -34,6 +34,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-deficit-publico-pib",
+      "relacion": "contextual",
+      "nota": "El déficit incluye a todas las administraciones públicas."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
 }

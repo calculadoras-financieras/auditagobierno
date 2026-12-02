@@ -34,6 +34,12 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-presion-fiscal",
+      "relacion": "contextual",
+      "nota": "Todos los impuestos y cotizaciones de todas las administraciones, en % del PIB."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
 }

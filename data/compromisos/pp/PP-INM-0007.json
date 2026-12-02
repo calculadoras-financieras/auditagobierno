@@ -51,6 +51,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-solicitudes-asilo-mensual",
+      "relacion": "contextual",
+      "nota": "Mide las solicitudes presentadas, no las resueltas ni los tiempos de tramitación."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
 }

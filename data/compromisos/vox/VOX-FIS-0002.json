@@ -34,6 +34,12 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-compraventa-viviendas",
+      "relacion": "contextual",
+      "nota": "Todas las compraventas de vivienda, nueva y usada."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. El texto continúa «-de nueva construcción-» (la extracción del PDF une ese inciso con la palabra siguiente, por lo que la cita se corta antes; comprobar visualmente en la página 20)."
 }

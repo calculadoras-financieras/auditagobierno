@@ -34,6 +34,12 @@
       "confianza": null
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-temporalidad",
+      "relacion": "contextual",
+      "nota": "Porcentaje de asalariados con contrato temporal en toda la economía."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
 }

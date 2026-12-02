@@ -34,6 +34,22 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "sanidad-lista-espera-quirurgica",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    },
+    {
+      "id": "sanidad-tiempo-espera-quirurgica",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    },
+    {
+      "id": "sanidad-espera-mas-6-meses",
+      "relacion": "contextual",
+      "nota": "Lista de espera quirúrgica de toda la sanidad pública; las cifras las aportan las comunidades autónomas, que gestionan los hospitales."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial. La gestión sanitaria es autonómica: el plan nacional depende de la coordinación con las Comunidades Autónomas."
 }

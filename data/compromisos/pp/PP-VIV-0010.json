@@ -34,6 +34,17 @@
       "confianza": 0.75
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-compraventa-viviendas",
+      "relacion": "contextual",
+      "nota": "Todas las compraventas de vivienda, no solo las de menores de 40 años."
+    },
+    {
+      "id": "ine-hipotecas-viviendas",
+      "relacion": "contextual",
+      "nota": "Todas las hipotecas sobre viviendas, no solo las de menores de 40 años."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 02-vivienda); citas copiadas de las frases extraídas del programa."
 }

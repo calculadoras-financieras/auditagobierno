@@ -34,6 +34,12 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "segsocial-afiliados-extranjeros",
+      "relacion": "contextual",
+      "nota": "Extranjeros afiliados a la Seguridad Social: todos, no solo los contratados en origen."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
 }

@@ -68,6 +68,12 @@
       "confianza": 0.3
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-abandono-escolar",
+      "relacion": "contextual",
+      "nota": "Abandono temprano de la educación y la formación (18 a 24 años); responde también a factores ajenos a la ley."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 10-sin-area); citas copiadas de las frases extraídas del programa."
 }

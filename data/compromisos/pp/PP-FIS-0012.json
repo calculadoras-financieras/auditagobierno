@@ -34,6 +34,12 @@
       "confianza": 0.75
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-ipca-alimentos",
+      "relacion": "contextual",
+      "nota": "Variación de todos los precios de la alimentación, no solo de los productos básicos."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
 }

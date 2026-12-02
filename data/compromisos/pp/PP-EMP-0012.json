@@ -34,6 +34,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "sepe-paro-registrado",
+      "relacion": "contextual",
+      "nota": "Paro registrado que publica el SEPE; los fijos discontinuos sin actividad no cuentan como parados."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 05-inmigracion-empleo); citas copiadas de las frases extraídas del programa."
 }

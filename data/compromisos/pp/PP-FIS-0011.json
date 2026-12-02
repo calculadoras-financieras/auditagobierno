@@ -34,6 +34,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-ipc-variacion-anual",
+      "relacion": "contextual",
+      "nota": "Inflación con la que se compararía la actualización de la tarifa del IRPF."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
 }

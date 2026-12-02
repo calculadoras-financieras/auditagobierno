@@ -51,6 +51,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-riesgo-pobreza-menores",
+      "relacion": "directa",
+      "nota": "Indicador europeo AROPE de menores de 18 años (riesgo de pobreza o exclusión social)."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 07-familia-social-igualdad); citas copiadas de las frases extraídas del programa."
 }

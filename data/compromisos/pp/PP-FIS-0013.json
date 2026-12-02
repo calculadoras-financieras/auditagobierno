@@ -51,6 +51,12 @@
       "confianza": 0.45
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-especialistas-tic",
+      "relacion": "contextual",
+      "nota": "Peso de los especialistas en tecnologías de la información en el empleo total."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
 }

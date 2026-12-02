@@ -34,6 +34,12 @@
       "confianza": 0.9
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-compraventa-viviendas",
+      "relacion": "contextual",
+      "nota": "Todas las compraventas de vivienda, nueva y usada, de cualquier edad."
+    }
+  ],
   "notas_revision": "Fecha de la declaración = fecha de publicación del programa según la cabecera Last-Modified del servidor oficial."
 }

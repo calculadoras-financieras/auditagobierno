@@ -34,6 +34,12 @@
       "confianza": 0.6
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "ine-compraventa-viviendas",
+      "relacion": "contextual",
+      "nota": "Todas las compraventas de vivienda; el impuesto de transmisiones lo fijan las comunidades autónomas."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 04-dudosas); citas copiadas de las frases extraídas del programa."
 }

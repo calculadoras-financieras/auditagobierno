@@ -34,6 +34,17 @@
       "confianza": 0.85
     }
   ],
-  "indicadores": [],
+  "indicadores": [
+    {
+      "id": "eurostat-ipca-electricidad",
+      "relacion": "contextual",
+      "nota": "Precio que pagan los hogares; depende también del mercado mayorista y de los impuestos."
+    },
+    {
+      "id": "eurostat-precio-electricidad-hogares",
+      "relacion": "contextual",
+      "nota": "Precio que pagan los hogares; depende también del mercado mayorista y de los impuestos."
+    }
+  ],
   "notas_revision": "Preparada por el asistente (preselección, lote 03-economia-fiscalidad); citas copiadas de las frases extraídas del programa."
 }
