@@ -1,6 +1,7 @@
 # Registro de cambios
 
-## 02-12-2026 — M-031 aprobada con cambios y pantalla «Legislatura» del panel
+## 02-12-2026 — M-031 aprobada con cambios y pantalla «Legislatura» del panel (publicado en pruebas)
+- Publicado en pruebas: migración 0020, hitos del Real Decreto 806/2026 a nombre del propietario, legislatura de referencia XVI, 6 metodologías v2 aprobadas y despliegue. Comprobado en la base de datos de pruebas. 287 pruebas; recorrido de 563 páginas sin problemas.
 - El propietario aprueba M-031 con cambios: la cuenta del mandato, los plazos y la suma de viviendas empiezan el día de la toma de posesión (el primer mes de viviendas, en proporción a sus días).
 - Nueva pantalla del panel «Legislatura»: lista de hitos y formulario para anotar la toma de posesión y otros hitos con su enlace al BOE (solo administradores; anotar de nuevo sustituye sin borrar). Pruebas nuevas.
 
