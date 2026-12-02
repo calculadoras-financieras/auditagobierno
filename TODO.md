@@ -123,6 +123,12 @@
 - [ ] Si se activa Cloudflare Web Analytics (M-024): actualizar antes /privacidad (hoy dice, con verdad, que no hay analítica) y permitir su script en la CSP.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.
 
+## Lanzamiento (docs/16 y 17, propuestos el 02-12-2026)
+- [ ] Propietario: aprobar o cambiar el plan de lanzamiento y la marca. Al aprobarlos, Claude convierte P1–P8 en tareas del panel con instrucciones (reservar nombres en redes, correo con el dominio, Search Console y Bing, prueba previa, segunda persona revisora, lista de contactos, nota de prensa, alerta de Google).
+- [ ] Publicar en pruebas (con autorización) la caché, el icono, la vista previa, el RSS, /prensa y /preguntas-frecuentes. La caché solo se podrá comprobar de verdad con el dominio propio (en workers.dev no actúa).
+- [ ] Pendiente técnico del plan: T2 (prueba de carga con caché y vigilancia del consumo), T5 (botones de compartir sin rastreadores), T10 (analítica sin cookies, M-024), T11 (vuelta atrás probada), T12 (publicaciones sugeridas en el panel); imagen para compartir de cada ficha (idea 1 del doc. 17).
+- [ ] Propietario: texto de financiación (`OWNER.funding` en `lib/legal.ts`) para Preguntas frecuentes y Prensa; va con la tarea «datos-titular».
+
 ## Seguridad (auditoría integral del 02-12-2026, docs/06-seguridad.md)
 - [x] Revisión completa: panel, rutas camufladas, SQL, XSS, secretos e historial, GitHub Actions, dependencias, cabeceras y CSP.
 - [x] Corregidos: carga de código incompatible con Cloudflare (posible error 500 en los botones del panel), `Referer` mal formado (500 → 403), Turnstile ligado al dominio, páginas 404/500 propias, `security.txt` y `SECURITY.md`. Pruebas nuevas en cada caso.

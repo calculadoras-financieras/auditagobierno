@@ -24,5 +24,5 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 16 | Automatizaciones programadas | ✅ Hechas y probadas a mano en GitHub; control de actualización propio por estadística (02-12-2026); ejecutándose solas desde el 02-12-2026. 50 estadísticas, la última la pensión media (actualización semanal; primera ejecución desde GitHub el 03-12-2026) |
 | 17 | Seguridad y pruebas integrales | ✅ CSP, cabeceras, recorrido completo (también del panel en local), auditoría de citas (710/710), prueba de carga sin errores y optimización (T-059). Solo queda que el propietario recorra el panel con su sesión en la web de pruebas |
 | — | Evaluación de promesas (T-057) | ✅ Sistema hecho y publicado en pruebas (02-12-2026); empieza con la toma de posesión |
-| 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) |
+| 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) · plan de lanzamiento a coste cero y kit de marca propuestos (docs/16 y 17, 02-12-2026); caché, icono, vista previa, RSS, prensa y preguntas frecuentes hechos en local |
 | 19 | Monitorización y mantenimiento | ✅ Registro de datos, tareas del propietario, avisos en el panel y guía 07 de avisos por correo (el propietario solo tiene que activarlos) |

@@ -5,6 +5,7 @@ export const OWNER = {
   name: '' as string, // nombre y apellidos del titular (persona física, M-010)
   nif: '' as string, // NIF: la LSSI-CE lo pide si se realiza una actividad económica; la revisión legal dirá si hace falta
   email: '' as string, // correo de contacto público de la web
+  funding: '' as string, // cómo se financia la web (lo redacta el propietario; se muestra en Preguntas frecuentes y Prensa)
 };
 
 export const LEGAL_DRAFT = true; // borrador hasta la revisión profesional prevista antes de la Fase 18 (docs/08-legal.md)

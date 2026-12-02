@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 02-12-2026 — Plan de lanzamiento a coste cero, marca y kit de comunicación (solo en local)
+- **Plan de lanzamiento** (`docs/16-plan-lanzamiento.md`) y **marca y comunicación** (`docs/17-marca-y-comunicacion.md`), pendientes de aprobación del propietario: lanzamiento en dos tiempos (apertura discreta y día de la toma de posesión), contactos, día D hora a hora, redes mínimas para poco tiempo (X y canal de WhatsApp, 20–30 minutos a la semana; el resto solo reservadas), biografías, nota de prensa con huecos, correos, 16 plantillas de publicaciones, respuestas tipo, calendario de 100 días y banco de ideas. Coste: 0 €.
+- **Marca**: icono (lupa con tres barras, sin colores de partido), logotipos, foto de perfil, cabecera de redes e imagen para compartir, generados con `scripts/brand/generar-marca.py`.
+- **Web**: caché de 5 minutos de las páginas públicas en Cloudflare (nunca el panel ni el buzón; solo actúa con dominio propio), icono de la web, vista previa al compartir (Open Graph), canal RSS `/novedades.xml`, páginas `/prensa` (cifras leídas de la base de datos al abrirla) y `/preguntas-frecuentes` (15 preguntas), enlaces en el pie y en el mapa del sitio, cabeceras de seguridad para los archivos estáticos (`public/_headers`). «Inicio» ya no aparece marcado en páginas que no son la portada.
+- `check-site`: con `--admin` (servidor de desarrollo, que no aplica `_headers`) no exige cabeceras a los archivos de `public/`; en la web compilada sí.
+- 362 pruebas; typecheck sin errores; recorrido de la web compilada (629 páginas, 19 descargas) y del panel en local (400 pantallas, 1.924 formularios) sin problemas.
+
 ## 02-12-2026 — Tres tareas del panel que faltaban (solo en local)
 - «Recorrer el panel de la web de pruebas con su sesión» (último punto de la Fase 17), «Revisar los textos de comparación entre INE y Eurostat» y «Decidir dónde se guardan las copias de seguridad»: estaban en TODO pero no en el panel, con instrucciones paso a paso.
 

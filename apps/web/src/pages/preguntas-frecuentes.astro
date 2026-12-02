@@ -1,0 +1,70 @@
+---
+// Preguntas frecuentes (plan de lanzamiento, T9). Cada respuesta debe ser cierta del sistema actual; las que dependen del
+// propietario (quién y cómo se financia) muestran un hueco visible hasta que las aporte.
+import { INDEPENDENCE_NOTICE } from '@ag/core';
+import Base from '../layouts/Base.astro';
+import { filled, OWNER } from '../lib/legal.ts';
+
+const QA: { id: string; q: string; a: string; links?: [string, string][] }[] = [
+  { id: 'que-es', q: '¿Qué es AuditaGobierno?',
+    a: 'Una web que reúne las promesas de los partidos del Gobierno, con su cita literal, la página del programa y su plazo, y las compara con los datos oficiales para ver qué se ha cumplido. Promesas. Datos. Resultados.' },
+  { id: 'oficial', q: '¿Es una web oficial o de un partido?',
+    a: `No. ${INDEPENDENCE_NOTICE}. No forma parte de ninguna administración, no está vinculada a ningún partido y no pide el voto.` },
+  { id: 'quien', q: '¿Quién está detrás y cómo se financia?',
+    a: `La web es una iniciativa de ${filled(OWNER.name, 'nombre del titular')}, a título personal. Financiación: ${filled(OWNER.funding, 'cómo se financia la web')}. No tiene publicidad.`,
+    links: [['/aviso-legal#titular', 'Aviso legal']] },
+  { id: 'partidos', q: '¿Por qué PP y Vox?',
+    a: 'Porque son los partidos que, según la hipótesis de trabajo tras las elecciones generales del 29 de noviembre de 2026, formarán el Gobierno: el PP como partido principal y Vox como socio. Mientras el Boletín Oficial del Estado no publique la composición del Gobierno, se trata como hipótesis y así se indica. Las promesas de cada partido se registran por separado: nunca se atribuye a uno lo que dijo el otro.' },
+  { id: 'no-evaluable', q: '¿Por qué todas las promesas aparecen como «No evaluable»?',
+    a: 'Porque la evaluación empieza el día de la toma de posesión del nuevo Gobierno, publicada en el BOE. Antes no se puede cumplir ni incumplir nada. Desde ese día cuentan los plazos de cada promesa.' },
+  { id: 'que-es-promesa', q: '¿Qué cuenta como promesa?',
+    a: 'Solo los compromisos concretos y comprobables, con su cita literal. Las intenciones vagas («apostaremos por…») no son promesas y no se evalúan. Ante la duda, no se considera compromiso. Cada promesa tiene una metodología aprobada que dice cómo se medirá.',
+    links: [['/metodologia', 'Metodología']] },
+  { id: 'pendiente', q: '¿Qué significa «pendiente de revisión»?',
+    a: 'Que la ficha está publicada, con su cita y su fuente, pero el responsable de la web aún no ha hecho su revisión final. Puede cambiar; todos los cambios quedan registrados.' },
+  { id: 'citas', q: '¿Cómo sé que una cita es real?',
+    a: 'Cada cita lleva el documento original, la página y una copia archivada. Las citas de los programas electorales se han comprobado con un programa informático, palabra por palabra, contra el documento original.' },
+  { id: 'datos', q: '¿De dónde salen los datos?',
+    a: 'De organismos oficiales (INE, Eurostat, Seguridad Social, SEPE, ministerios, CIS…), que figuran en cada ficha con la fecha del dato. La mayoría se actualizan solas cada día o cada semana; unas pocas, que el organismo solo publica en PDF, se cargan a mano con revisión. Ante cualquier diferencia, prevalece el dato publicado por el organismo.',
+    links: [['/fuentes', 'Fuentes']] },
+  { id: 'causalidad', q: 'Si una estadística mejora, ¿es mérito del Gobierno?',
+    a: 'No necesariamente. Que un dato suba o baje no demuestra por sí solo que el Gobierno sea el responsable: influyen muchas otras cosas. Por eso la web nunca atribuye automáticamente un resultado al Gobierno (correlación no es causalidad).' },
+  { id: 'ia', q: '¿Se usa inteligencia artificial?',
+    a: 'Sí, para encontrar posibles compromisos y documentos y para preparar borradores. Las cifras y los cálculos se hacen siempre con programas deterministas, nunca con inteligencia artificial, y nada se publica sin que una persona lo apruebe.' },
+  { id: 'error', q: 'He encontrado un error, o soy una persona aludida y quiero responder',
+    a: 'Escríbanos por el buzón con la fuente. Revisamos cada petición; si hay un error, se corrige y queda a la vista en el historial de correcciones, sin borrar lo anterior.',
+    links: [['/buzon', 'Buzón'], ['/correcciones', 'Correcciones']] },
+  { id: 'reutilizar', q: '¿Puedo reutilizar los datos?',
+    a: 'Sí. Los datos propios tienen licencia Creative Commons Reconocimiento 4.0 (CC BY 4.0): puede usarlos citando «AuditaGobierno» y el enlace. Las estadísticas oficiales mantienen las condiciones de su organismo.',
+    links: [['/datos', 'Datos abiertos'], ['/prensa', 'Prensa']] },
+  { id: 'seguir', q: '¿Cómo puedo seguir las novedades?',
+    a: 'Con el canal de novedades (RSS), que no pide ningún dato: evaluaciones de promesas, correcciones, estadísticas nuevas e hitos de la legislatura.',
+    links: [['/novedades.xml', 'Novedades (RSS)']] },
+  { id: 'privacidad', q: '¿Me rastrea la web?',
+    a: 'No. No hay publicidad, ni cookies de seguimiento, ni herramientas de analítica que identifiquen a nadie. Para leerla no hace falta dar ningún dato.',
+    links: [['/privacidad', 'Privacidad y cookies']] },
+];
+---
+<Base title="Preguntas frecuentes · AuditaGobierno" description="Qué es AuditaGobierno, quién está detrás, por qué todo aparece como «No evaluable», de dónde salen los datos y cómo reutilizarlos.">
+  <article class="page">
+    <h1>Preguntas frecuentes</h1>
+    <nav aria-label="Preguntas" class="toc">
+      <ol>{QA.map((x) => <li><a href={`#${x.id}`}>{x.q}</a></li>)}</ol>
+    </nav>
+    {QA.map((x) => (
+      <section id={x.id} class="qa">
+        <h2>{x.q}</h2>
+        <p>{x.a}</p>
+        {x.links && <p class="more">{x.links.map(([href, label], i) => <>{i > 0 && ' · '}<a href={href}>{label}</a></>)}</p>}
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 760px; padding: 20px 0; }
+  .toc ol { padding-left: 1.2rem; }
+  .toc li { margin: 4px 0; }
+  .qa h2 { font-size: 1.15rem; margin-top: 28px; }
+  .more { font-size: 0.92rem; }
+</style>

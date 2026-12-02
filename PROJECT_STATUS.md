@@ -28,6 +28,7 @@
 - **Visados de obra nueva (construcción)**: columnas confirmadas (02-12-2026), ficha y conector hechos, 104 meses probados en local (2024 = 127.721, igual que la cifra oficial). Aprobada por el propietario y publicada en pruebas el 02-12-2026.
 
 ## Preparación de la Fase 18
+- **Plan de lanzamiento a coste cero y kit de marca (02-12-2026, propuestos):** `docs/16-plan-lanzamiento.md` y `docs/17-marca-y-comunicacion.md`, pendientes de aprobación. Hecho y probado en local (sin publicar aún en pruebas): caché de páginas públicas, icono, vista previa al compartir, RSS `/novedades.xml`, `/prensa` y `/preguntas-frecuentes`. 362 pruebas; recorridos de la web compilada y del panel sin problemas. La caché no se puede comprobar en workers.dev: solo con el dominio propio.
 - Lista automática `npm run preflight-production -w @ag/web` (solo lee) y guía 08. Hoy: 1 de 10 puntos listos; lo demás depende de las decisiones del propietario (dominio, titular, correo, revisión legal).
 
 ## Pendiente del propietario (también en el panel › Tareas)

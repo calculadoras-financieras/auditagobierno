@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { isPublicSite } from '../lib/site.ts';
 
-const STATIC = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos', '/buzon', '/aviso-legal', '/privacidad'];
+const STATIC = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos', '/buzon', '/preguntas-frecuentes', '/prensa', '/aviso-legal', '/privacidad'];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 export const GET: APIRoute = async ({ url }) => {

@@ -50,7 +50,7 @@ const indicatorGroups = areaOrder
   .filter((g) => g.items.length > 0);
 const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable';
 ---
-<Base title="AuditaGobierno · Promesas. Datos. Resultados.">
+<Base title="AuditaGobierno · Promesas. Datos. Resultados." current="inicio">
   {status.database === 'error' && (
     <p role="alert" class="panel alert"><strong>No se ha podido consultar la base de datos.</strong> Inténtelo más tarde.</p>
   )}

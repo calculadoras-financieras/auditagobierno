@@ -12,7 +12,7 @@ interface Props {
   description?: string;
   current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'datos' | 'buzon' | 'metodologia' | 'fuentes' | 'correcciones';
 }
-const { title, description = `AuditaGobierno — ${TAGLINE}`, current = 'inicio' } = Astro.props;
+const { title, description = `AuditaGobierno — ${TAGLINE}`, current } = Astro.props;
 const publicSite = isPublicSite();
 const NAV = [
   ['inicio', '/', 'Inicio'],
@@ -30,7 +30,25 @@ const NAV = [
     <meta name="description" content={description} />
     {!publicSite && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#111316" />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="AuditaGobierno · Novedades" href="/novedades.xml" />
+    {/* Vista previa al compartir un enlace (WhatsApp, X, LinkedIn…): sin scripts ni rastreadores de terceros. */}
+    <meta property="og:site_name" content="AuditaGobierno" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${Astro.url.origin}${Astro.url.pathname}`} />
+    <meta property="og:image" content={`${Astro.url.origin}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AuditaGobierno. Promesas. Datos. Resultados. Iniciativa independiente y no gubernamental." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={`${Astro.url.origin}${Astro.url.pathname}`} />
     <ThemeInit />
   </head>
   <body>
@@ -53,7 +71,7 @@ const NAV = [
     <footer class="site">
       <div class="wrap">
         <p class="foot-brand">Audita<span>Gobierno</span> · {TAGLINE}</p>
-        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="/buzon">Buzón ciudadano</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/privacidad#cookies">Cookies</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código fuente</a></p>
+        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="/buzon">Buzón ciudadano</a> · <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/prensa">Prensa</a> · <a href="/novedades.xml">Novedades (RSS)</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/privacidad#cookies">Cookies</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código fuente</a></p>
         <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Las estadísticas proceden de organismos oficiales (ver <a href="/fuentes">fuentes</a>) y se reutilizan citando su origen; ante cualquier duda, prevalece el dato publicado por el organismo. Las evaluaciones son análisis propios con su fuente, no resoluciones oficiales.</p>
       </div>
     </footer>

@@ -1,0 +1,81 @@
+---
+// Página de prensa (plan de lanzamiento, T7): qué es, cifras actuales (de la base de datos, nunca escritas a mano),
+// cómo citar, logotipos e imágenes, uso de la marca y contacto.
+import { env } from 'cloudflare:workers';
+import { INDEPENDENCE_NOTICE } from '@ag/core';
+import Base from '../layouts/Base.astro';
+import { filled, OWNER } from '../lib/legal.ts';
+import { getAuditStatus } from '../lib/status.ts';
+
+const status = await getAuditStatus(env.DB);
+const pending = await env.DB.prepare('SELECT COUNT(*) AS n FROM v_pending_review').first<{ n: number }>().catch(() => null);
+const fmt = (n: number) => n.toLocaleString('es-ES');
+const byParty = [...status.countsByParty.reduce((m, p) => m.set(p.acronym, (m.get(p.acronym) ?? 0) + p.total), new Map<string, number>())];
+const today = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+const site = Astro.url.origin;
+const FILES = [
+  ['logo-fondo-oscuro.png', 'Logotipo sobre fondo oscuro (PNG)'],
+  ['logo-fondo-claro.png', 'Logotipo sobre fondo claro (PNG)'],
+  ['logo-transparente.png', 'Logotipo con fondo transparente (PNG)'],
+  ['logo.svg', 'Logotipo en vector (SVG)'],
+  ['icono-1024.png', 'Icono (PNG, 1024 × 1024)'],
+  ['imagen-compartir-1200x630.png', 'Imagen para artículos y redes (1200 × 630)'],
+] as const;
+---
+<Base title="Prensa · AuditaGobierno" description="Información para periodistas: qué es AuditaGobierno, cifras actuales, cómo citar, logotipos y contacto.">
+  <article class="page">
+    <h1>Prensa</h1>
+    <p class="lead">Información para periodistas, verificadores e investigadores. Puede usar los datos y las imágenes de esta página citando la fuente.</p>
+
+    <h2>Qué es, en dos frases</h2>
+    <blockquote class="panel">
+      AuditaGobierno reúne las promesas de los partidos del Gobierno, con su cita literal, su página del programa y su plazo, y las compara con
+      los datos oficiales para ver qué se ha cumplido. {INDEPENDENCE_NOTICE}: no tiene carácter oficial ni está vinculada a ningún partido.
+    </blockquote>
+
+    <h2>Cifras a {today}</h2>
+    <ul class="figures">
+      <li><strong>{fmt(status.commitmentsPublished)}</strong> promesas publicadas, cada una con su cita literal y su fuente{byParty.length > 0 && <> ({byParty.map(([a, n]) => `${a}: ${fmt(n)}`).join(' · ')}; las compartidas cuentan para los dos)</>}.</li>
+      <li><strong>{fmt(status.indicatorsPublished)}</strong> estadísticas oficiales con su organismo, su fecha y su histórico.</li>
+      {pending && pending.n > 0 && <li><strong>{fmt(pending.n)}</strong> fichas llevan el aviso «pendiente de revisión»: están publicadas, pero aún no las ha revisado por última vez el responsable de la web.</li>}
+    </ul>
+    <p class="muted">Las cifras se leen de la base de datos en el momento de abrir esta página.</p>
+
+    <h2>Cómo citar</h2>
+    <ul>
+      <li>Web: «Fuente: AuditaGobierno ({site.replace(/^https?:\/\//, '')}), consultado el {today}», con enlace a la ficha concreta.</li>
+      <li>Datos: los datos propios tienen licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> y se descargan en <a href="/datos">datos abiertos</a>.</li>
+      <li>Estadísticas: cite también siempre al organismo que las publica (INE, Eurostat, Seguridad Social…), que figura en cada ficha. Si hay diferencias, prevalece su dato.</li>
+      <li>Por favor, no presente a AuditaGobierno como fuente oficial, ni sus evaluaciones como resoluciones: son análisis propios con un <a href="/metodologia">método público</a>.</li>
+    </ul>
+
+    <h2>Logotipos e imágenes</h2>
+    <ul class="files">
+      {FILES.map(([f, label]) => <li><a href={`/prensa/${f}`} download>{label}</a></li>)}
+    </ul>
+    <p class="muted">
+      Uso de la marca: no modifique el logotipo, no cambie sus colores ni lo combine con símbolos de partidos o instituciones, y no lo use de forma que
+      sugiera que AuditaGobierno respalda a una persona, un partido o un producto.
+    </p>
+
+    <h2>Contacto</h2>
+    <p>
+      Responsable: {filled(OWNER.name, 'nombre del responsable')} · Correo: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.
+      También puede escribir por el <a href="/buzon">buzón</a>. Para correcciones y derecho de réplica, vea el <a href="/aviso-legal#correcciones">aviso legal</a>.
+    </p>
+
+    <h2>Más información</h2>
+    <p>
+      <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> ·
+      <a href="/correcciones">Historial de correcciones</a> · <a href="/novedades.xml">Novedades (RSS)</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 760px; padding: 20px 0; }
+  .lead { color: var(--muted); }
+  blockquote.panel { margin: 0; padding: 14px 16px; font-family: var(--serif); font-size: 1.05rem; }
+  .figures strong { font-family: var(--serif); font-size: 1.15rem; }
+  .files { columns: 2 260px; }
+</style>

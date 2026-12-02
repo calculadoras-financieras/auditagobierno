@@ -4,12 +4,21 @@
 // Uso (con la web compilada en marcha):  npm run check-site -w @ag/web -- --url http://localhost:4322
 // Panel (solo en el ordenador de desarrollo, que entra con el usuario de prueba):  … -- --url http://localhost:4321 --admin
 //   Recorre todas las pantallas del panel SIN pulsar ningún botón y comprueba sus formularios.
+import { readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const args = process.argv.slice(2);
 const base = (args[args.indexOf('--url') + 1] ?? 'http://localhost:4322').replace(/\/$/, '');
 const START = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos'];
 const REQUIRED = ['x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'strict-transport-security'];
 // Con --admin se usa el servidor de desarrollo, donde Astro no aplica su CSP de scripts (solo existe al compilar).
 const withAdmin = args.includes('--admin');
+// Los archivos de apps/web/public (iconos, logotipos) llevan sus cabeceras por public/_headers, que solo aplica Cloudflare
+// (y la web compilada); el servidor de desarrollo no lo lee. Por eso, con --admin, a esos archivos no se les exigen.
+const PUBLIC_FILES = new Set(readdirSync(new URL('../public/', import.meta.url), { recursive: true, withFileTypes: true })
+  .filter((d) => d.isFile() && !d.name.startsWith('_'))
+  .map((d) => '/' + relative(fileURLToPath(new URL('../public/', import.meta.url)), join(d.parentPath, d.name)).replaceAll('\\', '/')));
 const BAD_TEXT = /\b(undefined|NaN)\b|\[object Object\]/;
 
 const problems: string[] = [];
@@ -25,9 +34,11 @@ while (queue.length) {
   const res = await fetch(base + path, { redirect: 'manual' });
   const type = res.headers.get('content-type') ?? '';
   if (res.status !== 200) { problems.push(`${path}: estado ${res.status}`); continue; }
-  for (const h of REQUIRED) if (!res.headers.get(h)) problems.push(`${path}: falta la cabecera ${h}`);
   const csp = res.headers.get('content-security-policy') ?? '';
-  if (!/frame-ancestors 'none'/.test(csp)) problems.push(`${path}: la CSP no prohíbe los marcos`);
+  if (!(withAdmin && PUBLIC_FILES.has(path))) {
+    for (const h of REQUIRED) if (!res.headers.get(h)) problems.push(`${path}: falta la cabecera ${h}`);
+    if (!/frame-ancestors 'none'/.test(csp)) problems.push(`${path}: la CSP no prohíbe los marcos`);
+  }
   if (!type.includes('text/html')) { files++; continue; }
   pages++;
   if (!withAdmin && !/script-src 'self'/.test(csp)) problems.push(`${path}: falta la CSP de scripts`);
