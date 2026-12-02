@@ -58,6 +58,20 @@ export const OWNER_TASKS: OwnerTask[] = [
     active: (c) => !c.hasInauguration,
   },
   {
+    id: 'avisos-github',
+    title: 'Activar el correo de aviso de GitHub cuando falle una tarea automática',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Así se entera por correo si la actualización de datos, la vigilancia o la copia de seguridad fallan, sin tener que entrar en el panel.',
+    steps: () => [
+      'Entre en https://github.com con la cuenta del proyecto.',
+      'Pulse su foto (arriba a la derecha) › Settings › Notifications.',
+      'En el apartado «System», busque «Actions»: marque Email y «Only notify for failed workflows».',
+      'Si llega un correo de fallo, escriba a Claude «Ha fallado la tarea X de GitHub». (Guía 07 del proyecto.)',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
+  {
     id: 'visados-columnas',
     title: 'Confirmar los títulos de las columnas de la tabla de visados de obra',
     everyDays: null,

@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 02-12-2026 — Vigilancia de los partidos descartada (T-058) y avisos por correo (en local, pendiente de publicar)
+- Comprobado: www.voxespana.es y www.congreso.es bloquean a los programas automáticos en todas sus páginas; www.pp.es lo permite. Vigilar solo al PP sería desigual: se descarta (T-058). La vigilancia automática queda en fuentes oficiales comunes (BOE y Consejo de Ministros).
+- Guía 07 y tarea única del panel: activar el correo de aviso de GitHub cuando falle una tarea automática (gratis).
+- 321 pruebas; recorrido de las páginas sin problemas.
+
 ## 02-12-2026 — Repaso de los programas completos: 19 promesas nuevas (publicadas en pruebas por delegación, M-028)
 - Cobertura medida con el índice de medidas de cada programa: 192 de 237 medidas del PP y 73 de 115 de VOX ya tenían ficha. Leídas una a una las 87 restantes: la mayoría son declaraciones generales sin objetivo comprobable (no son promesas según la metodología).
 - Lote 11: 19 promesas concretas con cita literal comprobada en su página (11 del PP: régimen común de financiación, castellano en el Congreso, «Tres años+» del alquiler, ahorro, impuestos autonómicos, PAC/POSEI en el presupuesto europeo, mujer rural, pagos por beneficios ambientales, Ucrania, Gibraltar, Cercanías y Rodalies; 8 de VOX: fiscalidad en zonas despobladas, silencio administrativo positivo, Mercosur, PAC, libre elección de centro, funcionarios de prisiones, OCON-Sur, reforma de RTVE).

@@ -18,9 +18,9 @@
 - Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055). Las tareas programadas (datos diarios, copia de seguridad, comprobaciones mensuales) se ejecutan solas desde el 02-12-2026.
 
 ## Parcial
-- **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Falta vigilar las webs de los partidos.
+- **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058).
 - **Fase 17 (seguridad)**: cabeceras, CSP y recorrido completo hechos; faltan pruebas del panel con sesión iniciada y de carga.
-- **Fase 19 (mantenimiento)**: registro de datos y tareas hechos; faltan avisos al propietario cuando algo falle.
+- **Fase 19 (mantenimiento)**: registro de datos, tareas y guía de avisos por correo de GitHub (guía 07) hechos; falta que el propietario active el aviso.
 - **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
 ## Pendiente del propietario (también en el panel › Tareas)

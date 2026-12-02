@@ -46,7 +46,7 @@
 - [ ] Revisar los candidatos en el panel, empezando por vivienda, economía, empleo, inmigración y sanidad (propietario).
 - [ ] Preparar las fichas de compromiso (lote 2) de los candidatos aceptados, con la cita comprobada contra el PDF.
 - [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (publicada en pruebas el 02-12-2026).
-- [ ] Fase 13 (resto): vigilancia de documentos nuevos de las webs de los partidos, respetando robots.txt.
+- [x] Fase 13 (resto): descartada la vigilancia automática de las webs de los partidos y del Congreso (bloqueos y trato desigual, T-058).
 - [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
