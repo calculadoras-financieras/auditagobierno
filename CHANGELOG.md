@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — 40 enlaces nuevos entre promesas y estadísticas (aprobados por el propietario y publicados en pruebas)
+- 32 promesas enlazadas con su estadística oficial (2 de relación directa y 38 de contexto, cada una con una nota de qué mide). Mismo trato a PP y Vox cuando prometen lo mismo.
+- Antes solo había 4 enlaces; ahora hay 44. Registrados en el historial a nombre del propietario. Probado en local: 291 pruebas; recorrido de 563 páginas sin problemas.
+
 ## 02-12-2026 — Aviso de seguridad en una dependencia de las herramientas (ws) corregido
 - Las comprobaciones de GitHub fallaban desde el 01-12-2026 por un aviso alto en `ws` (≤ 8.22.2), que usan por dentro wrangler y miniflare. Con autorización del propietario se fuerza `ws` 8.23.0 (T-055).
 - Comprobado: `npm ci`, 291 pruebas, fichas válidas, tipos, compilación, `npm audit` sin avisos, servidor local, recorrido de 563 páginas y despliegue en pruebas (versión 2c19c703).
