@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 02-12-2026 — Auditoría integral de seguridad, textos legales y tareas del propietario (solo en local)
+## 02-12-2026 — Auditoría integral de seguridad, textos legales y tareas del propietario (publicado en pruebas, versión b0cedcb8)
 - **Auditoría de seguridad** (docs/06-seguridad.md): panel, rutas camufladas hacia /admin, SQL, XSS, secretos en el repositorio y su historial, GitHub Actions, dependencias (`npm audit`: 0), cabeceras y CSP. Corregido:
   - `sanidad.ts` y `pensiones.ts` calculaban al cargarse una ruta de fichero con `import.meta.url`; en una prueba de la web compilada provocó un error 500 en `/admin/accion` (botones del panel). Ahora solo se calcula fuera de la web; prueba `workers-safe.test.ts` para todo el paquete de conectores.
   - `sameOrigin`: una cabecera `Referer` mal formada daba error 500; ahora se rechaza (403).
@@ -10,7 +10,7 @@
   - `check-site` comprueba además que el panel sin acceso nunca responde 500, la página 404 propia y `security.txt`.
 - **Textos legales** (borrador, docs/08-legal.md § 4): aviso legal y condiciones de uso ampliados (naturaleza de las evaluaciones, IA con aprobación humana, prevalencia del dato oficial, enlaces, condiciones de uso, ley aplicable); privacidad y cookies (bases jurídicas, menores, registros técnicos, encargados Cloudflare y GitHub, copias cifradas de 90 días, transferencias, tabla de cookies); primera capa informativa en el buzón; pie con «Cookies» y aviso de que prevalece el dato oficial. Corregida una afirmación inexacta: la web no usa Cloudflare Web Analytics. «Código abierto» → «Código fuente» mientras el repositorio no tenga licencia.
 - **Tareas del panel** con instrucciones paso a paso: verificación en dos pasos (GitHub y Cloudflare), avisos de seguridad y protección de `main` en GitHub, y la apertura al público dividida en pasos (dominio, titular, licencia, revisión legal, fichas pendientes, autorización; después Access, Turnstile, límite de peticiones y renovación del dominio). Nuevo campo `after`: una tarea aparece solo cuando sus requisitos constan como hechos. Retirada la tarea de las columnas de visados (resuelta).
-- **Visados de obra nueva** (Ministerio de Transportes): columnas confirmadas con la tabla del CREM de Murcia y las cifras de 2024 del Ministerio; ficha y conector; 104 meses cargados en local (2024 = 127.721). Sin aprobar en pruebas.
+- **Visados de obra nueva** (Ministerio de Transportes): columnas confirmadas con la tabla del CREM de Murcia y las cifras de 2024 del Ministerio; ficha y conector; 104 meses (2024 = 127.721). Aprobada por el propietario («Sí, autorizo») y publicada en pruebas: 51 estadísticas públicas.
 - 355 pruebas; typecheck sin errores; recorrido de la web compilada (627 páginas) y del panel en local (400 pantallas) sin problemas.
 
 ## 02-12-2026 — Cierre de la sesión

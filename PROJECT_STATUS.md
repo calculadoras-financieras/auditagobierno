@@ -5,7 +5,7 @@
 
 ## Cifras en la web de pruebas (02-12-2026)
 - 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).
-- 50 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Sanidad), cada una con su control de actualización propio; las últimas, la pensión media (total y jubilación), el 02-12-2026.
+- 51 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Transportes, Ministerio de Sanidad), cada una con su control de actualización propio; las últimas, la pensión media (total y jubilación), el 02-12-2026.
 - 46 enlaces entre promesas y estadísticas (los dos últimos, PP-PEN-0001 con la pensión media, el 02-12-2026).
 - Frases candidatas del buscador: 0 sin clasificar; 3 dudosas esperan el criterio del propietario; 281 marcadas como vagas (no son promesas).
 
@@ -18,14 +18,14 @@
 - **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario). Criminalidad: sin vía automática (Interior bloquea, T-061).
 - Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055). Las tareas programadas (datos diarios, copia de seguridad, comprobaciones mensuales) se ejecutan solas desde el 02-12-2026.
 
-- **Auditoría integral de seguridad (02-12-2026)**: código, configuración y web compilada revisados; cinco fallos corregidos con sus pruebas (docs/06-seguridad.md). 355 pruebas; recorrido completo de la web compilada (627 páginas, 9 descargas) y del panel en local (400 pantallas, 1.921 formularios) sin problemas. Solo en local: falta publicarlo en pruebas con autorización.
+- **Auditoría integral de seguridad (02-12-2026)**: código, configuración y web compilada revisados; cinco fallos corregidos con sus pruebas (docs/06-seguridad.md). 355 pruebas; recorrido completo de la web compilada (627 páginas, 9 descargas) y del panel en local (400 pantallas, 1.921 formularios) sin problemas. Publicado en pruebas (versión b0cedcb8) y en GitHub con autorización del propietario.
 - **Textos legales (02-12-2026)**: aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón y pie con enlaces. Borrador a falta de los datos del titular, la licencia del código y la revisión profesional.
 
 ## Parcial
 - **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058).
 - **Fase 17 (seguridad y pruebas)**: completada salvo el recorrido del panel con la sesión del propietario en la web de pruebas (cabeceras, CSP, recorrido completo, auditoría de 710 citas, prueba de carga sin errores, optimización T-059).
 - **Fase 19 (mantenimiento)**: hecha; falta que el propietario active el aviso por correo de GitHub (guía 07).
-- **Visados de obra nueva (construcción)**: columnas confirmadas (02-12-2026), ficha y conector hechos, 104 meses probados en local (2024 = 127.721, igual que la cifra oficial). Falta la aprobación del propietario para publicarla en pruebas.
+- **Visados de obra nueva (construcción)**: columnas confirmadas (02-12-2026), ficha y conector hechos, 104 meses probados en local (2024 = 127.721, igual que la cifra oficial). Aprobada por el propietario y publicada en pruebas el 02-12-2026.
 
 ## Preparación de la Fase 18
 - Lista automática `npm run preflight-production -w @ag/web` (solo lee) y guía 08. Hoy: 1 de 10 puntos listos; lo demás depende de las decisiones del propietario (dominio, titular, correo, revisión legal).
@@ -38,7 +38,7 @@
 - Para la Fase 18 (cada paso es una tarea del panel con instrucciones; las técnicas aparecen cuando toca): dominio (gasto anual), nombre del titular y correo, licencia del código, revisión legal, decisión sobre las fichas pendientes y autorización de apertura; después, Access y Turnstile del dominio nuevo y el límite de peticiones.
 
 ## Avisos
-- Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas (última versión 777a8ee7).
+- Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas (última versión b0cedcb8).
 - No se ha comprobado todavía que GitHub (Datos diarios) pueda descargar de www.seg-social.es: la primera ejecución con el conector de pensiones será la del 03-12-2026. Si fallara, el panel › Datos lo avisará y se estudiará (sin eludir bloqueos).
 - En la base LOCAL las dos fichas de pensión media y su enlace a PP-PEN-0001 se aprobaron con el usuario de prueba `u-prueba-local` (solo para probar; en pruebas constan a nombre del propietario).
 - En la base LOCAL hay una evaluación «no evaluable» de prueba en PP-ADM-0016 (solo local).
