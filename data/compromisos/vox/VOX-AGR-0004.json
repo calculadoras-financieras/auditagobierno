@@ -1,0 +1,56 @@
+{
+  "codigo": "VOX-AGR-0004",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Rechazar la reducción del presupuesto de la PAC y repartir sus fondos teniendo en cuenta la despoblación",
+  "categoria": "agricultura",
+  "tipo": "cualitativo",
+  "objetivo": "Posición oficial contra el recorte de la PAC y criterio de despoblación en el reparto de sus fondos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "europea",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Rechazo frontal a la propuesta de reducción del presupuesto de la PAC.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 52)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 29,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Vinculación del reparto de fondos de la PAC a una nueva variable que prime la despoblación.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 52)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 29,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-EDU-0010",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Garantizar por ley la libre elección de centro educativo en todos los niveles",
+  "categoria": "educacion",
+  "tipo": "legislativo",
+  "objetivo": "Norma que garantice la libre elección de centro en todos los niveles educativos",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "compartida",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Garantizar la libre elección de centro educativo en todos los niveles para que las familias elijan libremente el modelo educativo que desean, sin que su situación económica o social sea un impedimento para ello.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 67)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 35,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

@@ -216,3 +216,12 @@ describe('Catálogo de fuentes', () => {
     expect((await db.query<{ consecutive_errors: number; last_result: string }>(`SELECT consecutive_errors, last_result FROM sources WHERE id = 'src-ine-api'`))[0]).toEqual({ consecutive_errors: 0, last_result: 'ok' });
   });
 });
+
+// ── Envío en trozos cuando falla la subida del lote ──
+import { chunkStatements } from '../src/db.ts';
+describe('chunkStatements', () => {
+  test('agrupa sin partir sentencias, añade «;» y respeta el máximo', () => {
+    expect(chunkStatements(['SELECT 1', 'SELECT 2;', 'SELECT 3;'], 20)).toEqual(['SELECT 1;\nSELECT 2;', 'SELECT 3;']);
+    expect(() => chunkStatements(['SELECT ' + 'x'.repeat(50)], 20)).toThrow(/supera/);
+  });
+});

@@ -1,0 +1,561 @@
+{
+ "lote": "11-repaso-programas",
+ "fichas": [
+  {
+   "codigo": "PP-TER-0014",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "politica-territorial",
+   "tipo": "cualitativo",
+   "administracion": "estatal",
+   "texto": "Que ninguna comunidad salga del régimen común de financiación ni se negocien nuevos regímenes singulares bilaterales",
+   "objetivo": "Ninguna comunidad del régimen común sale de él y no se crean regímenes singulares bilaterales",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 41,
+     "programa": true,
+     "cita": "Ninguna de las Comunidades que actualmente integran el régimen común saldrá de él ni habrá nuevos regímenes singulares negociados bilateralmente al margen de este sistema.",
+     "medida": "101"
+    }
+   ],
+   "metodologia": {
+    "que": "alguna norma o acuerdo oficial saca a una comunidad del régimen común de financiación o crea un régimen singular negociado bilateralmente",
+    "cumplido": "Al final de la legislatura no consta en el BOE ninguna norma ni acuerdo oficial que saque a una comunidad del régimen común o cree un régimen singular bilateral.",
+    "nota": "Si se publica una norma o acuerdo en ese sentido, el compromiso pasa a «incumplido»."
+   }
+  },
+  {
+   "codigo": "PP-ADM-0037",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "administracion-publica",
+   "tipo": "institucional",
+   "administracion": "estatal",
+   "texto": "Proponer que los debates del Congreso se hagan en castellano y usarlo como lengua de trabajo en la cooperación entre el Gobierno y las comunidades",
+   "objetivo": "Propuesta de reforma del Reglamento del Congreso y castellano como lengua de trabajo en los órganos de cooperación",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 47,
+     "programa": true,
+     "cita": "Propondremos la reforma del Reglamento de la Cámara para que los debates parlamentarios se desarrollen en la lengua común de todos los españoles.",
+     "medida": "127"
+    },
+    {
+     "partido": "pp",
+     "pagina": 47,
+     "programa": true,
+     "cita": "el castellano será la lengua de trabajo en los órganos de máximo nivel de cooperación entre el Gobierno de España y las Comunidades Autónomas, sin perjuicio del reconocimiento y protección de las lenguas cooficiales en sus respectivos ámbitos.",
+     "medida": "127"
+    }
+   ],
+   "metodologia": {
+    "que": "el grupo parlamentario del partido registra una propuesta de reforma del Reglamento del Congreso con ese fin y el castellano se fija como lengua de trabajo en los órganos de cooperación con las comunidades",
+    "cumplido": "Consta en el Boletín Oficial de las Cortes Generales la propuesta de reforma del Reglamento y una norma o acuerdo oficial fija el castellano como lengua de trabajo en esos órganos.",
+    "parcial": "Se cumple solo una de las dos partes.",
+    "nota": "La aprobación de la reforma del Reglamento depende de la mayoría del Congreso; el compromiso es proponerla.",
+    "fuentes_extra": [
+     {
+      "nombre": "Boletín Oficial de las Cortes Generales (Congreso)",
+      "url": "https://www.congreso.es"
+     }
+    ]
+   }
+  },
+  {
+   "codigo": "PP-VIV-0016",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "vivienda",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "«Tres años+»: deducción en el IRPF por alquiler para los inquilinos y para el propietario que renueve tres años subiendo la renta por debajo del IPC",
+   "objetivo": "Deducción del IRPF por alquiler de vivienda habitual según ingresos y deducción o crédito fiscal para el propietario que renueve tres años por debajo del IPC",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 55,
+     "programa": true,
+     "cita": "Los inquilinos tendrán una deducción en el IRPF por el alquiler de su vivienda habitual, graduada según sus ingresos, con más apoyo para quien menos gana.",
+     "medida": "156"
+    },
+    {
+     "partido": "pp",
+     "pagina": 55,
+     "programa": true,
+     "cita": "El propietario particular que, al vencer el contrato de una vivienda habitual, lo renueve a su inquilino por tres años más subiendo la renta por debajo del IPC tendrá una deducción en el IRPF o un crédito fiscal que compense ese esfuerzo.",
+     "medida": "156"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una norma que cree la deducción del IRPF para los inquilinos y la deducción o crédito fiscal para el propietario que renueve tres años por debajo del IPC",
+    "cumplido": "Se publica en el BOE una norma con las dos deducciones.",
+    "parcial": "Se aprueba solo una de las dos deducciones."
+   }
+  },
+  {
+   "codigo": "PP-FIS-0022",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "fiscalidad",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "Dar el mismo trato fiscal a todas las formas de ahorro mientras el dinero siga invertido",
+   "objetivo": "Norma que dé un trato fiscal equivalente a las distintas formas de ahorro mientras sigan invertidas",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 61,
+     "programa": true,
+     "cita": "Hacienda dará un trato fiscal equivalente a las distintas formas de ahorro mientras el dinero siga invertido, para que los españoles puedan elegir cómo ahorrar y en qué ahorrar.",
+     "medida": "184"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una norma tributaria que equipare el trato fiscal de las distintas formas de ahorro mientras el dinero siga invertido",
+    "cumplido": "Se publica en el BOE una norma que establezca ese trato equivalente para las distintas formas de ahorro.",
+    "parcial": "La norma se aplica solo a algunas formas de ahorro."
+   }
+  },
+  {
+   "codigo": "PP-FIS-0023",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "fiscalidad",
+   "tipo": "cualitativo",
+   "administracion": "estatal",
+   "texto": "Que ningún Gobierno obligue a una comunidad a subir impuestos y que las comunidades puedan bajar sus impuestos",
+   "objetivo": "Ninguna norma estatal obliga a las comunidades a subir sus impuestos propios o cedidos",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 61,
+     "programa": true,
+     "cita": "Las Comunidades Autónomas seguirán decidiendo con libertad sobre sus impuestos propios y cedidos, dentro de sus competencias, y podrán bajarlos cuanto quieran.",
+     "medida": "185"
+    }
+   ],
+   "metodologia": {
+    "que": "alguna norma estatal impone a las comunidades una subida o un mínimo obligatorio en sus impuestos propios o cedidos",
+    "cumplido": "Al final de la legislatura no consta en el BOE ninguna norma estatal que obligue a las comunidades a subir sus impuestos o les fije mínimos.",
+    "nota": "Si se publica una norma en ese sentido, el compromiso pasa a «incumplido»."
+   }
+  },
+  {
+   "codigo": "PP-EUR-0003",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "union-europea",
+   "tipo": "cualitativo",
+   "administracion": "europea",
+   "texto": "Mantener sin recortes la financiación de la PAC, la pesca y el POSEI en el presupuesto europeo 2028-2034",
+   "objetivo": "El marco financiero plurianual 2028-2034 mantiene para España la financiación de la PAC, la pesca y el POSEI",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 64,
+     "programa": true,
+     "cita": "Serán políticas propias y sin recortes.",
+     "medida": "197"
+    }
+   ],
+   "metodologia": {
+    "que": "el marco financiero plurianual 2028-2034 aprobado por la Unión Europea mantiene la PAC, la pesca y el POSEI como políticas propias y sin recortes para España",
+    "cumplido": "El marco financiero 2028-2034 aprobado mantiene para España la financiación de la PAC, la pesca y el POSEI sin recortes respecto al periodo anterior.",
+    "parcial": "Se mantiene la financiación de alguna de esas políticas, pero no de todas.",
+    "nota": "La decisión es de la Unión Europea (unanimidad en el Consejo y aprobación del Parlamento Europeo): se evalúa el resultado, indicando que el Gobierno solo negocia.",
+    "fuentes_extra": [
+     {
+      "nombre": "Diario Oficial de la Unión Europea",
+      "url": "https://eur-lex.europa.eu"
+     }
+    ]
+   }
+  },
+  {
+   "codigo": "PP-AGR-0011",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "agricultura",
+   "tipo": "administrativo",
+   "administracion": "estatal",
+   "texto": "Programa nacional de mujer rural y del mar que reúna todas las políticas y apoyos",
+   "objetivo": "Aprobación de un programa nacional de mujer rural y del mar",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 66,
+     "programa": true,
+     "cita": "Un programa nacional de mujer rural y del mar reunirá todas las políticas y apoyos: vivienda, financiación, fiscalidad, simplificación, incorporación, titularidad, formación y liderazgo.",
+     "medida": "204"
+    }
+   ],
+   "metodologia": {
+    "que": "el Gobierno aprueba un programa nacional de mujer rural y del mar",
+    "cumplido": "Consta oficialmente (Consejo de Ministros o BOE) la aprobación del programa."
+   }
+  },
+  {
+   "codigo": "PP-AGR-0012",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "agricultura",
+   "tipo": "administrativo",
+   "administracion": "estatal",
+   "texto": "Pagar a agricultores, ganaderos, pescadores y titulares forestales por sus beneficios ambientales (carbono, agua, biodiversidad)",
+   "objetivo": "Sistema oficial de ingresos por beneficios ambientales para el sector primario y forestal",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 66,
+     "programa": true,
+     "cita": "Agricultores, ganaderos, pescadores y titulares forestales tendrán ingresos extra por beneficios ambientales (carbono, agua, biodiversidad) con un sistema sencillo, verificable y compatible con el mercado europeo de emisiones.",
+     "medida": "205"
+    }
+   ],
+   "metodologia": {
+    "que": "se crea oficialmente un sistema que pague a agricultores, ganaderos, pescadores y titulares forestales por beneficios ambientales",
+    "cumplido": "Se publica en el BOE la norma que crea el sistema y empieza a funcionar.",
+    "parcial": "Se publica la norma, pero el sistema aún no funciona."
+   }
+  },
+  {
+   "codigo": "PP-EXT-0006",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "politica-exterior",
+   "tipo": "cualitativo",
+   "administracion": "estatal",
+   "texto": "Mantener el apoyo político, económico, militar y humanitario a Ucrania y las sanciones contra Rusia mientras dure la agresión",
+   "objetivo": "Continuidad del apoyo a Ucrania y de las sanciones a Rusia",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 74,
+     "programa": true,
+     "cita": "Mantendremos el apoyo político, económico, militar y humanitario a Ucrania y las sanciones contra Rusia mientras dure su agresión.",
+     "medida": "240"
+    }
+   ],
+   "metodologia": {
+    "que": "España mantiene durante la legislatura el apoyo a Ucrania (político, económico, militar y humanitario) y las sanciones contra Rusia",
+    "cumplido": "Constan oficialmente durante la legislatura ayudas a Ucrania y España sigue aplicando las sanciones europeas contra Rusia mientras dure la agresión.",
+    "parcial": "Se mantiene una parte del apoyo o de las sanciones, pero se retira otra.",
+    "nota": "Si España retira oficialmente el apoyo o se opone a prorrogar las sanciones mientras dure la agresión, el compromiso pasa a «incumplido»."
+   }
+  },
+  {
+   "codigo": "PP-EXT-0007",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "politica-exterior",
+   "tipo": "institucional",
+   "administracion": "estatal",
+   "texto": "Abrir un diálogo con el Reino Unido para revisar las consecuencias del acuerdo sobre Gibraltar entre la UE y el Reino Unido",
+   "objetivo": "Inicio de un diálogo oficial con el Reino Unido sobre las consecuencias del acuerdo UE-Reino Unido relativo a Gibraltar",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 75,
+     "programa": true,
+     "cita": "Retomaremos un diálogo responsable con el Reino Unido para revisar las consecuencias del acuerdo entre la Unión Europea y el Reino Unido, que no ha sido refrendado por el Parlamento español.",
+     "medida": "241"
+    }
+   ],
+   "metodologia": {
+    "que": "el Gobierno inicia oficialmente un diálogo con el Reino Unido para revisar las consecuencias del acuerdo UE-Reino Unido sobre Gibraltar",
+    "cumplido": "Consta oficialmente (Ministerio de Asuntos Exteriores o La Moncloa) el inicio de ese diálogo con el Reino Unido.",
+    "fuentes_extra": [
+     {
+      "nombre": "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación",
+      "url": "https://www.exteriores.gob.es"
+     }
+    ]
+   }
+  },
+  {
+   "codigo": "PP-TRA-0011",
+   "partidos": [
+    "pp"
+   ],
+   "categoria": "transporte",
+   "tipo": "administrativo",
+   "administracion": "estatal",
+   "texto": "Renovar vías, trenes y equipos de Cercanías y Rodalies, empezando por las líneas con más averías, retrasos y cancelaciones",
+   "objetivo": "Plan de renovación de Cercanías y Rodalies priorizando las líneas con más incidencias",
+   "declaraciones": [
+    {
+     "partido": "pp",
+     "pagina": 45,
+     "programa": true,
+     "cita": "Renovaremos las vías, los trenes y los equipos priorizando la seguridad y reforzando las frecuencias de acuerdo con la demanda.",
+     "medida": "120"
+    },
+    {
+     "partido": "pp",
+     "pagina": 45,
+     "programa": true,
+     "cita": "Actuaremos progresivamente, empezando por las líneas que concentran más averías, retrasos y cancelaciones.",
+     "medida": "120"
+    }
+   ],
+   "metodologia": {
+    "que": "el Gobierno aprueba y ejecuta actuaciones de renovación de vías, trenes y equipos de Cercanías y Rodalies, empezando por las líneas con más incidencias",
+    "cumplido": "Constan oficialmente la aprobación y la ejecución de las actuaciones de renovación en Cercanías y Rodalies.",
+    "parcial": "Se aprueban las actuaciones, pero no se ejecutan durante la legislatura."
+   }
+  },
+  {
+   "codigo": "VOX-FIS-0009",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "fiscalidad",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "Fiscalidad reducida en las zonas en riesgo de despoblación para sus residentes y para quienes se trasladen a ellas",
+   "objetivo": "Norma con tipos mínimos, bonificaciones y deducciones para residentes en zonas en riesgo de despoblación",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 8,
+     "programa": true,
+     "cita": "Fiscalidad mínima y diferenciada en las zonas en riesgo de despoblación.",
+     "medida": "6"
+    },
+    {
+     "partido": "vox",
+     "pagina": 8,
+     "programa": true,
+     "cita": "Tipos mínimos y bonificaciones y deducciones reforzadas para los residentes españoles de estas zonas y para todos aquellos españoles que decidan trasladar su residencia a las mismas.",
+     "medida": "6"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una norma tributaria con tipos reducidos, bonificaciones y deducciones para los residentes en zonas en riesgo de despoblación",
+    "cumplido": "Se publica en el BOE una norma con esa fiscalidad diferenciada.",
+    "parcial": "La norma incluye solo una parte (por ejemplo, deducciones sin tipos reducidos)."
+   }
+  },
+  {
+   "codigo": "VOX-ADM-0006",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "administracion-publica",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "Silencio administrativo positivo y declaración responsable como regla general, salvo en nacionalidad, residencia e inmigración",
+   "objetivo": "Reforma legal que haga del silencio positivo y la declaración responsable la regla general",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 24,
+     "programa": true,
+     "cita": "Silencio administrativo positivo y declaración responsable como regla general.",
+     "medida": "41"
+    },
+    {
+     "partido": "vox",
+     "pagina": 24,
+     "programa": true,
+     "cita": "Si la Administración no contesta en plazo, el ciudadano ha de poder seguir adelante con su proyecto.",
+     "medida": "41"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una reforma legal que establezca el silencio administrativo positivo y la declaración responsable como regla general",
+    "cumplido": "Se publica en el BOE una reforma con esa regla general.",
+    "parcial": "La reforma amplía el silencio positivo o la declaración responsable solo en algunos procedimientos."
+   }
+  },
+  {
+   "codigo": "VOX-EUR-0001",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "union-europea",
+   "tipo": "cualitativo",
+   "administracion": "europea",
+   "texto": "Rechazar el acuerdo comercial UE-Mercosur e incluir cláusulas espejo en los acuerdos comerciales",
+   "objetivo": "Voto o posición oficial de España en contra del acuerdo UE-Mercosur y defensa de cláusulas espejo",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 28,
+     "programa": true,
+     "cita": "Rechazo explícito al acuerdo UE-Mercosur y de todo acuerdo comercial que obligue a nuestros productores a competir en desigualdad de condiciones.",
+     "medida": "48"
+    },
+    {
+     "partido": "vox",
+     "pagina": 28,
+     "programa": true,
+     "cita": "Inclusión de cláusulas espejo.",
+     "medida": "48"
+    }
+   ],
+   "metodologia": {
+    "que": "España vota o se posiciona oficialmente en contra del acuerdo UE-Mercosur en el Consejo de la UE",
+    "cumplido": "Consta oficialmente el voto o la posición de España en contra del acuerdo UE-Mercosur.",
+    "nota": "Si VOX no forma parte del Gobierno, se evalúa igual el resultado e indicando que su responsabilidad es electoral.",
+    "fuentes_extra": [
+     {
+      "nombre": "Consejo de la Unión Europea (votaciones públicas)",
+      "url": "https://www.consilium.europa.eu"
+     }
+    ]
+   }
+  },
+  {
+   "codigo": "VOX-AGR-0004",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "agricultura",
+   "tipo": "cualitativo",
+   "administracion": "europea",
+   "texto": "Rechazar la reducción del presupuesto de la PAC y repartir sus fondos teniendo en cuenta la despoblación",
+   "objetivo": "Posición oficial contra el recorte de la PAC y criterio de despoblación en el reparto de sus fondos",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 29,
+     "programa": true,
+     "cita": "Rechazo frontal a la propuesta de reducción del presupuesto de la PAC.",
+     "medida": "52"
+    },
+    {
+     "partido": "vox",
+     "pagina": 29,
+     "programa": true,
+     "cita": "Vinculación del reparto de fondos de la PAC a una nueva variable que prime la despoblación.",
+     "medida": "52"
+    }
+   ],
+   "metodologia": {
+    "que": "España se opone oficialmente a reducir el presupuesto de la PAC y el reparto nacional de sus fondos incorpora un criterio de despoblación",
+    "cumplido": "Consta la posición oficial de España contra el recorte de la PAC y una norma o plan oficial incluye la despoblación en el reparto de sus fondos.",
+    "parcial": "Se cumple solo una de las dos partes."
+   }
+  },
+  {
+   "codigo": "VOX-EDU-0010",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "educacion",
+   "tipo": "legislativo",
+   "administracion": "compartida",
+   "texto": "Garantizar por ley la libre elección de centro educativo en todos los niveles",
+   "objetivo": "Norma que garantice la libre elección de centro en todos los niveles educativos",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 35,
+     "programa": true,
+     "cita": "Garantizar la libre elección de centro educativo en todos los niveles para que las familias elijan libremente el modelo educativo que desean, sin que su situación económica o social sea un impedimento para ello.",
+     "medida": "67"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una norma estatal que garantice la libre elección de centro en todos los niveles educativos",
+    "cumplido": "Se publica en el BOE una norma con esa garantía.",
+    "parcial": "La norma la garantiza solo en algunos niveles.",
+    "nota": "La admisión de alumnos la gestionan las comunidades autónomas; se evalúa la norma estatal."
+   }
+  },
+  {
+   "codigo": "VOX-JUS-0014",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "justicia",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "Reconocer a los funcionarios de prisiones como profesión de riesgo y equipararlos salarialmente",
+   "objetivo": "Reconocimiento como profesión de riesgo y equiparación salarial de los funcionarios de prisiones",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 40,
+     "programa": true,
+     "cita": "Protección integral para los funcionarios de prisiones.",
+     "medida": "85"
+    },
+    {
+     "partido": "vox",
+     "pagina": 40,
+     "programa": true,
+     "cita": "Plantillas adecuadamente dimensionadas, equiparación salarial y sueldos dignos, medios materiales y formación frente a los módulos conflictivos y reconocimiento como profesión de riesgo.",
+     "medida": "85"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una norma que reconozca a los funcionarios de prisiones como profesión de riesgo y establezca su equiparación salarial",
+    "cumplido": "Se publica en el BOE una norma con el reconocimiento como profesión de riesgo y la equiparación salarial.",
+    "parcial": "Se aprueba solo una de las dos medidas."
+   }
+  },
+  {
+   "codigo": "VOX-SEG-0004",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "seguridad",
+   "tipo": "administrativo",
+   "administracion": "estatal",
+   "texto": "Restablecer el Organismo de Coordinación del Narcotráfico del Sur (OCON-Sur)",
+   "objetivo": "Restablecimiento del OCON-Sur",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 40,
+     "programa": true,
+     "cita": "Restablecimiento inmediato del Organismo de Coordinación del Narcotráfico (OCON) Sur.",
+     "medida": "86"
+    }
+   ],
+   "metodologia": {
+    "que": "el Ministerio del Interior restablece oficialmente el OCON-Sur",
+    "cumplido": "Consta oficialmente (BOE o Ministerio del Interior) el restablecimiento del OCON-Sur."
+   }
+  },
+  {
+   "codigo": "VOX-ADM-0007",
+   "partidos": [
+    "vox"
+   ],
+   "categoria": "administracion-publica",
+   "tipo": "legislativo",
+   "administracion": "estatal",
+   "texto": "Reforma integral de RTVE para que informe con objetividad y pluralidad",
+   "objetivo": "Reforma legal integral de la radio y televisión pública estatal",
+   "declaraciones": [
+    {
+     "partido": "vox",
+     "pagina": 51,
+     "programa": true,
+     "cita": "Reforma integral de la Radio y la Televisión pública para que preste un verdadero servicio público informando con objetividad y pluralidad.",
+     "medida": "110"
+    }
+   ],
+   "metodologia": {
+    "que": "se publica una reforma legal integral de RTVE",
+    "cumplido": "Se publica en el BOE una reforma integral de la ley de RTVE.",
+    "parcial": "Se aprueba una reforma parcial (por ejemplo, solo del sistema de elección del consejo)."
+   }
+  }
+ ]
+}

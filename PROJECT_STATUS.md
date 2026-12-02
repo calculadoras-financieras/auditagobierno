@@ -4,7 +4,7 @@
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
 ## Cifras en la web de pruebas (02-12-2026)
-- 419 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 309 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario.
+- 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).
 - 47 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Sanidad), cada una con su control de actualización propio.
 - 44 enlaces entre promesas y estadísticas.
 - Frases candidatas del buscador: 0 sin clasificar; 3 dudosas esperan el criterio del propietario; 281 marcadas como vagas (no son promesas).
@@ -24,7 +24,7 @@
 - **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
 ## Pendiente del propietario (también en el panel › Tareas)
-- Revisar las 309 fichas publicadas por delegación y decidir las 3 frases dudosas.
+- Revisar las 328 fichas publicadas por delegación y decidir las 3 frases dudosas.
 - Descargar los informes de llegadas irregulares (Interior) y confirmar las columnas de los visados.
 - Cuando ocurra: anotar la toma de posesión (panel › Legislatura) y aprobar las primeras evaluaciones.
 - Para la Fase 18: dominio (gasto de 10–20 €/año), nombre del titular y correo para los textos legales, revisión legal y autorización de publicación.

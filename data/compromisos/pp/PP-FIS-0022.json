@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-FIS-0022",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Dar el mismo trato fiscal a todas las formas de ahorro mientras el dinero siga invertido",
+  "categoria": "fiscalidad",
+  "tipo": "legislativo",
+  "objetivo": "Norma que dé un trato fiscal equivalente a las distintas formas de ahorro mientras sigan invertidas",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Hacienda dará un trato fiscal equivalente a las distintas formas de ahorro mientras el dinero siga invertido, para que los españoles puedan elegir cómo ahorrar y en qué ahorrar.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 184)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 61,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

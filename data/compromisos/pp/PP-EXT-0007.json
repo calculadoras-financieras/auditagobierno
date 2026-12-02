@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EXT-0007",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Abrir un diálogo con el Reino Unido para revisar las consecuencias del acuerdo sobre Gibraltar entre la UE y el Reino Unido",
+  "categoria": "politica-exterior",
+  "tipo": "institucional",
+  "objetivo": "Inicio de un diálogo oficial con el Reino Unido sobre las consecuencias del acuerdo UE-Reino Unido relativo a Gibraltar",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Retomaremos un diálogo responsable con el Reino Unido para revisar las consecuencias del acuerdo entre la Unión Europea y el Reino Unido, que no ha sido refrendado por el Parlamento español.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 241)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 75,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

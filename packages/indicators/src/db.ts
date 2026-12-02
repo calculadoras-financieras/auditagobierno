@@ -68,8 +68,32 @@ export class WranglerDb implements Db {
       const file = join(dir, 'batch.sql');
       writeFileSync(file, statements.join('\n') + '\n', 'utf8');
       this.run(['--file', file]);
+    } catch (e) {
+      // En remoto, «--file» sube el lote a un almacén de Cloudflare distinto de la API. Si esa subida falla por la red
+      // («fetch failed»), se envían las mismas sentencias por la API normal (--command), en trozos y en el mismo orden.
+      // Los programas que usan exec son idempotentes: repetirlos tras un fallo parcial no duplica nada.
+      if (this.target === 'local' || !/fetch failed|could not be uploaded/i.test((e as Error).message)) throw e;
+      console.warn(`${this.label}: la subida del lote falló (${(e as Error).message.slice(-80)}); se envía por la API en trozos.`);
+      for (const chunk of chunkStatements(statements, COMMAND_CHUNK_CHARS)) this.run(['--command', chunk]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   }
+}
+
+/** Tamaño máximo de cada trozo enviado por --command (la línea de órdenes de Windows admite unos 32.000 caracteres). */
+export const COMMAND_CHUNK_CHARS = 20_000;
+
+/** Agrupa sentencias completas (terminadas en «;») en trozos de como mucho `max` caracteres, sin partir ninguna. */
+export function chunkStatements(statements: string[], max: number): string[] {
+  const out: string[] = [];
+  let cur = '';
+  for (const raw of statements) {
+    const s = raw.trim().endsWith(';') ? raw.trim() : `${raw.trim()};`;
+    if (s.length > max) throw new Error(`Una sentencia supera el tamaño máximo (${s.length} > ${max} caracteres)`);
+    if (cur && cur.length + 1 + s.length > max) { out.push(cur); cur = ''; }
+    cur = cur ? `${cur}\n${s}` : s;
+  }
+  if (cur) out.push(cur);
+  return out;
 }

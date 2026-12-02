@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-EUR-0003",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Mantener sin recortes la financiación de la PAC, la pesca y el POSEI en el presupuesto europeo 2028-2034",
+  "categoria": "union-europea",
+  "tipo": "cualitativo",
+  "objetivo": "El marco financiero plurianual 2028-2034 mantiene para España la financiación de la PAC, la pesca y el POSEI",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "europea",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Serán políticas propias y sin recortes.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 197)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 64,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

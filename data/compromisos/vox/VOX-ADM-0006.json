@@ -1,0 +1,56 @@
+{
+  "codigo": "VOX-ADM-0006",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Silencio administrativo positivo y declaración responsable como regla general, salvo en nacionalidad, residencia e inmigración",
+  "categoria": "administracion-publica",
+  "tipo": "legislativo",
+  "objetivo": "Reforma legal que haga del silencio positivo y la declaración responsable la regla general",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Silencio administrativo positivo y declaración responsable como regla general.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 41)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 24,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Si la Administración no contesta en plazo, el ciudadano ha de poder seguir adelante con su proyecto.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 41)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 24,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

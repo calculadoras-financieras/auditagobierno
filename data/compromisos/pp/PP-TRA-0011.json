@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-TRA-0011",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Renovar vías, trenes y equipos de Cercanías y Rodalies, empezando por las líneas con más averías, retrasos y cancelaciones",
+  "categoria": "transporte",
+  "tipo": "administrativo",
+  "objetivo": "Plan de renovación de Cercanías y Rodalies priorizando las líneas con más incidencias",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Renovaremos las vías, los trenes y los equipos priorizando la seguridad y reforzando las frecuencias de acuerdo con la demanda.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 120)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 45,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Actuaremos progresivamente, empezando por las líneas que concentran más averías, retrasos y cancelaciones.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 120)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 45,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 02-12-2026 — Repaso de los programas completos: 19 promesas nuevas (publicadas en pruebas por delegación, M-028)
+- Cobertura medida con el índice de medidas de cada programa: 192 de 237 medidas del PP y 73 de 115 de VOX ya tenían ficha. Leídas una a una las 87 restantes: la mayoría son declaraciones generales sin objetivo comprobable (no son promesas según la metodología).
+- Lote 11: 19 promesas concretas con cita literal comprobada en su página (11 del PP: régimen común de financiación, castellano en el Congreso, «Tres años+» del alquiler, ahorro, impuestos autonómicos, PAC/POSEI en el presupuesto europeo, mujer rural, pagos por beneficios ambientales, Ucrania, Gibraltar, Cercanías y Rodalies; 8 de VOX: fiscalidad en zonas despobladas, silencio administrativo positivo, Mercosur, PAC, libre elección de centro, funcionarios de prisiones, OCON-Sur, reforma de RTVE).
+- Publicadas en pruebas por delegación con el aviso «pendiente de revisión»: 438 promesas publicadas, 328 pendientes de la revisión del propietario.
+- Técnico: desde el reinicio de la sesión, la subida de lotes a Cloudflare falla por la red (certificado interceptado en el entorno de trabajo); los programas envían ahora las mismas sentencias por la API normal, en trozos, cuando eso ocurre (`chunkStatements`, con prueba). No se ha desactivado ninguna protección.
+- 321 pruebas.
+
 ## 02-12-2026 — Vigilancia de las referencias del Consejo de Ministros (publicada en pruebas)
 - Conector `moncloa` (robots.txt de lamoncloa.gob.es no prohíbe nada): lee del índice la referencia más reciente y su «SUMARIO» (ministerio, tipo y título de cada asunto; no copia el desarrollo).
 - Migración 0023 (`cm_alerts`) y programa `cm-daily` (con `--url` para leer una referencia concreta): alerta de toda iniciativa legislativa (proyecto o anteproyecto de ley, real decreto-ley) y de los asuntos que citan una norma vigilada. Añadido a la actualización diaria de GitHub y al catálogo de fuentes.

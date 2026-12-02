@@ -1,0 +1,39 @@
+{
+  "codigo": "PP-AGR-0011",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Programa nacional de mujer rural y del mar que reúna todas las políticas y apoyos",
+  "categoria": "agricultura",
+  "tipo": "administrativo",
+  "objetivo": "Aprobación de un programa nacional de mujer rural y del mar",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Un programa nacional de mujer rural y del mar reunirá todas las políticas y apoyos: vivienda, financiación, fiscalidad, simplificación, incorporación, titularidad, formación y liderazgo.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 204)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 66,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

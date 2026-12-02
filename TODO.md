@@ -90,7 +90,7 @@
 - [x] 4 correcciones de citas publicadas, aprobadas por el propietario y aplicadas a su nombre en pruebas (5 correcciones públicas en total).
 - [ ] Revisar las fichas publicadas por delegación (panel › Compromisos › «Publicadas pendientes de tu revisión») — propietario.
 - [x] Todas las frases candidatas clasificadas (lotes 02-10): 419 compromisos publicados en pruebas.
-- [ ] Revisar a fondo los programas completos por si quedan promesas que el buscador no detectó (sobre todo en los lotes 09 y 10).
+- [x] Repaso de los programas completos (02-12-2026): 19 promesas nuevas (lote 11). Las medidas restantes sin ficha son declaraciones generales sin objetivo comprobable.
 - [ ] En los lotes siguientes, leer cada medida completa del programa (el buscador no detecta todas las frases concretas).
 - [ ] Lotes siguientes por orden del CIS: economía/fiscalidad, inmigración, empleo, sanidad, educación… (≈ 350 frases restantes con área + 79 sin área).
 - [x] Estado del país: 30 indicadores publicados en pruebas (02-12-2026, criterio M-029).

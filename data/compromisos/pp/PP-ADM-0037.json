@@ -1,0 +1,56 @@
+{
+  "codigo": "PP-ADM-0037",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Proponer que los debates del Congreso se hagan en castellano y usarlo como lengua de trabajo en la cooperación entre el Gobierno y las comunidades",
+  "categoria": "administracion-publica",
+  "tipo": "institucional",
+  "objetivo": "Propuesta de reforma del Reglamento del Congreso y castellano como lengua de trabajo en los órganos de cooperación",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Propondremos la reforma del Reglamento de la Cámara para que los debates parlamentarios se desarrollen en la lengua común de todos los españoles.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 127)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "el castellano será la lengua de trabajo en los órganos de máximo nivel de cooperación entre el Gobierno de España y las Comunidades Autónomas, sin perjuicio del reconocimiento y protección de las lenguas cooficiales en sus respectivos ámbitos.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 127)",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 47,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}

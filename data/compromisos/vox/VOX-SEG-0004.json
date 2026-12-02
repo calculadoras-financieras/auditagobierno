@@ -1,0 +1,39 @@
+{
+  "codigo": "VOX-SEG-0004",
+  "origen": "individual",
+  "partidos": [
+    "vox"
+  ],
+  "texto_normalizado": "Restablecer el Organismo de Coordinación del Narcotráfico del Sur (OCON-Sur)",
+  "categoria": "seguridad",
+  "tipo": "administrativo",
+  "objetivo": "Restablecimiento del OCON-Sur",
+  "plazo_fecha": null,
+  "plazo_texto": null,
+  "ambito_territorial": "España",
+  "administracion_competente": "estatal",
+  "responsabilidad": "electoral",
+  "condicion": null,
+  "legislatura": null,
+  "declaraciones": [
+    {
+      "id": "d1",
+      "partido": "vox",
+      "persona": null,
+      "cita": "Restablecimiento inmediato del Organismo de Coordinación del Narcotráfico (OCON) Sur.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-12",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026 (medida 86)",
+      "evidencia": "vox-programa-generales-2026",
+      "pagina": 40,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null
+    }
+  ],
+  "indicadores": [],
+  "notas_revision": "Preparada por el asistente (preselección, lote 11-repaso-programas); citas copiadas de las frases extraídas del programa."
+}
