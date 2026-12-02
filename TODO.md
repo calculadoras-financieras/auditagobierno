@@ -45,7 +45,7 @@
 - [x] Fase 14: candidatos cargados en la base de pruebas y bandeja `/admin/candidatos` publicada (01-12-2026).
 - [ ] Revisar los candidatos en el panel, empezando por vivienda, economía, empleo, inmigración y sanidad (propietario).
 - [ ] Preparar las fichas de compromiso (lote 2) de los candidatos aceptados, con la cita comprobada contra el PDF.
-- [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (02-12-2026; pendiente de publicar en pruebas).
+- [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (publicada en pruebas el 02-12-2026).
 - [ ] Fase 13 (resto): vigilancia de documentos nuevos de las webs de los partidos, respetando robots.txt.
 - [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
@@ -103,7 +103,7 @@
 - [ ] Tras la toma de posesión: proponer en bloque «sin avances acreditados» o el estado que corresponda a cada promesa, con sus pruebas.
 - [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
-- [ ] Averiguar por qué la tarea programada «Datos diarios» de GitHub no se ejecuta sola (solo hay ejecuciones manuales); el panel › Datos avisa si pasan más de 36 h.
+- [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 

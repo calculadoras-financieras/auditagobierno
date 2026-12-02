@@ -1,10 +1,11 @@
 # Registro de cambios
 
-## 02-12-2026 — Vigilancia de las referencias del Consejo de Ministros (en local, pendiente de publicar)
+## 02-12-2026 — Vigilancia de las referencias del Consejo de Ministros (publicada en pruebas)
 - Conector `moncloa` (robots.txt de lamoncloa.gob.es no prohíbe nada): lee del índice la referencia más reciente y su «SUMARIO» (ministerio, tipo y título de cada asunto; no copia el desarrollo).
 - Migración 0023 (`cm_alerts`) y programa `cm-daily` (con `--url` para leer una referencia concreta): alerta de toda iniciativa legislativa (proyecto o anteproyecto de ley, real decreto-ley) y de los asuntos que citan una norma vigilada. Añadido a la actualización diaria de GitHub y al catálogo de fuentes.
 - Panel › **Alertas** (antes «Alertas del BOE»): sección del Consejo de Ministros con revisar/descartar; la tarea del panel y el resumen cuentan ambas. Corregido el tamaño de los títulos de las alertas.
-- Probado: referencia real del 01-12-2026 (54 asuntos, sin iniciativas legislativas) y del 29-09-2026 en local (57 asuntos, 4 reales decretos-ley → 4 alertas, solo en la base local). 320 pruebas; recorrido de 563 páginas sin problemas.
+- Probado: referencia real del 01-12-2026 (54 asuntos, sin iniciativas legislativas) y del 29-09-2026 en local (57 asuntos, 4 reales decretos-ley → 4 alertas, solo en la base local). 320 pruebas; recorrido de 563 páginas sin problemas. Publicada en pruebas con autorización del propietario: migración 0023, versión a8ab1d48; primera vigilancia en pruebas: referencia del 01-12-2026, 54 asuntos, sin alertas. Subida a GitHub.
+- Las tareas programadas de GitHub ya se ejecutan solas: «Comprobaciones mensuales» (02-12-2026 05:38 UTC) y «Datos diarios» (07:59 UTC), ambas correctas.
 
 ## 02-12-2026 — Sistema de evaluación de promesas (publicado en pruebas)
 - Propuestas en `data/evaluaciones/` con pruebas oficiales y programa `evaluations-load` (carga sin aprobar).

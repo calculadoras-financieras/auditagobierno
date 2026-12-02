@@ -15,13 +15,12 @@
 - **Sistema de evaluación** (T-057): propuestas con pruebas oficiales, panel › Evaluaciones (aprobar o rechazar), historial público en cada ficha. La base de datos impide evaluar antes de la toma de posesión y aprobar estados sin prueba.
 - **Registro de actualización de datos** (panel › Datos, T-056) y **tareas periódicas del propietario** (panel › Tareas).
 - **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario).
-- Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055).
+- Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055). Las tareas programadas (datos diarios, copia de seguridad, comprobaciones mensuales) se ejecutan solas desde el 02-12-2026.
 
 ## Parcial
-- **Fase 13 (buscador automático)**: busca en los programas descargados; falta vigilar documentos nuevos. En curso: vigilancia de las referencias del Consejo de Ministros (La Moncloa; su robots.txt lo permite).
+- **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Falta vigilar las webs de los partidos.
 - **Fase 17 (seguridad)**: cabeceras, CSP y recorrido completo hechos; faltan pruebas del panel con sesión iniciada y de carga.
 - **Fase 19 (mantenimiento)**: registro de datos y tareas hechos; faltan avisos al propietario cuando algo falle.
-- **Tareas programadas de GitHub**: nunca se han ejecutado solas (solo a mano). Comprobación programada para el 03-12-2026 a las 13:00; si siguen sin ejecutarse, se propondrá lanzarlas desde Cloudflare (requiere autorización).
 - **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
 ## Pendiente del propietario (también en el panel › Tareas)
