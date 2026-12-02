@@ -1,9 +1,9 @@
 # Registro de cambios
 
-## 02-12-2026 — Digitalización: 3 indicadores de Eurostat (pendientes de aprobación del propietario)
+## 02-12-2026 — Digitalización: 3 indicadores de Eurostat (aprobados por el propietario y publicados en pruebas)
 - Comprobados en directo con datos de España: trámites con la Administración por internet (2022-2025; 62,6 % en 2025; desde 2022 por cambio de definición), empresas que usan inteligencia artificial (2021-2025 sin 2022; 20,3 % en 2025) y especialistas en tecnologías de la información (2021-2025 por corte de serie; 4,8 % del empleo en 2025).
 - Descartados por tener poco margen de cambio: cobertura de banda ancha de 1 Gbps (94,9 % de los hogares) y personas que nunca han usado internet (2,7 %).
-- Fichas registradas SIN aprobar. Probado en local con aprobación de prueba: 287 pruebas; recorrido de 563 páginas sin problemas.
+- Probado en local: 287 pruebas; recorrido de 563 páginas sin problemas. Aprobados por el propietario y cargados en pruebas (4, 4 y 5 años de datos).
 
 ## 02-12-2026 — M-031 aprobada con cambios y pantalla «Legislatura» del panel (publicado en pruebas)
 - Publicado en pruebas: migración 0020, hitos del Real Decreto 806/2026 a nombre del propietario, legislatura de referencia XVI, 6 metodologías v2 aprobadas y despliegue. Comprobado en la base de datos de pruebas. 287 pruebas; recorrido de 563 páginas sin problemas.
