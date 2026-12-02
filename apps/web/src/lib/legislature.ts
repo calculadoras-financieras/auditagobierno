@@ -1,10 +1,13 @@
 // Reloj de la legislatura, plazos de los compromisos y ritmo hacia una meta numérica.
 // Todo el cálculo es determinista (fechas del calendario, sumas y proporciones), nunca con IA.
 // Reglas (docs/04-metodologia.md §4.1 y §6.1):
-//  · El mandato de las Cortes termina cuatro años después de su elección (art. 68.4 de la Constitución), salvo disolución.
-//  · Los plazos de los compromisos cuentan desde la toma de posesión del Gobierno publicada en el BOE.
-//  · Ritmo: se suman los meses del indicador que EMPIEZAN el día de la toma de posesión o después; la referencia lineal
-//    es la parte de la meta que correspondería al último mes publicado si el avance fuese constante. No es una predicción.
+//  · El mandato del Gobierno se cuenta desde su toma de posesión (decisión M-031 del propietario); el propietario anota
+//    esa fecha en el panel cuando se publique en el BOE. La legislatura termina cuatro años después de las elecciones
+//    (art. 68.4 de la Constitución), salvo disolución anticipada.
+//  · Los plazos de los compromisos cuentan desde el día de la toma de posesión.
+//  · Ritmo: se suma el indicador desde el día de la toma de posesión; el mes en que se toma posesión cuenta en proporción
+//    a los días que quedan de ese mes. La referencia lineal es la parte de la meta que correspondería al último mes
+//    publicado si el avance fuese constante. No es una predicción.
 
 import { formatPeriod } from './format.ts';
 
@@ -56,11 +59,12 @@ export function todayMadrid(now = new Date()): string {
 export interface Clock {
   legislatureId: string;
   election: LegislatureEvent | null;
-  /** Fin natural del mandato: cuatro años después de las elecciones (art. 68.4 CE), salvo disolución anticipada. */
+  /** Fin natural de la legislatura: cuatro años después de las elecciones (art. 68.4 CE), salvo disolución anticipada. */
   naturalEnd: string | null;
   dissolution: LegislatureEvent | null;
-  daysSinceElection: number | null;
-  totalDays: number | null;
+  /** Día de Gobierno (el día de la toma de posesión es el día 1); null hasta la toma de posesión. */
+  dayOfGovernment: number | null;
+  /** Días que quedan hasta el final de la legislatura; solo con Gobierno formado. */
   daysToEnd: number | null;
   /** Toma de posesión YA ocurrida y publicada; null si el Gobierno no se ha formado. */
   inauguration: string | null;
@@ -86,9 +90,8 @@ export function legislatureClock(events: LegislatureEvent[], today: string): Clo
     election,
     naturalEnd,
     dissolution,
-    daysSinceElection: election && election.event_date <= today ? daysBetween(election.event_date, today) : null,
-    totalDays: election && end ? daysBetween(election.event_date, end) : null,
-    daysToEnd: end && end >= today ? daysBetween(today, end) : null,
+    dayOfGovernment: inauguration ? daysBetween(inauguration, today) + 1 : null,
+    daysToEnd: inauguration && end && end >= today ? daysBetween(today, end) : null,
     inauguration,
     inaugurationEvent: ins,
     upcoming: sorted.filter((e) => e.event_date >= today && e.kind !== 'convocatoria'),
@@ -141,48 +144,59 @@ export interface PaceState {
   /** Hasta cuándo: fin de la legislatura (fin natural si no hay disolución). */
   end: string | null;
   started: boolean;
-  /** Suma de los meses contados (desde la toma de posesión). */
+  /** Suma del indicador desde el día de la toma de posesión. */
   cumulative: number | null;
   countedFrom: string | null;
   lastPeriod: string | null;
   lastProvisional: boolean;
+  /** Mes de la toma de posesión contado en proporción a sus días (si la toma no fue el día 1). */
+  prorated: { period: string; days: number; monthDays: number } | null;
   /** Referencia lineal en el último mes publicado (no es una predicción). */
   linearAtLast: number | null;
-  /** Ritmo mensual medio necesario para llegar a la meta en el periodo completo. */
+  /** Ritmo mensual medio necesario para llegar a la meta desde la toma de posesión hasta el final de la legislatura. */
   requiredPerMonth: number | null;
-  /** Contexto previo (solo contexto): los últimos 12 meses publicados antes de la toma de posesión. */
+  /** Contexto previo (solo contexto): los últimos 12 meses completos publicados antes de la toma de posesión. */
   context: { from: string; to: string; sum: number; perMonth: number } | null;
 }
 
 const monthsBetween = (a: string, b: string) => daysBetween(a, b) / (365.25 / 12);
+const len = (p: MonthlyPoint) => daysBetween(p.period_start, p.period_end) + 1;
 
 export function paceState(obj: Objetivo, points: MonthlyPoint[], inauguration: string | null, end: string | null): PaceState {
   const sorted = [...points].sort((a, b) => a.period_start.localeCompare(b.period_start));
-  const before = inauguration ? sorted.filter((p) => p.period_start < inauguration) : sorted;
+  const before = inauguration ? sorted.filter((p) => p.period_end < inauguration) : sorted;
   const last12 = before.slice(-12);
-  const context = last12.length === 12
-    ? { from: last12[0]!.period, to: last12[11]!.period, sum: last12.reduce((s, p) => s + p.value, 0), perMonth: last12.reduce((s, p) => s + p.value, 0) / 12 }
-    : null;
+  const sum12 = last12.reduce((s, p) => s + p.value, 0);
+  const context = last12.length === 12 ? { from: last12[0]!.period, to: last12[11]!.period, sum: sum12, perMonth: sum12 / 12 } : null;
   const base: PaceState = {
     target: obj.valor, unit: obj.unidad, end, started: !!inauguration, cumulative: null, countedFrom: null, lastPeriod: null,
-    lastProvisional: false, linearAtLast: null, requiredPerMonth: null, context,
+    lastProvisional: false, prorated: null, linearAtLast: null, requiredPerMonth: null, context,
   };
   if (!inauguration || !end) return base;
-  const counted = sorted.filter((p) => p.period_start >= inauguration && p.period_start <= end);
-  const countedFrom = counted[0]?.period_start ?? null;
-  const required = obj.valor / monthsBetween(inauguration, end);
-  if (!countedFrom) return { ...base, requiredPerMonth: required };
+  const endExcl = addDays(end, 1);
+  const required = obj.valor / monthsBetween(inauguration, endExcl);
+  const counted = sorted.filter((p) => p.period_end >= inauguration && p.period_start <= end);
+  if (counted.length === 0) return { ...base, countedFrom: inauguration, requiredPerMonth: required };
+  let prorated: PaceState['prorated'] = null;
+  let cumulative = 0;
+  for (const p of counted) {
+    const from = p.period_start < inauguration ? inauguration : p.period_start;
+    const to = p.period_end > end ? end : p.period_end;
+    const days = daysBetween(from, to) + 1;
+    if (days < len(p) && p.period_start < inauguration) prorated = { period: p.period, days, monthDays: len(p) };
+    cumulative += p.value * (days / len(p));
+  }
   const last = counted[counted.length - 1]!;
-  const lastDay = addDays(last.period_end, 1); // el último mes contado termina al final de su último día
-  const share = Math.min(1, daysBetween(countedFrom, lastDay) / daysBetween(countedFrom, addDays(end, 1)));
+  const lastDay = addDays(last.period_end > end ? end : last.period_end, 1);
   return {
     ...base,
-    cumulative: counted.reduce((s, p) => s + p.value, 0),
-    countedFrom,
+    cumulative,
+    countedFrom: inauguration,
     lastPeriod: last.period,
     lastProvisional: counted.some((p) => p.provisional),
-    linearAtLast: obj.valor * share,
-    requiredPerMonth: obj.valor / monthsBetween(countedFrom, addDays(end, 1)),
+    prorated,
+    linearAtLast: obj.valor * Math.min(1, daysBetween(inauguration, lastDay) / daysBetween(inauguration, endExcl)),
+    requiredPerMonth: required,
   };
 }
 

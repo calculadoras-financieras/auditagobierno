@@ -1,5 +1,5 @@
 ---
-// Reloj de la legislatura: días desde las elecciones, fin natural del mandato, estado del Gobierno y próximos hitos.
+// Reloj de la legislatura: días de Gobierno desde la toma de posesión (M-031), fin natural, estado del Gobierno y próximos hitos.
 // Solo usa fechas con fuente oficial (tabla legislature_events, aprobadas por una persona). Cálculo en lib/legislature.ts.
 import { EVENT_LABEL, type Clock } from '../lib/legislature.ts';
 import { formatPeriod } from '../lib/format.ts';
@@ -8,7 +8,7 @@ interface Props { clock: Clock; today: string }
 const { clock, today } = Astro.props;
 const n = (v: number) => v.toLocaleString('es-ES');
 const fmt = (d: string) => formatPeriod(d);
-const start = clock.election?.event_date ?? null;
+const start = clock.inauguration;
 const end = clock.dissolution?.event_date ?? clock.naturalEnd;
 const pct = (d: string) => (start && end ? Math.max(0, Math.min(100, ((Date.parse(d) - Date.parse(start)) / (Date.parse(end) - Date.parse(start))) * 100)) : 0);
 const years = start && end ? Array.from({ length: Number(end.slice(0, 4)) - Number(start.slice(0, 4)) }, (_, i) => `${Number(start.slice(0, 4)) + i + 1}-01-01`) : [];
@@ -23,11 +23,18 @@ const electionPending = clock.election && clock.election.status === 'previsto' &
   </div>
   <div class="clock-grid">
     <div class="cell">
-      <span class="label">Desde las elecciones</span>
-      {clock.daysSinceElection !== null ? (
-        <span class="value"><b>{n(clock.daysSinceElection)}</b> {clock.daysSinceElection === 1 ? 'día' : 'días'}</span>
-      ) : <span class="value">—</span>}
-      {clock.totalDays !== null && <span class="sub">de {n(clock.totalDays)} del mandato{clock.daysToEnd !== null && <> · quedan {n(clock.daysToEnd)}</>}</span>}
+      <span class="label">Días de Gobierno</span>
+      {clock.dayOfGovernment !== null ? (
+        <>
+          <span class="value"><b>Día {n(clock.dayOfGovernment)}</b></span>
+          {clock.daysToEnd !== null && <span class="sub">Quedan {n(clock.daysToEnd)} días hasta el final de la legislatura.</span>}
+        </>
+      ) : (
+        <>
+          <span class="value"><b>Pendiente</b></span>
+          <span class="sub">La cuenta empezará el día de la toma de posesión del nuevo Gobierno.</span>
+        </>
+      )}
     </div>
     <div class="cell">
       <span class="label">Gobierno</span>
@@ -60,7 +67,7 @@ const electionPending = clock.election && clock.election.status === 'previsto' &
     </div>
   </div>
   {start && end && (
-    <div class="track" role="img" aria-label={`Mandato del ${fmt(start)} al ${fmt(end)}. Hoy: ${fmt(today)}.`}>
+    <div class="track" role="img" aria-label={`Gobierno desde el ${fmt(start)} hasta el final de la legislatura, el ${fmt(end)}. Hoy: ${fmt(today)}.`}>
       <div class="bar"><span class="fill" style={`width: ${pct(today)}%`}></span>
         {years.map((y) => <span class="yr" style={`left: ${pct(y)}%`}></span>)}
       </div>
@@ -72,7 +79,7 @@ const electionPending = clock.election && clock.election.status === 'previsto' &
     </div>
   )}
   <p class="small muted note">
-    {end && <>Fin natural del mandato: {fmt(end)} (las Cortes se eligen por cuatro años, art. 68.4 de la Constitución), salvo disolución anticipada. </>}
+    {end && <>Fin natural de la legislatura: {fmt(end)} (las Cortes se eligen por cuatro años, art. 68.4 de la Constitución), salvo disolución anticipada. </>}
     {electionPending && <>Fecha de las elecciones fijada en el BOE; los resultados oficiales los publica la Junta Electoral Central. </>}
     Fuentes: {sources.map((e, i) => <>{i > 0 && ' · '}<a href={e.source_url} rel="noopener" target="_blank">{e.source_ref ?? e.source_title}</a></>)}.
   </p>

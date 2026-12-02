@@ -31,20 +31,21 @@ const label = pace.cumulative !== null
   </div>
   <p class="small muted legend">
     {pace.cumulative !== null ? (
-      <>Acumulado de <a href={`/indicadores/${indicatorId}`}>{indicatorName}</a> ({organism}) desde {formatPeriod((pace.countedFrom ?? '').slice(0, 7))} hasta {formatPeriod(pace.lastPeriod ?? '')}{pace.lastProvisional && ', con meses provisionales'}.
+      <>Acumulado de <a href={`/indicadores/${indicatorId}`}>{indicatorName}</a> ({organism}) desde el {formatPeriod(pace.countedFrom ?? '')} hasta {formatPeriod(pace.lastPeriod ?? '')}{pace.lastProvisional && ', con meses provisionales'}.
+        {pace.prorated && <> De {formatPeriod(pace.prorated.period)} se cuentan {pace.prorated.days} de sus {pace.prorated.monthDays} días (la parte posterior a la toma de posesión, en proporción).</>}
         {ref !== null && <> <span class="ref-key" aria-hidden="true"></span> Referencia lineal: {n(pace.linearAtLast ?? 0)} (lo que correspondería a ese mes si el ritmo fuese constante; <strong>no es una predicción</strong>).</>}</>
     ) : (
-      <>Se sumarán las cifras de <a href={`/indicadores/${indicatorId}`}>{indicatorName}</a> ({organism}) a partir del primer mes que empiece tras la toma de posesión del Gobierno (BOE). Hasta entonces la barra está vacía.</>
+      <>Se sumarán las cifras de <a href={`/indicadores/${indicatorId}`}>{indicatorName}</a> ({organism}) desde el día de la toma de posesión del Gobierno (BOE); el mes en que tome posesión contará en proporción a los días que queden. Hasta entonces la barra está vacía.</>
     )}
   </p>
   {pace.requiredPerMonth !== null ? (
     <p class="small">Ritmo medio necesario para llegar a la meta antes del final de la legislatura: <b>{n(pace.requiredPerMonth)}</b> {pace.unit} al mes.</p>
   ) : (
-    <p class="small">Para llegar a la meta en los cuatro años de legislatura harían falta más de <b>{n(pace.target / 48)}</b> {pace.unit} al mes de media (el plazo real será algo menor: empieza con la toma de posesión).</p>
+    <p class="small">Aunque hubiera cuatro años completos, harían falta más de <b>{n(pace.target / 48)}</b> {pace.unit} al mes de media. El plazo real será menor: va desde la toma de posesión hasta el final de la legislatura{pace.end && ` (${formatPeriod(pace.end)})`}.</p>
   )}
   {pace.context && (
     <p class="small context">
-      <b>Referencia anterior (solo contexto):</b> de {formatPeriod(pace.context.from)} a {formatPeriod(pace.context.to)}, últimos 12 meses publicados antes de la toma de posesión, se registraron {n(pace.context.sum)} {pace.unit}, unas {n(pace.context.perMonth)} al mes.
+      <b>Referencia anterior (solo contexto):</b> de {formatPeriod(pace.context.from)} a {formatPeriod(pace.context.to)}, últimos 12 meses completos publicados antes de la toma de posesión, se registraron {n(pace.context.sum)} {pace.unit}, unas {n(pace.context.perMonth)} al mes.
     </p>
   )}
   <p class="notice small">{CAUSALITY_NOTICE}</p>

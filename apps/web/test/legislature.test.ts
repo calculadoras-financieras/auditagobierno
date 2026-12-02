@@ -18,21 +18,23 @@ describe('fechas', () => {
 
 describe('reloj', () => {
   const events = [ev('convocatoria', '2031-01-20', 'ocurrido'), ev('elecciones', '2031-03-10'), ev('constitucion_cortes', '2031-04-02')];
-  test('días desde las elecciones y hasta el fin natural (cuatro años)', () => {
+  test('sin toma de posesión la cuenta del Gobierno está pendiente; fin natural a los cuatro años de las elecciones', () => {
     const c = legislatureClock(events, '2031-03-13')!;
     expect(c.naturalEnd).toBe('2035-03-10');
-    expect(c.daysSinceElection).toBe(3);
-    expect(c.totalDays).toBe(1461);
-    expect(c.daysToEnd).toBe(1458);
+    expect(c.dayOfGovernment).toBeNull();
+    expect(c.daysToEnd).toBeNull();
     expect(c.inauguration).toBeNull();
     expect(c.upcoming.map((e) => e.kind)).toEqual(['constitucion_cortes']);
   });
   test('una toma de posesión solo prevista no arranca los plazos', () => {
     expect(legislatureClock([...events, ev('toma_posesion', '2031-05-01')], '2031-06-01')!.inauguration).toBeNull();
-    expect(legislatureClock([...events, ev('toma_posesion', '2031-05-01', 'ocurrido')], '2031-06-01')!.inauguration).toBe('2031-05-01');
+    const c = legislatureClock([...events, ev('toma_posesion', '2031-05-01', 'ocurrido')], '2031-06-01')!;
+    expect(c.inauguration).toBe('2031-05-01');
+    expect(c.dayOfGovernment).toBe(32); // el día de la toma es el día 1
+    expect(c.daysToEnd).toBe(1378);
   });
   test('la disolución anticipada adelanta el fin', () => {
-    const c = legislatureClock([...events, ev('disolucion', '2033-06-01', 'ocurrido')], '2033-05-01')!;
+    const c = legislatureClock([...events, ev('toma_posesion', '2031-05-01', 'ocurrido'), ev('disolucion', '2033-06-01', 'ocurrido')], '2033-05-01')!;
     expect(c.daysToEnd).toBe(31);
   });
   test('sin hitos no hay reloj', () => expect(legislatureClock([], '2031-01-01')).toBeNull());
@@ -64,16 +66,22 @@ describe('ritmo', () => {
     expect(s.cumulative).toBeNull();
     expect(s.context).toMatchObject({ from: '2031-03', to: '2032-02', sum: 120, perMonth: 10 });
   });
-  test('suma solo los meses que empiezan el día de la toma o después; referencia lineal proporcional al tiempo', () => {
-    // Toma de posesión el 15-05-2031: mayo no cuenta (empieza antes); se cuentan junio, julio y agosto.
-    const s = paceState(obj, months(1, 8, 10), '2031-05-15', '2035-05-31');
-    expect(s.countedFrom).toBe('2031-06-01');
-    expect(s.cumulative).toBe(30);
+  test('suma desde el día de la toma: el mes de la toma cuenta en proporción a sus días', () => {
+    // Toma de posesión el 16-05-2031: de mayo (31 días) cuentan 16 días → 10 × 16/31; luego junio, julio y agosto enteros.
+    const s = paceState(obj, months(1, 8, 10), '2031-05-16', '2035-05-15');
+    expect(s.countedFrom).toBe('2031-05-16');
+    expect(s.prorated).toEqual({ period: '2031-05', days: 16, monthDays: 31 });
+    expect(s.cumulative).toBeCloseTo(30 + 160 / 31, 6);
     expect(s.lastPeriod).toBe('2031-08');
-    // De 01-06-2031 a 01-06-2035 hay 48 meses; tras 3 meses la referencia es 3/48 de 1.200 (aprox. 75).
-    expect(s.linearAtLast).toBeGreaterThan(74);
-    expect(s.linearAtLast).toBeLessThan(76);
+    // Del 16-05-2031 al 16-05-2035 hay 48 meses; hasta el 01-09-2031 van unos 3,5 meses → unos 88 de 1.200.
+    expect(s.linearAtLast).toBeGreaterThan(86);
+    expect(s.linearAtLast).toBeLessThan(90);
     expect(s.requiredPerMonth).toBeCloseTo(25, 0);
-    expect(s.context).toBeNull(); // menos de 12 meses previos: no se muestra contexto incompleto
+    expect(s.context).toBeNull(); // menos de 12 meses completos previos: no se muestra contexto incompleto
+  });
+  test('toma el día 1: el mes entero cuenta y no hay prorrateo', () => {
+    const s = paceState(obj, months(1, 8, 10), '2031-06-01', '2035-05-31');
+    expect(s.prorated).toBeNull();
+    expect(s.cumulative).toBe(30);
   });
 });

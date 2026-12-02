@@ -34,7 +34,7 @@
   },
   "formula": {
     "tipo": "progreso_hacia_objetivo",
-    "descripcion": "Progreso = viviendas terminadas acumuladas desde la toma de posesión ÷ 1.000.000 × 100. Se suman los meses de la estadística que empiezan el día de la toma de posesión o después (el mes en que se toma posesión no se cuenta si empezó antes). Se muestra también la referencia lineal: la parte del millón que correspondería al último mes publicado si el ritmo fuese constante hasta el final de la legislatura. No es una predicción."
+    "descripcion": "Progreso = viviendas terminadas acumuladas desde el día de la toma de posesión ÷ 1.000.000 × 100. El mes en que se toma posesión cuenta en proporción a los días que quedan de ese mes (por ejemplo, si se toma posesión el día 16 de un mes de 31 días, cuentan 16/31 de ese mes). Se muestra también la referencia lineal: la parte del millón que correspondería al último mes publicado si el ritmo fuese constante desde la toma de posesión hasta el final de la legislatura. No es una predicción."
   },
   "criterios": {
     "cumplido": "Al final de la legislatura, las viviendas terminadas acumuladas alcanzan o superan 1.000.000.",
@@ -47,5 +47,5 @@
     "modificado": "El partido o el Gobierno reformula oficialmente el compromiso; se registra la nueva versión y se evalúa con una nueva metodología, manteniendo visible la original."
   },
   "comprobacion_automatica": "El progreso y la referencia lineal se calculan de forma automática y determinista con el indicador del Ministerio de Vivienda.",
-  "notas_revision": "Versión 2 (02-12-2026, pendiente de aprobación del propietario): enlaza el indicador ya aprobado (mivau-viviendas-terminadas), fija la meta numérica para la barra de ritmo y la regla de qué meses se cuentan. Decisiones del 01-12-2026 que se mantienen: viviendas TERMINADAS (las iniciadas, como contexto) y «parcialmente cumplido» a partir del 50 %."
+  "notas_revision": "Versión 2 (02-12-2026), aprobada por el propietario el 02-12-2026: enlaza el indicador ya aprobado (mivau-viviendas-terminadas), fija la meta numérica para la barra de ritmo y cuenta desde el DÍA de la toma de posesión (decisión del propietario; el primer mes, en proporción a sus días). Decisiones del 01-12-2026 que se mantienen: viviendas TERMINADAS (las iniciadas, como contexto) y «parcialmente cumplido» a partir del 50 %."
 }
