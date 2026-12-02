@@ -1,0 +1,117 @@
+{
+  "descripcion": "Lista de espera quirúrgica del SNS: cifras nacionales (fila TOTAL de la tabla por especialidades) de los informes SISLE-SNS del Ministerio de Sanidad.",
+  "extraido_el": "2026-12-02T02:56:54.005Z",
+  "metodo": "pdftotext -raw de la página 3 y fila «TOTAL»; 8 informes cruzados con el del año anterior (diferencias publicadas).",
+  "informes": [
+    {
+      "corte": "2021-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_JUN21.pdf",
+      "pagina": 3,
+      "sha256": "7f08c82a645320e0cf6280689962fc696b913b833e1989e7cced55e39e7e2544",
+      "nota": null,
+      "pacientes": "661.162",
+      "tasa_por_1000": "14,45",
+      "porcentaje_mas_6_meses": "18,9",
+      "tiempo_medio_dias": "121"
+    },
+    {
+      "corte": "2021-12-31",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_dic21.pdf",
+      "pagina": 3,
+      "sha256": "832cc394b9cc805948929ab233899a1b419bbbfd15058016ff7b0e6d3fd7f731",
+      "nota": null,
+      "pacientes": "706.740",
+      "tasa_por_1000": "15,39",
+      "porcentaje_mas_6_meses": "20,3",
+      "tiempo_medio_dias": "123"
+    },
+    {
+      "corte": "2022-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun2022.pdf",
+      "pagina": 3,
+      "sha256": "f435e7fdb8b0c5ccbb5a4284178fb15a3ed1fa2acac3e0877b7ffd3536636141",
+      "nota": null,
+      "pacientes": "742.518",
+      "tasa_por_1000": "16,09",
+      "porcentaje_mas_6_meses": "17,6",
+      "tiempo_medio_dias": "113"
+    },
+    {
+      "corte": "2022-12-31",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_dic_2022.pdf",
+      "pagina": 3,
+      "sha256": "ab934b5f39807ddcd329466960797065775a52361b53abd2c48ff34b56b72228",
+      "nota": null,
+      "pacientes": "793.521",
+      "tasa_por_1000": "17,10",
+      "porcentaje_mas_6_meses": "20,8",
+      "tiempo_medio_dias": "120"
+    },
+    {
+      "corte": "2023-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun2023.pdf",
+      "pagina": 3,
+      "sha256": "b873ec92bd9fa350544198cc95a93ca0ad78f3aecca40050ac63e07f6472c5d9",
+      "nota": null,
+      "pacientes": "819.964",
+      "tasa_por_1000": "17,55",
+      "porcentaje_mas_6_meses": "17,4",
+      "tiempo_medio_dias": "112"
+    },
+    {
+      "corte": "2023-12-31",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_dic2023.pdf",
+      "pagina": 3,
+      "sha256": "29fb72da953ffbf4dd4a48e04480082936b942bf085c70fd7f217d7d4b4a2ea9",
+      "nota": null,
+      "pacientes": "849.535",
+      "tasa_por_1000": "18,11",
+      "porcentaje_mas_6_meses": "24,3",
+      "tiempo_medio_dias": "128"
+    },
+    {
+      "corte": "2024-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun2024.pdf",
+      "pagina": 3,
+      "sha256": "af357950e92fc6c0ccd7d05260aabfe64f3b24d9ad2c6c3a4ed4f60dab391998",
+      "nota": null,
+      "pacientes": "848.340",
+      "tasa_por_1000": "17,93",
+      "porcentaje_mas_6_meses": "20,5",
+      "tiempo_medio_dias": "121"
+    },
+    {
+      "corte": "2024-12-31",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_dic2024.pdf",
+      "pagina": 3,
+      "sha256": "d7ac857409bf9e7a587cdd81946f80aec8840a01e91bc47999f73087703ef49e",
+      "nota": null,
+      "pacientes": "846.583",
+      "tasa_por_1000": "17,80",
+      "porcentaje_mas_6_meses": "22,9",
+      "tiempo_medio_dias": "126"
+    },
+    {
+      "corte": "2025-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun25.pdf",
+      "pagina": 3,
+      "sha256": "2cdcaebaf3a7b87c7ba328bf14656a4ee835a8309f2f4f71c3d56faaa586c63b",
+      "nota": null,
+      "pacientes": "832.728",
+      "tasa_por_1000": "17,35",
+      "porcentaje_mas_6_meses": "19,6",
+      "tiempo_medio_dias": "118,6"
+    },
+    {
+      "corte": "2025-12-31",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_Dic_2025_rectificado.pdf",
+      "pagina": 3,
+      "sha256": "ddc25d0f2c882eb8eea9c5798a6570f9de83eda3044bae0413360d8a1be98007",
+      "nota": "Versión rectificada publicada por el Ministerio el 24-09-2026 por la corrección de los datos de Castilla-La Mancha (nota aclaratoria del Ministerio).",
+      "pacientes": "853.740",
+      "tasa_por_1000": "17,70",
+      "porcentaje_mas_6_meses": "21,6",
+      "tiempo_medio_dias": "122"
+    }
+  ]
+}

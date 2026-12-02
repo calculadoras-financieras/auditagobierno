@@ -44,6 +44,9 @@
 | 37 | Trámites con la Administración por internet | Eurostat | anual | % de la población |
 | 38 | Empresas que usan inteligencia artificial | Eurostat | anual | % de las empresas |
 | 39 | Especialistas en tecnologías de la información (% del empleo) | Eurostat | anual | % del empleo |
+| 40 | Pacientes en lista de espera para una operación | Ministerio de Sanidad | semestral | pacientes |
+| 41 | Tiempo medio de espera para una operación | Ministerio de Sanidad | semestral | días |
+| 42 | Pacientes que llevan más de 6 meses esperando una operación | Ministerio de Sanidad | semestral | % de los pacientes en espera |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -633,6 +636,51 @@
 **Cómo se elabora y limitaciones.** Calculado por Eurostat a partir de la Encuesta de Población Activa (EPA) del INE. En 2021 hay un corte de serie, por lo que la serie empieza ese año. Eurostat señala que la definición aplicada a España difiere en algún aspecto de la común (marca «d»), lo que debe tenerse en cuenta al comparar con otros países.
 
 *Nota interna:* Eurostat isoc_sks_itspt, PC_EMP. Marcas: 2021 «bd», 2022-2025 «d»; antes de 2021, «e» (estimado). Comprobado el 02-12-2026: 2025 = 4,8.
+
+## 40. Pacientes en lista de espera para una operación
+
+- **Identificador:** `sanidad-lista-espera-quirurgica`
+- **Organismo:** Ministerio de Sanidad · **Serie:** `sanidad:sisle:leq-pacientes`
+- **Periodicidad:** semestral · **Unidad:** pacientes · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm
+- **Metodología oficial:** https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266
+
+**Qué mide.** Número de pacientes de la sanidad pública que esperan una operación no urgente programada, en toda España, el último día de junio o de diciembre. Solo cuenta la «espera estructural»: la atribuible a la organización y los recursos, no la de quien la aplaza por decisión propia.
+
+**Cómo se elabora y limitaciones.** Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).
+
+*Nota interna:* Fila TOTAL, columna «Total pacientes en espera estructural». Comprobado el 02-12-2026: dic-2025 = 853.740. Relacionado con PP-SAN-0004, VOX-SAN-0001 y VOX-SAN-0007.
+
+## 41. Tiempo medio de espera para una operación
+
+- **Identificador:** `sanidad-tiempo-espera-quirurgica`
+- **Organismo:** Ministerio de Sanidad · **Serie:** `sanidad:sisle:leq-tiempo-medio`
+- **Periodicidad:** semestral · **Unidad:** días · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm
+- **Metodología oficial:** https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266
+
+**Qué mide.** Días que, de media, llevan esperando los pacientes que están en la lista de espera quirúrgica el día del corte (30 de junio o 31 de diciembre). Para el conjunto de España es la media ponderada de las comunidades autónomas.
+
+**Cómo se elabora y limitaciones.** Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).
+
+*Nota interna:* Fila TOTAL, columna «Tiempo medio de espera (días)». Comprobado el 02-12-2026: dic-2025 = 122; jun-2025 se publicó con un decimal (118,6). Relacionado con PP-SAN-0004 y VOX-SAN-0001.
+
+## 42. Pacientes que llevan más de 6 meses esperando una operación
+
+- **Identificador:** `sanidad-espera-mas-6-meses`
+- **Organismo:** Ministerio de Sanidad · **Serie:** `sanidad:sisle:leq-mas-6-meses`
+- **Periodicidad:** semestral · **Unidad:** % de los pacientes en espera · **Cobertura:** España
+- **Histórico que se cargará:** desde 2021-01
+- **Fuente oficial:** https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm
+- **Metodología oficial:** https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266
+
+**Qué mide.** De todos los pacientes que esperan una operación en la sanidad pública, porcentaje de los que llevan más de seis meses esperando el día del corte.
+
+**Cómo se elabora y limitaciones.** Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).
+
+*Nota interna:* Fila TOTAL, columna «Porcentaje más de 6 meses». Comprobado el 02-12-2026: dic-2025 = 21,6. Relacionado con PP-SAN-0004 y VOX-SAN-0001.
 
 ## Avisos que acompañarán siempre a estos datos
 

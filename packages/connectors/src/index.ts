@@ -13,6 +13,7 @@ import { eurostatSeriesCode, fetchEurostatSeries } from './eurostat.ts';
 import { fetchMivauSeries } from './mivau.ts';
 import { fetchSegSocialAfiliados } from './segsocial.ts';
 import { fetchSepeParo, SEPE_CODE } from './sepe.ts';
+import { fetchSanidadListas, sanidadCode } from './sanidad.ts';
 
 /** Rango a descargar: los últimos N periodos, o todo desde una fecha (AAAA-MM-DD). */
 export type FetchRange = number | { from: string };
@@ -34,6 +35,10 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
     return fetchSegSocialAfiliados(entry.source.segsocial, { ...extra, ...(from ? { from } : {}) }).then((s) =>
       typeof range === 'number' ? { ...s, observations: s.observations.slice(-Math.max(range, 24)) } : s,
     );
+  }
+  if ('sanidad' in entry.source) {
+    // Cifras extraídas de los informes PDF del Ministerio y guardadas en data/series/ (ver sanidad.ts).
+    return fetchSanidadListas(entry.source.sanidad, typeof range === 'number' ? {} : { from: range.from });
   }
   if ('sepe' in entry.source) {
     // Un fichero por año: con «últimos N periodos» se descargan el año anterior y el actual.
@@ -62,6 +67,7 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
 export function catalogSeriesCode(entry: CatalogEntry): string {
   if ('segsocial' in entry.source) return `segsocial:afiliados-medios:${entry.source.segsocial}`;
   if ('sepe' in entry.source) return SEPE_CODE;
+  if ('sanidad' in entry.source) return sanidadCode(entry.source.sanidad);
   if ('tables' in entry.source) return entry.source.tables.join('+');
   return 'code' in entry.source ? entry.source.code : eurostatSeriesCode(entry.source.dataset, entry.source.filters);
 }
@@ -69,3 +75,4 @@ export * from './xls.ts';
 export * from './mivau.ts';
 export * from './segsocial.ts';
 export * from './sepe.ts';
+export * from './sanidad.ts';

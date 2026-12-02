@@ -156,11 +156,11 @@ describe('Catálogo', () => {
   test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
     expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
     for (const c of CATALOG) {
-      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es)\//);
-      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es)\//);
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es|www\.sanidad\.gob\.es)\//);
+      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es|www\.boe\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
       // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).
-      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE' }[c.connector]).toBe(c.organism);
+      expect({ ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE', sanidad: 'Ministerio de Sanidad' }[c.connector]).toBe(c.organism);
     }
   });
   test('cada entrada se descarga con su conector', async () => {
@@ -198,5 +198,37 @@ describe('SEPE: paro registrado', () => {
   });
   test('rechaza valores no reconocidos', () => {
     expect(() => parseSepeParo(csv.replace(';65;', ';abc;'), meta)).toThrow(/no reconocido/);
+  });
+});
+
+// ── Ministerio de Sanidad: lista de espera quirúrgica (texto FICTICIO con la forma de los informes) ──
+import { esNumber, parseSisleTotals, sanidadSeriesFromFile } from '../src/index.ts';
+describe('Sanidad: listas de espera', () => {
+  const page = (total: string) => ['SITUACIÓN DE LA LISTA DE ESPERA QUIRÚRGICA EN EL SNS', 'Distribución por especialidades', 'Oftalmología 1.000 10 1,00 5,0 50 1', total, 'Fuente: ficticia'].join('\n');
+  test('números en formato español', () => {
+    expect(esNumber('853.740')).toBe(853740);
+    expect(esNumber('-2.952')).toBe(-2952);
+    expect(esNumber('118,6')).toBe(118.6);
+    expect(() => esNumber('12a')).toThrow();
+  });
+  test('fila TOTAL con una o dos diferencias y tiempo con decimales', () => {
+    expect(parseSisleTotals(page('TOTAL 500.000 -1.000 10,50 20,1 100 -3'))).toMatchObject({ pacientes: '500.000', diferencias_pacientes: ['-1.000'], tasa_por_1000: '10,50', porcentaje_mas_6_meses: '20,1', tiempo_medio_dias: '100', diferencia_tiempo: '-3' });
+    expect(parseSisleTotals(page('TOTAL 500.000 1.000 -2.000 10,50 20,1 99,5 -2,4'))).toMatchObject({ diferencias_pacientes: ['1.000', '-2.000'], tiempo_medio_dias: '99,5' });
+  });
+  test('rechaza páginas o filas inesperadas', () => {
+    expect(() => parseSisleTotals('Otra tabla\nTOTAL 1 2 3')).toThrow(/no es la tabla/);
+    expect(() => parseSisleTotals(page('TOTAL 500.000 10,50 20,1 100'))).toThrow(/forma inesperada/);
+    expect(() => parseSisleTotals(page('TOTAL 500.000 1 10,50 120,1 100 1'))).toThrow(/Porcentaje/);
+  });
+  test('del fichero de datos a la serie semestral, con fuente y página en cada dato', () => {
+    const file = JSON.stringify({ descripcion: 'x', extraido_el: '2030-01-01', metodo: 'x', informes: [
+      { corte: '2030-12-31', url: 'https://www.sanidad.gob.es/b.pdf', pagina: 3, sha256: 'b'.repeat(64), nota: null, pacientes: '510.000', tasa_por_1000: '10,6', porcentaje_mas_6_meses: '21,0', tiempo_medio_dias: '101' },
+      { corte: '2030-06-30', url: 'https://www.sanidad.gob.es/a.pdf', pagina: 3, sha256: 'a'.repeat(64), nota: 'rectificado', pacientes: '500.000', tasa_por_1000: '10,5', porcentaje_mas_6_meses: '20,1', tiempo_medio_dias: '99,5' },
+    ] });
+    const s = sanidadSeriesFromFile(file, 'leq-tiempo-medio', '2030-02-01T00:00:00Z');
+    expect(s.observations.map((o) => [o.period, o.periodEnd, o.valueNumeric, o.valueOriginal])).toEqual([['2030-S1', '2030-06-30', 99.5, '99,5'], ['2030-S2', '2030-12-31', 101, '101']]);
+    expect(s.observations[0]!.sourceFlags).toContain('pagina:3');
+    expect(s.observations[0]!.sourceFlags).toContain('nota:rectificado');
+    expect(() => sanidadSeriesFromFile(file.replace('2030-06-30', '2030-05-31'), 'leq-pacientes')).toThrow();
   });
 });

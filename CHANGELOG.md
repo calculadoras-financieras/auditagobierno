@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 02-12-2026 — Listas de espera quirúrgica (Ministerio de Sanidad), pendientes de aprobación del propietario
+- Descargados con autorización del propietario 10 informes semestrales SISLE-SNS (jun-2021 a dic-2025 rectificado) y la nota aclaratoria de la rectificación (fuera de Git).
+- Programa `sanidad-extract`: lee la fila TOTAL de cada informe, cruza 8 informes con el del año anterior (todo cuadra) y guarda las cifras con enlace, página y huella del PDF en `data/series/sanidad-listas-espera.json`. Segunda lectura independiente con otra biblioteca: coinciden las 10 filas.
+- Conector `sanidad` y 3 fichas (sin aprobar): pacientes en espera de una operación (853.740 en dic-2025), tiempo medio de espera (122 días) y porcentaje con más de 6 meses (21,6 %).
+- Consultas con el especialista: no se publican porque las cifras nacionales solo están en gráficos.
+- 291 pruebas; recorrido de 563 páginas sin problemas.
+
 ## 02-12-2026 — Digitalización: 3 indicadores de Eurostat (aprobados por el propietario y publicados en pruebas)
 - Comprobados en directo con datos de España: trámites con la Administración por internet (2022-2025; 62,6 % en 2025; desde 2022 por cambio de definición), empresas que usan inteligencia artificial (2021-2025 sin 2022; 20,3 % en 2025) y especialistas en tecnologías de la información (2021-2025 por corte de serie; 4,8 % del empleo en 2025).
 - Descartados por tener poco margen de cambio: cobertura de banda ancha de 1 Gbps (94,9 % de los hogares) y personas que nunca han usado internet (2,7 %).

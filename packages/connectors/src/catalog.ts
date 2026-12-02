@@ -5,13 +5,14 @@
 export interface CatalogEntry {
   id: string; // id del indicador en la base de datos
   name: string;
-  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Seguridad Social' | 'SEPE';
-  connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe';
+  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Seguridad Social' | 'SEPE' | 'Ministerio de Sanidad';
+  connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe' | 'sanidad';
   /**
    * INE: código de serie. Eurostat: dataset y filtros que fijan una única serie.
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
-  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' } | { sepe: 'paro-registrado' };
+  source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' } | { sepe: 'paro-registrado' }
+    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
   unit: string;
@@ -717,5 +718,56 @@ export const CATALOG: CatalogEntry[] = [
     territorialCoverage: 'España',
     historyFrom: "2021-01-01",
     notes: "Eurostat isoc_sks_itspt, PC_EMP. Marcas: 2021 «bd», 2022-2025 «d»; antes de 2021, «e» (estimado). Comprobado el 02-12-2026: 2025 = 4,8.",
+  },
+  {
+    id: "sanidad-lista-espera-quirurgica",
+    name: "Pacientes en lista de espera para una operación",
+    organism: 'Ministerio de Sanidad',
+    connector: 'sanidad',
+    source: { sanidad: 'leq-pacientes' },
+    periodicity: 'semestral',
+    unit: "pacientes",
+    categoryId: 'sanidad',
+    definition: "Número de pacientes de la sanidad pública que esperan una operación no urgente programada, en toda España, el último día de junio o de diciembre. Solo cuenta la «espera estructural»: la atribuible a la organización y los recursos, no la de quien la aplaza por decisión propia.",
+    methodology: "Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).",
+    methodologyUrl: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266",
+    sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
+    territorialCoverage: 'España',
+    historyFrom: '2021-01-01',
+    notes: "Fila TOTAL, columna «Total pacientes en espera estructural». Comprobado el 02-12-2026: dic-2025 = 853.740. Relacionado con PP-SAN-0004, VOX-SAN-0001 y VOX-SAN-0007.",
+  },
+  {
+    id: "sanidad-tiempo-espera-quirurgica",
+    name: "Tiempo medio de espera para una operación",
+    organism: 'Ministerio de Sanidad',
+    connector: 'sanidad',
+    source: { sanidad: 'leq-tiempo-medio' },
+    periodicity: 'semestral',
+    unit: "días",
+    categoryId: 'sanidad',
+    definition: "Días que, de media, llevan esperando los pacientes que están en la lista de espera quirúrgica el día del corte (30 de junio o 31 de diciembre). Para el conjunto de España es la media ponderada de las comunidades autónomas.",
+    methodology: "Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).",
+    methodologyUrl: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266",
+    sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
+    territorialCoverage: 'España',
+    historyFrom: '2021-01-01',
+    notes: "Fila TOTAL, columna «Tiempo medio de espera (días)». Comprobado el 02-12-2026: dic-2025 = 122; jun-2025 se publicó con un decimal (118,6). Relacionado con PP-SAN-0004 y VOX-SAN-0001.",
+  },
+  {
+    id: "sanidad-espera-mas-6-meses",
+    name: "Pacientes que llevan más de 6 meses esperando una operación",
+    organism: 'Ministerio de Sanidad',
+    connector: 'sanidad',
+    source: { sanidad: 'leq-mas-6-meses' },
+    periodicity: 'semestral',
+    unit: "% de los pacientes en espera",
+    categoryId: 'sanidad',
+    definition: "De todos los pacientes que esperan una operación en la sanidad pública, porcentaje de los que llevan más de seis meses esperando el día del corte.",
+    methodology: "Informes semestrales del Sistema de Información sobre Listas de Espera del SNS (SISLE-SNS), Ministerio de Sanidad, con los criterios del Real Decreto 605/2003. Las cifras las aporta cada comunidad autónoma, que gestiona sus hospitales; el Ministerio las agrega y publica, y cada administración responde de sus datos. El Ministerio solo las publica en PDF: AuditaGobierno toma la fila «TOTAL» de la tabla por especialidades (página 3 de cada informe) con un programa, la comprueba con una segunda lectura independiente y con las diferencias que publica el propio informe, y guarda el enlace y la huella digital de cada PDF. Situación a 30 de junio y a 31 de diciembre; cada informe se publica varios meses después. El informe de diciembre de 2025 es la versión rectificada por el Ministerio el 24-09-2026 (datos de Castilla-La Mancha).",
+    methodologyUrl: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-11266",
+    sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
+    territorialCoverage: 'España',
+    historyFrom: '2021-01-01',
+    notes: "Fila TOTAL, columna «Porcentaje más de 6 meses». Comprobado el 02-12-2026: dic-2025 = 21,6. Relacionado con PP-SAN-0004 y VOX-SAN-0001.",
   },
 ];
