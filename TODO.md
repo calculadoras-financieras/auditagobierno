@@ -97,7 +97,8 @@
 - [ ] Llegadas irregulares: sin vía automática legítima; decidir con el propietario una vía semiautomática.
 - [ ] Propietario: cuando se publique en el BOE, anotar en el panel › Legislatura la toma de posesión (y la investidura). Asistente: anotar los resultados oficiales de la Junta Electoral Central cuando se publiquen, con aprobación del propietario.
 - [ ] Más adelante: aviso en el panel cuando venza un plazo; mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
-- [ ] El propietario debe aprobar las 3 fichas de lista de espera quirúrgica (añadidas el 02-12-2026, probadas en local). Cuando el Ministerio publique el informe de junio de 2026: descargarlo con autorización y ejecutar sanidad-extract.
+- [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
+- [ ] Subir a GitHub los cambios guardados (con autorización del propietario): la carga diaria automática usa el código de GitHub; hasta entonces no actualiza los indicadores añadidos el 02-12-2026.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
