@@ -11,7 +11,7 @@ export const POST: APIRoute = async ({ request, locals, redirect }) => {
   const form = await request.formData();
   const get = (k: string) => String(form.get(k) ?? '').slice(0, 2000);
   const extra: Record<string, string> = {};
-  for (const k of ['email', 'nombre', 'rol', 'compromiso', 'estado', 'campo', 'valor', 'codigos']) extra[k] = get(k);
+  for (const k of ['email', 'nombre', 'rol', 'compromiso', 'estado', 'campo', 'valor', 'codigos', 'tipo', 'fecha', 'descripcion', 'fuente_titulo', 'fuente_url', 'fuente_ref']) extra[k] = get(k);
   const result = await performAction(env.DB, user, { accion: get('accion'), objetivo: get('objetivo'), nota: get('nota'), extra });
   const back = get('volver');
   // Se vuelve a la misma página, con sus filtros y su ancla (solo rutas internas del panel).

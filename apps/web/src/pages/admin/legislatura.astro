@@ -1,0 +1,105 @@
+---
+// Hitos de la legislatura (M-031): el propietario anota aquí la toma de posesión y los demás hitos con su fuente oficial.
+// Nada se modifica ni se borra: anotar de nuevo un hito crea un registro nuevo que sustituye al anterior (que se conserva).
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt } from '../../lib/admin-queries.ts';
+import { EVENT_LABEL, type EventKind } from '../../lib/legislature.ts';
+import { formatPeriod } from '../../lib/format.ts';
+
+const user = Astro.locals.adminUser!;
+const leg = await env.DB.prepare(`SELECT value FROM settings WHERE key = 'legislatura_referencia'`).first<{ value: string }>();
+const legId = leg?.value ?? '';
+const { results: rows } = await env.DB
+  .prepare(
+    `SELECT e.*, u.name AS approver, EXISTS (SELECT 1 FROM legislature_events r WHERE r.revision_of = e.id) AS replaced
+       FROM legislature_events e LEFT JOIN users u ON u.id = e.approved_by
+      WHERE e.legislature_id = ? ORDER BY e.event_date, e.created_at`,
+  )
+  .bind(legId)
+  .all<{ id: string; kind: EventKind; event_date: string; status: string; description: string; source_title: string; source_url: string; source_ref: string | null; approver: string | null; approved_at: string; replaced: number }>();
+const current = rows.filter((r) => !r.replaced);
+const old = rows.filter((r) => r.replaced);
+const hasInauguration = current.some((r) => r.kind === 'toma_posesion' && r.status === 'ocurrido');
+const back = '/admin/legislatura';
+---
+<Admin title="Legislatura" section="legislatura">
+  <p class="muted">
+    Fechas oficiales de la legislatura {legId || '(sin configurar)'}. La <strong>toma de posesión</strong> pone en marcha el reloj del Gobierno en la portada,
+    los plazos de todas las promesas y la barra del millón de viviendas. Solo cuentan los hitos marcados como «ocurrido».
+  </p>
+
+  <h2>Hitos vigentes</h2>
+  {current.length === 0 ? <p>No hay hitos anotados.</p> : (
+    <div class="scroll"><table>
+      <thead><tr><th>Hito</th><th>Fecha</th><th>Estado</th><th>Fuente</th><th>Anotado por</th></tr></thead>
+      <tbody>{current.map((r) => (
+        <tr>
+          <td><strong>{EVENT_LABEL[r.kind]}</strong><br /><span class="muted">{r.description}</span></td>
+          <td>{formatPeriod(r.event_date)}</td>
+          <td>{r.status === 'ocurrido' ? 'Ocurrido' : 'Previsto'}</td>
+          <td><a href={r.source_url} rel="noopener" target="_blank">{r.source_ref ?? r.source_title}</a></td>
+          <td>{r.approver ?? '—'}<br /><span class="muted">{fmt(r.approved_at)}</span></td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+  )}
+
+  {user.role === 'admin' ? (
+    <section class="panel">
+      <h2>{hasInauguration ? 'Anotar otro hito o corregir uno' : 'Anotar la toma de posesión u otro hito'}</h2>
+      <ol class="steps">
+        <li>Busque en el BOE (www.boe.es) el documento oficial. Para la toma de posesión: el real decreto de nombramiento del Presidente del Gobierno.</li>
+        <li>Elija el hito, escriba la fecha en que ocurrió y marque «Ocurrido».</li>
+        <li>Copie el enlace del BOE (empieza por https://www.boe.es/) y el título del documento. La referencia (BOE-A-…) aparece en la parte de arriba del documento.</li>
+        <li>Pulse «Anotar hito». Si ya había un registro de ese hito, el nuevo lo sustituye y el anterior queda en el historial.</li>
+      </ol>
+      <form class="hito" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+        <input type="hidden" name="volver" value={back} /><input type="hidden" name="objetivo" value={legId} />
+        <label>Hito
+          <select name="tipo" required>
+            {(['toma_posesion', 'investidura', 'constitucion_cortes', 'elecciones', 'convocatoria', 'disolucion'] as EventKind[]).map((k) => <option value={k}>{EVENT_LABEL[k]}</option>)}
+          </select>
+        </label>
+        <label>Fecha <input type="date" name="fecha" required /></label>
+        <label>Estado
+          <select name="estado" required><option value="ocurrido">Ocurrido</option><option value="previsto">Previsto (fecha fijada por una norma)</option></select>
+        </label>
+        <label class="wide">Descripción (qué ocurrió, en una o dos frases)
+          <textarea name="descripcion" required minlength="10" maxlength="500" rows="2"></textarea>
+        </label>
+        <label class="wide">Título del documento oficial
+          <input type="text" name="fuente_titulo" required minlength="10" maxlength="300" placeholder="Real Decreto …/2026, de …, por el que se nombra Presidente del Gobierno a …" />
+        </label>
+        <label class="wide">Enlace al documento oficial
+          <input type="url" name="fuente_url" required pattern="https://.*" placeholder="https://www.boe.es/diario_boe/txt.php?id=BOE-A-…" />
+        </label>
+        <label>Referencia del BOE (opcional)
+          <input type="text" name="fuente_ref" maxlength="30" pattern="BOE-[A-Z]-\d{4}-\d+" placeholder="BOE-A-2026-12345" />
+        </label>
+        <label class="wide">Nota interna (opcional)
+          <input type="text" name="nota" maxlength="500" />
+        </label>
+        <div class="wide"><button name="accion" value="anotar_hito">Anotar hito</button></div>
+      </form>
+    </section>
+  ) : (
+    <p class="muted">Solo un administrador puede anotar hitos de la legislatura.</p>
+  )}
+
+  {old.length > 0 && (
+    <details>
+      <summary>Registros sustituidos ({old.length})</summary>
+      <ul>{old.map((r) => <li>{EVENT_LABEL[r.kind]}: {formatPeriod(r.event_date)} ({r.status}) · <a href={r.source_url} rel="noopener" target="_blank">{r.source_ref ?? r.source_title}</a> · anotado el {fmt(r.approved_at)}</li>)}</ul>
+    </details>
+  )}
+</Admin>
+
+<style>
+  .steps { margin: 0 0 14px; padding-left: 20px; }
+  .hito { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+  .hito label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+  .hito .wide { grid-column: 1 / -1; }
+  .hito input, .hito select, .hito textarea { font: inherit; font-weight: 400; }
+  @media (max-width: 720px) { .hito { grid-template-columns: 1fr; } }
+</style>

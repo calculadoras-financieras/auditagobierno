@@ -15,7 +15,8 @@ export type ActionName =
   | 'revisar_alerta' | 'descartar_alerta' | 'alta_usuario'
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
-  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion';
+  | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion'
+  | 'anotar_hito';
 
 export interface ActionInput {
   accion: string;
@@ -32,6 +33,7 @@ const SLUG = /^[a-z0-9][a-z0-9-]{1,79}$/;
 const CANDIDATE = /^cand-[a-z]{2,10}-[0-9a-f]{16}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SUGGESTION_STATUS = ['en_revision', 'aceptada', 'rechazada', 'spam'];
+const HITO_KINDS = ['convocatoria', 'elecciones', 'constitucion_cortes', 'investidura', 'toma_posesion', 'disolucion'];
 const audit = (u: AdminUser, action: string, entity: string, id: string, note: string) =>
   insertSql('audit_log', { actor: u.id, action, entity, entity_id: id, note: note.slice(0, 1000) || null });
 
@@ -260,6 +262,43 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, `candidato_${status}`, 'candidates', objetivo, nota),
         ]);
         return { ok: true, message: `Candidato marcado como ${status}.` };
+      }
+      case 'anotar_hito': {
+        // M-031: el propietario anota los hitos de la legislatura (toma de posesión, investidura…) con su fuente oficial.
+        // La toma de posesión pone en marcha el reloj del Gobierno y todos los plazos: solo un administrador.
+        if (!isAdmin(user)) return { ok: false, message: 'Solo un administrador puede anotar hitos de la legislatura.' };
+        const e = input.extra;
+        const kind = e['tipo'] ?? '';
+        const date = e['fecha'] ?? '';
+        const st = e['estado'] ?? '';
+        const desc = (e['descripcion'] ?? '').trim();
+        const title = (e['fuente_titulo'] ?? '').trim();
+        const url = (e['fuente_url'] ?? '').trim();
+        const ref = (e['fuente_ref'] ?? '').trim();
+        if (!HITO_KINDS.includes(kind)) return { ok: false, message: 'Tipo de hito no válido.' };
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) return { ok: false, message: 'Fecha no válida (use el calendario).' };
+        if (!['previsto', 'ocurrido'].includes(st)) return { ok: false, message: 'Indique si el hito está previsto u ocurrido.' };
+        if (desc.length < 10 || desc.length > 500) return { ok: false, message: 'Escriba una descripción de 10 a 500 caracteres.' };
+        if (title.length < 10 || title.length > 300) return { ok: false, message: 'Escriba el título de la fuente oficial (10 a 300 caracteres).' };
+        let host = '';
+        try { const u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch { /* no válida */ }
+        if (!host) return { ok: false, message: 'El enlace de la fuente debe empezar por https://.' };
+        if ((kind === 'toma_posesion' || kind === 'disolucion') && host !== 'www.boe.es') return { ok: false, message: 'La toma de posesión y la disolución deben enlazar al BOE (www.boe.es).' };
+        if (ref && !/^BOE-[A-Z]-\d{4}-\d+$/.test(ref)) return { ok: false, message: 'La referencia del BOE debe tener la forma BOE-A-2026-12345 (o déjela vacía).' };
+        if (st === 'ocurrido' && date > new Date().toISOString().slice(0, 10)) return { ok: false, message: 'Un hito ocurrido no puede tener fecha futura.' };
+        const leg = await db.prepare(`SELECT value FROM settings WHERE key = 'legislatura_referencia'`).first<{ value: string }>();
+        if (!leg?.value) return { ok: false, message: 'No hay legislatura de referencia configurada.' };
+        const prev = kind === 'disolucion' ? null : await db
+          .prepare('SELECT id FROM v_public_legislature_events WHERE legislature_id = ? AND kind = ?').bind(leg.value, kind).first<{ id: string }>();
+        const id = `${leg.value.toLowerCase()}-${kind.replaceAll('_', '-')}-${crypto.randomUUID().slice(0, 8)}`;
+        await run(db, [
+          insertSql('legislature_events', {
+            id, legislature_id: leg.value, kind, event_date: date, status: st, description: desc, source_title: title, source_url: url,
+            source_ref: ref || null, revision_of: prev?.id ?? null, approved_by: user.id, approved_at: new Date().toISOString(),
+          }),
+          audit(user, 'anotar_hito', 'legislature_events', id, `${kind} ${date} (${st})${prev ? ` · sustituye a ${prev.id}` : ''}. ${nota}`.trim()),
+        ]);
+        return { ok: true, message: `Hito anotado: ${kind.replaceAll('_', ' ')} el ${date}${prev ? ' (sustituye al registro anterior, que se conserva en el historial)' : ''}.` };
       }
       case 'alta_usuario': {
         if (!isAdmin(user)) return { ok: false, message: 'Solo un administrador puede dar de alta usuarios.' };

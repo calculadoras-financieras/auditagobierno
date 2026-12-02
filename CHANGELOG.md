@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — M-031 aprobada con cambios y pantalla «Legislatura» del panel
+- El propietario aprueba M-031 con cambios: la cuenta del mandato, los plazos y la suma de viviendas empiezan el día de la toma de posesión (el primer mes de viviendas, en proporción a sus días).
+- Nueva pantalla del panel «Legislatura»: lista de hitos y formulario para anotar la toma de posesión y otros hitos con su enlace al BOE (solo administradores; anotar de nuevo sustituye sin borrar). Pruebas nuevas.
+
 ## 02-12-2026 — Reloj de la legislatura, plazos y barra de ritmo (en local, pendiente de aprobación)
 - Ideas tomadas de otra web de seguimiento de promesas, adaptadas a nuestras reglas (sin «medidas estrella» elegidas a mano ni datos de prensa).
 - Fechas oficiales comprobadas en el BOE: Real Decreto 806/2026 (BOE-A-2026-20742): elecciones el 29-11-2026 y constitución de las Cortes el 23-12-2026.

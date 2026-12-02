@@ -223,6 +223,32 @@ describe('Acciones del panel', () => {
     expect(await act(editor, 'revisar_publicacion', 'PP-VIV-9001', '')).toMatchObject({ ok: false, message: expect.stringContaining('ya estaban') });
   });
 
+  describe('hitos de la legislatura (M-031)', () => {
+    const base = { tipo: 'toma_posesion', fecha: '2026-01-15', estado: 'ocurrido', descripcion: 'Toma de posesión ficticia de prueba', fuente_titulo: 'Documento ficticio de prueba', fuente_url: 'https://www.boe.es/ficticio', fuente_ref: 'BOE-A-2026-1' };
+    beforeEach(() => {
+      d1.raw.exec(`INSERT INTO legislatures (id, number) VALUES ('XCIX', 99)`);
+      d1.raw.exec(`UPDATE settings SET value = 'XCIX' WHERE key = 'legislatura_referencia'`);
+    });
+    test('solo un administrador; la toma de posesión exige el BOE; validaciones', async () => {
+      expect((await act(editor, 'anotar_hito', 'XCIX', '', base)).ok).toBe(false);
+      expect((await act(admin, 'anotar_hito', 'XCIX', '', { ...base, fuente_url: 'https://example.invalid/x' })).message).toMatch(/BOE/);
+      expect((await act(admin, 'anotar_hito', 'XCIX', '', { ...base, fecha: '2099-01-01' })).message).toMatch(/fecha futura/);
+      expect((await act(admin, 'anotar_hito', 'XCIX', '', { ...base, tipo: 'otro' })).ok).toBe(false);
+      expect((await act(admin, 'anotar_hito', 'XCIX', '', { ...base, fuente_ref: 'X-1' })).ok).toBe(false);
+    });
+    test('anotar de nuevo sustituye al anterior sin borrarlo y queda en el historial', async () => {
+      const a = await act(admin, 'anotar_hito', 'XCIX', '', base);
+      expect(a.ok).toBe(true);
+      const b = await act(admin, 'anotar_hito', 'XCIX', 'corrige la fecha', { ...base, fecha: '2026-01-16' });
+      expect(b.message).toMatch(/sustituye/);
+      const all = d1.raw.prepare(`SELECT event_date, revision_of FROM legislature_events ORDER BY created_at, rowid`).all() as { event_date: string; revision_of: string | null }[];
+      expect(all.length).toBe(2);
+      const cur = d1.raw.prepare(`SELECT event_date FROM v_public_legislature_events`).all() as { event_date: string }[];
+      expect(cur.map((r) => r.event_date)).toEqual(['2026-01-16']);
+      expect((d1.raw.prepare(`SELECT COUNT(*) n FROM audit_log WHERE action = 'anotar_hito'`).get() as { n: number }).n).toBe(2);
+    });
+  });
+
   describe('correcciones públicas', () => {
     const SID = 'pp-viv-9001--d1';
     beforeEach(async () => {
