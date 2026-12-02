@@ -24,6 +24,7 @@ Convenciones: claves `id` de texto (ULID), fechas en ISO 8601 UTC, `created_at`/
 | `legislature_events` (0020) | hitos de la legislatura con fuente oficial propia: tipo, fecha, previsto/ocurrido, fuente, `revision_of`, aprobación. Solo inserción; la vista `v_public_legislature_events` da la versión vigente |
 | `indicator_refresh` (0021) | control de actualización de cada indicador (ritmo de comprobación, calendario, antigüedad máxima, tarea del propietario); se sincroniza desde el catálogo. Vista `v_data_refresh_status` |
 | `owner_task_log` (0021) | tareas periódicas del propietario marcadas como hechas (quién, cuándo, nota). Solo inserción |
+| `evaluation_rejections` (0022) | propuestas de evaluación rechazadas (quién, cuándo, motivo). Solo inserción. Vistas `v_pending_evaluations` y `v_public_evaluation_evidences` |
 
 ## 2. Compromisos
 

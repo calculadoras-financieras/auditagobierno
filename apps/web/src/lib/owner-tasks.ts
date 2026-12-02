@@ -19,6 +19,8 @@ export interface TaskContext {
   dataProblems: number;
   /** Último dato publicado de las listas de espera (periodo), para que el propietario sepa qué buscar. */
   waitingListLatest: string | null;
+  /** Propuestas de evaluación pendientes de revisión humana. */
+  pendingEvaluations: number;
   /** Promesas con un plazo propio ya vencido que aún no tienen un estado final (M-031: un plazo vencido no cambia el estado solo). */
   expiredDeadlines: string[];
 }
@@ -136,6 +138,20 @@ export const OWNER_TASKS: OwnerTask[] = [
     count: (c) => c.pendingAlerts,
   },
   {
+    id: 'evaluaciones-pendientes',
+    title: 'Revisar las propuestas de evaluación',
+    everyDays: 7,
+    why: 'Ninguna promesa cambia de estado en la web hasta que usted aprueba su evaluación.',
+    steps: () => [
+      'En el panel, entre en «Evaluaciones».',
+      'En cada propuesta, compare la explicación y las pruebas con el criterio de la metodología que aparece debajo.',
+      'Si encaja, pulse «Aprobar». Si no, escriba el motivo y pulse «Rechazar» (Claude preparará otra propuesta si hace falta).',
+    ],
+    link: { href: '/admin/evaluaciones', label: 'Ir a Evaluaciones' },
+    active: (c) => c.pendingEvaluations > 0,
+    count: (c) => c.pendingEvaluations,
+  },
+  {
     id: 'plazos-vencidos',
     title: 'Revisar las promesas cuyo plazo ha vencido',
     everyDays: 7,
@@ -205,7 +221,7 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
 export const needsAttention = (v: TaskView[]) => v.filter((t) => t.status !== 'proxima').length;
 
 export async function loadTaskContext(db: D1Database, dataProblems: number): Promise<TaskContext> {
-  const [r, a, d, i, w, ins, pl] = await db.batch([
+  const [r, a, d, i, w, ins, pl, pe] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_review'),
     db.prepare(`SELECT COUNT(*) AS n FROM boe_alerts WHERE status = 'pendiente'`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente' AND triage = 'dudosa'`),
@@ -216,6 +232,7 @@ export async function loadTaskContext(db: D1Database, dataProblems: number): Pro
                   AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),
     db.prepare(`SELECT c.public_code, c.evaluation_status, m.formula_json FROM v_public_methodologies m JOIN commitments c ON c.id = m.commitment_id
                  WHERE m.formula_json LIKE '%"plazos"%' AND c.evaluation_status NOT IN ('cumplido', 'incumplido', 'suspendido_retirado')`),
+    db.prepare('SELECT COUNT(*) AS n FROM v_pending_evaluations'),
   ]);
   const n = (x: unknown) => ((x as { results?: { n: number }[] })?.results?.[0]?.n ?? 0);
   const inauguration = ((ins as { results?: { d: string }[] })?.results?.[0]?.d ?? null);
@@ -231,6 +248,7 @@ export async function loadTaskContext(db: D1Database, dataProblems: number): Pro
     .sort();
   return {
     expiredDeadlines,
+    pendingEvaluations: n(pe),
     pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: n(i) > 0, dataProblems,
     waitingListLatest: ((w as { results?: { p: string | null }[] })?.results?.[0]?.p ?? null),
   };

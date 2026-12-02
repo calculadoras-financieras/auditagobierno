@@ -31,7 +31,8 @@
     "apply-corrections": "node scripts/apply-corrections.ts",
     "criteria": "node scripts/criteria.ts",
     "publish-delegated": "node scripts/publish-delegated.ts",
-    "legislature": "node scripts/legislature.ts"
+    "legislature": "node scripts/legislature.ts",
+    "evaluations-load": "node scripts/evaluations-load.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

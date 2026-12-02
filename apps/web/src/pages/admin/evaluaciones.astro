@@ -1,0 +1,100 @@
+---
+// Evaluaciones: propuestas pendientes de revisión humana (aprobar con sus pruebas o rechazar con motivo) y últimas decisiones.
+import { env } from 'cloudflare:workers';
+import { EVALUATION_STATUS_INFO } from '@ag/core';
+import Admin from '../../layouts/Admin.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { fmt } from '../../lib/admin-queries.ts';
+import { formatPeriod } from '../../lib/format.ts';
+
+interface Pending {
+  id: string; public_code: string; normalized_text: string; current_status: string; status: string; justification: string;
+  data_reference_date: string | null; evaluated_by: string; evaluated_at: string; methodology_id: string; criteria_json: string | null; version: number;
+}
+interface Ev { evaluation_id: string; id: string; kind: string; original_url: string; title: string | null; outlet_or_body: string | null; published_date: string | null; relevant_excerpt: string | null }
+const [p, e, d] = await env.DB.batch([
+  env.DB.prepare(`SELECT pe.*, m.criteria_json, m.version FROM v_pending_evaluations pe JOIN methodologies m ON m.id = pe.methodology_id ORDER BY pe.evaluated_at`),
+  env.DB.prepare(`SELECT ee.evaluation_id, ev.id, ev.kind, ev.original_url, ev.title, ev.outlet_or_body, ev.published_date, ev.relevant_excerpt
+                    FROM evaluation_evidences ee JOIN evidences ev ON ev.id = ee.evidence_id
+                   WHERE ee.evaluation_id IN (SELECT id FROM v_pending_evaluations)`),
+  env.DB.prepare(`SELECT e.id, c.public_code, e.status, a.approved_at AS decided_at, 'aprobada' AS decision, NULL AS reason, u.name AS by_name
+                    FROM evaluation_approvals a JOIN evaluations e ON e.id = a.evaluation_id JOIN commitments c ON c.id = e.commitment_id LEFT JOIN users u ON u.id = a.approved_by
+                  UNION ALL
+                  SELECT e.id, c.public_code, e.status, r.rejected_at, 'rechazada', r.reason, u.name
+                    FROM evaluation_rejections r JOIN evaluations e ON e.id = r.evaluation_id JOIN commitments c ON c.id = e.commitment_id LEFT JOIN users u ON u.id = r.rejected_by
+                  ORDER BY 4 DESC LIMIT 30`),
+]);
+const pending = (p?.results ?? []) as Pending[];
+const evidences = (e?.results ?? []) as Ev[];
+const decided = (d?.results ?? []) as { id: string; public_code: string; status: string; decided_at: string; decision: string; reason: string | null; by_name: string | null }[];
+const criterion = (json: string | null, status: string) => { try { return (JSON.parse(json ?? '{}') as Record<string, string>)[status] ?? null; } catch { return null; } };
+const user = Astro.locals.adminUser!;
+const canDecide = user.role === 'editor' || user.role === 'admin';
+const label = (s: string) => EVALUATION_STATUS_INFO[s as keyof typeof EVALUATION_STATUS_INFO]?.label ?? s;
+---
+<Admin title="Evaluaciones" section="evaluaciones">
+  <p class="muted">
+    Propuestas de evaluación preparadas por Claude (o por un editor) con pruebas oficiales. Compare cada propuesta con el <strong>criterio que fijó la metodología</strong> para ese estado. Al aprobarla, el compromiso cambia de estado en la web y
+    sus pruebas quedan aprobadas; al rechazarla, escriba el motivo. Nada se borra: todo queda en el historial.
+    La base de datos no deja evaluar antes de la toma de posesión ni aprobar un estado sin prueba oficial.
+  </p>
+
+  <h2>Pendientes ({pending.length})</h2>
+  {pending.length === 0 && <p class="panel">No hay propuestas pendientes.</p>}
+  {pending.map((x) => {
+    const crit = criterion(x.criteria_json, x.status);
+    const evs = evidences.filter((v) => v.evaluation_id === x.id);
+    return (
+      <section class="panel ev" id={x.id}>
+        <h3><a href={`/compromisos/${x.public_code}`} target="_blank" rel="noopener">{x.public_code}</a> · {x.normalized_text}</h3>
+        <p class="change"><StatusBadge status={x.current_status} /> <span aria-hidden="true">→</span> <StatusBadge status={x.status} /></p>
+        <dl class="ficha">
+          <dt>Por qué</dt><dd>{x.justification}</dd>
+          <dt>Fecha de los hechos</dt><dd>{x.data_reference_date ? formatPeriod(x.data_reference_date) : '—'}</dd>
+          <dt>Criterio de la metodología (v{x.version}) para «{label(x.status)}»</dt><dd>{crit ?? 'La metodología no define este estado.'}</dd>
+          <dt>Pruebas</dt>
+          <dd>{evs.length === 0 ? 'Ninguna (este estado no la necesita).' : (
+            <ul>{evs.map((v) => <li><a href={v.original_url} target="_blank" rel="noopener">{v.title ?? v.original_url}</a> · {v.outlet_or_body}{v.published_date && `, ${formatPeriod(v.published_date)}`}{v.relevant_excerpt && <> · «{v.relevant_excerpt}»</>}</li>)}</ul>
+          )}</dd>
+          <dt>Preparada por</dt><dd>{x.evaluated_by} · {fmt(x.evaluated_at)}</dd>
+        </dl>
+        {canDecide && (
+          <div class="actions">
+            <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+              <input type="hidden" name="volver" value="/admin/evaluaciones" /><input type="hidden" name="objetivo" value={x.id} />
+              <input type="text" name="nota" maxlength="500" placeholder="Nota (opcional)" />
+              <button name="accion" value="aprobar_evaluacion">Aprobar</button>
+            </form>
+            <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+              <input type="hidden" name="volver" value="/admin/evaluaciones" /><input type="hidden" name="objetivo" value={x.id} />
+              <input type="text" name="nota" maxlength="1000" placeholder="Motivo del rechazo (obligatorio)" required minlength="5" />
+              <button name="accion" value="rechazar_evaluacion" class="secondary">Rechazar</button>
+            </form>
+          </div>
+        )}
+      </section>
+    );
+  })}
+
+  {decided.length > 0 && (
+    <>
+      <h2>Últimas decisiones</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Compromiso</th><th>Estado propuesto</th><th>Decisión</th><th>Por</th><th>Fecha (UTC)</th><th>Motivo</th></tr></thead>
+        <tbody>{decided.map((r) => <tr><td><a href={`/compromisos/${r.public_code}`}>{r.public_code}</a></td><td>{label(r.status)}</td><td>{r.decision}</td><td>{r.by_name ?? '—'}</td><td>{fmt(r.decided_at)}</td><td class="muted">{r.reason ?? ''}</td></tr>)}</tbody>
+      </table></div>
+    </>
+  )}
+</Admin>
+
+<style>
+  .ev { margin: 12px 0; }
+  .ev h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  .change { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ficha { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  .ficha dt { font-weight: 600; }
+  .ficha dd { margin: 0; }
+  .ficha ul { margin: 0; padding-left: 18px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  @media (max-width: 640px) { .ficha { grid-template-columns: 1fr; } }
+</style>

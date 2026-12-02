@@ -50,6 +50,14 @@ function newStatement(db, id, commitmentId, party, { approved = true, verificati
       id, commitmentId, party, kind, evidence, verification, approved ? 'u-editor' : null, approved ? '2026-11-30' : null, page);
 }
 
+/** Toma de posesión FICTICIA (necesaria desde 0022 para evaluar con un estado distinto de «no evaluable»). */
+function inauguration(db, date = '2020-01-15') {
+  run(db, `INSERT INTO legislatures (id, number) VALUES ('L-PRUEBA', 99)`);
+  run(db, `UPDATE settings SET value = 'L-PRUEBA' WHERE key = 'legislatura_referencia'`);
+  run(db, `INSERT INTO legislature_events (id, legislature_id, kind, event_date, status, description, source_title, source_url, approved_by, approved_at)
+           VALUES ('toma-prueba', 'L-PRUEBA', 'toma_posesion', ?, 'ocurrido', 'Toma de posesión ficticia', 'Fuente ficticia de prueba', 'https://example.invalid/boe', 'u-editor', '2020-01-15')`, date);
+}
+
 function approve(db, id) {
   run(db, `UPDATE commitments SET workflow_status = 'aprobado', approved_by = 'u-editor', approved_at = '2026-11-30', updated_by = 'u-editor' WHERE id = ?`, id);
 }
@@ -344,6 +352,7 @@ describe('Metodologías y evaluaciones', () => {
     newCommitment(db, 'c1');
     run(db, `INSERT INTO methodologies (id, commitment_id, version, commitment_type, description_plain, created_by)
              VALUES ('m1', 'c1', 1, 'cuantitativo', 'Explicación en lenguaje claro', 'u-revisor')`);
+    inauguration(db);
   });
 
   const insertEval = (id, status, extra = '') => run(db,
@@ -661,5 +670,54 @@ describe('Registro de tareas del propietario', () => {
     run(db, `INSERT INTO owner_task_log (task_id, user_id, note) VALUES ('tarea-prueba', 'u-editor', 'hecho')`);
     rejects(() => run(db, `UPDATE owner_task_log SET note = 'x'`), /no se modifica/);
     rejects(() => run(db, `DELETE FROM owner_task_log`), /no se borra/);
+  });
+});
+
+// ── Flujo de evaluación (migración 0022) — datos FICTICIOS ──
+describe('Flujo de evaluación', () => {
+  let db;
+  beforeEach(() => {
+    db = freshDb(); seedUsers(db);
+    newCommitment(db, 'c1');
+    run(db, `INSERT INTO methodologies (id, commitment_id, version, commitment_type, description_plain, created_by)
+             VALUES ('m1', 'c1', 1, 'cuantitativo', 'Explicación en lenguaje claro', 'u-revisor')`);
+    run(db, `INSERT INTO methodology_approvals (methodology_id, approved_by) VALUES ('m1', 'u-editor')`);
+  });
+  const ev = (id, status) => run(db, `INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES (?, 'c1', 'm1', ?, 'Justificación ficticia', 'asistente')`, id, status);
+  const evidence = (id, approved) => run(db, `INSERT INTO evidences (id, kind, original_url, accessed_at, created_by, approved_by, approved_at)
+    VALUES (?, 'norma_juridica', 'https://example.invalid/boe', '2030-01-01', 'asistente', ?, ?)`, id, approved ? 'u-editor' : null, approved ? '2030-01-01' : null);
+  test('antes de la toma de posesión solo cabe «no evaluable»', () => {
+    rejects(() => ev('e1', 'en_ejecucion'), /toma de posesión/);
+    ev('e0', 'no_evaluable');
+    inauguration(db, '2099-01-01'); // toma futura: tampoco
+    rejects(() => ev('e2', 'en_ejecucion'), /toma de posesión/);
+  });
+  test('un estado que afirma algo necesita una prueba aprobada; «sin avances» no', () => {
+    inauguration(db);
+    ev('e1', 'cumplido');
+    rejects(() => run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e1', 'u-editor')`), /prueba oficial/);
+    evidence('p1', false);
+    run(db, `INSERT INTO evaluation_evidences (evaluation_id, evidence_id) VALUES ('e1', 'p1')`);
+    rejects(() => run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e1', 'u-editor')`), /sin aprobar|prueba oficial/);
+    run(db, `UPDATE evidences SET approved_by = 'u-editor', approved_at = '2030-01-02' WHERE id = 'p1'`);
+    run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e1', 'u-editor')`);
+    assert.equal(get(db, `SELECT evaluation_status FROM commitments WHERE id = 'c1'`).evaluation_status, 'cumplido');
+    evidence('p2', true);
+    rejects(() => run(db, `INSERT INTO evaluation_evidences (evaluation_id, evidence_id) VALUES ('e1', 'p2')`), /ya está decidida/);
+    ev('e2', 'sin_avances_acreditados');
+    run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e2', 'u-editor')`);
+  });
+  test('rechazos: solo editores, con motivo; no se aprueba lo rechazado ni se rechaza lo aprobado; pendientes', () => {
+    inauguration(db);
+    ev('e1', 'sin_avances_acreditados'); ev('e2', 'sin_avances_acreditados');
+    assert.equal(all(db, `SELECT id FROM v_pending_evaluations`).length, 2);
+    rejects(() => run(db, `INSERT INTO evaluation_rejections (evaluation_id, rejected_by, reason) VALUES ('e1', 'u-revisor', 'motivo largo')`), /editor o administrador/);
+    rejects(() => run(db, `INSERT INTO evaluation_rejections (evaluation_id, rejected_by, reason) VALUES ('e1', 'u-editor', 'no')`), /CHECK/);
+    run(db, `INSERT INTO evaluation_rejections (evaluation_id, rejected_by, reason) VALUES ('e1', 'u-editor', 'Falta la fuente oficial')`);
+    rejects(() => run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e1', 'u-editor')`), /rechazada/);
+    run(db, `INSERT INTO evaluation_approvals (evaluation_id, approved_by) VALUES ('e2', 'u-editor')`);
+    rejects(() => run(db, `INSERT INTO evaluation_rejections (evaluation_id, rejected_by, reason) VALUES ('e2', 'u-editor', 'Motivo cualquiera')`), /ya está aprobada/);
+    assert.equal(all(db, `SELECT id FROM v_pending_evaluations`).length, 0);
+    rejects(() => run(db, `DELETE FROM evaluation_rejections`), /no se borran/);
   });
 });

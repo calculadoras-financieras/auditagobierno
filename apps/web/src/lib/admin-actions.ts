@@ -17,7 +17,7 @@ export type ActionName =
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
   | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion'
-  | 'anotar_hito' | 'tarea_hecha';
+  | 'anotar_hito' | 'tarea_hecha' | 'aprobar_evaluacion' | 'rechazar_evaluacion';
 
 export interface ActionInput {
   accion: string;
@@ -263,6 +263,28 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, `candidato_${status}`, 'candidates', objetivo, nota),
         ]);
         return { ok: true, message: `Candidato marcado como ${status}.` };
+      }
+      case 'aprobar_evaluacion':
+      case 'rechazar_evaluacion': {
+        // Evaluaciones (0022): una persona aprueba (con sus pruebas) o rechaza (con motivo) cada propuesta.
+        // La base de datos impide aprobar sin prueba oficial, antes de la toma de posesión o lo ya rechazado.
+        const deny = needApprover(); if (deny) return deny;
+        const ev = await db.prepare('SELECT id, public_code, status FROM v_pending_evaluations WHERE id = ?').bind(objetivo).first<{ id: string; public_code: string; status: string }>();
+        if (!ev) return { ok: false, message: 'Esa propuesta no existe o ya está decidida.' };
+        if (accion === 'rechazar_evaluacion') {
+          if (nota.trim().length < 5) return { ok: false, message: 'Escriba el motivo del rechazo (al menos 5 caracteres).' };
+          await run(db, [
+            insertSql('evaluation_rejections', { evaluation_id: ev.id, rejected_by: user.id, reason: nota.trim().slice(0, 1000) }),
+            audit(user, 'rechazar_evaluacion', 'evaluations', ev.id, nota),
+          ]);
+          return { ok: true, message: `Propuesta de ${ev.public_code} rechazada. Queda en el historial interno.` };
+        }
+        await run(db, [
+          `UPDATE evidences SET approved_by = ${sqlValue(user.id)}, approved_at = ${now}, updated_at = ${now} WHERE approved_at IS NULL AND id IN (SELECT evidence_id FROM evaluation_evidences WHERE evaluation_id = ${sqlValue(ev.id)});`,
+          insertSql('evaluation_approvals', { evaluation_id: ev.id, approved_by: user.id }),
+          audit(user, 'aprobar_evaluacion', 'evaluations', ev.id, `${ev.status}. ${nota}`.trim()),
+        ]);
+        return { ok: true, message: `Evaluación de ${ev.public_code} aprobada: el compromiso pasa a «${ev.status.replaceAll('_', ' ')}».` };
       }
       case 'tarea_hecha': {
         // Tareas periódicas del propietario: «Hecho» queda registrado (no se puede deshacer ni borrar).

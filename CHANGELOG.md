@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 02-12-2026 — Sistema de evaluación de promesas (en local, pendiente de publicar)
+- Propuestas en `data/evaluaciones/` con pruebas oficiales y programa `evaluations-load` (carga sin aprobar).
+- Panel › **Evaluaciones**: cada propuesta junto al criterio de su metodología; «Aprobar» (aprueba también sus pruebas) o «Rechazar» con motivo; últimas decisiones. Tarea del panel mientras haya propuestas pendientes.
+- Migración 0022: no se evalúa antes de la toma de posesión; estados afirmativos con prueba aprobada obligatoria; rechazos de solo inserción.
+- Ficha pública: «Historial de evaluaciones» con estado, fechas, explicación y pruebas.
+- Probado: 313 pruebas; en local, la base de datos rechazó una evaluación «en ejecución» por no haber toma de posesión; se aprobó y se rechazó una propuesta de prueba «no evaluable» (solo en la base local, PP-ADM-0016); recorrido de 563 páginas sin problemas.
+
 ## 02-12-2026 — 4 estadísticas nuevas de Eurostat y tarea de los visados (aprobadas por el propietario y publicadas en pruebas)
 - Jóvenes que ni estudian ni trabajan (15-29 años; desde 2021 por el corte de la EPA; 2025 = 11,5 %), paro de larga duración (desde 2021; 2026-T2 = 3,2 % de la población activa), personas sin atención médica por listas de espera (2025 = 1,5 %) y poder adquisitivo de los hogares (renta disponible real por habitante, 2026-T2 = 108,67 con 2010 = 100). Cada una con su control de actualización. Aprobadas por el propietario y cargadas en pruebas; la web de pruebas tiene 47 indicadores.
 - Panel › Tareas: nueva tarea única «Confirmar los títulos de las columnas de la tabla de visados» y las tareas únicas se pueden cerrar con «Hecho»; la de Interior recuerda descargar también los informes de 2021-2025 la primera vez.

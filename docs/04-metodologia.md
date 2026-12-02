@@ -134,3 +134,11 @@ El sistema almacenará estas fechas con estado `hipótesis` hasta que se publiqu
 - Cada compromiso tiene una metodología versionada (`data/metodologias/`) aprobada antes de evaluar: periodo (desde la toma de posesión publicada en el BOE), fuentes, normas afectadas con su identificador del BOE, pasos, fórmula y qué significa cada estado. Las del lote 1 se aprobaron el 01-12-2026 (M-015).
 - La vigilancia automática del BOE (diaria) y de derogaciones (mensual) solo genera **alertas** con un estado sugerido; una persona decide. Nunca se evalúa ni publica de forma automática.
 - La versión pública y en lenguaje claro de esta metodología está en la página `/metodologia` de la web.
+
+## 13. Flujo de evaluación (02-12-2026, T-057)
+
+1. **Propuesta.** Claude (o un editor) prepara una propuesta en `data/evaluaciones/<CÓDIGO>/<id>.json`: estado, explicación en lenguaje claro, fecha de los hechos y **pruebas oficiales** (BOE, Consejo de Ministros, Cortes, estadística oficial; una noticia no basta). Se carga sin aprobar con `npm run evaluations-load -w @ag/commitments -- --target … --write`.
+2. **Revisión humana.** En el panel › **Evaluaciones** la propuesta aparece junto al **criterio que fijó su metodología** para ese estado. La persona la **aprueba** (se aprueban también sus pruebas) o la **rechaza** con motivo. Mientras haya propuestas pendientes, el panel muestra una tarea.
+3. **Reglas que impone la base de datos** (migraciones 0005 y 0022): no se evalúa sin metodología aprobada y vigente; ningún estado distinto de «no evaluable» antes de la toma de posesión anotada; los estados que afirman algo necesitan al menos una prueba aprobada («sin avances acreditados» y «no evaluable» no); no se aprueba lo rechazado ni se rechaza lo aprobado; nada se modifica ni se borra.
+4. **Publicación.** Al aprobarse, la promesa cambia de estado en la web y su ficha muestra el **historial de evaluaciones** con sus pruebas.
+

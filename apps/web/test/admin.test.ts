@@ -231,6 +231,38 @@ describe('Acciones del panel', () => {
     expect((d1.raw.prepare(`SELECT COUNT(*) n FROM audit_log WHERE action = 'tarea_hecha'`).get() as { n: number }).n).toBe(1);
   });
 
+  describe('evaluaciones (0022)', () => {
+    beforeEach(() => {
+      const x = (q: string) => d1.raw.exec(q);
+      x(`UPDATE evidences SET approved_by = 'u-ed', approved_at = '2030-01-01' WHERE id = 'ev'`);
+      x(`UPDATE statements SET approved_by = 'u-ed', approved_at = '2030-01-01' WHERE id = 's'`);
+      x(`UPDATE commitments SET workflow_status = 'aprobado', approved_by = 'u-ed', approved_at = '2030-01-01' WHERE id = 'pp-viv-9001'`);
+      x(`UPDATE commitments SET workflow_status = 'publicado', published_at = '2030-01-01' WHERE id = 'pp-viv-9001'`);
+      x(`INSERT INTO methodology_approvals (methodology_id, approved_by) VALUES ('pp-viv-9001--m1', 'u-ed')`);
+      x(`INSERT INTO legislatures (id, number) VALUES ('L-PRUEBA', 99)`);
+      x(`UPDATE settings SET value = 'L-PRUEBA' WHERE key = 'legislatura_referencia'`);
+      x(`INSERT INTO legislature_events (id, legislature_id, kind, event_date, status, description, source_title, source_url, approved_by, approved_at) VALUES ('t', 'L-PRUEBA', 'toma_posesion', '2020-01-01', 'ocurrido', 'Toma ficticia de prueba', 'Fuente ficticia de prueba', 'https://example.invalid/boe', 'u-ed', '2020-01-01')`);
+      x(`INSERT INTO evidences (id, kind, original_url, accessed_at, created_by) VALUES ('boe-f', 'norma_juridica', 'https://example.invalid/boe-f', '2030-01-02', 'asistente')`);
+      x(`INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES ('ev-1', 'pp-viv-9001', 'pp-viv-9001--m1', 'en_ejecucion', 'Justificación ficticia de prueba', 'asistente')`);
+      x(`INSERT INTO evaluation_evidences (evaluation_id, evidence_id) VALUES ('ev-1', 'boe-f')`);
+      x(`INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES ('ev-2', 'pp-viv-9001', 'pp-viv-9001--m1', 'cumplido', 'Otra justificación ficticia', 'asistente')`);
+    });
+    test('aprobar: aprueba sus pruebas y cambia el estado del compromiso; un revisor no puede', async () => {
+      expect((await act(revisor, 'aprobar_evaluacion', 'ev-1')).ok).toBe(false);
+      const r = await act(admin, 'aprobar_evaluacion', 'ev-1');
+      expect(r.ok).toBe(true);
+      expect((d1.raw.prepare(`SELECT evaluation_status FROM commitments WHERE id = 'pp-viv-9001'`).get() as { evaluation_status: string }).evaluation_status).toBe('en_ejecucion');
+      expect((d1.raw.prepare(`SELECT approved_by FROM evidences WHERE id = 'boe-f'`).get() as { approved_by: string }).approved_by).toBe('u-adm');
+      expect((await act(admin, 'aprobar_evaluacion', 'ev-1')).message).toMatch(/ya está decidida/);
+    });
+    test('un estado afirmativo sin prueba no se aprueba; rechazar exige motivo', async () => {
+      expect((await act(admin, 'aprobar_evaluacion', 'ev-2')).message).toMatch(/prueba oficial/);
+      expect((await act(admin, 'rechazar_evaluacion', 'ev-2', 'no')).ok).toBe(false);
+      expect((await act(admin, 'rechazar_evaluacion', 'ev-2', 'Falta la prueba oficial')).ok).toBe(true);
+      expect((d1.raw.prepare(`SELECT COUNT(*) n FROM v_pending_evaluations`).get() as { n: number }).n).toBe(1);
+    });
+  });
+
   describe('hitos de la legislatura (M-031)', () => {
     const base = { tipo: 'toma_posesion', fecha: '2026-01-15', estado: 'ocurrido', descripcion: 'Toma de posesión ficticia de prueba', fuente_titulo: 'Documento ficticio de prueba', fuente_url: 'https://www.boe.es/ficticio', fuente_ref: 'BOE-A-2026-1' };
     beforeEach(() => {

@@ -21,7 +21,7 @@ const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.
 if (!data) {
   return new Response('Compromiso no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
-const { commitment: c, statements, indicators, history, evaluation, methodology, corrections } = data;
+const { commitment: c, statements, indicators, history, evaluation, evaluations, methodology, corrections } = data;
 const status = EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUATION_STATUS_INFO];
 const changes = history
   .map((h) => ({ date: h.changed_at, fields: changedFields(h.snapshot_before, h.snapshot_after) }))
@@ -188,6 +188,27 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     )}
   </section>
 
+  <section class="panel block" id="evaluaciones">
+    <h3>Historial de evaluaciones</h3>
+    {evaluations.length === 0 ? (
+      <p class="note">Todavía no hay ninguna evaluación aprobada. La evaluación empieza con la toma de posesión del Gobierno y cada cambio de estado necesita pruebas oficiales y la aprobación de una persona.</p>
+    ) : (
+      <ol class="evals">
+        {evaluations.map((e) => (
+          <li>
+            <p class="eval-head"><StatusBadge status={e.status} /> <span class="muted">aprobada el {formatDate(e.approved_at)}{e.data_reference_date && ` · hechos a ${formatPeriod(e.data_reference_date)}`}</span></p>
+            <p>{e.justification}</p>
+            {e.evidences.length > 0 && (
+              <ul class="eval-ev">{e.evidences.map((v) => (
+                <li><a href={v.original_url} rel="noopener" target="_blank">{v.title ?? v.original_url}</a>{v.outlet_or_body && ` · ${v.outlet_or_body}`}{v.published_date && `, ${formatPeriod(v.published_date)}`}{v.relevant_excerpt && <> · «{v.relevant_excerpt}»</>}</li>
+              ))}</ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
   <section class="panel block">
     <h3>Evidencias y verificación</h3>
     {statements.map((s) => (
@@ -242,6 +263,10 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   .stat-text { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; margin-top: 4px; }
   .countdown { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
   .countdown.expired { color: var(--err); }
+  .evals { margin: 0; padding-left: 18px; }
+  .evals > li + li { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .eval-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
+  .eval-ev { margin: 4px 0 0; padding-left: 18px; font-size: 0.92rem; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; margin-top: 14px; }
   .two.single { grid-template-columns: 1fr; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }

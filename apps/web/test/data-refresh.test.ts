@@ -36,7 +36,7 @@ describe('registro de actualización', () => {
 });
 
 describe('tareas del propietario', () => {
-  const ctx: TaskContext = { pendingReview: 3, pendingAlerts: 0, doubtfulCandidates: 0, hasInauguration: false, dataProblems: 0, waitingListLatest: null, expiredDeadlines: [] };
+  const ctx: TaskContext = { pendingReview: 3, pendingAlerts: 0, doubtfulCandidates: 0, hasInauguration: false, dataProblems: 0, waitingListLatest: null, expiredDeadlines: [], pendingEvaluations: 0 };
   const T: OwnerTask[] = [
     { id: 'quincenal', title: 'Q', everyDays: 15, why: 'w', steps: () => ['s'] },
     { id: 'si-hay', title: 'S', everyDays: 7, why: 'w', steps: () => ['s'], active: (c) => c.pendingReview > 0, count: (c) => c.pendingReview },

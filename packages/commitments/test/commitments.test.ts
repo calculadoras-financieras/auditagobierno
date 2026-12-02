@@ -172,7 +172,13 @@ describe('Metodologías', () => {
 
   test('importar no aprueba; sin aprobación no se puede evaluar; aprobada se ve en la web', async () => {
     expect((await syncMethodologies(db, [METHOD])).created).toEqual(['PP-VIV-0001']);
-    const evalSql = `INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES ('e1', 'pp-viv-0001', '${methodologyId('PP-VIV-0001', 1)}', 'en_ejecucion', 'prueba', 'system:motor')`;
+    // Toma de posesión FICTICIA: desde la migración 0022 no se evalúa sin ella.
+    await db.exec([
+      `INSERT INTO legislatures (id, number) VALUES ('L-PRUEBA', 99)`,
+      `UPDATE settings SET value = 'L-PRUEBA' WHERE key = 'legislatura_referencia'`,
+      `INSERT INTO legislature_events (id, legislature_id, kind, event_date, status, description, source_title, source_url, approved_by, approved_at) VALUES ('t', 'L-PRUEBA', 'toma_posesion', '2020-01-01', 'ocurrido', 'Toma ficticia de prueba', 'Fuente ficticia de prueba', 'https://example.invalid/boe', 'u-ed', '2020-01-01')`,
+    ]);
+    const evalSql =`INSERT INTO evaluations (id, commitment_id, methodology_id, status, justification, evaluated_by) VALUES ('e1', 'pp-viv-0001', '${methodologyId('PP-VIV-0001', 1)}', 'en_ejecucion', 'prueba', 'system:motor')`;
     await expect(db.exec([evalSql])).rejects.toThrow(/metodología aprobada/);
     await db.exec(approveCommitmentSql('PP-VIV-0001', 'u-ed', true, 'prueba'));
     expect(await db.query('SELECT * FROM v_public_methodologies')).toHaveLength(0);
