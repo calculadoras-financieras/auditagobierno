@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 02-12-2026 — Construcción: lector de visados de obra (pendiente de confirmar las columnas)
+- Descargada con autorización la tabla 6 de visados de dirección de obra (09010600.xls, 1,1 MB; fuera de Git). Lector nuevo (`visados.ts`): valida el título y, en cada mes, las sumas de la tabla (total = obra nueva + ampliación + reforma; obra nueva = sus tres destinos). 418 meses (nov-1991 a ago-2026), todas las sumas cuadran y los meses de cada año suman la fila anual. 2025: 166.426 viviendas en total; 139.016 en la columna que por las sumas es «obra nueva».
+- Las cabeceras de las columnas están en una imagen del fichero: no se registra ninguna ficha hasta que el propietario confirme los títulos.
+
 ## 02-12-2026 — Autónomos y tarea de plazos vencidos (aprobados por el propietario y publicados en pruebas)
 - Nueva serie de la Seguridad Social: trabajadores autónomos afiliados (RETA, incluido el SETA), suma exacta de dos columnas oficiales del fichero que ya se usaba. Oct-2026 = 3.501.598; desde 2018. Aprobada por el propietario y cargada en pruebas (106 meses); versión ea503b52. La web de pruebas tiene 43 indicadores.
 - Nueva tarea del panel «Revisar las promesas cuyo plazo ha vencido»: aparece cuando, tras la toma de posesión, vence el plazo propio de una promesa sin estado final (M-031: un plazo vencido no cambia el estado solo).

@@ -101,6 +101,7 @@
 - [ ] Subir a GitHub los cambios guardados (con autorización del propietario): la carga diaria automática usa el código de GitHub; hasta entonces no actualiza los indicadores añadidos el 02-12-2026.
 - [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
 - [ ] Averiguar por qué la tarea programada «Datos diarios» de GitHub no se ejecuta sola (solo hay ejecuciones manuales); el panel › Datos avisa si pasan más de 36 h.
+- [ ] Propietario: abrir data/raw/mivau-visados/09010600.xls en Excel y decir a Claude los títulos de las columnas D a J. Después, Claude registra la ficha de visados de obra nueva (construcción).
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
 
 ## Para abrir la web al público (Fase 18) — pendiente del propietario

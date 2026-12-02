@@ -76,3 +76,4 @@ export * from './mivau.ts';
 export * from './segsocial.ts';
 export * from './sepe.ts';
 export * from './sanidad.ts';
+export * from './visados.ts';

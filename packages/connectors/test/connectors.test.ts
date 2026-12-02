@@ -239,3 +239,31 @@ describe('Sanidad: listas de espera', () => {
     expect(() => sanidadSeriesFromFile(file.replace('2030-06-30', '2030-05-31'), 'leq-pacientes')).toThrow();
   });
 });
+
+// ── Visados de dirección de obra (celdas FICTICIAS con la forma de la tabla 09010600) ──
+import { parseVisados, visadosSeries } from '../src/visados.ts';
+describe('Visados de obra', () => {
+  const build = (rows: (string | number)[][]) => {
+    const m = new Map<string, string | number>();
+    m.set('1,0', '6.- VISADOS DE DIRECCIÓN DE OBRA. OBRA NUEVA, AMPLIACIÓN Y/O REFORMA DE EDIFICIOS');
+    m.set('5,0', 'TOTAL NACIONAL');
+    rows.forEach((r, i) => r.forEach((v, c) => { if (v !== '') m.set(`${7 + i},${c}`, v); }));
+    return m;
+  };
+  // total = nueva + ampliación + reforma; nueva = destino1 + destino2 + destino3
+  const ok = [[2031, '', '', 30, 20, 5, 15, 0, 2, 8], [2031, '', 'Feb', 16, 11, 3, 8, 0, 1, 4], ['', '', 'Ene', 14, 9, 2, 7, 0, 1, 4]];
+  test('lee los meses en orden y valida las sumas', () => {
+    const rows = parseVisados(build(ok));
+    expect(rows.map((r) => [r.year, r.month, r.cols[3], r.cols[4]])).toEqual([[2031, 1, 14, 9], [2031, 2, 16, 11]]);
+    const s = visadosSeries(rows, 'obra-nueva', { sourceUrl: 'https://x.invalid', fetchedAt: 't', payloadSha256: 'a'.repeat(64) });
+    expect(s.observations.map((o) => [o.period, o.valueNumeric])).toEqual([['2031-01', 9], ['2031-02', 11]]);
+  });
+  test('falla si las sumas no cuadran (la tabla ha cambiado)', () => {
+    const bad = ok.map((r) => [...r]); bad[1]![4] = 12;
+    expect(() => parseVisados(build(bad))).toThrow(/no cuadran/);
+  });
+  test('falla si el título no es el esperado', () => {
+    const m = build(ok); m.set('1,0', 'Otra tabla');
+    expect(() => parseVisados(m)).toThrow(/título/);
+  });
+});
