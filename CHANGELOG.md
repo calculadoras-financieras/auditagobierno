@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 02-12-2026 — Producción industrial, compraventa de viviendas e hipotecas (aprobadas por el propietario y publicadas en pruebas)
+- 3 series mensuales del INE comprobadas en directo (datos hasta septiembre de 2026, provisional): producción industrial, variación anual corregida de calendario (IPI14424, 2,1 %); compraventa de viviendas (ETDP1510, 54.548); hipotecas sobre viviendas (HPT34618, 46.469). Usan el conector del INE que ya existía.
+- Probado en local: 274 pruebas; recorrido de 563 páginas sin problemas. Aprobadas por el propietario y cargadas en pruebas (105 meses cada una, ene-2018 a sep-2026; las hipotecas fallaron una vez por la red y se cargaron al reintentar). La web de pruebas tiene 36 indicadores publicados.
+- Listas de espera sanitarias: el Ministerio de Sanidad solo las publica en PDF, dos veces al año; el último dato es de diciembre de 2025 (rectificado en septiembre de 2026). Sin conector automático; ver docs/10-conectores.md.
+
 ## 02-12-2026 — Conectores de paro registrado y afiliación (aprobados y publicados en pruebas) y principio M-030
 - Principio del propietario M-030: toda la web se centra en cómo cambia el país entre un Gobierno y otro, con las promesas electorales en el centro y lo que más preocupa a la gente.
 - Conectores nuevos `segsocial` (afiliados medios: total y extranjeros, desde 2018) y `sepe` (paro registrado, suma de municipios, desde 2019), con pruebas. Ficheros descargados con autorización del propietario (fuera de Git). Probado en local: oct-2026 afiliados 22.624.165; paro registrado 2.419.035.

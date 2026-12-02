@@ -38,6 +38,9 @@
 | 31 | Afiliados a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
 | 32 | Afiliados extranjeros a la Seguridad Social (media mensual) | Seguridad Social | mensual | personas |
 | 33 | Paro registrado en las oficinas de empleo | SEPE | mensual | personas |
+| 34 | Producción industrial: variación anual | INE | mensual | % (tasa de variación anual) |
+| 35 | Compraventa de viviendas (número al mes) | INE | mensual | viviendas |
+| 36 | Hipotecas sobre viviendas (número al mes) | INE | mensual | hipotecas |
 
 ## 1. Inflación (IPC): variación anual de los precios
 
@@ -537,6 +540,51 @@
 **Cómo se elabora y limitaciones.** Datos abiertos del SEPE «Paro registrado por municipio». El total de España es la suma de todos los municipios. En los municipios con menos de 5 parados el SEPE no da la cifra exacta por secreto estadístico y no se suman, por lo que el total puede quedar unos miles de personas por debajo del que publica el Ministerio de Trabajo en sus notas de prensa (la ficha de cada dato indica cuántos municipios faltan). No es la tasa de paro de la EPA: mide inscripciones en las oficinas, no una encuesta. Los fijos discontinuos sin actividad no cuentan como parados.
 
 *Nota interna:* Ficheros anuales Paro_por_municipios_AAAA_csv.csv en sede.sepe.gob.es (robots.txt permite la ruta). Comprobado el 02-12-2026: oct-2026 = 2.419.035 (1.587 municipios con «<5»). Relacionado con PP-EMP-0012. El fichero de 2020 no incluye diciembre de 2020: ese mes queda sin dato (no se estima).
+
+## 34. Producción industrial: variación anual
+
+- **Identificador:** `ine-produccion-industrial-variacion-anual`
+- **Organismo:** INE · **Serie:** `IPI14424`
+- **Periodicidad:** mensual · **Unidad:** % (tasa de variación anual) · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://www.ine.es/consul/serie.do?s=IPI14424
+- **Metodología oficial:** https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736145519&idp=1254735576715
+
+**Qué mide.** Cuánto ha aumentado o disminuido, en porcentaje, lo que produce la industria española (fábricas, minas, energía y agua) respecto al mismo mes del año anterior. Un valor negativo significa que se produce menos que hace un año.
+
+**Cómo se elabora y limitaciones.** Índice de Producción Industrial que el INE elabora cada mes con una encuesta a establecimientos industriales. Se usa la serie corregida de efectos de calendario (tiene en cuenta que un mes puede tener más o menos días laborables que el mismo mes del año anterior). Mide volumen de producción, no empleo ni facturación. El último mes es provisional y puede revisarse.
+
+*Nota interna:* INE IPI, tabla 60276, Total Nacional, Total industria, variación anual, datos ajustados de calendario. Comprobado el 02-12-2026: sep-2026 = 2,1 (provisional). Relacionado con VOX-IND-0003 (plan de reindustrialización).
+
+## 35. Compraventa de viviendas (número al mes)
+
+- **Identificador:** `ine-compraventa-viviendas`
+- **Organismo:** INE · **Serie:** `ETDP1510`
+- **Periodicidad:** mensual · **Unidad:** viviendas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://www.ine.es/consul/serie.do?s=ETDP1510
+- **Metodología oficial:** https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736171438&menu=ultiDatos&idp=1254735576606
+
+**Qué mide.** Número de viviendas que se han vendido en España en el mes, nuevas y usadas, según las inscripciones en los registros de la propiedad.
+
+**Cómo se elabora y limitaciones.** Estadística de Transmisiones de Derechos de la Propiedad del INE, elaborada con la información de los registros de la propiedad. Cuenta las compraventas cuando se inscriben en el registro, lo que ocurre algún tiempo después de la firma ante notario. Varía mucho según la época del año (agosto suele ser bajo), por lo que conviene comparar cada mes con el mismo mes del año anterior. El último mes es provisional.
+
+*Nota interna:* INE ETDP, tabla 6149, Total Nacional, Compraventa, Total viviendas, Número. Comprobado el 02-12-2026: sep-2026 = 54.548 (provisional). Relacionado con PP-VIV-0010 (aval para la compra) y PP-VIV-0014 (ITP).
+
+## 36. Hipotecas sobre viviendas (número al mes)
+
+- **Identificador:** `ine-hipotecas-viviendas`
+- **Organismo:** INE · **Serie:** `HPT34618`
+- **Periodicidad:** mensual · **Unidad:** hipotecas · **Cobertura:** España
+- **Histórico que se cargará:** desde 2018-01
+- **Fuente oficial:** https://www.ine.es/consul/serie.do?s=HPT34618
+- **Metodología oficial:** https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576606
+
+**Qué mide.** Número de hipotecas firmadas sobre viviendas en España en el mes, según las inscripciones en los registros de la propiedad. Indica cuántas familias financian la compra (u otra operación) con un préstamo garantizado por su vivienda.
+
+**Cómo se elabora y limitaciones.** Estadística de Hipotecas del INE, elaborada con la información de los registros de la propiedad. Cuenta las hipotecas cuando se inscriben en el registro, algún tiempo después de la firma. Incluye todas las hipotecas constituidas sobre viviendas, no solo las de compra. Varía mucho según la época del año, por lo que conviene comparar cada mes con el mismo mes del año anterior. El último mes es provisional.
+
+*Nota interna:* INE HPT, tabla 3200, Viviendas, Número de hipotecas, Total Nacional, «Base nueva», mensual. Comprobado el 02-12-2026: sep-2026 = 46.469 (provisional). Relacionado con PP-VIV-0010 (aval para la compra).
 
 ## Avisos que acompañarán siempre a estos datos
 

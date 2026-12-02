@@ -73,4 +73,5 @@ Común a todos (`src/http.ts`):
 
 ## Llegadas irregulares — sin conector automático
 - `interior.gob.es` responde 403 a clientes automáticos y su robots.txt veta los robots de Anthropic; el Portal de Transparencia solo tiene un informe de 2025; el portal de ACNUR prohíbe su API en robots.txt. Queda pendiente una vía semiautomática (el propietario descarga el informe quincenal y un script lo lee tras su aprobación).
+- Listas de espera sanitarias (Ministerio de Sanidad, SISLE-SNS): robots.txt de www.sanidad.gob.es permite la sección de estadísticas (comprobado el 02-12-2026), pero los datos solo se publican en PDF (resumen nacional y por comunidades), con corte en junio y diciembre. Último publicado: diciembre de 2025, rectificado el 24-09-2026 por datos de Castilla-La Mancha. Las cifras las aporta cada comunidad autónoma. No hay conector automático; una opción es transcribir las cifras nacionales de cada informe con doble comprobación y la página del PDF como fuente.
 
