@@ -6,7 +6,7 @@ export async function dashboard(db: D1Database) {
     db.prepare(`SELECT (SELECT COUNT(*) FROM methodologies m WHERE NOT EXISTS (SELECT 1 FROM methodology_approvals a WHERE a.methodology_id = m.id)) AS pendientes,
                        (SELECT COUNT(*) FROM v_public_methodologies) AS vigentes`),
     db.prepare(`SELECT (SELECT COUNT(*) FROM indicators WHERE approved_at IS NULL) AS pendientes, (SELECT COUNT(*) FROM indicators WHERE published_at IS NOT NULL) AS publicados`),
-    db.prepare(`SELECT COUNT(*) AS n FROM boe_alerts WHERE status = 'pendiente'`),
+    db.prepare(`SELECT (SELECT COUNT(*) FROM boe_alerts WHERE status = 'pendiente') + (SELECT COUNT(*) FROM cm_alerts WHERE status = 'pendiente') AS n`),
     db.prepare(`SELECT COUNT(*) AS n FROM fetch_runs WHERE status = 'error' AND started_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-7 days')`),
     db.prepare(`SELECT f.job, f.started_at, f.status, f.error FROM fetch_runs f WHERE f.started_at = (SELECT MAX(started_at) FROM fetch_runs g WHERE g.job = f.job) ORDER BY f.job`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente'`),
@@ -78,6 +78,14 @@ export async function boeAlerts(db: D1Database, status: string) {
   const s = ['pendiente', 'revisada', 'descartada'].includes(status) ? status : 'pendiente';
   const { results } = await db.prepare(`
     SELECT a.*, c.public_code FROM boe_alerts a LEFT JOIN commitments c ON c.id = a.commitment_id WHERE a.status = ? ORDER BY a.detected_at DESC LIMIT 200`).bind(s).all();
+  return results as Record<string, string | null>[];
+}
+
+/** Alertas de las referencias del Consejo de Ministros (0023), por estado. */
+export async function cmAlerts(db: D1Database, status: string) {
+  const s = ['pendiente', 'revisada', 'descartada'].includes(status) ? status : 'pendiente';
+  const { results } = await db.prepare(`
+    SELECT a.*, c.public_code FROM cm_alerts a LEFT JOIN commitments c ON c.id = a.commitment_id WHERE a.status = ? ORDER BY a.cm_date DESC, a.detected_at DESC LIMIT 200`).bind(s).all();
   return results as Record<string, string | null>[];
 }
 

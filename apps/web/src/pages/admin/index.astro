@@ -21,7 +21,7 @@ const enRevision = (d.commitments['en_revision'] ?? 0) + (d.commitments['candida
     <a class="card" href="/admin/compromisos?estado=en_revision"><span class="muted">Compromisos por revisar</span><strong>{enRevision}</strong></a>
     <a class="card" href="/admin/metodologias"><span class="muted">Metodologías por aprobar</span><strong>{d.methodologies.pendientes}</strong></a>
     <a class="card" href="/admin/indicadores"><span class="muted">Fichas de indicador por aprobar</span><strong>{d.indicators.pendientes}</strong></a>
-    <a class="card" href="/admin/alertas"><span class="muted">Alertas del BOE pendientes</span><strong>{d.alerts}</strong></a>
+    <a class="card" href="/admin/alertas"><span class="muted">Alertas pendientes (BOE y Consejo de Ministros)</span><strong>{d.alerts}</strong></a>
     <a class="card" href="/admin/sistema"><span class="muted">Errores de tareas (7 días)</span><strong>{d.errors7d}</strong></a>
   </div>
 

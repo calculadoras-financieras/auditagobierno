@@ -70,3 +70,23 @@ describe('propuestas de evaluación', () => {
     await expect(db.exec(statements)).rejects.toThrow(/toma de posesión/);
   });
 });
+
+// ── Vigilancia del Consejo de Ministros (datos FICTICIOS) ──
+import { matchCmReference, watchCmReferences } from '../src/cm-watch.ts';
+describe('vigilancia del Consejo de Ministros', () => {
+  const ref = { date: '2031-01-14', url: 'https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2031/20310114-referencia-x.aspx', items: [
+    { ministry: 'Vivienda', type: 'anteproyecto_ley' as const, title: 'ANTEPROYECTO DE LEY ficticio del suelo.' },
+    { ministry: 'Hacienda', type: 'acuerdo' as const, title: 'ACUERDO que modifica la Ley 99/2030 de prueba.' },
+    { ministry: 'Defensa', type: 'acuerdo' as const, title: 'ACUERDO ficticio sin relación.' },
+  ] };
+  const norms = [{ boeId: 'BOE-A-2030-1', shortName: 'Ley 99/2030', commitmentId: 'pp-viv-9001', derogationWatch: true }];
+  test('iniciativas legislativas y normas vigiladas; lo demás no genera alerta', () => {
+    expect(matchCmReference(ref, norms).map((a) => [a.rule, a.commitmentId])).toEqual([['iniciativa_legislativa', null], ['norma_afectada', 'pp-viv-9001']]);
+  });
+  test('repetir la vigilancia no duplica alertas', async () => {
+    const db = new SqliteDb(); seed(db, false);
+    await watchCmReferences(db, [ref], { norms });
+    const r = await watchCmReferences(db, [ref], { norms });
+    expect(r.pending).toBe(2);
+  });
+});

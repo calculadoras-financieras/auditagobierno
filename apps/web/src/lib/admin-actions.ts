@@ -102,11 +102,15 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
       case 'revisar_alerta':
       case 'descartar_alerta': {
         if (objetivo.length > 300) return { ok: false, message: 'Alerta no válida.' };
+        // Las alertas del Consejo de Ministros (0023) llegan con el prefijo «cm:»; las del BOE, sin prefijo.
+        const isCm = objetivo.startsWith('cm:');
+        const table = isCm ? 'cm_alerts' : 'boe_alerts';
+        const alertId = isCm ? objetivo.slice(3) : objetivo;
         if (accion === 'descartar_alerta' && nota.trim().length < 5) return { ok: false, message: 'Indica por qué se descarta la alerta.' };
         const status = accion === 'revisar_alerta' ? 'revisada' : 'descartada';
         await run(db, [
-          `UPDATE boe_alerts SET status = ${sqlValue(status)}, reviewed_by = ${sqlValue(user.id)}, reviewed_at = ${now}, review_note = ${sqlValue(nota.slice(0, 1000) || null)} WHERE id = ${sqlValue(objetivo)} AND status = 'pendiente';`,
-          audit(user, status === 'revisada' ? 'revisar_alerta' : 'descartar_alerta', 'boe_alerts', objetivo, nota),
+          `UPDATE ${table} SET status = ${sqlValue(status)}, reviewed_by = ${sqlValue(user.id)}, reviewed_at = ${now}, review_note = ${sqlValue(nota.slice(0, 1000) || null)} WHERE id = ${sqlValue(alertId)} AND status = 'pendiente';`,
+          audit(user, status === 'revisada' ? 'revisar_alerta' : 'descartar_alerta', table, alertId, nota),
         ]);
         return { ok: true, message: `Alerta marcada como ${status}.` };
       }

@@ -126,14 +126,14 @@ export const OWNER_TASKS: OwnerTask[] = [
   },
   {
     id: 'alertas-boe',
-    title: 'Revisar las alertas del BOE',
+    title: 'Revisar las alertas del BOE y del Consejo de Ministros',
     everyDays: 7,
-    why: 'La vigilancia diaria del BOE detecta normas que pueden afectar a una promesa; una persona decide si es así.',
+    why: 'La vigilancia diaria del BOE y de las referencias del Consejo de Ministros detecta normas y proyectos que pueden afectar a una promesa; una persona decide si es así.',
     steps: () => [
-      'En el panel, entre en «Alertas del BOE».',
-      'Abra cada alerta y decida si afecta a la promesa indicada (revisar) o no (descartar).',
+      'En el panel, entre en «Alertas».',
+      'Abra cada alerta y decida si afecta a alguna promesa. Si afecta, escriba cuál en la nota y pulse «Marcar como revisada»; Claude preparará la propuesta de evaluación. Si no, escriba el motivo y descártela.',
     ],
-    link: { href: '/admin/alertas', label: 'Ir a Alertas del BOE' },
+    link: { href: '/admin/alertas', label: 'Ir a Alertas' },
     active: (c) => c.pendingAlerts > 0,
     count: (c) => c.pendingAlerts,
   },
@@ -223,7 +223,7 @@ export const needsAttention = (v: TaskView[]) => v.filter((t) => t.status !== 'p
 export async function loadTaskContext(db: D1Database, dataProblems: number): Promise<TaskContext> {
   const [r, a, d, i, w, ins, pl, pe] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_review'),
-    db.prepare(`SELECT COUNT(*) AS n FROM boe_alerts WHERE status = 'pendiente'`),
+    db.prepare(`SELECT (SELECT COUNT(*) FROM boe_alerts WHERE status = 'pendiente') + (SELECT COUNT(*) FROM cm_alerts WHERE status = 'pendiente') AS n`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente' AND triage = 'dudosa'`),
     db.prepare(`SELECT COUNT(*) AS n FROM v_public_legislature_events e WHERE e.kind = 'toma_posesion' AND e.status = 'ocurrido'
                   AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),

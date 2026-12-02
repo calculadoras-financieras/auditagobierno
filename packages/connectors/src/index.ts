@@ -77,3 +77,4 @@ export * from './segsocial.ts';
 export * from './sepe.ts';
 export * from './sanidad.ts';
 export * from './visados.ts';
+export * from './moncloa.ts';

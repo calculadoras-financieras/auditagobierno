@@ -45,7 +45,8 @@
 - [x] Fase 14: candidatos cargados en la base de pruebas y bandeja `/admin/candidatos` publicada (01-12-2026).
 - [ ] Revisar los candidatos en el panel, empezando por vivienda, economía, empleo, inmigración y sanidad (propietario).
 - [ ] Preparar las fichas de compromiso (lote 2) de los candidatos aceptados, con la cita comprobada contra el PDF.
-- [ ] Fase 13 (resto): vigilancia de documentos nuevos de las fuentes (webs de partidos, Moncloa) respetando robots.txt.
+- [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (02-12-2026; pendiente de publicar en pruebas).
+- [ ] Fase 13 (resto): vigilancia de documentos nuevos de las webs de los partidos, respetando robots.txt.
 - [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación.
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).

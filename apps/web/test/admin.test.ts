@@ -231,6 +231,13 @@ describe('Acciones del panel', () => {
     expect((d1.raw.prepare(`SELECT COUNT(*) n FROM audit_log WHERE action = 'tarea_hecha'`).get() as { n: number }).n).toBe(1);
   });
 
+  test('alertas del Consejo de Ministros: se revisan con el prefijo «cm:» y quedan en el historial', async () => {
+    d1.raw.exec(`INSERT INTO cm_alerts (id, rule, cm_date, ministry, item_type, title, url) VALUES ('a1', 'iniciativa_legislativa', '2031-01-14', 'Vivienda', 'anteproyecto_ley', 'Anteproyecto ficticio', 'https://www.lamoncloa.gob.es/x')`);
+    expect((await act(editor, 'descartar_alerta', 'cm:a1', 'no')).ok).toBe(false);
+    expect((await act(editor, 'revisar_alerta', 'cm:a1', 'Corresponde a PP-VIV-9001')).ok).toBe(true);
+    expect((d1.raw.prepare(`SELECT status, review_note FROM cm_alerts WHERE id = 'a1'`).get() as { status: string }).status).toBe('revisada');
+  });
+
   describe('evaluaciones (0022)', () => {
     beforeEach(() => {
       const x = (q: string) => d1.raw.exec(q);

@@ -267,3 +267,30 @@ describe('Visados de obra', () => {
     expect(() => parseVisados(m)).toThrow(/título/);
   });
 });
+
+// ── Referencias del Consejo de Ministros (HTML FICTICIO con la estructura real) ──
+import { cmItemType, htmlText, parseCmIndex, parseCmReference } from '../src/moncloa.ts';
+describe('La Moncloa: referencias', () => {
+  const url = 'https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2031/20310114-referencia-rueda-de-prensa-ministros.aspx';
+  const html = `<html><section><h2>SUMARIO</h2><h3>Vivienda y Agenda Urbana</h3><div><ul>
+    <li>ANTEPROYECTO DE LEY ficticio del suelo.</li><li>ACUERDO por el que se autoriza algo ficticio por importe de 1.000 euros.</li></ul></div>
+    <h3>Hacienda</h3><div><ul><li>REAL DECRETO-LEY ficticio de medidas fiscales que modifica la Ley 99/2030.</li><li>A CUERDO con errata ficticia.</li></ul></div>
+    <h2>Desarrollo</h2><h3>Otra cosa</h3><ul><li>No debe leerse</li></ul></section></html>`;
+  test('lee ministerio, tipo y título solo del sumario', () => {
+    const r = parseCmReference(html, url);
+    expect(r.date).toBe('2031-01-14');
+    expect(r.items.map((i) => [i.ministry, i.type])).toEqual([
+      ['Vivienda y Agenda Urbana', 'anteproyecto_ley'], ['Vivienda y Agenda Urbana', 'acuerdo'], ['Hacienda', 'real_decreto_ley'], ['Hacienda', 'acuerdo'],
+    ]);
+  });
+  test('tipos, entidades e índice', () => {
+    expect(cmItemType('PROYECTO DE LEY Orgánica ficticia')).toBe('proyecto_ley');
+    expect(cmItemType('Real Decreto por el que…')).toBe('real_decreto');
+    expect(htmlText('Econom&iacute;a &amp; m&aacute;s&nbsp;<b>x</b>')).toBe('Economía & más x');
+    expect(parseCmIndex('<a href="/consejodeministros/referencias/Paginas/2031/20310107-referencia-rueda-de-prensa-ministros.aspx">a</a><a href="/consejodeministros/referencias/Paginas/2031/20310114-referencia-rueda-de-prensa-ministros.aspx">b</a>'))
+      .toEqual([url, url.replace('20310114', '20310107')]);
+  });
+  test('rechaza páginas sin sumario', () => {
+    expect(() => parseCmReference('<html>nada</html>', url)).toThrow(/SUMARIO/);
+  });
+});

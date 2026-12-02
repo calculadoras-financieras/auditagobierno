@@ -32,7 +32,8 @@
     "criteria": "node scripts/criteria.ts",
     "publish-delegated": "node scripts/publish-delegated.ts",
     "legislature": "node scripts/legislature.ts",
-    "evaluations-load": "node scripts/evaluations-load.ts"
+    "evaluations-load": "node scripts/evaluations-load.ts",
+    "cm-daily": "node scripts/cm-daily.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

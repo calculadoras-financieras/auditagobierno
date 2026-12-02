@@ -721,3 +721,16 @@ describe('Flujo de evaluación', () => {
     rejects(() => run(db, `DELETE FROM evaluation_rejections`), /no se borran/);
   });
 });
+
+// ── Alertas del Consejo de Ministros (migración 0023) — datos FICTICIOS ──
+describe('Alertas del Consejo de Ministros', () => {
+  test('una alerta se revisa una vez y no se borra; dirección de La Moncloa obligatoria', () => {
+    const db = freshDb(); seedUsers(db);
+    const ins = (id, url) => run(db, `INSERT INTO cm_alerts (id, rule, cm_date, ministry, item_type, title, url) VALUES (?, 'iniciativa_legislativa', '2031-01-14', 'Vivienda', 'anteproyecto_ley', 'Anteproyecto ficticio', ?)`, id, url);
+    rejects(() => ins('a0', 'https://example.invalid/x'), /CHECK/);
+    ins('a1', 'https://www.lamoncloa.gob.es/x');
+    run(db, `UPDATE cm_alerts SET status = 'revisada', reviewed_by = 'u-editor', reviewed_at = '2031-01-15' WHERE id = 'a1'`);
+    rejects(() => run(db, `UPDATE cm_alerts SET status = 'descartada' WHERE id = 'a1'`), /no se modifica/);
+    rejects(() => run(db, `DELETE FROM cm_alerts`), /no se borran/);
+  });
+});
