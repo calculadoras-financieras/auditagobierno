@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 02-12-2026 — Pensión media de la Seguridad Social (probada en local; sin publicar)
+- Lector propio de Excel moderno (.xlsx) sin dependencias (`xlsx.ts`).
+- Conector `pensiones.ts`: lee la tabla por régimen y clase de los Excel mensuales «REG<AAAAMM>.xlsx» de la Seguridad Social, localizando todo por su texto (tres disposiciones distintas desde 2020). Programa `pensiones-extract` (descarga autorizada por el propietario): 76 meses, de agosto de 2020 a noviembre de 2026, con enlace y huella de cada Excel en `data/series/segsocial-pensiones.json`. El conector añade solo cada mes nuevo desde la página del último mes.
+- Dos fichas nuevas (sin aprobar): pensión media contributiva del sistema (nov-2026 = 1.379,05 €/mes) y pensión media de jubilación (1.580,58 €/mes). Comprobación semanal; aviso si el último dato tiene más de 45 días.
+- 12 pruebas nuevas (334 en total); typecheck sin errores; ficha y gráfica comprobadas en la web local.
+
 ## 02-12-2026 — Cierre de lo pendiente del plan sin aprobaciones (publicado en pruebas)
 - Auditoría de citas `npm run verify-quotes -w @ag/commitments`: las 710 citas publicadas aparecen literalmente en su página del programa y la huella de los dos PDF es correcta.
 - Fase 17 · pruebas de carga (`npm run load-test -w @ag/web`, solo contra la web local): sin errores con 20 visitas simultáneas. Optimizaciones (T-059): migración 0024 (vista de observaciones con índices, equivalencia comprobada dato a dato), recuento en una pasada y minigráficas de 7 años. «Indicadores»: 65 → 25 ms por visita; con 20 simultáneas, p95 1.037 → 479 ms.

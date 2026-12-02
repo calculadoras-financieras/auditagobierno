@@ -156,7 +156,7 @@ describe('Catálogo', () => {
   test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
     expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
     for (const c of CATALOG) {
-      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es|www\.sanidad\.gob\.es)\//);
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es|www\.sanidad\.gob\.es|www\.seg-social\.es)\//);
       expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es|www\.boe\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
       // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).

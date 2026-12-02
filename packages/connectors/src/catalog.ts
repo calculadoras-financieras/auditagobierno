@@ -12,7 +12,7 @@ export interface CatalogEntry {
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
   source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' | 'autonomos' } | { sepe: 'paro-registrado' }
-    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' };
+    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' } | { pensiones: 'media-total' | 'media-jubilacion' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
   unit: string;
@@ -836,6 +836,42 @@ export const CATALOG: CatalogEntry[] = [
     historyFrom: "2018-01-01",
     refresh: { check: "diaria", calendar: "El segundo día hábil del mes siguiente.", maxAgeDays: 45 },
     notes: "Mismo fichero que segsocial-afiliados-medios: fila TOTAL, columnas «RÉGIMEN ESPECIAL TRABAJADORES AUTÓNOMOS(NO SETA)» + «(SETA)». Comprobado el 02-12-2026: oct-2026 = 3.501.598 (3.344.364,95 + 157.232,57). Relacionado con PP-EMP-0007, VOX-EMP-0001 y PP-EMP-0001.",
+  },
+  {
+    id: "segsocial-pension-media",
+    name: "Pensión media contributiva (todas las pensiones del sistema)",
+    organism: "Seguridad Social",
+    connector: "segsocial",
+    source: { pensiones: 'media-total' },
+    periodicity: "mensual",
+    unit: "€/mes",
+    categoryId: "pensiones",
+    definition: "Lo que cobra de media al mes, en euros brutos, una pensión contributiva de la Seguridad Social (jubilación, incapacidad permanente, viudedad, orfandad y a favor de familiares), contando todas las pensiones en vigor el día 1 de cada mes.",
+    methodology: "Estadística mensual de pensiones contributivas en vigor del Instituto Nacional de la Seguridad Social: fila «Total sistema» de la tabla por régimen y clase de pensión (Excel «REG» de cada mes). Es el importe mensual total dividido entre el número de pensiones; se publica con todos sus decimales y aquí se muestra en céntimos. Es una media por PENSIÓN, no por persona: quien cobra dos pensiones cuenta dos veces. Incluye los complementos a mínimos. No incluye las pensiones no contributivas ni las de clases pasivas (funcionarios del Estado). Cada enero sube por la revalorización anual; el resto del año cambia poco, por las pensiones que empiezan y terminan cada mes. Correlación no es causalidad.",
+    methodologyUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23",
+    sourcePage: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24",
+    territorialCoverage: 'España',
+    historyFrom: "2020-08-01",
+    refresh: { check: "semanal", calendar: "La Seguridad Social publica cada mes, hacia el final del mes, las pensiones en vigor a día 1 de ese mes.", maxAgeDays: 45 },
+    notes: "Excel REG<AAAAMM>.xlsx (hoja «Régimen_clase» desde 2024; «REG2» de 2020 a 2023), fila «Total sistema», grupo «Total pensiones» («Total» antes de 2024), columna «P. media». Histórico extraído con pensiones-extract (76 meses, ago-2020 a nov-2026) en data/series/segsocial-pensiones.json con enlace y sha256 de cada Excel; el conector añade solo el mes nuevo desde la página EST24. Antes de ago-2020 el portal no ofrece el Excel. Comprobado el 02-12-2026: nov-2026 = 1.379,05 €/mes (14.573.938.246,27 € ÷ 10.568.107 pensiones). Relacionado con PP-PEN-0001.",
+  },
+  {
+    id: "segsocial-pension-media-jubilacion",
+    name: "Pensión media de jubilación",
+    organism: "Seguridad Social",
+    connector: "segsocial",
+    source: { pensiones: 'media-jubilacion' },
+    periodicity: "mensual",
+    unit: "€/mes",
+    categoryId: "pensiones",
+    definition: "Lo que cobra de media al mes, en euros brutos, una pensión contributiva de jubilación de la Seguridad Social, contando todas las pensiones de jubilación en vigor el día 1 de cada mes.",
+    methodology: "Estadística mensual de pensiones contributivas en vigor del Instituto Nacional de la Seguridad Social: fila «Total sistema», columna «Jubilación» de la tabla por régimen y clase de pensión (Excel «REG» de cada mes). Es el importe mensual de todas las pensiones de jubilación dividido entre su número; aquí se muestra en céntimos. Incluye los complementos a mínimos. No incluye las pensiones no contributivas ni las de clases pasivas (funcionarios del Estado). Cada enero sube por la revalorización anual; el resto del año cambia poco, por las pensiones que empiezan y terminan cada mes. Correlación no es causalidad.",
+    methodologyUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23",
+    sourcePage: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24",
+    territorialCoverage: 'España',
+    historyFrom: "2020-08-01",
+    refresh: { check: "semanal", calendar: "La Seguridad Social publica cada mes, hacia el final del mes, las pensiones en vigor a día 1 de ese mes.", maxAgeDays: 45 },
+    notes: "Mismo Excel que segsocial-pension-media, grupo «Jubilación». Comprobado el 02-12-2026: nov-2026 = 1.580,58 €/mes (10.728.142.502,64 € ÷ 6.787.474 pensiones). Relacionado con PP-PEN-0001 y PP-PEN-0003.",
   },
   {
     id: "eurostat-ninis",

@@ -1,0 +1,1147 @@
+{
+  "descripcion": "Pensiones contributivas en vigor de la Seguridad Social (INSS): número, importe mensual y pensión media del total del sistema y de la jubilación, del Excel mensual «REG<AAAAMM>.xlsx» (pensiones según régimen y clase).",
+  "extraido_el": "2026-12-02T20:06:24.475Z",
+  "metodo": "Hoja «Régimen_clase», primera fila «Total sistema»; grupos «Total pensiones» y «Jubilación» y columnas «Número», «Importe (€)» y «P. media (€/mes)» localizados por su texto. Cifras tal como están guardadas en el fichero; se comprueba que la media = importe ÷ número.",
+  "meses": [
+    {
+      "mes": "2020-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/2a894640-2ea2-4bbd-81b8-56698a2efa97/REG202008.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-2a894640-2ea2-4bbd-81b8-56698a2efa97-njs63Ay",
+      "sha256": "24bddc58ab7805016bf9860012cc91a3056f0d4ca7d3e0f37d981914afdeb377",
+      "total": {
+        "numero": "9777556",
+        "importe": null,
+        "media": "1012.9350155928538"
+      },
+      "jubilacion": {
+        "numero": "6091312",
+        "importe": null,
+        "media": "1164.3126223234012"
+      }
+    },
+    {
+      "mes": "2020-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/eb751d03-8a17-4814-8f00-2425f75d897d/REG202009.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-eb751d03-8a17-4814-8f00-2425f75d897d-nlSPuIO",
+      "sha256": "5dc2efd540b941c405872840df0529c41e0037c3432ea1a2502072e7c7b5e416",
+      "total": {
+        "numero": "9765352",
+        "importe": null,
+        "media": "1014.9583070369612"
+      },
+      "jubilacion": {
+        "numero": "6088231",
+        "importe": null,
+        "media": "1166.7170006804934"
+      }
+    },
+    {
+      "mes": "2020-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/69f6298a-6afd-4af7-b87f-c8fa6754f13b/REG202010.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-69f6298a-6afd-4af7-b87f-c8fa6754f13b-nomsNwm",
+      "sha256": "5db168c0db69912c0a889a874e3ef326046167f76a4a51b22c21bb024f1cab0a",
+      "total": {
+        "numero": "9773471",
+        "importe": null,
+        "media": "1016.027228178198"
+      },
+      "jubilacion": {
+        "numero": "6098053",
+        "importe": null,
+        "media": "1167.8346766303937"
+      }
+    },
+    {
+      "mes": "2020-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/674b3954-1d6a-432e-9585-26b1ef56112b/REG202011.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-674b3954-1d6a-432e-9585-26b1ef56112b-nqMYtyF",
+      "sha256": "d81e4d8a4e348dbd1e90e85802d3cbdcb36182950cccaf5d90e416999514baf8",
+      "total": {
+        "numero": "9788587",
+        "importe": null,
+        "media": "1017.0100300257842"
+      },
+      "jubilacion": {
+        "numero": "6111538",
+        "importe": null,
+        "media": "1168.999677225275"
+      }
+    },
+    {
+      "mes": "2020-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/083423d3-1fbc-4203-819b-11b7965ecc42/REG202012.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-083423d3-1fbc-4203-819b-11b7965ecc42-ntbeqDg",
+      "sha256": "4d16dd6eb47847da3d85ffd73a296cd89a95db2d4d0d5d57f9949d88cda9bf96",
+      "total": {
+        "numero": "9809019",
+        "importe": null,
+        "media": "1017.967220593619"
+      },
+      "jubilacion": {
+        "numero": "6125792",
+        "importe": null,
+        "media": "1170.2585354922271"
+      }
+    },
+    {
+      "mes": "2021-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/ce7471d1-bb29-4f56-83d2-53f28f7605c9/REG202101.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-ce7471d1-bb29-4f56-83d2-53f28f7605c9-nvrEG-A",
+      "sha256": "72f0331830b191996ca1b4945c439c7de2a2e4e16574694ea57f80076aab580e",
+      "total": {
+        "numero": "9811124",
+        "importe": null,
+        "media": "1028.1897146127187"
+      },
+      "jubilacion": {
+        "numero": "6130604",
+        "importe": null,
+        "media": "1182.0684509014118"
+      }
+    },
+    {
+      "mes": "2021-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f2459daa-bc00-4287-93c4-8ed9c5aca6de/REG202102.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-f2459daa-bc00-4287-93c4-8ed9c5aca6de-ny5npLA",
+      "sha256": "ebb9a936bcf6a8b844efd3764c79131815880cb3e04078b18a449ce2249ec3f0",
+      "total": {
+        "numero": "9807250",
+        "importe": null,
+        "media": "1029.9034460628611"
+      },
+      "jubilacion": {
+        "numero": "6132449",
+        "importe": null,
+        "media": "1184.2604565223451"
+      }
+    },
+    {
+      "mes": "2021-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/61e6e71b-8db8-4e1d-9615-5662ee7e9ad6/REG202103.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-61e6e71b-8db8-4e1d-9615-5662ee7e9ad6-nAxxJX4",
+      "sha256": "462341b7509825a8b207d159c65595b1a2afc31e11f6462add1040531be4e24a",
+      "total": {
+        "numero": "9815728",
+        "importe": null,
+        "media": "1030.9564719764035"
+      },
+      "jubilacion": {
+        "numero": "6136784",
+        "importe": null,
+        "media": "1185.8083156682715"
+      }
+    },
+    {
+      "mes": "2021-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/2cbf16a0-d8b6-42b7-896b-17be30bd8a07/REG202104.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-2cbf16a0-d8b6-42b7-896b-17be30bd8a07-nD1sRwS",
+      "sha256": "06a92dc0ef8cf7f448e220c4d3c6f86753d91e1c8255c2f0e409d4abb8bbb069",
+      "total": {
+        "numero": "9825545",
+        "importe": null,
+        "media": "1031.6166430727253"
+      },
+      "jubilacion": {
+        "numero": "6141415",
+        "importe": null,
+        "media": "1186.8689173227988"
+      }
+    },
+    {
+      "mes": "2021-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/0f95b5ce-e39e-4294-8ec5-379d366e80d5/REG202105.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-0f95b5ce-e39e-4294-8ec5-379d366e80d5-nFq04l2",
+      "sha256": "ade42f38c539430d32f28999feeb7d1203c5705f10a823e69e4794b93615c782",
+      "total": {
+        "numero": "9836115",
+        "importe": null,
+        "media": "1032.3320407020453"
+      },
+      "jubilacion": {
+        "numero": "6148412",
+        "importe": null,
+        "media": "1187.7970633213909"
+      }
+    },
+    {
+      "mes": "2021-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/176c4d9f-d2ad-4464-b440-99dcaeae5aa7/REG202106.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-176c4d9f-d2ad-4464-b440-99dcaeae5aa7-nHQvNou",
+      "sha256": "c491af0a4e665ccecefdfc54a0b7ce72c71c07bcc03be234e71a6b28565267be",
+      "total": {
+        "numero": "9854685",
+        "importe": null,
+        "media": "1033.0344878562842"
+      },
+      "jubilacion": {
+        "numero": "6160232",
+        "importe": null,
+        "media": "1188.7390404971761"
+      }
+    },
+    {
+      "mes": "2021-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/0b0883fa-e060-45c9-a174-b99f2fab5e84/REG202107.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-0b0883fa-e060-45c9-a174-b99f2fab5e84-nKpiE.m",
+      "sha256": "553bf18ecd01b1b4fbb1072f8d7e9cfe36761b7851c7ae900c0cc7d4d0192159",
+      "total": {
+        "numero": "9868153",
+        "importe": null,
+        "media": "1033.8605698817194"
+      },
+      "jubilacion": {
+        "numero": "6170037",
+        "importe": null,
+        "media": "1189.7354692751437"
+      }
+    },
+    {
+      "mes": "2021-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/7b7ab2f8-28cf-4641-b8ce-5e44d8bbff66/REG202108.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-7b7ab2f8-28cf-4641-b8ce-5e44d8bbff66-nMSh72s",
+      "sha256": "1a703ebf3a70921d068f33e368022a43c37800ebcf48b871000168147df6e4b6",
+      "total": {
+        "numero": "9862327",
+        "importe": null,
+        "media": "1035.9780923974631"
+      },
+      "jubilacion": {
+        "numero": "6170027",
+        "importe": null,
+        "media": "1192.2624873456791"
+      }
+    },
+    {
+      "mes": "2021-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/e0ddfd3c-4c87-4bd1-b052-844dc9290e58/REG202109.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-e0ddfd3c-4c87-4bd1-b052-844dc9290e58-nP98s9C",
+      "sha256": "ab38f63df3f46cf9b51767f58f418a12dac7d38c47f8c59de4489165d8988ddc",
+      "total": {
+        "numero": "9871644",
+        "importe": null,
+        "media": "1036.6917270132508"
+      },
+      "jubilacion": {
+        "numero": "6179875",
+        "importe": null,
+        "media": "1193.0800292821455"
+      }
+    },
+    {
+      "mes": "2021-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/39247e20-5395-4e63-8ac4-25ca4ff7b78c/REG202110.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-39247e20-5395-4e63-8ac4-25ca4ff7b78c-nRK93ep",
+      "sha256": "b0be056e2c9bc6936915fe918a4103a32e41bd018df788552148fbddf4400f48",
+      "total": {
+        "numero": "9881206",
+        "importe": null,
+        "media": "1037.4769274165517"
+      },
+      "jubilacion": {
+        "numero": "6190182",
+        "importe": null,
+        "media": "1193.8148025324613"
+      }
+    },
+    {
+      "mes": "2021-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/68b98c12-9a8a-4701-a477-fe8509b7870d/REG202111.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-68b98c12-9a8a-4701-a477-fe8509b7870d-nU8r0AY",
+      "sha256": "5b772d5631256f388e9721289fa8295c1b6e4a01426e27ca04f60ae2312a29db",
+      "total": {
+        "numero": "9899198",
+        "importe": null,
+        "media": "1038.4932636007477"
+      },
+      "jubilacion": {
+        "numero": "6205618",
+        "importe": null,
+        "media": "1194.9449809462967"
+      }
+    },
+    {
+      "mes": "2021-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/5eef89a3-1a77-4a55-80f0-8947bb9bf8eb/REG202112.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-5eef89a3-1a77-4a55-80f0-8947bb9bf8eb-nWJdUOd",
+      "sha256": "19718869c954affaa1b4c40c0980c5723be04154c6936d8e8d6de8321d375041",
+      "total": {
+        "numero": "9916966",
+        "importe": null,
+        "media": "1039.5407091120405"
+      },
+      "jubilacion": {
+        "numero": "6218551",
+        "importe": null,
+        "media": "1196.1689407339425"
+      }
+    },
+    {
+      "mes": "2022-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/b8f12b7b-8ceb-4122-9aaa-35860b93345a/REG202201.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-b8f12b7b-8ceb-4122-9aaa-35860b93345a-nYZqpSi",
+      "sha256": "19b1f0551e480a206fafbfa6ff2deacb146a095e323577b09cef51106769b6c3",
+      "total": {
+        "numero": "9922051",
+        "importe": null,
+        "media": "1082.9811481063743"
+      },
+      "jubilacion": {
+        "numero": "6226951",
+        "importe": null,
+        "media": "1245.8970990778635"
+      }
+    },
+    {
+      "mes": "2022-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/01d18eb5-e193-4890-8544-38de94695bb5/REG202202.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-01d18eb5-e193-4890-8544-38de94695bb5-n.t3HwW",
+      "sha256": "97559a7cc9c8ae6e7059d9e31e741ff5fb72af649e4aef332af33067ac096df4",
+      "total": {
+        "numero": "9912271",
+        "importe": null,
+        "media": "1085.0698188245658"
+      },
+      "jubilacion": {
+        "numero": "6228161",
+        "importe": null,
+        "media": "1248.3639538220027"
+      }
+    },
+    {
+      "mes": "2022-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/069ec6cd-b0f4-48e8-8c30-e36ab535d171/REG202203.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-069ec6cd-b0f4-48e8-8c30-e36ab535d171-o1Oc3RN",
+      "sha256": "3609e3a7cc01ec10f676647b8f940253b250b41f0a381d599d884fc78795893b",
+      "total": {
+        "numero": "9923175",
+        "importe": null,
+        "media": "1086.5225700111102"
+      },
+      "jubilacion": {
+        "numero": "6234609",
+        "importe": null,
+        "media": "1250.3702684530815"
+      }
+    },
+    {
+      "mes": "2022-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/a647b18b-403a-44c7-a533-efd8c4da18be/REG202204.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-a647b18b-403a-44c7-a533-efd8c4da18be-o4ncGhG",
+      "sha256": "77fdfc2a906c5d7430939d86aebce5705b7362802465c6e8fa8b1608aba1f7de",
+      "total": {
+        "numero": "9929502",
+        "importe": null,
+        "media": "1087.475098044192"
+      },
+      "jubilacion": {
+        "numero": "6238696",
+        "importe": null,
+        "media": "1251.5355452325293"
+      }
+    },
+    {
+      "mes": "2022-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/850f0d00-3b8f-4c45-8604-1021ff848b5b/REG202205.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-850f0d00-3b8f-4c45-8604-1021ff848b5b-o6QeuHB",
+      "sha256": "841965dd8a4649c886e73579b29e85bbb8c036fc54bf8394042c0a6183703a33",
+      "total": {
+        "numero": "9918996",
+        "importe": null,
+        "media": "1089.8640347178282"
+      },
+      "jubilacion": {
+        "numero": "6234368",
+        "importe": null,
+        "media": "1254.3634496086852"
+      }
+    },
+    {
+      "mes": "2022-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/de27b33b-50fb-447a-8f5b-fa55a9a7f63c/REG202206.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-de27b33b-50fb-447a-8f5b-fa55a9a7f63c-o96QK.F",
+      "sha256": "9aad0cf8a214519e19054750e2c66bd8232e9347cc76eb2eb932f54a57c36149",
+      "total": {
+        "numero": "9936182",
+        "importe": null,
+        "media": "1090.1761275045083"
+      },
+      "jubilacion": {
+        "numero": "6246506",
+        "importe": null,
+        "media": "1254.6599929624658"
+      }
+    },
+    {
+      "mes": "2022-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/33c17c26-bd65-4bf6-b863-6dbf7d7fca7c/REG202207.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-33c17c26-bd65-4bf6-b863-6dbf7d7fca7c-obMNd7c",
+      "sha256": "417a31148d060a5db7f5256eacf5f9be35285300db14a9c1dc9c53309e0a8f1c",
+      "total": {
+        "numero": "9946399",
+        "importe": null,
+        "media": "1090.4303000492944"
+      },
+      "jubilacion": {
+        "numero": "6253855",
+        "importe": null,
+        "media": "1254.9502359584608"
+      }
+    },
+    {
+      "mes": "2022-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/b03b4621-2b87-46ee-8cdb-db52af802848/REG202208.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-b03b4621-2b87-46ee-8cdb-db52af802848-oebgWzm",
+      "sha256": "a821c09aa3adcad231ee9d2cd3dd090c75f4c96206971814b611bd8b549f4698",
+      "total": {
+        "numero": "9948815",
+        "importe": null,
+        "media": "1091.2846038568414"
+      },
+      "jubilacion": {
+        "numero": "6258422",
+        "importe": null,
+        "media": "1255.9198739474593"
+      }
+    },
+    {
+      "mes": "2022-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/997b4e62-f02e-4397-abfe-8c66a8e72d88/REG202209.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-997b4e62-f02e-4397-abfe-8c66a8e72d88-ogH7XgD",
+      "sha256": "6e4016eacaac71896e3ddc2baa873b7107b21e0de51cf122188d7b4c7763ae07",
+      "total": {
+        "numero": "9949869",
+        "importe": null,
+        "media": "1092.18008568153"
+      },
+      "jubilacion": {
+        "numero": "6262298",
+        "importe": null,
+        "media": "1256.9648009340981"
+      }
+    },
+    {
+      "mes": "2022-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f6e16193-1b21-4814-9137-b7ef668aa9b7/REG202210.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-f6e16193-1b21-4814-9137-b7ef668aa9b7-oj5DDkr",
+      "sha256": "988a037a8dad7dbab64b1ac1810f9cc4a80ca97418c482067baf348521651ef3",
+      "total": {
+        "numero": "9959123",
+        "importe": null,
+        "media": "1093.125160017604"
+      },
+      "jubilacion": {
+        "numero": "6272545",
+        "importe": null,
+        "media": "1257.8990567433154"
+      }
+    },
+    {
+      "mes": "2022-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/41bf7950-d601-4dfb-85a0-dd67f7b8ed86/REG202211.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-41bf7950-d601-4dfb-85a0-dd67f7b8ed86-olw7kQJ",
+      "sha256": "e43d8e6cb0d65016ddf124d2acd3e148124dd85adbc9b937255c7aef0ee905fe",
+      "total": {
+        "numero": "9975234",
+        "importe": null,
+        "media": "1094.020323987387"
+      },
+      "jubilacion": {
+        "numero": "6286860",
+        "importe": null,
+        "media": "1258.8438483217378"
+      }
+    },
+    {
+      "mes": "2022-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/2f6fa542-5dc9-42b1-adf8-a0d04dd84ecf/REG202212.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-2f6fa542-5dc9-42b1-adf8-a0d04dd84ecf-oo4Wc4l",
+      "sha256": "6fd92a42567e0a4580b40bdc0af5992788b872bf2e5519ed625248d5205f6f79",
+      "total": {
+        "numero": "9994836",
+        "importe": null,
+        "media": "1094.8650683122767"
+      },
+      "jubilacion": {
+        "numero": "6302297",
+        "importe": null,
+        "media": "1259.791475428721"
+      }
+    },
+    {
+      "mes": "2023-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/4f069acc-9f70-4dce-9e68-808cf0b34954/REG202301.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-4f069acc-9f70-4dce-9e68-808cf0b34954-oqmJI3.",
+      "sha256": "e378289bdae8793686a29c747c5241c1a3940bf787c17b707af43bf975b09221",
+      "total": {
+        "numero": "10009149",
+        "importe": null,
+        "media": "1189.1231293089945"
+      },
+      "jubilacion": {
+        "numero": "6320939",
+        "importe": null,
+        "media": "1368.3085929669614"
+      }
+    },
+    {
+      "mes": "2023-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/b1f4e4b8-2ac9-4707-90a4-102abbd27849/REG202302.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-b1f4e4b8-2ac9-4707-90a4-102abbd27849-osTaT0O",
+      "sha256": "c1dbb20fd67a7d32b487aeef6d68b0e22e85f0a262313595a9117e2b20fe6038",
+      "total": {
+        "numero": "10007629",
+        "importe": null,
+        "media": "1191.2847790050964"
+      },
+      "jubilacion": {
+        "numero": "6328553",
+        "importe": null,
+        "media": "1370.7901829659945"
+      }
+    },
+    {
+      "mes": "2023-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/33556442-43d6-4a6c-9974-d449c7061ae9/REG202303.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-33556442-43d6-4a6c-9974-d449c7061ae9-ov7EbRl",
+      "sha256": "f56da92ad317ff082eff672754a80f04bb51fabf179ca1d075c603229018a392",
+      "total": {
+        "numero": "10019006",
+        "importe": null,
+        "media": "1192.296913185799"
+      },
+      "jubilacion": {
+        "numero": "6338043",
+        "importe": null,
+        "media": "1372.033288369927"
+      }
+    },
+    {
+      "mes": "2023-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/917705a8-d42b-4023-a6fa-e143ff412d04/REG202304.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-917705a8-d42b-4023-a6fa-e143ff412d04-oxMQzV2",
+      "sha256": "f2561644d3cf99484c538fea11218497f2d391ff65cc5ec5735c040438f48fa3",
+      "total": {
+        "numero": "10026535",
+        "importe": null,
+        "media": "1193.1005133398523"
+      },
+      "jubilacion": {
+        "numero": "6344580",
+        "importe": null,
+        "media": "1372.9760265722864"
+      }
+    },
+    {
+      "mes": "2023-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/cad13d03-7cbb-4d45-b147-7191181ae5e5/REG202305.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-cad13d03-7cbb-4d45-b147-7191181ae5e5-oAbkf.d",
+      "sha256": "eb0814c1dc2e1f1cf712dfd8c700c23e05a9eabc6382517c7a38e3b9ba613faa",
+      "total": {
+        "numero": "10019689",
+        "importe": null,
+        "media": "1195.0810069434285"
+      },
+      "jubilacion": {
+        "numero": "6343015",
+        "importe": null,
+        "media": "1375.2303918136718"
+      }
+    },
+    {
+      "mes": "2023-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/eeb7ec63-c385-4f73-846b-ff9d985a5242/REG202306.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-eeb7ec63-c385-4f73-846b-ff9d985a5242-oCGZyTD",
+      "sha256": "cd93e8bf37b3cad515476c94cf907a6af4499191b6f9435a5441a003d8e9e993",
+      "total": {
+        "numero": "10040732",
+        "importe": null,
+        "media": "1194.8529130087329"
+      },
+      "jubilacion": {
+        "numero": "6357104",
+        "importe": null,
+        "media": "1374.8808700911602"
+      }
+    },
+    {
+      "mes": "2023-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/e1b99300-936a-477f-97d0-34a4a666f5d9/REG202307.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-e1b99300-936a-477f-97d0-34a4a666f5d9-oFaCQ-H",
+      "sha256": "046d1849c980305d1e308e07645b38a80332aaf7b564247e9ec8e4fdeabcce23",
+      "total": {
+        "numero": "10055940",
+        "importe": null,
+        "media": "1195.0908360511291"
+      },
+      "jubilacion": {
+        "numero": "6369023",
+        "importe": null,
+        "media": "1375.09856837697"
+      }
+    },
+    {
+      "mes": "2023-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/ebfc317e-3912-4a65-a26d-f311578ca78b/REG202308.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-ebfc317e-3912-4a65-a26d-f311578ca78b-oHvYXRi",
+      "sha256": "842e61b10a6027d32fb4437601f99a3b8ceee166fb6b00e3b7bfe2d15cb52b23",
+      "total": {
+        "numero": "10069148",
+        "importe": null,
+        "media": "1195.6483806693473"
+      },
+      "jubilacion": {
+        "numero": "6380917",
+        "importe": null,
+        "media": "1375.6827522204094"
+      }
+    },
+    {
+      "mes": "2023-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f4d1ede8-f96d-4fc5-b770-a2e8fb60b10d/REG202309.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-f4d1ede8-f96d-4fc5-b770-a2e8fb60b10d-oK5rrxI",
+      "sha256": "4b3f32bf92c5a9b872032699a32a1503801a3afa038dee4e732af41a64e494e9",
+      "total": {
+        "numero": "10073434",
+        "importe": null,
+        "media": "1196.3537478053654"
+      },
+      "jubilacion": {
+        "numero": "6388225",
+        "importe": null,
+        "media": "1376.4031654207533"
+      }
+    },
+    {
+      "mes": "2023-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/69ca7dee-c0b0-427c-a964-d7bcc355d2ba/REG202310.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-69ca7dee-c0b0-427c-a964-d7bcc355d2ba-oMvfwEo",
+      "sha256": "986b7c5a2d3693a2ee45db37fec3f5824419c924da5458e0cb7ae1fc97ca1585",
+      "total": {
+        "numero": "10085672",
+        "importe": null,
+        "media": "1197.2746875646953"
+      },
+      "jubilacion": {
+        "numero": "6401291",
+        "importe": null,
+        "media": "1377.2176320526589"
+      }
+    },
+    {
+      "mes": "2023-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/ffcd5882-8c44-4e1b-995f-dee40f01671e/REG202311.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-ffcd5882-8c44-4e1b-995f-dee40f01671e-oOQa8k8",
+      "sha256": "945a88dfd4c5805796745ad8658940fe5375b8fbcffda22b23783aab03626b11",
+      "total": {
+        "numero": "10101961",
+        "importe": null,
+        "media": "1197.8663144512238"
+      },
+      "jubilacion": {
+        "numero": "6415552",
+        "importe": null,
+        "media": "1377.7335945870282"
+      }
+    },
+    {
+      "mes": "2023-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/e1eb9065-a9ef-4432-b877-5922ae5db19d/REG202312.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-e1eb9065-a9ef-4432-b877-5922ae5db19d-oRv9Sya",
+      "sha256": "b56b648e8a7ae2bda212eaa8f992903c2913fddca45dcb9e511233e32d45cd3f",
+      "total": {
+        "numero": "10111991",
+        "importe": null,
+        "media": "1198.6546036512491"
+      },
+      "jubilacion": {
+        "numero": "6424813",
+        "importe": null,
+        "media": "1378.3888563355845"
+      }
+    },
+    {
+      "mes": "2024-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/ffc7cd9b-4ed4-414a-8be8-7fce98192d81/REG202401.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-ffc7cd9b-4ed4-414a-8be8-7fce98192d81-oTPsIZ.",
+      "sha256": "fb8b9bacdd101ff17238c960093da07b756b25d273c2ed9d16bd468bc70105c1",
+      "total": {
+        "numero": "10132479",
+        "importe": "12651209903.840002",
+        "media": "1248.5799283511965"
+      },
+      "jubilacion": {
+        "numero": "6445599",
+        "importe": "9248690774.7299995",
+        "media": "1434.8846049420697"
+      }
+    },
+    {
+      "mes": "2024-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/2d2fdb50-2376-427e-9cb3-ec19ee38007e/REG202402.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-2d2fdb50-2376-427e-9cb3-ec19ee38007e-oV.3i-k",
+      "sha256": "9168b208823eaeca07c3fa787492c8fe446c9539ae29ca7b8fc8c1f26191f5d2",
+      "total": {
+        "numero": "10128762",
+        "importe": "12668173200.530005",
+        "media": "1250.7128907293907"
+      },
+      "jubilacion": {
+        "numero": "6450811",
+        "importe": "9270704076.1800041",
+        "media": "1437.1377608458849"
+      }
+    },
+    {
+      "mes": "2024-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/0ba9b440-45a1-4a48-8263-b84d934ea2d8/REG202403.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-0ba9b440-45a1-4a48-8263-b84d934ea2d8-oYJnYWv",
+      "sha256": "a540932a2ef5664641538fc2fc9ce7fefd3552d0aeec09bed60332cac5dacd66",
+      "total": {
+        "numero": "10142082",
+        "importe": "12693135782.220007",
+        "media": "1251.531567405983"
+      },
+      "jubilacion": {
+        "numero": "6458057",
+        "importe": "9287990334.7600079",
+        "media": "1438.2019754176849"
+      }
+    },
+    {
+      "mes": "2024-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/1a1bac8e-0ce4-4f1a-ac1a-ffca5590b1b6/REG202404.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-1a1bac8e-0ce4-4f1a-ac1a-ffca5590b1b6-o.d1fkP",
+      "sha256": "c76f377b8e7173667d1b99c7da5e7c32e2dcb68d901c0127ce6b36c6587e75fb",
+      "total": {
+        "numero": "10149834",
+        "importe": "12710827038.280003",
+        "media": "1252.3187116439542"
+      },
+      "jubilacion": {
+        "numero": "6464131",
+        "importe": "9302580126.2900009",
+        "media": "1439.1076118800811"
+      }
+    },
+    {
+      "mes": "2024-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/9c94f9ca-c516-4219-9c51-37f8f9770eed/REG202405.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-9c94f9ca-c516-4219-9c51-37f8f9770eed-p1tdMhT",
+      "sha256": "05506daade0a0f6ad91b8eba8ae6b920210c426d039f09df4bb70b65e4ef4e69",
+      "total": {
+        "numero": "10150528",
+        "importe": "12732234396.950006",
+        "media": "1254.3420792445484"
+      },
+      "jubilacion": {
+        "numero": "6460808",
+        "importe": "9313285400.930006",
+        "media": "1441.5047469186527"
+      }
+    },
+    {
+      "mes": "2024-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/57743433-acfa-436f-b591-927ec1f659be/REG202406.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-57743433-acfa-436f-b591-927ec1f659be-p47ae4k",
+      "sha256": "c8cbe7f9b55035d45a423ef1ec2c8633900689b35873e3eaebe2b14b62253d19",
+      "total": {
+        "numero": "10163619",
+        "importe": "12751518807.190008",
+        "media": "1254.6238507356493"
+      },
+      "jubilacion": {
+        "numero": "6465738",
+        "importe": "9322297551.4000015",
+        "media": "1441.7994591491338"
+      }
+    },
+    {
+      "mes": "2024-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/79493a25-2c2e-4b7f-8039-21001f636b3e/REG202407.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-79493a25-2c2e-4b7f-8039-21001f636b3e-p6xFWE7",
+      "sha256": "cff243d8b9b9c0fad7395c29822ad9c88050b00957cc6e56d7e2ad404e3a86b1",
+      "total": {
+        "numero": "10188792",
+        "importe": "12793824587.080004",
+        "media": "1255.6762948031526"
+      },
+      "jubilacion": {
+        "numero": "6481224",
+        "importe": "9353149412.0100079",
+        "media": "1443.1146666139"
+      }
+    },
+    {
+      "mes": "2024-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/855393ad-d325-48b5-a4d8-40c989591220/REG202408.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-855393ad-d325-48b5-a4d8-40c989591220-p91jcPO",
+      "sha256": "e23f944fd5999af5c3fd3dc2d7b6c4b3fb0f2f71b0ee244af48d4f816aef82f4",
+      "total": {
+        "numero": "10208300",
+        "importe": "12828769791.560001",
+        "media": "1256.6999198260241"
+      },
+      "jubilacion": {
+        "numero": "6493622",
+        "importe": "9378565052.5200043",
+        "media": "1444.2733273541337"
+      }
+    },
+    {
+      "mes": "2024-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/8ca64a39-fc83-4a0d-8d00-596b5a19a753/REG202409.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-8ca64a39-fc83-4a0d-8d00-596b5a19a753-pbxaeMy",
+      "sha256": "40dca608427c5046a9d6f010b70a6bea1de076eb53d87d24b3e426ce8fbbc0fa",
+      "total": {
+        "numero": "10218434",
+        "importe": "12855204623.020002",
+        "media": "1258.0405787246855"
+      },
+      "jubilacion": {
+        "numero": "6501862",
+        "importe": "9400069259.3600044",
+        "media": "1445.7503495706314"
+      }
+    },
+    {
+      "mes": "2024-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f41d5ab5-612c-4bdf-bacc-8643925247ec/REG202410.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-f41d5ab5-612c-4bdf-bacc-8643925247ec-pdSwm3p",
+      "sha256": "70e957b5b065c1b65dacaecffd883b76eead7c209790bff5d4582a8e1dce1b1f",
+      "total": {
+        "numero": "10238434",
+        "importe": "12895768397.760002",
+        "media": "1259.545004417668"
+      },
+      "jubilacion": {
+        "numero": "6516642",
+        "importe": "9431898505.9700012",
+        "media": "1447.3556328504774"
+      }
+    },
+    {
+      "mes": "2024-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/166e8af4-c419-46bc-ad3f-c4b7ebc14884/REG202411.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-166e8af4-c419-46bc-ad3f-c4b7ebc14884-pgm9DaG",
+      "sha256": "262e5285d4918e66394bc526feb195e141048d1ff1eddd1b3ac602587ee538fc",
+      "total": {
+        "numero": "10263079",
+        "importe": "12940982738.810005",
+        "media": "1260.925959822584"
+      },
+      "jubilacion": {
+        "numero": "6534592",
+        "importe": "9467106852.6900024",
+        "media": "1448.7678576856829"
+      }
+    },
+    {
+      "mes": "2024-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/9838a508-43da-4e88-b8b9-85db3b40d281/REG202412.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-9838a508-43da-4e88-b8b9-85db3b40d281-piXwPD3",
+      "sha256": "24679a43c2240ec58d99f88516d221ceaeb4dba4f26eecd7a6db497e1de16399",
+      "total": {
+        "numero": "10281477",
+        "importe": "12974211473.190001",
+        "media": "1261.9015218523564"
+      },
+      "jubilacion": {
+        "numero": "6546721",
+        "importe": "9491844496.6200027",
+        "media": "1449.8623809720932"
+      }
+    },
+    {
+      "mes": "2025-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/25531ab0-5016-4c58-8d9d-9a2093984083/REG202501.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-25531ab0-5016-4c58-8d9d-9a2093984083-plb90EZ",
+      "sha256": "1b6022c71cb4b7c5f235df9653790cf1be00c37aa82b079db193175d7e108de0",
+      "total": {
+        "numero": "10294786",
+        "importe": "13432387458.939995",
+        "media": "1304.7757825116514"
+      },
+      "jubilacion": {
+        "numero": "6558073",
+        "importe": "9823644160.8099937",
+        "media": "1497.946753689688"
+      }
+    },
+    {
+      "mes": "2025-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/66b0ab55-ea5a-4489-9185-e0bfdc782577/REG202502.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-66b0ab55-ea5a-4489-9185-e0bfdc782577-pnGABd0",
+      "sha256": "0e0945404390a860510eec56d974f68348cd1363f3e49a76db8354f7ff27808f",
+      "total": {
+        "numero": "10293631",
+        "importe": "13455612262.25",
+        "media": "1307.1784156873314"
+      },
+      "jubilacion": {
+        "numero": "6562698",
+        "importe": "9848444797.1599998",
+        "media": "1500.6701203011323"
+      }
+    },
+    {
+      "mes": "2025-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/3a73f716-ebb7-4928-83fe-9c5bc8bcdf09/REG202503.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-3a73f716-ebb7-4928-83fe-9c5bc8bcdf09-pq54mtc",
+      "sha256": "3eb65dab8aadb817f21900de6db4c2b281fde0709a31da8b6272ab80b0905646",
+      "total": {
+        "numero": "10313634",
+        "importe": "13492499747.279993",
+        "media": "1308.2197552560033"
+      },
+      "jubilacion": {
+        "numero": "6570803",
+        "importe": "9870392126.8399963",
+        "media": "1502.1591922387563"
+      }
+    },
+    {
+      "mes": "2025-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/4723d80c-877c-4ce6-8c1a-722166c24624/REG202504.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-4723d80c-877c-4ce6-8c1a-722166c24624-psvz-6f",
+      "sha256": "908be3c956db0f656f7d89f8c5bbfbcf80a731a6228eeed743a699ebb849e695",
+      "total": {
+        "numero": "10324244",
+        "importe": "13515201019.259995",
+        "media": "1309.0741578037089"
+      },
+      "jubilacion": {
+        "numero": "6573707",
+        "importe": "9882295561.8999977",
+        "media": "1503.3063630459949"
+      }
+    },
+    {
+      "mes": "2025-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/629cdb23-c414-4ba1-a151-ba86552b630f/REG202505.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-629cdb23-c414-4ba1-a151-ba86552b630f-pu.dgQc",
+      "sha256": "311fe62cd25ae15d241ddbe2314d800fca77e7a86ad8f30490efd5603ee5b80d",
+      "total": {
+        "numero": "10321860",
+        "importe": "13532331346.17",
+        "media": "1311.036125869756"
+      },
+      "jubilacion": {
+        "numero": "6571409",
+        "importe": "9893601189.9800014",
+        "media": "1505.5524910989411"
+      }
+    },
+    {
+      "mes": "2025-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/e2576dfa-c266-4243-bd4a-2e8ff05859e9/REG202506.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-e2576dfa-c266-4243-bd4a-2e8ff05859e9-pxw059M",
+      "sha256": "bce049e0a6f5c2ba9f5eb64310a6a6a201cbcd17e0e348315bb94ceafea5a128",
+      "total": {
+        "numero": "10342975",
+        "importe": "13563842966.709997",
+        "media": "1311.4063378002941"
+      },
+      "jubilacion": {
+        "numero": "6583748",
+        "importe": "9914538941.4199963",
+        "media": "1505.9110618176753"
+      }
+    },
+    {
+      "mes": "2025-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/b461081d-8780-4e02-8b47-dd0436ee3987/REG202507.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-b461081d-8780-4e02-8b47-dd0436ee3987-pzR1m8y",
+      "sha256": "8c8fd51eaf8809b93dfb544125bf7af9d3719931cda9f640157b7dfe62dcadfd",
+      "total": {
+        "numero": "10357872",
+        "importe": "13588765775.099997",
+        "media": "1311.9264048735104"
+      },
+      "jubilacion": {
+        "numero": "6592504",
+        "importe": "9931362756.0199947",
+        "media": "1506.4629093922422"
+      }
+    },
+    {
+      "mes": "2025-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/2b5b701a-18c4-4819-b950-a9f365ced81e/REG202508.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-2b5b701a-18c4-4819-b950-a9f365ced81e-pCp0dFo",
+      "sha256": "5ae868703e6bac83b6aec2a93cebad9370ab36a82eeb0c4ee77a178cacf35e27",
+      "total": {
+        "numero": "10374297",
+        "importe": "13620894657.739996",
+        "media": "1312.9462803831427"
+      },
+      "jubilacion": {
+        "numero": "6603397",
+        "importe": "9954976057.739996",
+        "media": "1507.5537723598923"
+      }
+    },
+    {
+      "mes": "2025-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/d58335ee-5ce4-44db-89e2-f5a3dc8068b3/REG202509.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-d58335ee-5ce4-44db-89e2-f5a3dc8068b3-pEUTdnK",
+      "sha256": "c29b15e66c4adf1a6ff00ae0654f900832af3ddd785132fa977d1f82be56aed0",
+      "total": {
+        "numero": "10379303",
+        "importe": "13638084076.419996",
+        "media": "1313.9691630950554"
+      },
+      "jubilacion": {
+        "numero": "6607770",
+        "importe": "9969134787.0099983",
+        "media": "1508.6988177569738"
+      }
+    },
+    {
+      "mes": "2025-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/647c9ef2-543a-49c2-9b1c-bca843a85602/REG202510.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-647c9ef2-543a-49c2-9b1c-bca843a85602-pH9342Z",
+      "sha256": "7a707dc45a34503415befd8eb3f81853fef966251255c038638b8c406f653250",
+      "total": {
+        "numero": "10397372",
+        "importe": "13675796944.709999",
+        "media": "1315.3128448909974"
+      },
+      "jubilacion": {
+        "numero": "6621675",
+        "importe": "9999184503.4599991",
+        "media": "1510.0687520091215"
+      }
+    },
+    {
+      "mes": "2025-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/a0b543d6-e76f-4be9-9c5d-73e451e5cc27/REG202511.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-a0b543d6-e76f-4be9-9c5d-73e451e5cc27-pJKKqnY",
+      "sha256": "a31a4244716212ef96e01ec7ea834d71177d9ac9eae021e4f14fb3a1db1844d5",
+      "total": {
+        "numero": "10420231",
+        "importe": "13720249343.309998",
+        "media": "1316.6933960782633"
+      },
+      "jubilacion": {
+        "numero": "6637561",
+        "importe": "10032715483.869995",
+        "media": "1511.5063325022543"
+      }
+    },
+    {
+      "mes": "2025-12",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f5268f7a-ccb4-4b4c-9306-9b75115de92d/REG202512.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_2G50H38209D640QTQ57OVB2000-f5268f7a-ccb4-4b4c-9306-9b75115de92d-pMes-pL",
+      "sha256": "aee5d914cfade695ba6cd9d783d9d4154c01e651588ecc1dc2f35efb9bb0250c",
+      "total": {
+        "numero": "10434856",
+        "importe": "13750093542.059999",
+        "media": "1317.7080299009397"
+      },
+      "jubilacion": {
+        "numero": "6646331",
+        "importe": "10054124689.649996",
+        "media": "1512.733068763803"
+      }
+    },
+    {
+      "mes": "2026-01",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/f6fb5a16-294a-4a50-9601-bc8e75933348/REG202601.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-f6fb5a16-294a-4a50-9601-bc8e75933348-pOtHK42",
+      "sha256": "9313c54855f3a06363bb07d2c6a962e9116920c5d8e9ef9cf53df83a45c0bd37",
+      "total": {
+        "numero": "10452674",
+        "importe": "14250714013.649998",
+        "media": "1363.3558277671339"
+      },
+      "jubilacion": {
+        "numero": "6666863",
+        "importe": "10424049110.84",
+        "media": "1563.5613197451335"
+      }
+    },
+    {
+      "mes": "2026-02",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/24c93cf8-244f-4ce7-bafa-59ce752d80ab/REG202602.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-24c93cf8-244f-4ce7-bafa-59ce752d80ab-pR2hyQs",
+      "sha256": "58de2e152230035f329a235b9418e35c50fc3c37a8141a4ecb15796036bd4b7b",
+      "total": {
+        "numero": "10446888",
+        "importe": "14272490399.179998",
+        "media": "1366.1954066301848"
+      },
+      "jubilacion": {
+        "numero": "6670447",
+        "importe": "10451305588.019997",
+        "media": "1566.8073800781262"
+      }
+    },
+    {
+      "mes": "2026-03",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/bd0ca8b6-2517-40d0-95aa-cd5967e93fa9/REG202603.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-bd0ca8b6-2517-40d0-95aa-cd5967e93fa9-pTsNgd7",
+      "sha256": "1c0e0d3c002b079a96424d338792805382e4d36574066257dcd2fb60bf02fbe6",
+      "total": {
+        "numero": "10463537",
+        "importe": "14307664784.709997",
+        "media": "1367.3832074861491"
+      },
+      "jubilacion": {
+        "numero": "6678169",
+        "importe": "10474413784.069998",
+        "media": "1568.4559321679337"
+      }
+    },
+    {
+      "mes": "2026-04",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/e44dd1c9-fc98-43aa-a2f0-9f346887701a/REG202604.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-e44dd1c9-fc98-43aa-a2f0-9f346887701a-pVO6GsF",
+      "sha256": "903bf0d142dc65398ab528ac1aba6c241f37cdc5fe5f70f3239eb10fedcd5003",
+      "total": {
+        "numero": "10476332",
+        "importe": "14336235196.499998",
+        "media": "1368.4403278265711"
+      },
+      "jubilacion": {
+        "numero": "6688655",
+        "importe": "10499212069.559999",
+        "media": "1569.7045324598143"
+      }
+    },
+    {
+      "mes": "2026-05",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/9a66b95e-2270-4f8f-ac03-5e16baa21e5a/REG202605.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-9a66b95e-2270-4f8f-ac03-5e16baa21e5a-pYmWe71",
+      "sha256": "33a8426bda718a7039e9aa650ded5afd8e0aa73be04f30fcf95e0e61c24052d2",
+      "total": {
+        "numero": "10480593",
+        "importe": "14365845482.860003",
+        "media": "1370.7092225468541"
+      },
+      "jubilacion": {
+        "numero": "6700411",
+        "importe": "10533092322.66",
+        "media": "1572.0068996752586"
+      }
+    },
+    {
+      "mes": "2026-06",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/fb190f16-fa9b-43e8-8b63-c815e665d1a5/REG202606.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-fb190f16-fa9b-43e8-8b63-c815e665d1a5-p-SzwHQ",
+      "sha256": "559059b6573cff4ced7fa3e08608941c879059fbd7ae28829065b02f5c57f437",
+      "total": {
+        "numero": "10498828",
+        "importe": "14397518820.410002",
+        "media": "1371.3453368709347"
+      },
+      "jubilacion": {
+        "numero": "6713530",
+        "importe": "10558846218.360004",
+        "media": "1572.7711380391545"
+      }
+    },
+    {
+      "mes": "2026-07",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/33027925-b66d-4caf-a308-6181889d7892/REG202607.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-33027925-b66d-4caf-a308-6181889d7892-q1mcOu8",
+      "sha256": "da00efe1c3f7399517431082fb366fb01053ad172948770d20db250ac680ecf5",
+      "total": {
+        "numero": "10517634",
+        "importe": "14431901149.950005",
+        "media": "1372.1623275681588"
+      },
+      "jubilacion": {
+        "numero": "6729107",
+        "importe": "10589269813.970001",
+        "media": "1573.651572782243"
+      }
+    },
+    {
+      "mes": "2026-08",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/6a2241d8-08ca-4e86-8279-a0257cbce6bf/REG202608.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-6a2241d8-08ca-4e86-8279-a0257cbce6bf-q3MHQ70",
+      "sha256": "5f6b3a7333f31e46b762e9f5d4e0f31c5e30a6de2ef4a1c5c7dafae2197875aa",
+      "total": {
+        "numero": "10535869",
+        "importe": "14470406775.889999",
+        "media": "1373.4421694014989"
+      },
+      "jubilacion": {
+        "numero": "6746923",
+        "importe": "10625958443.029999",
+        "media": "1574.9340022155284"
+      }
+    },
+    {
+      "mes": "2026-09",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/3b3e7a6f-c69a-4bdf-8daa-a492ee475974/REG202609.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-3b3e7a6f-c69a-4bdf-8daa-a492ee475974-q6bpWHk",
+      "sha256": "7a7e1ba7c4d5206e9da83f74a41208d819b410d998bd164ab2af935ab380656e",
+      "total": {
+        "numero": "10547417",
+        "importe": "14498177663.489996",
+        "media": "1374.5713916013747"
+      },
+      "jubilacion": {
+        "numero": "6760137",
+        "importe": "10654635466.019995",
+        "media": "1576.0975651854385"
+      }
+    },
+    {
+      "mes": "2026-10",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/516adc0d-435f-46b5-8973-15c29b6e62b7/REG202610.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-516adc0d-435f-46b5-8973-15c29b6e62b7-q8H2ybi",
+      "sha256": "7aa6abf33c7fcff6a967078440046348eb08692193e54caea1268f42521268eb",
+      "total": {
+        "numero": "10565782",
+        "importe": "14539957057.560005",
+        "media": "1376.1363860772449"
+      },
+      "jubilacion": {
+        "numero": "6777927",
+        "importe": "10692934780.120003",
+        "media": "1577.6113817867915"
+      }
+    },
+    {
+      "mes": "2026-11",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/d6861a1d-a8ae-4791-b054-59a84eb6d250/REG202611.xlsx?MOD=AJPERES&CONVERT_TO=linktext&CACHEID=ROOTWORKSPACE.Z18_81D21J401P5L40QTIT61G41000-d6861a1d-a8ae-4791-b054-59a84eb6d250-q8H2xzM",
+      "sha256": "b5e9346921b8887f73620505e2417eb9bc8879100c8276622a162bc36588c461",
+      "total": {
+        "numero": "10568107",
+        "importe": "14573938246.269997",
+        "media": "1379.0490810009774"
+      },
+      "jubilacion": {
+        "numero": "6787474",
+        "importe": "10728142502.639997",
+        "media": "1580.5795355739112"
+      }
+    }
+  ]
+}
