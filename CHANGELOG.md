@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 02-12-2026 — Preparación para abrir la web al público (Fase 18, sin desplegar nada)
+## 02-12-2026 — Preparación para abrir la web al público (Fase 18; publicada en pruebas, versión a3c69c43; producción sin tocar)
 - Entorno de la web (`SITE_STAGE`): solo en producción se deja indexar y desaparece «Versión de desarrollo». Nuevos `/robots.txt` (fuera de producción lo bloquea todo; en producción solo el panel y la API) y `/sitemap.xml` (solo en producción). La web de pruebas y la local siguen igual (comprobado).
 - Programa `preflight-production` (solo lee): lista de 10 puntos para abrir la web, con quién debe hacer cada uno. Hoy: 1 de 10 listo (marca de entorno de producción).
 - Guía 08 y tarea única del panel «Decidir lo necesario para abrir la web al público» (dominio, titular, correo, revisión legal y qué hacer con las fichas pendientes de revisión).
