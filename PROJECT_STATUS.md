@@ -1,49 +1,35 @@
 # Estado del proyecto
 
-**Última actualización:** 01-12-2026
-**Fase actual:** Fases 5 y 12 completadas, aprobadas y publicadas en la web de pruebas (01-12-2026). Fase 13 (buscador por reglas) y Fase 14 (bandeja de candidatos) publicadas en la web de pruebas; 933 candidatos pendientes de revisión.
+**Última actualización:** 02-12-2026
+**Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
+
+## Cifras en la web de pruebas (02-12-2026)
+- 419 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 309 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario.
+- 47 estadísticas oficiales publicadas (INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Ministerio de Sanidad), cada una con su control de actualización propio.
+- 44 enlaces entre promesas y estadísticas.
+- Frases candidatas del buscador: 0 sin clasificar; 3 dudosas esperan el criterio del propietario; 281 marcadas como vagas (no son promesas).
 
 ## Terminado y probado
-- **Fase 15 (buzón ciudadano)**: activado en pruebas con Turnstile; envío de prueba del propietario recibido y moderado.
-- **Indicador de viviendas terminadas (Ministerio de Vivienda)**: fichas aprobadas, datos 2018-01 a 2026-06 en pruebas y enlazado con PP-VIV-0001.
-- **Copia de seguridad diaria cifrada** en GitHub Actions: primera copia correcta el 01-12-2026 (se conserva 90 días).
-- **Datos abiertos (RNF-6)**: `/datos` con descargas CSV y JSON de lo publicado, publicada en pruebas.
-- **Fase 5 (diseño)** y **portada con la lista completa del CIS** (M-017): validadas por el propietario y publicadas en pruebas.
-- **Fase 12 (comparador PP y VOX)**: `/comparador`, aprobado y publicado en pruebas.
-- **Fases 0–4** — Entorno, especificaciones, metodología, arquitectura, base de datos y aplicación en Cloudflare.
-- **Fases 9–11** — Conectores, motor de indicadores (6 fichas aprobadas, 422 datos oficiales), gráficas e históricos.
-- **Fases 7–8 (sistema)**:
-  - Fichas de compromiso y evidencia en `data/` con validación automática (cita literal, página/minuto, atribución por partido, huella).
-  - Importación siempre "en revisión"; aprobación y publicación solo por un editor, con auditoría.
-  - Migración 0009 (página obligatoria, evidencia aprobada para publicar, correcciones públicas obligatorias tras publicar) aplicada en local y staging.
-  - Herramientas de evidencias: huella SHA-256, comprobación de enlaces, búsqueda de copia archivada.
-  - Páginas `/compromisos` (con filtros) y `/compromisos/{CÓDIGO}`; probadas con datos ficticios solo en local (borrados después).
-  - 131 pruebas automáticas superadas.
-
-  - **Lote 1 publicado en la web de pruebas**: 20 compromisos (9 PP, 9 VOX, 2 compartidos) de los programas oficiales, 22 citas verificadas palabra por palabra contra el PDF, aprobados por el propietario. https://auditagobierno-staging.ag-web.workers.dev/compromisos
-
-- **Metodologías (sistema)**: formato versionado, importación sin aprobar, aprobación con auditoría, migración 0010, sección «Cómo se evaluará» en la ficha pública; 135 pruebas.
-
-- **Fase 16**: datos diarios (indicadores + BOE) y comprobaciones mensuales (derogaciones, enlaces, informe público) en GitHub Actions sobre la base de pruebas; alertas del BOE solo para revisión humana; secretos guardados.
-- **Transparencia**: páginas `/metodologia`, `/fuentes` (catálogo vigilado con última comprobación) y `/correcciones`; aviso de corrección en fichas.
-
-- **Fase 6 (panel)**: `/admin` con resumen, compromisos, metodologías, indicadores, alertas del BOE, estado del sistema, historial, usuarios y configuración; acciones auditadas; seguridad en tres capas. En la web de pruebas está protegido por Cloudflare Access (toda la web de pruebas pide inicio de sesión) y el propietario ya ha entrado.
+- **Fases 0–12, 14, 15 y 16** (ver ROADMAP.md).
+- **Reloj de la legislatura, plazos y barra de ritmo** (M-031): fechas oficiales del Real Decreto 806/2026; la cuenta del Gobierno, los plazos y la barra del millón de viviendas empiezan el día de la toma de posesión, que el propietario anota en el panel › Legislatura.
+- **Sistema de evaluación** (T-057): propuestas con pruebas oficiales, panel › Evaluaciones (aprobar o rechazar), historial público en cada ficha. La base de datos impide evaluar antes de la toma de posesión y aprobar estados sin prueba.
+- **Registro de actualización de datos** (panel › Datos, T-056) y **tareas periódicas del propietario** (panel › Tareas).
+- **Fuentes semiautomáticas**: listas de espera (PDF del Ministerio de Sanidad, extracción verificada); llegadas irregulares (guía 06, a la espera de la descarga del propietario).
+- Comprobaciones de GitHub en verde; aviso de seguridad de `ws` corregido (T-055).
 
 ## Parcial
-- **Textos legales**: `/aviso-legal` y `/privacidad` en borrador con huecos para los datos del titular.
-- **Fase 17 (seguridad)**: CSP con huellas, cabeceras de seguridad y prueba integral de toda la web, probadas con la versión compilada y publicadas en la web de pruebas (autorizado). Falta comprobarlas con sesión iniciada en la web de pruebas.
-- **Fase 14 (bandeja de candidatos)**: `/admin/candidatos` publicada en pruebas con 933 candidatos pendientes (732 PP, 201 VOX). Falta revisarlos y preparar las fichas de lo aceptado. En la base local, un candidato de índice quedó «aceptado» por error durante la prueba de la tecla Intro (solo local; corregido el panel).
-- **Fase 13 (buscador por reglas)**: hecho y probado en local con los programas de 2026 (21 de 22 compromisos registrados reconocidos; unas 320 medidas para revisar). Falta la vigilancia de fuentes nuevas.
-- En la base local, los 20 compromisos están publicados con el editor de prueba local (copia de lo aprobado en pruebas) para revisar el diseño; no afecta a staging ni producción.
-- Las 20 metodologías están aprobadas y visibles en cada ficha de la web de pruebas, pero aún no hay evaluaciones: los compromisos siguen "No evaluable" hasta la toma de posesión.
-- Aunque se aprueben, la evaluación empieza con la toma de posesión del Gobierno (aún no publicada en el BOE).
-- El flujo de corrección pública de compromisos ya publicados está garantizado por la base de datos, pero aún no tiene script ni pantalla.
+- **Fase 13 (buscador automático)**: busca en los programas descargados; falta vigilar documentos nuevos. En curso: vigilancia de las referencias del Consejo de Ministros (La Moncloa; su robots.txt lo permite).
+- **Fase 17 (seguridad)**: cabeceras, CSP y recorrido completo hechos; faltan pruebas del panel con sesión iniciada y de carga.
+- **Fase 19 (mantenimiento)**: registro de datos y tareas hechos; faltan avisos al propietario cuando algo falle.
+- **Tareas programadas de GitHub**: nunca se han ejecutado solas (solo a mano). Comprobación programada para el 03-12-2026 a las 13:00; si siguen sin ejecutarse, se propondrá lanzarlas desde Cloudflare (requiere autorización).
+- **Visados de obra (construcción)**: lector hecho; falta que el propietario confirme los títulos de las columnas.
 
-## Pendiente del propietario
-- Revisar candidatos en `/admin/candidatos` (empezando por los temas del CIS). Mañana (02-12) se podrán fusionar las actualizaciones #3, #5 y #6 de Dependabot.
-- Validar la sección «Cómo se evaluará» en la web de pruebas y elegir el siguiente paso.
+## Pendiente del propietario (también en el panel › Tareas)
+- Revisar las 309 fichas publicadas por delegación y decidir las 3 frases dudosas.
+- Descargar los informes de llegadas irregulares (Interior) y confirmar las columnas de los visados.
+- Cuando ocurra: anotar la toma de posesión (panel › Legislatura) y aprobar las primeras evaluaciones.
+- Para la Fase 18: dominio (gasto de 10–20 €/año), nombre del titular y correo para los textos legales, revisión legal y autorización de publicación.
 
 ## Avisos
-- Cambios de las metodologías aún no guardados en Git ni subidos a GitHub.
-- Producción sigue sin tocar (migración 0007, sin datos).
-- 5 propuestas de Dependabot abiertas: no fusionar #2 (TypeScript 7) ni #4 (@types/node 26).
+- Producción sigue sin tocar (sin datos). Todo lo publicado está en la web de pruebas.
+- En la base LOCAL hay una evaluación «no evaluable» de prueba en PP-ADM-0016 (solo local).

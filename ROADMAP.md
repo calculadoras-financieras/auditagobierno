@@ -18,10 +18,11 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | 11 | Gráficas e históricos | ✅ Completada y probada (30-11-2026): páginas de indicadores con gráficas accesibles, comparación INE/Eurostat, versión móvil · publicada en la web de pruebas |
 | — | **MVP en preproducción** | Objetivo: antes de la toma de posesión del nuevo Gobierno |
 | 12 | Comparador PP y Vox | ✅ Completada, aprobada y publicada en pruebas (01-12-2026) |
-| 13 | Investigador automático de compromisos | 🔶 Primera parte hecha en local (01-12-2026): buscador por reglas sobre documentos ya descargados; falta la vigilancia de fuentes nuevas |
-| 14 | Bandeja de revisión humana | ✅ Hecha y publicada en pruebas (01-12-2026): `/admin/candidatos` con 933 candidatos pendientes; falta la revisión del propietario y preparar las fichas de lo aceptado |
+| 13 | Investigador automático de compromisos | 🔶 Buscador por reglas hecho; todas las frases clasificadas y 419 promesas publicadas (02-12-2026). Falta vigilar documentos nuevos (en curso: Consejo de Ministros) |
+| 14 | Bandeja de revisión humana | ✅ Hecha y usada (02-12-2026): 0 frases sin clasificar, 3 dudosas para el propietario |
 | 15 | Buzón ciudadano | ✅ Completada y comprobada por el propietario en pruebas (01-12-2026) |
-| 16 | Automatizaciones programadas | ✅ Completada y verificada en GitHub (01-12-2026): datos diarios y comprobaciones mensuales sobre la base de pruebas |
-| 17 | Seguridad y pruebas integrales | 🔶 Primera parte hecha en local (01-12-2026): CSP, cabeceras y prueba integral, publicadas en pruebas; falta la parte de pruebas del panel y de carga |
-| 18 | Despliegue público | ⏳ Pendiente (requiere autorización) |
-| 19 | Monitorización y mantenimiento | ⏳ Pendiente |
+| 16 | Automatizaciones programadas | ✅ Hechas y probadas a mano en GitHub; control de actualización propio por estadística (02-12-2026). ⚠ Los horarios de GitHub aún no se han disparado solos (comprobación el 03-12-2026) |
+| 17 | Seguridad y pruebas integrales | 🔶 CSP, cabeceras, recorrido completo y aviso de dependencias corregido; faltan pruebas del panel con sesión y de carga |
+| — | Evaluación de promesas (T-057) | ✅ Sistema hecho y publicado en pruebas (02-12-2026); empieza con la toma de posesión |
+| 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) |
+| 19 | Monitorización y mantenimiento | 🔶 Registro de datos y tareas del propietario en el panel (02-12-2026); faltan avisos al propietario cuando algo falle |
