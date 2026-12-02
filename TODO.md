@@ -18,7 +18,7 @@
 - [x] Descarga autorizada; programas de PP y VOX descargados (fuera del repositorio), con huella y copia archivada.
 - [x] Lote 1 aprobado (30-11-2026), con las nucleares como compromiso compartido; publicado en la web de pruebas.
 - [x] Fases 7–8 validadas por el propietario (01-12-2026).
-- [ ] Revisar los textos de comparación INE/Eurostat añadidos a las fichas (`docs/fichas/indicadores.md`).
+- [ ] Revisar los textos de comparación INE/Eurostat añadidos a las fichas (`docs/fichas/indicadores.md`). Tarea del panel «revisar-comparaciones» (02-12-2026).
 - [ ] (Opcional) Cambiar el subdominio "ag-web" de workers.dev en el panel de Cloudflare → Workers → Subdominio.
 
 ## Técnico (siguiente fase)
@@ -127,6 +127,8 @@
 - [x] Revisión completa: panel, rutas camufladas, SQL, XSS, secretos e historial, GitHub Actions, dependencias, cabeceras y CSP.
 - [x] Corregidos: carga de código incompatible con Cloudflare (posible error 500 en los botones del panel), `Referer` mal formado (500 → 403), Turnstile ligado al dominio, páginas 404/500 propias, `security.txt` y `SECURITY.md`. Pruebas nuevas en cada caso.
 - [ ] Propietario (tareas del panel): verificación en dos pasos en GitHub y Cloudflare; avisos de seguridad y regla de protección de `main` en GitHub.
-- [ ] Propietario (decisión): las copias cifradas son descargables por cualquiera con cuenta de GitHub (repositorio público). Mantenerlas así (cifradas) o pasarlas a Cloudflare R2 (exige medio de pago registrado).
+- [ ] Propietario (decisión): las copias cifradas son descargables por cualquiera con cuenta de GitHub (repositorio público). Mantenerlas así (cifradas) o pasarlas a Cloudflare R2 (exige medio de pago registrado). Tarea del panel «decidir-copias».
 - [ ] Con el dominio: regla gratuita de límite de peticiones (tarea «limite-peticiones»).
 - [ ] Antes del 31-10-2027: renovar la fecha de caducidad de `security.txt` (una prueba lo recuerda).
+- [ ] Propietario: recorrer el panel de la web de pruebas con su sesión (último punto de la Fase 17). Tarea del panel «recorrer-panel-pruebas».
+- [ ] Publicar en pruebas las tres tareas nuevas del panel (recorrer el panel, comparaciones, copias): solo en local, a falta de autorización de despliegue.

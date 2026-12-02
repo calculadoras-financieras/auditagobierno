@@ -109,6 +109,47 @@ export const OWNER_TASKS: OwnerTask[] = [
       'Pulse «Create» abajo del todo y después «Hecho» aquí.',
     ],
   },
+  {
+    id: 'recorrer-panel-pruebas',
+    title: 'Recorrer el panel de la web de pruebas con su sesión',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Es lo único que falta de la fase de seguridad y pruebas: Claude ha recorrido el panel en su ordenador, pero no puede entrar con su sesión en la web de pruebas.',
+    steps: () => [
+      'Abra https://auditagobierno-staging.ag-web.workers.dev/admin e inicie sesión como siempre.',
+      'Pulse una por una las secciones del menú del panel (Resumen, Tareas, Datos, Candidatos, Compromisos… hasta Configuración). No hace falta pulsar ningún botón de aprobar ni guardar.',
+      'Si alguna pantalla da error, sale vacía cuando no debería o algo se ve raro, haga una captura (tecla Windows + Mayúsculas + S) y péguela en el chat con el nombre de la sección.',
+      'Si todo se ve bien, escriba a Claude «Panel de pruebas revisado, sin problemas» y pulse «Hecho» aquí.',
+    ],
+    link: { href: '/admin', label: 'Ir al Resumen del panel' },
+  },
+  {
+    id: 'revisar-comparaciones',
+    title: 'Revisar los textos de comparación entre INE y Eurostat',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Algunas estadísticas se comparan con la misma medida de otro organismo (por ejemplo, el paro del INE y el de Eurostat). Los textos que explican por qué las cifras no coinciden los redactó Claude y conviene que usted los lea.',
+    steps: () => [
+      'En la web, entre en «Indicadores» y abra la inflación (IPC) y la tasa de paro (EPA) del INE. (Las fichas de Eurostat de inflación y paro muestran la misma comparación vista desde el otro lado.)',
+      'En cada una, baje hasta el apartado «Comparación: …» y lea el texto que explica las diferencias entre los dos organismos.',
+      'Si algo no se entiende o le parece que favorece una lectura política, cópielo en el chat y diga qué le chirría: Claude lo reescribirá y se lo enseñará.',
+      'Cuando estén bien, pulse «Hecho» aquí.',
+    ],
+    link: { href: '/indicadores', label: 'Ir a Indicadores' },
+  },
+  {
+    id: 'decidir-copias',
+    title: 'Decidir dónde se guardan las copias de seguridad',
+    everyDays: null,
+    doneOnce: true,
+    why: 'Hoy las copias diarias se guardan cifradas en GitHub. Como el repositorio es público, cualquiera con cuenta de GitHub puede descargarlas, aunque sin su clave no puede leerlas.',
+    steps: () => [
+      'Opción A, dejarlo como está: es seguro mientras su clave de copias (guía 04) sea larga y solo la tenga usted. No cuesta nada.',
+      'Opción B, guardarlas en Cloudflare R2 (un almacén privado): nadie más podría descargarlas. El uso cabe en la parte gratuita, pero Cloudflare exige registrar una tarjeta para activarlo.',
+      'Escriba a Claude «Copias: opción A» u «opción B». Con la B, Claude le dará los pasos para activar R2 y preparará el cambio para que usted lo autorice.',
+      'Pulse «Hecho» aquí.',
+    ],
+  },
   // ── Abrir la web al público (guía 08). Cada paso es pequeño; los técnicos aparecen cuando toca. ─────────────────────
   {
     id: 'elegir-dominio',

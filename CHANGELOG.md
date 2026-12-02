@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 02-12-2026 — Tres tareas del panel que faltaban (solo en local)
+- «Recorrer el panel de la web de pruebas con su sesión» (último punto de la Fase 17), «Revisar los textos de comparación entre INE y Eurostat» y «Decidir dónde se guardan las copias de seguridad»: estaban en TODO pero no en el panel, con instrucciones paso a paso.
+
 ## 02-12-2026 — Auditoría integral de seguridad, textos legales y tareas del propietario (publicado en pruebas, versión b0cedcb8)
 - **Auditoría de seguridad** (docs/06-seguridad.md): panel, rutas camufladas hacia /admin, SQL, XSS, secretos en el repositorio y su historial, GitHub Actions, dependencias (`npm audit`: 0), cabeceras y CSP. Corregido:
   - `sanidad.ts` y `pensiones.ts` calculaban al cargarse una ruta de fichero con `import.meta.url`; en una prueba de la web compilada provocó un error 500 en `/admin/accion` (botones del panel). Ahora solo se calcula fuera de la web; prueba `workers-safe.test.ts` para todo el paquete de conectores.
