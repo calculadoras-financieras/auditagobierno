@@ -48,8 +48,16 @@ export async function syncFichas(db: Db, catalog: CatalogEntry[] = CATALOG): Pro
       statements.push(upsertRelationSql(e.id, e.comparesWith.id, e.comparesWith.note, e.methodologyUrl));
     }
   }
+  // Control de actualización propio de cada indicador (configuración: se sobrescribe desde el catálogo).
+  for (const e of catalog) statements.push(upsertRefreshSql(e));
   await db.exec(statements);
   return report;
+}
+
+/** Guarda el control de actualización del indicador (ritmo de comprobación, calendario, antigüedad máxima, tarea). */
+export function upsertRefreshSql(e: CatalogEntry): string {
+  const r = e.refresh;
+  return `INSERT INTO indicator_refresh (indicator_id, check_every, calendar, max_age_days, owner_task) VALUES (${[e.id, r.check, r.calendar, r.maxAgeDays, r.ownerTask ?? null].map(sqlValue).join(', ')}) ON CONFLICT(indicator_id) DO UPDATE SET check_every = excluded.check_every, calendar = excluded.calendar, max_age_days = excluded.max_age_days, owner_task = excluded.owner_task, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE indicator_refresh.check_every IS NOT excluded.check_every OR indicator_refresh.calendar IS NOT excluded.calendar OR indicator_refresh.max_age_days IS NOT excluded.max_age_days OR indicator_refresh.owner_task IS NOT excluded.owner_task;`;
 }
 
 export interface IngestResult {
@@ -67,11 +75,11 @@ export interface IngestResult {
  * (suficientes para detectar revisiones del organismo).
  */
 /**
- * Horas mínimas entre consultas según la periodicidad del indicador, para no consultar a diario
- * series que se publican cada trimestre. Las mensuales se consultan cada día (se publican en fechas fijas
- * y el avance del IPC puede revisarse), las trimestrales cada tres días.
+ * Horas mínimas entre consultas según el ritmo de comprobación PROPIO de cada indicador (catálogo, campo refresh.check),
+ * fijado según el calendario de publicación de su organismo. Un poco menos que el periodo exacto para que la ejecución
+ * diaria, que no empieza siempre a la misma hora, no se salte un día.
  */
-export const MIN_HOURS_BETWEEN_FETCHES: Record<string, number> = { mensual: 20, trimestral: 70, semestral: 160, anual: 330 };
+export const MIN_HOURS_BETWEEN_FETCHES: Record<CatalogEntry['refresh']['check'], number> = { diaria: 20, semanal: 156, quincenal: 332, mensual: 692 };
 
 export async function ingestApproved(
   db: Db,
@@ -100,9 +108,9 @@ export async function ingestApproved(
       continue;
     }
     const last = lastOk.get(entry.id);
-    const minHours = MIN_HOURS_BETWEEN_FETCHES[entry.periodicity] ?? 20;
+    const minHours = MIN_HOURS_BETWEEN_FETCHES[entry.refresh.check];
     if (opts.respectFrequency && last && now - Date.parse(last) < minHours * 3_600_000) {
-      results.push({ indicatorId: entry.id, status: 'omitido', newPeriods: 0, revisions: 0, unchanged: 0, message: `consultado hace menos de ${minHours} h (${entry.periodicity})` });
+      results.push({ indicatorId: entry.id, status: 'omitido', newPeriods: 0, revisions: 0, unchanged: 0, message: `comprobado hace menos de ${minHours} h (ritmo ${entry.refresh.check})` });
       continue;
     }
     const runId = newId();

@@ -649,3 +649,17 @@ describe('Hitos de la legislatura', () => {
       VALUES ('d', 'L-PRUEBA', 'investidura', '2030-1-5', 'previsto', 'Hito ficticio de prueba', 'Fuente ficticia de prueba', 'https://example.invalid/x', 'u-editor', '2030-01-01')`), /CHECK/);
   });
 });
+
+// ── Tareas periódicas del propietario (migración 0021) — datos FICTICIOS ──
+describe('Registro de tareas del propietario', () => {
+  test('solo editores o administradores activos; no se modifica ni se borra', () => {
+    const db = freshDb();
+    seedUsers(db);
+    rejects(() => run(db, `INSERT INTO owner_task_log (task_id, user_id) VALUES ('tarea-prueba', 'u-revisor')`), /editor o administrador/);
+    rejects(() => run(db, `INSERT INTO owner_task_log (task_id, user_id) VALUES ('tarea-prueba', 'u-inactivo')`), /editor o administrador/);
+    rejects(() => run(db, `INSERT INTO owner_task_log (task_id, user_id) VALUES ('Tarea Mal', 'u-editor')`), /CHECK/);
+    run(db, `INSERT INTO owner_task_log (task_id, user_id, note) VALUES ('tarea-prueba', 'u-editor', 'hecho')`);
+    rejects(() => run(db, `UPDATE owner_task_log SET note = 'x'`), /no se modifica/);
+    rejects(() => run(db, `DELETE FROM owner_task_log`), /no se borra/);
+  });
+});

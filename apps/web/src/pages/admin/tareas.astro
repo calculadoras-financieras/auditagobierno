@@ -1,0 +1,73 @@
+---
+// Tareas periódicas del propietario: qué toca, por qué, cómo hacerlo paso a paso y el botón «Hecho» (queda registrado).
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt } from '../../lib/admin-queries.ts';
+import { formatPeriod } from '../../lib/format.ts';
+import { assessRefresh, loadRefreshStatus } from '../../lib/data-refresh.ts';
+import { loadLastDone, loadTaskContext, loadTaskHistory, OWNER_TASKS, planTasks } from '../../lib/owner-tasks.ts';
+
+const now = new Date();
+const refresh = (await loadRefreshStatus(env.DB)).map((r) => assessRefresh(r, now));
+const problems = refresh.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const [ctx, lastDone, history] = await Promise.all([loadTaskContext(env.DB, problems), loadLastDone(env.DB), loadTaskHistory(env.DB)]);
+const tasks = planTasks(ctx, lastDone, now);
+const user = Astro.locals.adminUser!;
+const canDo = user.role === 'editor' || user.role === 'admin';
+const STATUS: Record<string, string> = { atrasada: 'Atrasada', hoy: 'Toca hoy', proxima: 'Próxima', cuando_ocurra: 'Cuando ocurra' };
+const title = (id: string) => OWNER_TASKS.find((t) => t.id === id)?.title ?? id;
+---
+<Admin title="Tareas" section="tareas">
+  <p class="muted">
+    Lo que necesita su participación de forma periódica. Cada tarea explica por qué hace falta y qué hacer paso a paso.
+    Al terminar, pulse <strong>«Hecho»</strong>: quedará registrado y la tarea volverá cuando le toque. Las tareas que dependen
+    de algo pendiente (fichas, alertas…) solo aparecen mientras haya algo que hacer.
+  </p>
+
+  {tasks.length === 0 && <p class="panel">No hay tareas pendientes.</p>}
+  {tasks.map((v) => (
+    <section class:list={['panel', 'task', `t-${v.status}`]} id={v.task.id}>
+      <div class="task-head">
+        <h2>{v.task.title}{v.count !== null && <span class="count"> · {v.count} pendiente{v.count === 1 ? '' : 's'}</span>}</h2>
+        <span class:list={['badge', `s-${v.status}`]}>{STATUS[v.status]}</span>
+      </div>
+      <p class="muted">
+        {v.task.everyDays ? <>Cada {v.task.everyDays} días · </> : <>Tarea única · </>}
+        {v.due ? <>toca el {formatPeriod(v.due)}{v.daysToDue !== null && v.daysToDue > 0 && ` (dentro de ${v.daysToDue} días)`}{v.daysToDue !== null && v.daysToDue < 0 && ` (hace ${-v.daysToDue} días)`}</> : 'cuando ocurra'}
+        {v.lastDone && <> · última vez: {fmt(v.lastDone)}</>}
+      </p>
+      <p><strong>Por qué:</strong> {v.task.why}</p>
+      <ol>{v.task.steps(ctx).map((s) => <li>{s}</li>)}</ol>
+      {v.task.link && <p><a href={v.task.link.href}>{v.task.link.label} →</a></p>}
+      {canDo && v.task.everyDays !== null && (
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+          <input type="hidden" name="volver" value="/admin/tareas" /><input type="hidden" name="objetivo" value={v.task.id} />
+          <input type="text" name="nota" maxlength="500" placeholder="Nota (opcional)" />
+          <button name="accion" value="tarea_hecha">Hecho</button>
+        </form>
+      )}
+    </section>
+  ))}
+
+  {history.length > 0 && (
+    <>
+      <h2>Últimas tareas hechas</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Tarea</th><th>Hecha (UTC)</th><th>Por</th><th>Nota</th></tr></thead>
+        <tbody>{history.map((h) => <tr><td>{title(h.task_id)}</td><td>{fmt(h.done_at)}</td><td>{h.user_name ?? '—'}</td><td class="muted">{h.note ?? ''}</td></tr>)}</tbody>
+      </table></div>
+    </>
+  )}
+</Admin>
+
+<style>
+  .task { margin: 12px 0; }
+  .task h2 { font-size: 1.1rem; margin: 0; }
+  .task-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .count { color: var(--muted); font-weight: 400; }
+  .task ol { margin: 6px 0; padding-left: 20px; }
+  .t-atrasada { border-left: 3px solid var(--err); }
+  .t-hoy { border-left: 3px solid #d98a1e; }
+  .badge.s-atrasada { border-color: var(--err); color: var(--err); }
+  .badge.s-hoy { border-color: #d98a1e; color: #d98a1e; }
+</style>

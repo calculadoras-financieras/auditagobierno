@@ -22,7 +22,15 @@ Cron Triggers usados en plan gratuito: 2 de 5.
 
 ## 2. Calendario por organismo
 
-Cada indicador tiene `periodicidad` y, cuando existe, el **calendario oficial de publicación** (INE publica su calendario anual). La tarea diaria solo llama a la API si `hoy ≥ próxima_publicación_prevista` y el dato no se ha capturado aún. Ejemplos: IPC (mensual), EPA (trimestral), PIB (trimestral), deuda PDE (trimestral), afiliación (mensual), déficit (trimestral/anual).
+**Control propio de cada indicador** (petición del propietario, 02-12-2026; decisión T-056). Cada entrada del catálogo (`packages/connectors/src/catalog.ts`, campo `refresh`) fija:
+- `check`: cada cuánto se consulta la fuente (diaria, semanal, quincenal o mensual), según el calendario real del organismo. La tarea de GitHub se ejecuta cada día, pero solo consulta cada indicador cuando le toca (20 h, 156 h, 332 h o 692 h desde la última consulta correcta).
+- `calendar`: cuándo publica el organismo, en lenguaje claro.
+- `maxAgeDays`: días que puede tener como máximo el último dato antes de avisar de un **posible retraso** (calibrado con el retraso real de cada serie el 02-12-2026).
+- `ownerTask`: tarea del propietario cuando la fuente no permite el acceso automático (listas de espera; llegadas irregulares cuando exista su lector).
+
+El control se copia en la tabla `indicator_refresh` en cada ejecución y el panel lo muestra en **Datos** (vista `v_data_refresh_status`): estado (al día, posible retraso, error, sin datos), último dato, última comprobación y próxima. El panel avisa también si la tarea automática lleva más de 36 horas sin consultar nada.
+
+**Tareas periódicas del propietario** (panel › **Tareas**; `apps/web/src/lib/owner-tasks.ts`): todo lo que necesita su participación regular, con instrucciones, cuándo toca y un botón «Hecho» que queda registrado (`owner_task_log`, solo inserción). Algunas tareas solo aparecen mientras hay algo pendiente (fichas por revisar, alertas del BOE, frases dudosas, estadísticas con aviso) y la de la toma de posesión se cierra sola cuando se anota el hito.
 
 ## 3. Fiabilidad
 

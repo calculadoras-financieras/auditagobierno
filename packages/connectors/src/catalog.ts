@@ -27,6 +27,13 @@ export interface CatalogEntry {
   /** Histórico que se carga la primera vez. */
   historyFrom: string; // AAAA-MM-DD
   notes: string; // notas internas para revisores
+  /**
+   * Control de actualización PROPIO de cada indicador (petición del propietario, 02-12-2026):
+   * cada cuánto se comprueba la fuente (según el calendario del organismo), cuándo publica y cuántos días puede
+   * tener como máximo el último dato antes de avisar de un posible retraso. ownerTask: tarea del panel si la
+   * actualización necesita al propietario (fuentes sin acceso automático).
+   */
+  refresh: { check: 'diaria' | 'semanal' | 'quincenal' | 'mensual'; calendar: string; maxAgeDays: number; ownerTask?: string };
   /** Misma magnitud medida por otro organismo: se muestran juntas, sin elegir una como "correcta". */
   comparesWith?: { id: string; note: string };
 }
@@ -49,6 +56,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://www.ine.es/consul/serie.do?s=IPC290750',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "diaria", calendar: "El INE publica el dato adelantado el último día del mes y el definitivo hacia mediados del mes siguiente.", maxAgeDays: 45 },
     notes: 'Tabla 76125. Serie anterior IPC251856 (base 2021) hasta dic-2025, con tasas idénticas en 2025.',
     comparesWith: {
       id: 'eurostat-ipca-variacion-anual',
@@ -72,6 +80,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://www.ine.es/consul/serie.do?s=EPA452434',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Unas cuatro semanas después del final de cada trimestre.", maxAgeDays: 75 },
     notes: 'Tabla 65334. Comparar con eurostat-tasa-paro-mensual (relación "misma magnitud, otra fuente").',
     comparesWith: {
       id: 'eurostat-tasa-paro-mensual',
@@ -95,6 +104,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://www.ine.es/consul/serie.do?s=CNTR6654',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Avance a final del mes siguiente al trimestre; puede revisarse después.", maxAgeDays: 75 },
     notes: 'Operación CNTR2010, tabla 67822.',
   },
   {
@@ -114,6 +124,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "diaria", calendar: "A principios de cada mes, con el dato de uno o dos meses antes.", maxAgeDays: 75 },
     notes: 'Comparar con ine-epa-tasa-paro.',
   },
   {
@@ -133,6 +144,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: 'Comparar con ine-ipc-variacion-anual.',
   },
   {
@@ -152,6 +164,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table',
     territorialCoverage: 'España (todas las administraciones públicas)',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Unos cuatro meses después del final de cada trimestre.", maxAgeDays: 170 },
     notes: 'El Banco de España publica también la deuda PDE (conector pendiente).',
   },
   {
@@ -171,6 +184,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=32000000',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Boletín estadístico del Ministerio de Vivienda, con varios meses de retraso.", maxAgeDays: 200 },
     notes: 'Tablas 3.2 (32101000.xls, libres terminadas, estimadas) y 1.6 (31205000.xls, protegidas, calificaciones definitivas). Metodología de la protegida: …/2025-02_metodologia_vivienda_protegida.pdf. www.mivau.gob.es bloquea clientes automáticos; los ficheros se leen del CDN del boletín.',
   },
   {
@@ -190,6 +204,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: 'https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=32000000',
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Boletín estadístico del Ministerio de Vivienda, con varios meses de retraso.", maxAgeDays: 200 },
     notes: 'Tabla 3.1 (32100500.xls), estimada.',
   },
   {
@@ -207,6 +222,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "semanal", calendar: "Unos tres meses después del final de cada trimestre.", maxAgeDays: 170 },
     notes: "Eurostat prc_hpi_q, purchase=TOTAL, unit=RCH_A. Comprobado el 02-12-2026 (2026-Q2 = 12,1).",
   },
   {
@@ -224,6 +240,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat ilc_lvho07a. Comprobado el 02-12-2026 (2025 = 7,2).",
   },
   {
@@ -241,6 +258,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat ilc_di12, statinfo=GINI_HND. Comprobado el 02-12-2026 (2025 = 30,8).",
   },
   {
@@ -258,6 +276,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/ilc_di11/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat ilc_di11, unit=RAT. Comprobado el 02-12-2026 (2025 = 5,24).",
   },
   {
@@ -275,6 +294,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat ilc_peps01n (nueva definición). Comprobado el 02-12-2026 (2025 = 25,7).",
   },
   {
@@ -292,6 +312,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat ilc_peps01n, age=Y_LT18. Comprobado el 02-12-2026 (2025 = 33,8). Relacionado con PP-SOC-0006.",
   },
   {
@@ -309,6 +330,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "diaria", calendar: "A principios de cada mes, con el dato de uno o dos meses antes.", maxAgeDays: 75 },
     notes: "Eurostat une_rt_m, age=Y_LT25. Comprobado el 02-12-2026 (2026-09 = 22,8).",
   },
   {
@@ -326,6 +348,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, hacia abril del año siguiente.", maxAgeDays: 500 },
     notes: "Eurostat lfsi_emp_a. Comprobado el 02-12-2026 (2025 = 72,4).",
   },
   {
@@ -343,6 +366,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/lfsi_pt_a/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, hacia abril del año siguiente.", maxAgeDays: 500 },
     notes: "Eurostat lfsi_pt_a, wstatus=EMP_TEMP, unit=PC_SAL. Comprobado el 02-12-2026 (2025 = 15,4).",
   },
   {
@@ -360,6 +384,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/migr_imm1ctz/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, casi dos años después del año al que se refiere.", maxAgeDays: 800 },
     notes: "Eurostat migr_imm1ctz. Comprobado el 02-12-2026 (2024 = 1.288.562).",
   },
   {
@@ -377,6 +402,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/migr_asyappctzm/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "semanal", calendar: "Unos dos o tres meses después del final de cada mes.", maxAgeDays: 120 },
     notes: "Eurostat migr_asyappctzm, applicant=TOTAL. Comprobado el 02-12-2026 (2026-08 = 3.045). Relacionado con PP-INM-0007.",
   },
   {
@@ -394,6 +420,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_14/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, hacia abril del año siguiente.", maxAgeDays: 500 },
     notes: "Eurostat edat_lfse_14. Comprobado el 02-12-2026 (2025 = 12,8).",
   },
   {
@@ -411,6 +438,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, en abril (con revisión en octubre).", maxAgeDays: 500 },
     notes: "Eurostat gov_10dd_edpt1, na_item=B9. Comprobado el 02-12-2026 (2025 = -2,4).",
   },
   {
@@ -428,6 +456,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/sdg_08_10/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, hacia la primavera del año siguiente.", maxAgeDays: 500 },
     notes: "Eurostat sdg_08_10, unit=CLV20_EUR_HAB. Comprobado el 02-12-2026 (2025 = 28.260).",
   },
   {
@@ -445,6 +474,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table",
     territorialCoverage: 'España',
     historyFrom: "2010-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año; el dato de cada año suele llegar a lo largo del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat gov_10a_taxag. Comprobado el 02-12-2026 (2025 = 38,1).",
   },
   {
@@ -462,6 +492,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "mensual", calendar: "Dos veces al año, unos cuatro meses después de cada semestre.", maxAgeDays: 250 },
     notes: "Eurostat nrg_pc_204, banda DC, I_TAX, EUR. Comprobado el 02-12-2026 (2026-S1 = 0,2509).",
   },
   {
@@ -479,6 +510,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: "Eurostat prc_hicp_minr, CP011. Comprobado el 02-12-2026 (2026-10 = 2,6). Relacionado con PP-FIS-0012 (IVA 0 % de los alimentos básicos).",
   },
   {
@@ -496,6 +528,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: "Eurostat prc_hicp_minr, CP0411. Comprobado el 02-12-2026 (2026-10 = 2,7).",
   },
   {
@@ -513,6 +546,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: "Eurostat prc_hicp_minr, CP0451. Comprobado el 02-12-2026 (2026-10 = 11,1). Relacionado con PP-FIS-0015 y VOX-FIS-0006.",
   },
   {
@@ -530,6 +564,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: "Eurostat prc_hicp_minr, CP0722. Comprobado el 02-12-2026 (2026-10 = 28,7).",
   },
   {
@@ -547,6 +582,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "Eurostat publica una estimación adelantada a final de mes y el dato completo hacia mediados del mes siguiente.", maxAgeDays: 50 },
     notes: "Eurostat prc_hicp_minr, TOT_X_NRG_FOOD. Comprobado el 02-12-2026 (2026-11 = 3,0).",
   },
   {
@@ -564,6 +600,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table",
     territorialCoverage: 'España',
     historyFrom: "2015-01-01",
+    refresh: { check: "semanal", calendar: "Unos 75 días después del final de cada trimestre.", maxAgeDays: 170 },
     notes: "Eurostat lc_lci_r2_q, D11, B-S, PCH_SM, NSA. Comprobado el 02-12-2026 (2026-Q2 = 4,7).",
   },
   {
@@ -581,6 +618,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "El segundo día hábil del mes siguiente.", maxAgeDays: 45 },
     notes: "Consulta guardada PX-Web af1913af-e475-4307-84c4-fbd228d2fc07 (CSV Windows-1252). Comprobado el 02-12-2026: oct-2026 = 22.624.165.",
   },
   {
@@ -598,6 +636,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-pais-y-regimen",
     territorialCoverage: 'España',
     historyFrom: "2018-01-01",
+    refresh: { check: "diaria", calendar: "El segundo día hábil del mes siguiente.", maxAgeDays: 45 },
     notes: "Mismo fichero que segsocial-afiliados-medios: TOTAL menos «724. España».",
   },
   {
@@ -615,6 +654,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio",
     territorialCoverage: 'España',
     historyFrom: "2019-01-01",
+    refresh: { check: "diaria", calendar: "En los primeros días hábiles del mes siguiente.", maxAgeDays: 45 },
     notes: "Ficheros anuales Paro_por_municipios_AAAA_csv.csv en sede.sepe.gob.es (robots.txt permite la ruta). Comprobado el 02-12-2026: oct-2026 = 2.419.035 (1.587 municipios con «<5»). Relacionado con PP-EMP-0012. El fichero de 2020 no incluye diciembre de 2020: ese mes queda sin dato (no se estima).",
   },
   {
@@ -632,6 +672,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.ine.es/consul/serie.do?s=IPI14424",
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Unos 40 días después del final de cada mes.", maxAgeDays: 75 },
     notes: "INE IPI, tabla 60276, Total Nacional, Total industria, variación anual, datos ajustados de calendario. Comprobado el 02-12-2026: sep-2026 = 2,1 (provisional). Relacionado con VOX-IND-0003 (plan de reindustrialización).",
   },
   {
@@ -649,6 +690,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.ine.es/consul/serie.do?s=ETDP1510",
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Unos 50 días después del final de cada mes.", maxAgeDays: 90 },
     notes: "INE ETDP, tabla 6149, Total Nacional, Compraventa, Total viviendas, Número. Comprobado el 02-12-2026: sep-2026 = 54.548 (provisional). Relacionado con PP-VIV-0010 (aval para la compra) y PP-VIV-0014 (ITP).",
   },
   {
@@ -666,6 +708,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.ine.es/consul/serie.do?s=HPT34618",
     territorialCoverage: 'España',
     historyFrom: '2018-01-01',
+    refresh: { check: "semanal", calendar: "Unos 50 días después del final de cada mes.", maxAgeDays: 90 },
     notes: "INE HPT, tabla 3200, Viviendas, Número de hipotecas, Total Nacional, «Base nueva», mensual. Comprobado el 02-12-2026: sep-2026 = 46.469 (provisional). Relacionado con PP-VIV-0010 (aval para la compra).",
   },
   {
@@ -683,6 +726,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/isoc_ciegi_ac/default/table",
     territorialCoverage: 'España',
     historyFrom: "2022-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, entre diciembre y la primavera del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat isoc_ciegi_ac, I_IUGOV1 («as of 2022»), PC_IND, IND_TOTAL. La serie anterior I_IUGOV12 termina en 2021 y no se enlaza (distinta definición). Comprobado el 02-12-2026: 2025 = 62,63. Relacionado con PP-ADM-0003 (cargas administrativas).",
   },
   {
@@ -700,6 +744,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table",
     territorialCoverage: 'España',
     historyFrom: "2021-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, entre diciembre y la primavera del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat isoc_eb_ai, E_AI_TANY, PC_ENT, GE10, C10-S951_X_K. Comprobado el 02-12-2026: 2021 = 7,67; 2023 = 9,18; 2024 = 11,31; 2025 = 20,27 (sin dato en 2022).",
   },
   {
@@ -717,6 +762,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspt/default/table",
     territorialCoverage: 'España',
     historyFrom: "2021-01-01",
+    refresh: { check: "mensual", calendar: "Una vez al año, entre diciembre y la primavera del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat isoc_sks_itspt, PC_EMP. Marcas: 2021 «bd», 2022-2025 «d»; antes de 2021, «e» (estimado). Comprobado el 02-12-2026: 2025 = 4,8.",
   },
   {
@@ -734,6 +780,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
     territorialCoverage: 'España',
     historyFrom: '2021-01-01',
+    refresh: { check: "semanal", calendar: "El Ministerio publica cada informe semestral varios meses después del corte, solo en PDF; lo procesa una tarea del propietario.", maxAgeDays: 400, ownerTask: 'sanidad-listas-espera' },
     notes: "Fila TOTAL, columna «Total pacientes en espera estructural». Comprobado el 02-12-2026: dic-2025 = 853.740. Relacionado con PP-SAN-0004, VOX-SAN-0001 y VOX-SAN-0007.",
   },
   {
@@ -751,6 +798,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
     territorialCoverage: 'España',
     historyFrom: '2021-01-01',
+    refresh: { check: "semanal", calendar: "El Ministerio publica cada informe semestral varios meses después del corte, solo en PDF; lo procesa una tarea del propietario.", maxAgeDays: 400, ownerTask: 'sanidad-listas-espera' },
     notes: "Fila TOTAL, columna «Tiempo medio de espera (días)». Comprobado el 02-12-2026: dic-2025 = 122; jun-2025 se publicó con un decimal (118,6). Relacionado con PP-SAN-0004 y VOX-SAN-0001.",
   },
   {
@@ -768,6 +816,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm",
     territorialCoverage: 'España',
     historyFrom: '2021-01-01',
+    refresh: { check: "semanal", calendar: "El Ministerio publica cada informe semestral varios meses después del corte, solo en PDF; lo procesa una tarea del propietario.", maxAgeDays: 400, ownerTask: 'sanidad-listas-espera' },
     notes: "Fila TOTAL, columna «Porcentaje más de 6 meses». Comprobado el 02-12-2026: dic-2025 = 21,6. Relacionado con PP-SAN-0004 y VOX-SAN-0001.",
   },
 ];

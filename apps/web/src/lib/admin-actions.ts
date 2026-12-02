@@ -8,6 +8,7 @@ import { canApprove, isAdmin, type AdminUser } from './admin-auth.ts';
 import { groupCandidates, groupOf, loadCandidates } from './candidates-review.ts';
 import { correctionPlan } from './corrections.ts';
 import { loadBatches, publishBatchItemSql } from './batches.ts';
+import { TASK_IDS } from './owner-tasks.ts';
 
 export type ActionName =
   | 'aprobar_compromiso' | 'aprobar_y_publicar_compromiso' | 'publicar_compromiso' | 'rechazar_compromiso' | 'archivar_compromiso'
@@ -16,7 +17,7 @@ export type ActionName =
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
   | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion'
-  | 'anotar_hito';
+  | 'anotar_hito' | 'tarea_hecha';
 
 export interface ActionInput {
   accion: string;
@@ -262,6 +263,16 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, `candidato_${status}`, 'candidates', objetivo, nota),
         ]);
         return { ok: true, message: `Candidato marcado como ${status}.` };
+      }
+      case 'tarea_hecha': {
+        // Tareas periódicas del propietario: «Hecho» queda registrado (no se puede deshacer ni borrar).
+        const deny = needApprover(); if (deny) return deny;
+        if (!TASK_IDS.has(objetivo)) return { ok: false, message: 'Tarea desconocida.' };
+        await run(db, [
+          insertSql('owner_task_log', { task_id: objetivo, user_id: user.id, note: nota.trim().slice(0, 1000) || null }),
+          audit(user, 'tarea_hecha', 'owner_task_log', objetivo, nota),
+        ]);
+        return { ok: true, message: 'Tarea marcada como hecha. Volverá a aparecer cuando le toque.' };
       }
       case 'anotar_hito': {
         // M-031: el propietario anota los hitos de la legislatura (toma de posesión, investidura…) con su fuente oficial.

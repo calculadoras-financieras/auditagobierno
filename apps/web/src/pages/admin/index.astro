@@ -2,11 +2,20 @@
 import { env } from 'cloudflare:workers';
 import Admin from '../../layouts/Admin.astro';
 import { dashboard, fmt, WORKFLOW_LABEL } from '../../lib/admin-queries.ts';
+import { assessRefresh, loadRefreshStatus } from '../../lib/data-refresh.ts';
+import { loadLastDone, loadTaskContext, needsAttention, planTasks } from '../../lib/owner-tasks.ts';
 const d = await dashboard(env.DB);
+const now = new Date();
+const refresh = (await loadRefreshStatus(env.DB)).map((r) => assessRefresh(r, now));
+const dataProblems = refresh.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const [taskCtx, lastDone] = await Promise.all([loadTaskContext(env.DB, dataProblems), loadLastDone(env.DB)]);
+const tasksNow = needsAttention(planTasks(taskCtx, lastDone, now));
 const enRevision = (d.commitments['en_revision'] ?? 0) + (d.commitments['candidato'] ?? 0);
 ---
 <Admin title="Resumen" section="resumen">
   <div class="cards">
+    <a class="card" href="/admin/tareas"><span class="muted">Tareas suyas pendientes</span><strong>{tasksNow}</strong></a>
+    <a class="card" href="/admin/datos"><span class="muted">Estadísticas con aviso (retraso o error)</span><strong>{dataProblems}</strong></a>
     <a class="card" href="/admin/buzon"><span class="muted">Mensajes del buzón por revisar</span><strong>{d.suggestions}</strong></a>
     <a class="card" href="/admin/candidatos"><span class="muted">Candidatos por revisar</span><strong>{d.candidates}</strong></a>
     <a class="card" href="/admin/compromisos?estado=en_revision"><span class="muted">Compromisos por revisar</span><strong>{enRevision}</strong></a>

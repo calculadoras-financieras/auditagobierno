@@ -223,6 +223,14 @@ describe('Acciones del panel', () => {
     expect(await act(editor, 'revisar_publicacion', 'PP-VIV-9001', '')).toMatchObject({ ok: false, message: expect.stringContaining('ya estaban') });
   });
 
+  test('tareas del propietario: «Hecho» solo para tareas conocidas y no para revisores; queda en el historial', async () => {
+    expect((await act(revisor, 'tarea_hecha', 'interior-llegadas')).ok).toBe(false);
+    expect((await act(editor, 'tarea_hecha', 'tarea-inventada')).message).toMatch(/desconocida/);
+    expect((await act(admin, 'tarea_hecha', 'interior-llegadas', 'descargado')).ok).toBe(true);
+    expect((d1.raw.prepare(`SELECT COUNT(*) n FROM owner_task_log WHERE task_id = 'interior-llegadas'`).get() as { n: number }).n).toBe(1);
+    expect((d1.raw.prepare(`SELECT COUNT(*) n FROM audit_log WHERE action = 'tarea_hecha'`).get() as { n: number }).n).toBe(1);
+  });
+
   describe('hitos de la legislatura (M-031)', () => {
     const base = { tipo: 'toma_posesion', fecha: '2026-01-15', estado: 'ocurrido', descripcion: 'Toma de posesión ficticia de prueba', fuente_titulo: 'Documento ficticio de prueba', fuente_url: 'https://www.boe.es/ficticio', fuente_ref: 'BOE-A-2026-1' };
     beforeEach(() => {

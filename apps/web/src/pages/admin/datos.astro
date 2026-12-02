@@ -1,0 +1,74 @@
+---
+// Registro de actualización de los datos: cada estadística con su propio control (ritmo de comprobación según su
+// organismo, antigüedad máxima del último dato), su última comprobación, su último dato y los avisos.
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { fmt } from '../../lib/admin-queries.ts';
+import { formatPeriod } from '../../lib/format.ts';
+import {
+  assessRefresh, CHECK_LABEL, lastIndicatorRun, loadRefreshStatus, schedulerHealth, SCHEDULER_ALERT_HOURS, sortAssessments, STATE_LABEL,
+} from '../../lib/data-refresh.ts';
+import { OWNER_TASKS } from '../../lib/owner-tasks.ts';
+
+const now = new Date();
+const [rows, lastRun] = await Promise.all([loadRefreshStatus(env.DB), lastIndicatorRun(env.DB)]);
+const list = sortAssessments(rows.map((r) => assessRefresh(r, now)));
+const health = schedulerHealth(lastRun, now);
+const problems = list.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const taskTitle = (id: string | null) => (id ? OWNER_TASKS.find((t) => t.id === id)?.title ?? id : null);
+const counts = Object.fromEntries(Object.keys(STATE_LABEL).map((k) => [k, list.filter((r) => r.state === k).length]));
+---
+<Admin title="Datos" section="datos">
+  <p class="muted">
+    Registro de todas las estadísticas de la web. Cada una tiene su <strong>propio ritmo de comprobación</strong>, según cuándo
+    publica su organismo, y una <strong>antigüedad máxima</strong>: si el último dato es más viejo, se avisa de un posible
+    retraso. La comprobación la hace la tarea automática diaria de GitHub, que solo consulta cada fuente cuando le toca.
+  </p>
+
+  {health.ok ? (
+    <p class="panel ok-box">La actualización automática funciona: la última consulta fue hace {health.hoursSince} h.</p>
+  ) : (
+    <p class="panel warn-box" role="alert">
+      <strong>La actualización automática no se está ejecutando:</strong>
+      {health.hoursSince === null ? ' no consta ninguna consulta.' : ` la última consulta fue hace ${health.hoursSince} h (el límite es ${SCHEDULER_ALERT_HOURS} h).`}
+      Avise a Claude: «La actualización automática de datos no funciona».
+    </p>
+  )}
+
+  <p>
+    {(['error', 'retraso', 'sin_datos', 'sin_control', 'al_dia', 'sin_aprobar'] as const).filter((k) => counts[k]).map((k) => (
+      <span class:list={['badge', `st-${k}`]}>{STATE_LABEL[k]}: {counts[k]}</span>
+    ))}
+    {problems > 0 && <span class="muted"> · Hay {problems} con aviso: escriba a Claude «Revisa las estadísticas con aviso en el panel de Datos».</span>}
+  </p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Estadística</th><th>Estado</th><th>Último dato</th><th>Comprobación</th><th>Última comprobación</th><th>Próxima</th></tr></thead>
+    <tbody>{list.map((r) => (
+      <tr class={`row-${r.state}`}>
+        <td><a href={`/indicadores/${r.id}`}>{r.name}</a><br /><span class="muted">{r.organism} · {r.periodicity}</span></td>
+        <td><span class:list={['badge', `st-${r.state}`]}>{STATE_LABEL[r.state]}</span>
+          {r.state === 'error' && r.last_error && <><br /><span class="muted small">{r.last_error.slice(0, 160)}</span></>}</td>
+        <td>{r.latest_period ? formatPeriod(r.latest_period) : '—'}
+          {r.ageDays !== null && r.max_age_days !== null && <><br /><span class="muted small">hace {r.ageDays} días (máximo {r.max_age_days})</span></>}</td>
+        <td>{r.check_every ? CHECK_LABEL[r.check_every] : '—'}
+          {r.calendar && <><br /><span class="muted small">{r.calendar}</span></>}
+          {r.owner_task && <><br /><span class="small">Necesita una tarea suya: <a href="/admin/tareas">{taskTitle(r.owner_task)}</a></span></>}</td>
+        <td>{fmt(r.last_ok_at)}{r.latest_captured_at && <><br /><span class="muted small">último dato nuevo: {fmt(r.latest_captured_at)}</span></>}</td>
+        <td>{r.state === 'sin_aprobar' ? '—' : fmt(r.nextCheckAt)}</td>
+      </tr>
+    ))}</tbody>
+  </table></div>
+  <p class="muted small">Horas en UTC. Una comprobación sin datos nuevos es normal: el organismo aún no ha publicado.</p>
+</Admin>
+
+<style>
+  .ok-box { border-left: 3px solid var(--ok); }
+  .warn-box { border-left: 3px solid var(--err); }
+  .small { font-size: 0.85rem; }
+  .badge.st-error { border-color: var(--err); color: var(--err); }
+  .badge.st-retraso { border-color: #d98a1e; color: #d98a1e; }
+  .badge.st-al_dia { border-color: var(--ok); color: var(--ok); }
+  tr.row-error td:first-child { box-shadow: inset 3px 0 0 var(--err); }
+  tr.row-retraso td:first-child { box-shadow: inset 3px 0 0 #d98a1e; }
+</style>

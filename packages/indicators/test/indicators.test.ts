@@ -179,7 +179,7 @@ describe('SQL seguro', () => {
 });
 
 describe('Frecuencia de consulta (ejecuciones programadas)', () => {
-  test('una serie trimestral no se vuelve a consultar antes de 70 horas; una mensual sí al día siguiente', async () => {
+  test('cada indicador sigue su propio ritmo: el IPC (diario) se consulta al día siguiente; la EPA (semanal), no antes de 156 horas', async () => {
     const db = new SqliteDb();
     await seedEditor(db);
     const epa = CATALOG.find((c) => c.id === 'ine-epa-tasa-paro')!;
@@ -191,7 +191,14 @@ describe('Frecuencia de consulta (ejecuciones programadas)', () => {
     const at24 = await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId, respectFrequency: true, now: t(24) });
     expect(at24.map((r) => r.status)).toEqual(['ok', 'omitido']);
     const at72 = await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId, respectFrequency: true, now: t(72) });
-    expect(at72.map((r) => r.status)).toEqual(['ok', 'ok']);
+    expect(at72.map((r) => r.status)).toEqual(['ok', 'omitido']);
+    const at160 = await ingestApproved(db, { catalog: [ipc, epa], fetchImpl: f, newId: seqId, respectFrequency: true, now: t(160) });
+    expect(at160.map((r) => r.status)).toEqual(['ok', 'ok']);
+    // El control de actualización de cada indicador queda registrado en la base de datos.
+    const ctl = await db.query<{ indicator_id: string; check_every: string; max_age_days: number }>('SELECT indicator_id, check_every, max_age_days FROM indicator_refresh ORDER BY indicator_id');
+    expect(ctl).toEqual([{ indicator_id: epa.id, check_every: 'semanal', max_age_days: epa.refresh.maxAgeDays }, { indicator_id: ipc.id, check_every: 'diaria', max_age_days: ipc.refresh.maxAgeDays }]);
+    const st = await db.query<{ id: string; latest_period: string | null; last_status: string }>('SELECT id, latest_period, last_status FROM v_data_refresh_status ORDER BY id');
+    expect(st.every((r) => r.last_status === 'ok' && r.latest_period)).toBe(true);
     const manual = await ingestApproved(db, { catalog: [epa], fetchImpl: f, newId: seqId });
     expect(manual[0]!.status).toBe('ok'); // a mano siempre se consulta
   });
