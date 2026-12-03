@@ -1,5 +1,6 @@
 import { formatPeriod } from './format.ts';
 import { deadlineState, todayMadrid, type Plazo } from './legislature.ts';
+import { allBarometers, isApproved } from './portada.ts';
 
 // Tareas periódicas del propietario (petición del 02-12-2026): todo lo que necesita su participación de forma regular
 // aparece en el panel (Tareas) con instrucciones paso a paso, cuándo toca y un botón «Hecho» que queda registrado
@@ -23,6 +24,25 @@ export interface TaskContext {
   pendingEvaluations: number;
   /** Promesas con un plazo propio ya vencido que aún no tienen un estado final (M-031: un plazo vencido no cambia el estado solo). */
   expiredDeadlines: string[];
+  /** Barómetro del CIS que toca buscar: el mes siguiente al último aprobado y desde qué día (el 10 de ese mes). */
+  cisNext?: { month: string; from: string } | null;
+}
+
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/** Mes de un barómetro a partir de su título («Barómetro de noviembre 2026» → «2026-11»). */
+export function barometerMonth(title: string | null): string | null {
+  const t = (title ?? '').toLowerCase();
+  const i = MONTHS.findIndex((m) => t.includes(m));
+  const y = /(20\d{2})/.exec(t)?.[1];
+  return i >= 0 && y ? `${y}-${String(i + 1).padStart(2, '0')}` : null;
+}
+/** A partir del mes del último barómetro aprobado («2026-11»), el siguiente y el día desde el que conviene buscarlo. */
+export function nextBarometer(latestMonth: string | null): { month: string; from: string } | null {
+  const m = /^(\d{4})-(\d{2})$/.exec(latestMonth ?? '');
+  if (!m) return null;
+  let y = Number(m[1]); let mo = Number(m[2]) + 1;
+  if (mo === 13) { mo = 1; y++; }
+  return { month: `${MONTHS[mo - 1]} de ${y}`, from: `${y}-${String(mo).padStart(2, '0')}-10` };
 }
 
 export interface OwnerTask {
@@ -193,16 +213,16 @@ export const OWNER_TASKS: OwnerTask[] = [
   },
   {
     id: 'revision-legal',
-    title: 'Encargar la revisión legal de los textos de la web',
+    title: 'Leer y aprobar los textos legales de la web',
     everyDays: null,
     doneOnce: true,
-    why: 'El aviso legal y la política de privacidad son borradores redactados con cuidado, pero no los ha revisado un abogado. Una revisión profesional reduce el riesgo legal antes de abrir la web.',
+    why: 'Decidió no pagar a un abogado (03-12-2026). Claude ha hecho una revisión conservadora del aviso legal y la privacidad (docs/08-legal.md § 6). Claude no es abogado: reduce los riesgos, pero no los elimina. Falta que usted, como titular, lea los textos y los apruebe.',
     steps: () => [
-      'Busque un abogado o abogada con experiencia en protección de datos y derecho de la información (es un gasto: autorícelo usted).',
-      'Envíele las páginas /aviso-legal y /privacidad (puede guardarlas en PDF desde el navegador con Ctrl + P › «Guardar como PDF») y el documento docs/08-legal.md del proyecto.',
-      'Pídale que revise sobre todo: si el NIF del titular debe figurar; la base legal para publicar declaraciones de cargos públicos; las transferencias de datos a Cloudflare y GitHub (EE. UU.); los periodos electorales (art. 69 de la LOREG); el derecho de réplica; y la licencia del código.',
-      'Cuando tenga sus comentarios, péguelos en el chat: Claude hará los cambios y le enseñará el resultado.',
-      'Pulse «Hecho» aquí cuando los textos estén revisados.',
+      'Abra en la web de pruebas las páginas /aviso-legal y /privacidad (enlaces «Aviso legal» y «Privacidad» al pie de cualquier página).',
+      'Léalas con calma. Fíjese sobre todo en lo que le compromete a usted: responder a las peticiones de rectificación en un máximo de siete días, y que su nombre y su correo aparecen publicados.',
+      'Si quiere cambiar algo, escríbalo a Claude en el chat. Si está de acuerdo, escriba: «Apruebo los textos legales». Claude quitará la marca de borrador.',
+      'Si algún día recibe una reclamación formal o una amenaza de demanda, no responda sin consultar antes a un profesional (los colegios de abogados tienen orientación gratuita).',
+      'Pulse «Hecho» aquí.',
     ],
   },
   {
@@ -323,14 +343,16 @@ export const OWNER_TASKS: OwnerTask[] = [
   },
   {
     id: 'barometro-cis',
-    title: 'Pedir a Claude el barómetro del CIS del mes',
-    everyDays: 30,
-    why: 'La portada ordena los temas por lo que más preocupa según el último barómetro del CIS; hay uno nuevo cada mes.',
-    steps: () => [
-      'Cuando el CIS publique el barómetro del mes (suele ser a mediados de mes, en www.cis.es), escriba a Claude: «Añade el barómetro del CIS de <mes>».',
-      'Claude preparará los datos con su fuente y le pedirá aprobarlos en el chat; hasta entonces la portada sigue con el anterior.',
-      'Pulse «Hecho» aquí.',
+    title: 'Avisar a Claude cuando salga el barómetro del CIS del mes',
+    everyDays: null,
+    why: 'La portada ordena los temas por lo que más preocupa según el último barómetro del CIS. Sale uno cada mes, sin fecha fija (el avance suele publicarse entre los días 10 y 25). Esta tarea aparece sola el día 10 y desaparece sola cuando se añade el barómetro nuevo.',
+    steps: (c) => [
+      'Abra https://www.cis.es/es/avance-de-resultados',
+      `Busque «Barómetro de ${c.cisNext?.month ?? 'este mes'}». Puede que antes aparezca un aviso «Próxima entrega del avance de resultados…» con el día y la hora: entonces espere a ese día.`,
+      'Si ya está publicado, escriba a Claude: «Hay un barómetro nuevo del CIS». Claude lo descargará, comprobará las cifras con los dos documentos del CIS y le pedirá aprobarlo antes de que salga en la portada.',
+      'Si todavía no está, no haga nada: vuelva a mirarlo dentro de unos días. No hace falta pulsar «Hecho».',
     ],
+    active: (c) => !!c.cisNext && todayMadrid() >= c.cisNext.from,
   },
   {
     id: 'sanidad-listas-espera',
@@ -499,6 +521,7 @@ export async function loadTaskContext(db: D1Database, dataProblems: number): Pro
     pendingEvaluations: n(pe),
     pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: n(i) > 0, dataProblems,
     waitingListLatest: ((w as { results?: { p: string | null }[] })?.results?.[0]?.p ?? null),
+    cisNext: nextBarometer(barometerMonth(allBarometers().find(isApproved)?.titulo ?? null)),
   };
 }
 

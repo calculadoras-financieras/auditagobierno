@@ -8,7 +8,7 @@ import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
 <Base title="Privacidad · AuditaGobierno" description="Qué datos personales trata AuditaGobierno, para qué, durante cuánto tiempo, qué cookies usa y cómo ejercer sus derechos.">
   <article class="legal">
     <h1>Privacidad y cookies</h1>
-    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: faltan los datos del responsable y la revisión por un profesional antes de abrir la web al público.</p>}
+    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: pendiente de la aprobación final del responsable antes de abrir la web al público.</p>}
     <p class="muted">Última actualización: {LEGAL_UPDATED}.</p>
 
     <h2>En pocas palabras</h2>
@@ -19,7 +19,7 @@ import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
     </ul>
 
     <h2>Responsable</h2>
-    <p>{filled(OWNER.name, 'nombre y apellidos del responsable')} · contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.</p>
+    <p>{filled(OWNER.name, 'nombre y apellidos del responsable')}, persona física, a título personal · contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.</p>
 
     <h2>Qué datos tratamos, para qué y durante cuánto tiempo</h2>
     <dl class="rows">
@@ -27,7 +27,9 @@ import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
       <dd>
         <p>
           <strong>El texto y el enlace</strong> que envíe, para comprobar la información (base: interés legítimo en verificar lo que se publica).
-          El texto se conserva para documentar la revisión; no escriba en él datos personales de otras personas ni datos sensibles (salud, ideología, etc.).
+          El texto se conserva mientras sea necesario para documentar la revisión de la ficha a la que se refiere; puede pedir que se suprima la parte que le
+          identifique. No escriba en él datos personales de otras personas ni datos sensibles (salud, ideología, afiliación, etc.): si aparecen, no se usan
+          para nada más y se pueden borrar. No deducimos ni registramos la ideología de quien escribe.
         </p>
         <p>
           <strong>Su correo</strong>, solo si lo deja y marca la casilla, para responderle (base: su consentimiento, que puede retirar en cualquier momento
@@ -55,6 +57,9 @@ import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
         (base: interés legítimo y libertad de información, art. 85 del RGPD). Solo datos relacionados con esa actividad pública.
         Las personas aludidas pueden pedir la corrección u oponerse escribiéndonos.
       </dd>
+      <dt>Datos del titular</dt>
+      <dd>El nombre y el correo del titular se publican en el aviso legal por decisión suya, para cumplir el deber de identificación.</dd>
+
       <dt>Panel privado</dt>
       <dd>
         El correo y el nombre de las personas que revisan los contenidos, para su acceso (Cloudflare Access) y para registrar quién aprueba cada cambio.
@@ -93,6 +98,14 @@ import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
       <a href="https://www.aepd.es" rel="noopener noreferrer" target="_blank">Agencia Española de Protección de Datos</a>.
     </p>
     <p>No tomamos decisiones automatizadas sobre usted ni elaboramos perfiles.</p>
+
+    <h2>Seguridad y avisos de incidentes</h2>
+    <p>
+      Aplicamos medidas proporcionadas: conexión cifrada, panel privado con inicio de sesión protegido, copias de seguridad cifradas, acceso mínimo a los
+      datos y borrado automático del correo del buzón. Si ocurriera una brecha de seguridad que afecte a datos personales, la notificaríamos a la Agencia
+      Española de Protección de Datos en un plazo de 72 horas cuando la ley lo exija y, si hubiera un riesgo alto, a las personas afectadas.
+      No es obligatorio contar con un delegado de protección de datos; para cualquier cuestión, escriba al correo de contacto.
+    </p>
   </article>
 </Base>
 

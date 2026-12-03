@@ -84,3 +84,14 @@ describe('tareas del propietario', () => {
     }
   });
 });
+
+describe('tarea del barómetro del CIS', () => {
+  test('busca el mes siguiente al último aprobado desde el día 10', async () => {
+    const { barometerMonth, nextBarometer } = await import('../src/lib/owner-tasks.ts');
+    expect(barometerMonth('Barómetro de noviembre 2026')).toBe('2026-11');
+    expect(barometerMonth(null)).toBeNull();
+    expect(nextBarometer('2026-11')).toEqual({ month: 'diciembre de 2026', from: '2026-12-10' });
+    expect(nextBarometer('2026-12')).toEqual({ month: 'enero de 2027', from: '2027-01-10' });
+    expect(nextBarometer(null)).toBeNull();
+  });
+});

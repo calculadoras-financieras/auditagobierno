@@ -7,8 +7,16 @@ import { readFileSync } from 'node:fs';
 
 const file = process.argv[2];
 if (!file) throw new Error('Falta el fichero .sql');
-const db = new DatabaseSync(':memory:');
+// La exportación de D1 inserta las tablas en un orden en el que una fila puede aparecer antes que aquella a la que hace
+// referencia (empieza con «PRAGMA defer_foreign_keys», que solo actúa dentro de una transacción). Por eso se carga sin
+// comprobar las claves fila a fila y, al terminar, se comprueban TODAS las referencias de golpe (foreign_key_check).
+const db = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false });
 db.exec(readFileSync(file, 'utf8'));
+const broken = db.prepare('PRAGMA foreign_key_check').all();
+if (broken.length > 0) {
+  console.error(`La copia tiene ${broken.length} referencias rotas entre tablas; primeras:`, broken.slice(0, 5));
+  process.exit(1);
+}
 const n = (sql) => db.prepare(sql).get().n;
 const counts = {
   migraciones: n('SELECT COUNT(*) AS n FROM d1_migrations'),

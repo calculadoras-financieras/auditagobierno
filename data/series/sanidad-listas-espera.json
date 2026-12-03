@@ -1,7 +1,7 @@
 {
   "descripcion": "Lista de espera quirúrgica del SNS: cifras nacionales (fila TOTAL de la tabla por especialidades) de los informes SISLE-SNS del Ministerio de Sanidad.",
-  "extraido_el": "2026-12-02T02:56:54.005Z",
-  "metodo": "pdftotext -raw de la página 3 y fila «TOTAL»; 8 informes cruzados con el del año anterior (diferencias publicadas).",
+  "extraido_el": "2026-12-03T18:31:18.380Z",
+  "metodo": "pdftotext -raw de la página 3 y fila «TOTAL»; 9 informes cruzados con el del año anterior (diferencias publicadas).",
   "informes": [
     {
       "corte": "2021-06-30",
@@ -112,6 +112,17 @@
       "tasa_por_1000": "17,70",
       "porcentaje_mas_6_meses": "21,6",
       "tiempo_medio_dias": "122"
+    },
+    {
+      "corte": "2026-06-30",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun2026.pdf",
+      "pagina": 3,
+      "sha256": "59df5828568f531895a03d23957212299529ef4dd83bd376344fb7730a4767d8",
+      "nota": "La diferencia con diciembre de 2025 que publica este informe (+43.750 pacientes) está calculada con la cifra inicial de diciembre (853.509), no con la rectificada (853.740) que usa esta web.",
+      "pacientes": "897.259",
+      "tasa_por_1000": "18,47",
+      "porcentaje_mas_6_meses": "20,9",
+      "tiempo_medio_dias": "124"
     }
   ]
 }

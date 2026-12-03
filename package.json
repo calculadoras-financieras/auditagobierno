@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Plataforma independiente de auditoría de compromisos políticos en España. Promesas. Datos. Resultados.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "workspaces": [
     "apps/*",
     "packages/*"

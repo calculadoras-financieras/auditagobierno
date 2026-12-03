@@ -9,13 +9,14 @@ import { REPO_URL } from '../lib/security-txt.ts';
 <Base title="Aviso legal · AuditaGobierno" description="Titular, finalidad, condiciones de uso, responsabilidad y reutilización de AuditaGobierno.">
   <article class="legal">
     <h1>Aviso legal y condiciones de uso</h1>
-    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: faltan los datos del titular y la revisión por un profesional antes de abrir la web al público.</p>}
+    {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: pendiente de la aprobación final del titular antes de abrir la web al público.</p>}
     <p class="muted">Última actualización: {LEGAL_UPDATED}.</p>
 
     <h2 id="titular">1. Titular</h2>
     <p>
       En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE):
       AuditaGobierno es una iniciativa de {filled(OWNER.name, 'nombre y apellidos del titular')}, a título personal y sin ánimo de lucro.
+      No es una actividad económica: la web no tiene publicidad, no vende nada, no cobra por ningún servicio y no recibe ingresos por su contenido.
       {OWNER.nif && <>NIF: {OWNER.nif}. </>}
       Contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.
     </p>
@@ -29,7 +30,8 @@ import { REPO_URL } from '../lib/security-txt.ts';
 
     <h2 id="evaluaciones">3. Naturaleza de las evaluaciones</h2>
     <ul>
-      <li>Los estados de cada compromiso («Cumplido», «En ejecución», «Incumplido», «No evaluable»…) son <strong>análisis propios</strong> hechos con un método público y con su fuente. No son resoluciones oficiales ni juicios sobre la honradez de nadie.</li>
+      <li>Los estados de cada compromiso («Cumplido», «En ejecución», «Incumplido», «No evaluable»…) son <strong>análisis propios</strong> hechos con un método público y con su fuente, en ejercicio de las libertades de información y de expresión (art. 20 de la Constitución). No son resoluciones oficiales.</li>
+      <li>Se evalúa el cumplimiento de <strong>compromisos políticos públicos</strong>, no a las personas: «Incumplido» significa que, según los datos y el método, la medida prometida no se ha realizado en su plazo. Nunca implica que nadie haya mentido, actuado de mala fe o cometido una irregularidad, y la web no hace juicios sobre la vida privada, la honradez ni la conducta de ninguna persona.</li>
       <li>Que un indicador suba o baje <strong>no demuestra</strong> por sí solo que el Gobierno sea responsable: correlación no es causalidad.</li>
       <li>Mientras no se publique en el Boletín Oficial del Estado, la composición del Gobierno y la fecha de su toma de posesión se tratan como <strong>hipótesis de trabajo</strong> y así se indica.</li>
       <li>Algunas fichas se publican antes de la revisión final del responsable; lo indican con el aviso <strong>«pendiente de revisión»</strong> y pueden cambiar. Todos los cambios quedan registrados.</li>
@@ -41,6 +43,7 @@ import { REPO_URL } from '../lib/security-txt.ts';
       Usamos programas automáticos, incluida inteligencia artificial, para encontrar posibles compromisos y documentos y para preparar borradores.
       Las cifras y los cálculos estadísticos se hacen siempre con programas deterministas, nunca con inteligencia artificial.
       Ningún contenido detectado automáticamente se publica sin que una persona lo apruebe, y cada aprobación queda registrada (quién y cuándo).
+      El titular asume la responsabilidad editorial de todo lo publicado, lo haya preparado una persona o una herramienta automática.
     </p>
 
     <h2 id="fuentes">5. Fuentes y contenidos de terceros</h2>
@@ -48,7 +51,8 @@ import { REPO_URL } from '../lib/security-txt.ts';
       <li>Las citas de programas, entrevistas o documentos de los partidos son <strong>fragmentos breves</strong> con fines de análisis y crítica (art. 32 de la Ley de Propiedad Intelectual), siempre con enlace al original. Sus derechos pertenecen a sus autores.</li>
       <li>Las estadísticas proceden de organismos oficiales (INE, Eurostat, Seguridad Social, SEPE, ministerios, CIS…). Se reutilizan citando la fuente según sus condiciones y sin alterar su sentido. <strong>Ante cualquier diferencia, prevalece el dato publicado por el organismo.</strong> Ningún organismo patrocina ni respalda esta web.</li>
       <li>Las normas y actos oficiales (BOE) se enlazan a su publicación oficial.</li>
-      <li>No usamos logotipos ni símbolos de los partidos; solo sus nombres y siglas.</li>
+      <li>No usamos logotipos ni símbolos de los partidos; solo sus nombres y siglas, que pueden ser marcas de sus titulares y se mencionan únicamente para identificarlos.</li>
+      <li>No publicamos fotografías ni imágenes de personas.</li>
     </ul>
 
     <h2 id="enlaces">6. Enlaces a otras webs</h2>
@@ -62,7 +66,8 @@ import { REPO_URL } from '../lib/security-txt.ts';
       Los datos propios se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener noreferrer" target="_blank">Creative Commons Reconocimiento 4.0 (CC BY 4.0)</a>:
       pueden reutilizarse citando «AuditaGobierno» y el enlace. Descárguelos en <a href="/datos">datos abiertos</a>.
       La licencia no cubre los contenidos de terceros (citas, estadísticas oficiales), que mantienen sus propias condiciones.
-      El código fuente puede consultarse en <a href={REPO_URL} rel="noopener noreferrer">GitHub</a>; su licencia se indica en el propio repositorio.
+      El código fuente es abierto y está en <a href={REPO_URL} rel="noopener noreferrer">GitHub</a> con licencia MIT, que se aplica solo al código: no a los datos
+      (CC BY 4.0), ni a los contenidos de terceros, ni al nombre y el logotipo de AuditaGobierno, que no pueden usarse para presentar otra web como esta.
     </p>
 
     <h2 id="uso">8. Condiciones de uso</h2>
@@ -70,13 +75,16 @@ import { REPO_URL } from '../lib/security-txt.ts';
       <li>La web es gratuita y se puede leer sin registrarse.</li>
       <li>No está permitido usarla para fines ilícitos, intentar acceder al panel privado sin autorización, alterar su funcionamiento o sobrecargarla con peticiones automáticas masivas. Para obtener los datos, use las <a href="/datos">descargas</a>.</li>
       <li>Si encuentra un fallo de seguridad, avísenos en privado (ver <a href="/.well-known/security.txt">security.txt</a>).</li>
+      <li>Los mensajes del buzón no se publican. No envíe en ellos datos personales de otras personas, insultos ni contenidos ilícitos.</li>
     </ul>
 
     <h2 id="correcciones">9. Errores, rectificación y derecho de réplica</h2>
     <p>
       Si cree que un dato o una cita son incorrectos, o desea ejercer el derecho de réplica (partidos, cargos y personas aludidas), escríbanos por el
-      <a href="/buzon">buzón</a> o al correo de contacto. Revisamos cada petición con su fuente. Las correcciones nunca borran lo anterior:
-      quedan a la vista en el <a href="/correcciones">historial de correcciones</a>.
+      <a href="/buzon">buzón</a> o al correo de contacto. Revisamos cada petición con su fuente y respondemos a quien nos deja un correo en un plazo
+      máximo de siete días. Si la petición se refiere a hechos y está justificada, corregimos la ficha y, si la persona o el partido aludido lo pide,
+      añadimos una nota breve con su versión. Las correcciones nunca borran lo anterior: quedan a la vista en el
+      <a href="/correcciones">historial de correcciones</a>.
     </p>
 
     <h2 id="responsabilidad">10. Responsabilidad</h2>
@@ -86,8 +94,18 @@ import { REPO_URL } from '../lib/security-txt.ts';
       esté disponible sin interrupciones. En la medida en que lo permita la ley, no respondemos de las decisiones que se tomen solo a partir de esta información.
     </p>
 
-    <h2 id="ley">11. Ley aplicable</h2>
-    <p>Estas condiciones se rigen por la legislación española. Podemos actualizarlas; la fecha de la última actualización figura al principio.</p>
+    <h2 id="electoral">11. Periodos electorales</h2>
+    <p>
+      La web no publica encuestas ni estimaciones de intención de voto, no pide el voto para nadie y no hace propaganda electoral. Los datos del
+      barómetro del CIS que muestra se refieren a los problemas que preocupan a la población, con su fuente y su fecha. En los cinco días anteriores
+      a una votación no se publica ningún sondeo electoral (art. 69.7 de la Ley Orgánica del Régimen Electoral General).
+    </p>
+
+    <h2 id="ley">12. Ley aplicable</h2>
+    <p>
+      Estas condiciones se rigen por la legislación española. Si usted es consumidor, conserva los derechos y el fuero que le reconozca la ley.
+      Podemos actualizarlas; la fecha de la última actualización figura al principio.
+    </p>
 
     <p class="muted">Datos personales y cookies: ver la <a href="/privacidad">política de privacidad</a>.</p>
   </article>

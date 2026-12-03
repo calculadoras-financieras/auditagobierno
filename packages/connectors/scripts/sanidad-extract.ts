@@ -17,6 +17,7 @@ const PAGE = 3;
 /** Notas públicas sobre informes concretos (verificadas en la web del Ministerio). */
 const NOTAS: Record<string, string> = {
   'LISTAS_PUBLICACION_Dic_2025_rectificado.pdf': 'Versión rectificada publicada por el Ministerio el 24-09-2026 por la corrección de los datos de Castilla-La Mancha (nota aclaratoria del Ministerio).',
+  'LISTAS_PUBLICACION_jun2026.pdf': 'La diferencia con diciembre de 2025 que publica este informe (+43.750 pacientes) está calculada con la cifra inicial de diciembre (853.509), no con la rectificada (853.740) que usa esta web.',
 };
 const MONTHS: Record<string, string> = { junio: '06', diciembre: '12' };
 
@@ -57,7 +58,10 @@ for (const r of rows) {
   if (!r.t.diferencias_pacientes.map(esNumber).includes(dPac)) throw new Error(`${r.corte}: la diferencia de pacientes publicada no cuadra con ${prevCorte} (${dPac})`);
   if (r.t.diferencia_tiempo !== null) {
     const dT = Math.round((esNumber(r.t.tiempo_medio_dias) - esNumber(prev.t.tiempo_medio_dias)) * 10) / 10;
-    if (Math.abs(dT - esNumber(r.t.diferencia_tiempo)) > 0.05) throw new Error(`${r.corte}: la diferencia de tiempo medio publicada (${r.t.diferencia_tiempo}) no cuadra con ${prevCorte} (${dT})`);
+    // Desde junio de 2026 el Ministerio publica los días sin decimales y redondea también la diferencia (124 − 118,6 → 5):
+    // entonces se admite medio día de margen; con decimales, solo el redondeo de una décima.
+    const tol = r.t.tiempo_medio_dias.includes(',') ? 0.05 : 0.5;
+    if (Math.abs(dT - esNumber(r.t.diferencia_tiempo)) > tol) throw new Error(`${r.corte}: la diferencia de tiempo medio publicada (${r.t.diferencia_tiempo}) no cuadra con ${prevCorte} (${dT})`);
   }
   checks++;
   console.log(`✔ ${r.corte}: cuadra con ${prevCorte} (pacientes ${dPac >= 0 ? '+' : ''}${dPac})`);
