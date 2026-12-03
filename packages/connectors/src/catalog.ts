@@ -5,14 +5,15 @@
 export interface CatalogEntry {
   id: string; // id del indicador en la base de datos
   name: string;
-  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Ministerio de Transportes' | 'Seguridad Social' | 'SEPE' | 'Ministerio de Sanidad';
-  connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe' | 'sanidad';
+  organism: 'INE' | 'Eurostat' | 'Ministerio de Vivienda' | 'Ministerio de Transportes' | 'Seguridad Social' | 'SEPE' | 'Ministerio de Sanidad' | 'Ministerio del Interior';
+  connector: 'ine' | 'eurostat' | 'mivau' | 'segsocial' | 'sepe' | 'sanidad' | 'interior';
   /**
    * INE: código de serie. Eurostat: dataset y filtros que fijan una única serie.
    * Ministerio de Vivienda: tablas del boletín estadístico; si son varias, la serie es su SUMA (misma unidad y organismo).
    */
   source: { code: string } | { dataset: string; filters: Record<string, string> } | { tables: string[] } | { segsocial: 'total' | 'extranjeros' | 'autonomos' } | { sepe: 'paro-registrado' }
-    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' } | { pensiones: 'media-total' | 'media-jubilacion' } | { visados: 'obra-nueva' };
+    | { sanidad: 'leq-pacientes' | 'leq-tiempo-medio' | 'leq-mas-6-meses' } | { pensiones: 'media-total' | 'media-jubilacion' } | { visados: 'obra-nueva' }
+    | { interior: 'llegadas-12-meses' | 'llegadas-anual' };
   periodicity: 'mensual' | 'trimestral' | 'semestral' | 'anual';
   /** Unidad en español, tal como se mostrará. */
   unit: string;
@@ -782,6 +783,42 @@ export const CATALOG: CatalogEntry[] = [
     historyFrom: "2021-01-01",
     refresh: { check: "mensual", calendar: "Una vez al año, entre diciembre y la primavera del año siguiente.", maxAgeDays: 550 },
     notes: "Eurostat isoc_sks_itspt, PC_EMP. Marcas: 2021 «bd», 2022-2025 «d»; antes de 2021, «e» (estimado). Comprobado el 02-12-2026: 2025 = 4,8.",
+  },
+  {
+    id: "interior-llegadas-irregulares-12-meses",
+    name: "Llegadas irregulares a España en los últimos 12 meses",
+    organism: 'Ministerio del Interior',
+    connector: 'interior',
+    source: { interior: 'llegadas-12-meses' },
+    periodicity: 'mensual',
+    unit: "personas",
+    categoryId: 'inmigracion',
+    definition: "Personas llegadas a España de forma irregular, por mar y por tierra, en los 12 meses anteriores al último día de cada mes. Sumar 12 meses permite comparar cualquier mes con el del año anterior sin el efecto de las estaciones; en diciembre es el total del año.",
+    methodology: "Informes quincenales de inmigración irregular del Ministerio del Interior, con datos PROVISIONALES acumulados desde el 1 de enero: personas llegadas de forma irregular por mar (Península, Baleares, Canarias, Ceuta y Melilla) y por tierra (Ceuta y Melilla). La web del Ministerio no permite la descarga automática: el titular descarga los PDF y AuditaGobierno lee cada cifra con un programa, comprueba que las partes suman el total y cruza cada informe con el del año anterior; guarda la huella digital de cada PDF y anota las revisiones y erratas del Ministerio. Si el Ministerio revisa una cifra, prevalece la más reciente. Las notas del Ministerio se muestran junto al dato: por ejemplo, las cifras de Ceuta no incluyen las entradas de los días 17 y 18 de mayo de 2021 ni las del 30 y 31 de julio de 2026 (según el Ministerio, al menos 88.146 personas que ya han regresado a Marruecos). El Ministerio publica el acumulado del año; los últimos 12 meses se calculan con un programa (nunca con IA) y solo con cifras publicadas: acumulado del año hasta el último día del mes + total del año anterior − acumulado del año anterior hasta el mismo día (columna de comparación del mismo informe). Solo se usan los informes que terminan el último día de un mes.",
+    methodologyUrl: "https://www.interior.gob.es/",
+    sourcePage: "https://www.interior.gob.es/",
+    territorialCoverage: 'España',
+    historyFrom: '2020-01-01',
+    refresh: { check: "semanal", calendar: "El Ministerio publica un informe cada quincena; el de final de mes, en los primeros días del mes siguiente. Lo descarga el titular (tarea del panel).", maxAgeDays: 45, ownerTask: 'interior-llegadas' },
+    notes: "Informes en data/raw/interior (fuera de Git), cifras en data/series/interior-llegadas.json. Comprobado el 03-12-2026: nov-2026 = 49.410 + 36.775 − 34.251 = 51.934. La página exacta de los informes no se pudo comprobar (interior.gob.es responde 403 a programas): se indica la web del Ministerio. Relacionado con las promesas de inmigración de PP y VOX.",
+  },
+  {
+    id: "interior-llegadas-irregulares-anual",
+    name: "Llegadas irregulares a España por año",
+    organism: 'Ministerio del Interior',
+    connector: 'interior',
+    source: { interior: 'llegadas-anual' },
+    periodicity: 'anual',
+    unit: "personas",
+    categoryId: 'inmigracion',
+    definition: "Personas llegadas a España de forma irregular, por mar y por tierra, de enero a diciembre de cada año.",
+    methodology: "Informes quincenales de inmigración irregular del Ministerio del Interior, con datos PROVISIONALES acumulados desde el 1 de enero: personas llegadas de forma irregular por mar (Península, Baleares, Canarias, Ceuta y Melilla) y por tierra (Ceuta y Melilla). La web del Ministerio no permite la descarga automática: el titular descarga los PDF y AuditaGobierno lee cada cifra con un programa, comprueba que las partes suman el total y cruza cada informe con el del año anterior; guarda la huella digital de cada PDF y anota las revisiones y erratas del Ministerio. Si el Ministerio revisa una cifra, prevalece la más reciente. Las notas del Ministerio se muestran junto al dato: por ejemplo, las cifras de Ceuta no incluyen las entradas de los días 17 y 18 de mayo de 2021 ni las del 30 y 31 de julio de 2026 (según el Ministerio, al menos 88.146 personas que ya han regresado a Marruecos). Cada año es la cifra del informe acumulado a 31 de diciembre o, si existe, la del informe del año siguiente, más reciente.",
+    methodologyUrl: "https://www.interior.gob.es/",
+    sourcePage: "https://www.interior.gob.es/",
+    territorialCoverage: 'España',
+    historyFrom: '2020-01-01',
+    refresh: { check: "mensual", calendar: "Una vez al año, con el informe acumulado a 31 de diciembre (primeros días de enero). Lo descarga el titular.", maxAgeDays: 400, ownerTask: 'interior-llegadas' },
+    notes: "2020 sale de la columna de comparación del informe de 2021. Revisión del Ministerio: 2024 pasó de 63.970 a 64.019 (informe de 2025). Errata en el informe de 2023 (columna de 2022, Península y Baleares 12.995 en lugar de 12.955): esa columna no se usa.",
   },
   {
     id: "sanidad-lista-espera-quirurgica",

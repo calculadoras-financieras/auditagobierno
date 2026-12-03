@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 03-12-2026 — Interior, listas de espera, copias, licencia, titular, revisión legal y CIS (solo en local)
+- **Listas de espera (Sanidad):** informe de junio de 2026 descargado con autorización del propietario: 897.259 pacientes, 124 días de media, 20,9 % más de 6 meses. Cuadra con junio de 2025. El Ministerio ahora da los días sin decimales (margen de medio día en la comprobación). Nota: la diferencia con diciembre de 2025 que publica el informe (+43.750) usa la cifra inicial de diciembre (853.509), no la rectificada (853.740).
+- **Llegadas irregulares (Interior):** lector de los informes que descargó el propietario (6 informes, 2021–2026), con comprobación de sumas, notas del Ministerio, una revisión (2024: +49) y una errata anotada (informe de 2023). Dos fichas nuevas, sin aprobar: últimos 12 meses (nov-2026: 51.934) y anual (T-066). Tarea del panel mensual (solo el informe de fin de mes).
+- **Copia de seguridad:** la de esta noche no se guardó: la comprobación fallaba con la exportación de D1 aunque la copia era correcta. Corregida y probada (T-065). Copias: opción A (T-064).
+- **Licencia MIT** del código (M-033); **titular** David Romero Bernal y correo de contacto (M-035).
+- **Revisión legal conservadora** sin abogado (M-034): aviso legal y privacidad reforzados (evaluaciones y honor, réplica en 7 días, marcas, periodos electorales, responsabilidad editorial con IA, datos sensibles, brechas), registro de actividades de tratamiento. Falta la aprobación del titular.
+- **Fichas:** se revisan todas antes de abrir (M-032); `preflight-production` lo comprueba, igual que la licencia.
+- **CIS:** sin barómetro nuevo (comprobado); la tarea aparece sola el día 10 del mes siguiente al último barómetro.
+- 371 pruebas; typecheck sin errores; recorrido de la web y del panel en local sin problemas.
+
 ## 02-12-2026 — Plan de lanzamiento a coste cero, marca y kit de comunicación (publicado en pruebas, versión d8750a52)
 - **Plan de lanzamiento** (`docs/16-plan-lanzamiento.md`) y **marca y comunicación** (`docs/17-marca-y-comunicacion.md`), pendientes de aprobación del propietario: lanzamiento en dos tiempos (apertura discreta y día de la toma de posesión), contactos, día D hora a hora, redes mínimas para poco tiempo (X y canal de WhatsApp, 20–30 minutos a la semana; el resto solo reservadas), biografías, nota de prensa con huecos, correos, 16 plantillas de publicaciones, respuestas tipo, calendario de 100 días y banco de ideas. Coste: 0 €.
 - **Marca**: icono (lupa con tres barras, sin colores de partido), logotipos, foto de perfil, cabecera de redes e imagen para compartir, generados con `scripts/brand/generar-marca.py`.

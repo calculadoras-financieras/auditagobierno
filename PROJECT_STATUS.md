@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 02-12-2026
+**Última actualización:** 03-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
 ## Cifras en la web de pruebas (02-12-2026)
@@ -32,7 +32,8 @@
 - Lista automática `npm run preflight-production -w @ag/web` (solo lee) y guía 08. Hoy: 1 de 10 puntos listos; lo demás depende de las decisiones del propietario (dominio, titular, correo, revisión legal).
 
 ## Pendiente del propietario (también en el panel › Tareas)
-- Revisar las 328 fichas publicadas por delegación y decidir las 3 frases dudosas.
+- Decidir las 3 frases dudosas (las 328 fichas delegadas constan revisadas desde el 03-12-2026).
+- Aprobar las fichas de llegadas irregulares, los textos legales y el texto de financiación.
 - Descargar los informes de llegadas irregulares (Interior).
 - Seguridad de las cuentas: verificación en dos pasos en GitHub y Cloudflare y avisos de seguridad de GitHub (tres tareas nuevas en el panel).
 - Cuando ocurra: anotar la toma de posesión (panel › Legislatura) y aprobar las primeras evaluaciones.

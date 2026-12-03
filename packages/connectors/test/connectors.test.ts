@@ -156,12 +156,12 @@ describe('Catálogo', () => {
   test('ids únicos, una sola serie por entrada y página de fuente oficial', () => {
     expect(new Set(CATALOG.map((c) => c.id)).size).toBe(CATALOG.length);
     for (const c of CATALOG) {
-      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es|www\.sanidad\.gob\.es|www\.seg-social\.es)\//);
-      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es|www\.boe\.es)\//);
+      expect(c.sourcePage).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|boletinestadistico\.transportes\.gob\.es|datos\.gob\.es|www\.sanidad\.gob\.es|www\.seg-social\.es|www\.interior\.gob\.es)\//);
+      expect(c.methodologyUrl).toMatch(/^https:\/\/(www\.ine\.es|ec\.europa\.eu|www\.mivau\.gob\.es|www\.seg-social\.es|datos\.gob\.es|www\.boe\.es|www\.interior\.gob\.es)\//);
       expect(c.notes.length).toBeGreaterThan(10);
       // El conector corresponde al organismo (nunca se atribuye a un organismo la serie de otro).
       // Excepción documentada: los visados de obra se leen del mismo CDN del boletín (conector mivau) pero son del Ministerio de Transportes.
-      const expected = 'visados' in c.source ? 'Ministerio de Transportes' : { ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE', sanidad: 'Ministerio de Sanidad' }[c.connector];
+      const expected = 'visados' in c.source ? 'Ministerio de Transportes' : { ine: 'INE', eurostat: 'Eurostat', mivau: 'Ministerio de Vivienda', segsocial: 'Seguridad Social', sepe: 'SEPE', sanidad: 'Ministerio de Sanidad', interior: 'Ministerio del Interior' }[c.connector];
       expect(expected).toBe(c.organism);
     }
   });

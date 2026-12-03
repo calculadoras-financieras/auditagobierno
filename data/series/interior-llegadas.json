@@ -1,0 +1,212 @@
+{
+  "descripcion": "Inmigrantes llegados a España de forma irregular, acumulado desde el 1 de enero, según los informes quincenales del Ministerio del Interior (datos provisionales).",
+  "extraido_el": "2026-12-03T18:43:01.824Z",
+  "metodo": "pdftotext -layout; cada cifra localizada por el título de su sección; en los 6 informes las partes suman el total; columna del año anterior cruzada con el informe anterior (3 revisiones anotadas).",
+  "revisiones": [
+    "2024-12-31 (total): el informe de 2024 decía 63.970 y el de 2025 da 64.019 (+49); prevalece la cifra más reciente.",
+    "2024-12-31 (maritima): el informe de 2024 decía 61.323 y el de 2025 da 61.372 (+49); prevalece la cifra más reciente.",
+    "2024-12-31 (peninsula_baleares): el informe de 2024 decía 14.431 y el de 2025 da 14.480 (+49); prevalece la cifra más reciente."
+  ],
+  "erratas": [
+    "24_informe_quincenal_acumulado_01-01_al_31-12-2023.pdf, columna del año anterior: 2022: las rutas marítimas suman 28970 y el total marítimo publicado es 28.930. Errata del informe; se usa la cifra del informe del año anterior.",
+    "2022-12-31 (peninsula_baleares): el informe de 2023 repite 12.995 donde el de 2022 dice 12.955; como sus sumas no cuadran, se toma como errata y prevalece 12.955."
+  ],
+  "informes": [
+    {
+      "archivo": "24_informe_quincenal_acumulado_01-01_al_31-12-2021.pdf",
+      "sha256": "319cf035e67058cc5fd48fd2c41a213be4b59e8cd51b01a350bd8832a6807506",
+      "anio": 2021,
+      "corte": "2021-12-31",
+      "total": [
+        "41.945",
+        "42.097"
+      ],
+      "maritima": [
+        "40.100",
+        "40.385"
+      ],
+      "terrestre": [
+        "1.845",
+        "1.712"
+      ],
+      "canarias": [
+        "22.316",
+        "23.271"
+      ],
+      "peninsula_baleares": [
+        "17.341",
+        "16.560"
+      ],
+      "ceuta_melilla_mar": [
+        "443",
+        "554"
+      ],
+      "columna_anterior_fiable": true,
+      "notas": [
+        "Los datos relativos a Ceuta no recogen la entrada de inmigrantes irregulares que se produjo los días 17 y 18 de mayo"
+      ]
+    },
+    {
+      "archivo": "24_informe_quincenal_acumulado_01-01_al_31-12-2022.pdf",
+      "sha256": "948c8f63825bc9515e4b5df81330dfa13dc5d03471d4c69e5b53b855dd15ead9",
+      "anio": 2022,
+      "corte": "2022-12-31",
+      "total": [
+        "31.219",
+        "41.945"
+      ],
+      "maritima": [
+        "28.930",
+        "40.100"
+      ],
+      "terrestre": [
+        "2.289",
+        "1.845"
+      ],
+      "canarias": [
+        "15.682",
+        "22.316"
+      ],
+      "peninsula_baleares": [
+        "12.955",
+        "17.341"
+      ],
+      "ceuta_melilla_mar": [
+        "293",
+        "443"
+      ],
+      "columna_anterior_fiable": true,
+      "notas": []
+    },
+    {
+      "archivo": "24_informe_quincenal_acumulado_01-01_al_31-12-2023.pdf",
+      "sha256": "8ef17e2868a4868d2f3cc8fd9bb82e7be943c964ddc9a2f88fee4ae3bda9ff4e",
+      "anio": 2023,
+      "corte": "2023-12-31",
+      "total": [
+        "56.852",
+        "31.219"
+      ],
+      "maritima": [
+        "55.618",
+        "28.930"
+      ],
+      "terrestre": [
+        "1.234",
+        "2.289"
+      ],
+      "canarias": [
+        "39.910",
+        "15.682"
+      ],
+      "peninsula_baleares": [
+        "15.435",
+        "12.995"
+      ],
+      "ceuta_melilla_mar": [
+        "273",
+        "293"
+      ],
+      "columna_anterior_fiable": false,
+      "notas": []
+    },
+    {
+      "archivo": "24_informe_quincenal_acumulado_01-01_al_31-12-2024.pdf",
+      "sha256": "87171730cf90fca4263b2b45d856a6ceabf2178e81e759afec5d85d381b788bb",
+      "anio": 2024,
+      "corte": "2024-12-31",
+      "total": [
+        "63.970",
+        "56.852"
+      ],
+      "maritima": [
+        "61.323",
+        "55.618"
+      ],
+      "terrestre": [
+        "2.647",
+        "1.234"
+      ],
+      "canarias": [
+        "46.843",
+        "39.910"
+      ],
+      "peninsula_baleares": [
+        "14.431",
+        "15.435"
+      ],
+      "ceuta_melilla_mar": [
+        "49",
+        "273"
+      ],
+      "columna_anterior_fiable": true,
+      "notas": []
+    },
+    {
+      "archivo": "23_informe_quincenal_acumulado_01-01_al_31-12-2025.pdf",
+      "sha256": "d4c8d82e9a653ee6ecbc591cac20a0c824f139019b62a03740763383b4761c6b",
+      "anio": 2025,
+      "corte": "2025-12-31",
+      "total": [
+        "36.775",
+        "64.019"
+      ],
+      "maritima": [
+        "32.925",
+        "61.372"
+      ],
+      "terrestre": [
+        "3.850",
+        "2.647"
+      ],
+      "canarias": [
+        "17.788",
+        "46.843"
+      ],
+      "peninsula_baleares": [
+        "15.108",
+        "14.480"
+      ],
+      "ceuta_melilla_mar": [
+        "29",
+        "49"
+      ],
+      "columna_anterior_fiable": true,
+      "notas": []
+    },
+    {
+      "archivo": "21_informe_quincenal_acumulado_01-01_al_30-11-2026.pdf",
+      "sha256": "e5b93b81c45950552693097c6735bf92dc87a2a0df8464c0904ffc60560bb66c",
+      "anio": 2026,
+      "corte": "2026-11-30",
+      "total": [
+        "49.410",
+        "34.251"
+      ],
+      "maritima": [
+        "44.612",
+        "30.691"
+      ],
+      "terrestre": [
+        "4.798",
+        "3.560"
+      ],
+      "canarias": [
+        "29.081",
+        "16.807"
+      ],
+      "peninsula_baleares": [
+        "15.505",
+        "13.855"
+      ],
+      "ceuta_melilla_mar": [
+        "26",
+        "29"
+      ],
+      "columna_anterior_fiable": true,
+      "notas": [
+        "Durante los días 30 y 31 de julio se estima que accedieron irregularmente a la ciudad autónoma, al menos, 88.146 personas, que ya han regresado a Marruecos."
+      ]
+    }
+  ]
+}

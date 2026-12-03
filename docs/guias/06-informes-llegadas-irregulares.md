@@ -31,9 +31,10 @@ Esta carpeta **no se sube a GitHub**: los PDF se quedan solo en su ordenador.
 Escriba en el chat: **«Ya están los informes de Interior»**. Claude leerá las cifras con un programa, comprobará que cuadran
 y le enseñará la tabla antes de publicar nada.
 
-## Después: cada quince días
-Cuando el Ministerio publique un informe nuevo, descárguelo, guárdelo en la misma carpeta y avise a Claude. No hace falta
-borrar los anteriores.
+## Después: una vez al mes
+Solo hace falta el informe que termina el **último día de un mes** (el nombre del archivo acaba, por ejemplo, en
+`…al_31-12-2026.pdf`); sale en los primeros días del mes siguiente. Descárguelo, guárdelo en la misma carpeta y escriba a
+Claude «Hay un informe nuevo de Interior». No hace falta borrar los anteriores. La tarea del panel le avisa cada mes.
 
 **Si algo falla:** si la web le muestra un error, pruebe más tarde o desde otro navegador. Si no encuentra el informe, envíe
 a Claude el enlace de la página donde esté buscando (solo el enlace; Claude no puede abrirla, pero le dirá qué buscar).

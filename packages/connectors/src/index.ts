@@ -16,6 +16,7 @@ import { fetchSepeParo, SEPE_CODE } from './sepe.ts';
 import { fetchSanidadListas, sanidadCode } from './sanidad.ts';
 import { fetchPensiones, pensionesCode } from './pensiones.ts';
 import { fetchVisados, visadosCode } from './visados.ts';
+import { fetchInteriorLlegadas, interiorCode } from './interior.ts';
 
 /** Rango a descargar: los últimos N periodos, o todo desde una fecha (AAAA-MM-DD). */
 export type FetchRange = number | { from: string };
@@ -41,6 +42,10 @@ export function fetchCatalogEntry(entry: CatalogEntry, range: FetchRange, fetchI
   if ('sanidad' in entry.source) {
     // Cifras extraídas de los informes PDF del Ministerio y guardadas en data/series/ (ver sanidad.ts).
     return fetchSanidadListas(entry.source.sanidad, typeof range === 'number' ? {} : { from: range.from });
+  }
+  if ('interior' in entry.source) {
+    // Cifras extraídas de los informes PDF del Ministerio del Interior y guardadas en data/series/ (ver interior.ts).
+    return fetchInteriorLlegadas(entry.source.interior, typeof range === 'number' ? {} : { from: range.from });
   }
   if ('visados' in entry.source) {
     // Tabla completa (desde 1991) en un solo fichero: se filtra desde la fecha pedida (o los últimos N meses, mínimo 24).
@@ -83,6 +88,7 @@ export function catalogSeriesCode(entry: CatalogEntry): string {
   if ('sanidad' in entry.source) return sanidadCode(entry.source.sanidad);
   if ('pensiones' in entry.source) return pensionesCode(entry.source.pensiones);
   if ('visados' in entry.source) return visadosCode(entry.source.visados);
+  if ('interior' in entry.source) return interiorCode(entry.source.interior);
   if ('tables' in entry.source) return entry.source.tables.join('+');
   return 'code' in entry.source ? entry.source.code : eurostatSeriesCode(entry.source.dataset, entry.source.filters);
 }
@@ -94,4 +100,5 @@ export * from './sanidad.ts';
 export * from './xlsx.ts';
 export * from './pensiones.ts';
 export * from './visados.ts';
+export * from './interior.ts';
 export * from './moncloa.ts';

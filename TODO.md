@@ -47,7 +47,7 @@
 - [x] Fichas de los candidatos aceptados preparadas y publicadas (lotes 2–10).
 - [x] Fase 13: vigilancia diaria de las referencias del Consejo de Ministros (publicada en pruebas el 02-12-2026).
 - [x] Fase 13 (resto): descartada la vigilancia automática de las webs de los partidos y del Congreso (bloqueos y trato desigual, T-058).
-- [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación (tarea mensual del panel «barometro-cis» desde el 02-12-2026).
+- [ ] Cada mes: añadir el nuevo barómetro del CIS en `data/portada/` y pedir su aprobación. Desde el 03-12-2026 la tarea del panel «barometro-cis» aparece sola el día 10 del mes siguiente al último barómetro y desaparece al añadirlo. Comprobado el 03-12-2026: no hay barómetro de diciembre (los documentos 3588–3593 no existen); el de diciembre de 2025 salió el 12-12.
 - [ ] Más adelante: valorar fotos con licencia libre tema a tema (T-047).
 - [x] Fase 3: migraciones SQL de D1 escritas y probadas (44 pruebas + D1 local).
 - [x] Fase 4 (parte local): monorepo, Astro + Cloudflare, D1 local, Vitest, comprobación de tipos, CI y Dependabot. Probado.
@@ -88,7 +88,7 @@
 - [x] Lote 02 (vivienda): publicado por el propietario en pruebas (27 fichas; 47 compromisos publicados en total). Corrección de PP-PEN-0001 (páginas 42–43) hecha por el propietario.
 - [x] Lote 03 publicado por el propietario (110 compromisos publicados en pruebas).
 - [x] 4 correcciones de citas publicadas, aprobadas por el propietario y aplicadas a su nombre en pruebas (5 correcciones públicas en total).
-- [ ] Revisar las fichas publicadas por delegación (panel › Compromisos › «Publicadas pendientes de tu revisión») — propietario.
+- [x] Revisar las fichas publicadas por delegación: las 328 constan revisadas por el propietario desde el panel el 03-12-2026 (M-032).
 - [x] Todas las frases candidatas clasificadas (lotes 02-10): 419 compromisos publicados en pruebas.
 - [x] Repaso de los programas completos (02-12-2026): 19 promesas nuevas (lote 11). Las medidas restantes sin ficha son declaraciones generales sin objetivo comprobable.
 - [x] Repaso de las medidas completas de ambos programas hecho (lote 11).
@@ -101,15 +101,17 @@
 - [ ] Más adelante: mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
 - [x] Sistema de evaluación publicado en pruebas (02-12-2026, T-057).
 - [ ] Tras la toma de posesión: proponer en bloque «sin avances acreditados» o el estado que corresponda a cada promesa, con sus pruebas.
-- [ ] Cuando el Ministerio de Sanidad publique el informe de listas de espera de junio de 2026: descargarlo con autorización del propietario, ejecutar sanidad-extract y cargar.
-- [ ] Propietario: descargar los informes de llegadas irregulares de Interior (guía docs/guias/06): el más reciente de 2026 y el de 31 de diciembre de 2021 a 2025, en data/raw/interior/. Después, Claude escribe el lector y lo comprueba.
+- [x] Listas de espera de junio de 2026: descargado con autorización (03-12-2026), extraído y comprobado (897.259 pacientes; 124 días). Pendiente de publicar en pruebas.
+- [x] Informes de Interior descargados por el propietario (03-12-2026) y lector hecho y probado (T-066).
+- [ ] Propietario: aprobar las dos fichas de llegadas irregulares (12 meses y anual) para publicarlas en pruebas; después, proponer su enlace con las promesas de inmigración.
+- [ ] Propietario: si puede, enviar a Claude el enlace exacto de la página de interior.gob.es donde están los informes (la ficha hoy enlaza la portada del Ministerio, porque Claude no puede abrir esa web).
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [x] Visados de obra nueva (Ministerio de Transportes): columnas confirmadas el 02-12-2026 con la tabla del Centro Regional de Estadística de Murcia y las cifras de 2024 del Ministerio (127.721); ficha y conector hechos, 104 meses cargados y probados en local.
 - [x] Visados de obra nueva: aprobada por el propietario y publicada en pruebas (02-12-2026; 104 meses, 51 estadísticas públicas).
 - [x] Visados de obra nueva enlazados con PP-VIV-0001 como contexto; aprobado por el propietario («Sí, enlázala») y publicado en pruebas (02-12-2026). 47 enlaces.
 - [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) aprobadas por el propietario y publicadas en pruebas (02-12-2026).
 - [ ] 03-12-2026: comprobar que la tarea «Datos diarios» de GitHub actualiza la pensión media (primera vez que GitHub consulta www.seg-social.es); si falla, ver el motivo en el panel › Datos.
-- [ ] Averiguar por qué la tarea programada «Datos diarios» de GitHub no se ejecuta sola: la línea exacta no existe en este archivo; el asunto está en la línea 106 (ya resuelto). Comprobado el 03-12-2026: GitHub registra ejecuciones programadas (4 en total: «Comprobaciones mensuales» 02-12 05:38 UTC, «Datos diarios» 02-12 07:59 UTC y 03-12 12:38 UTC, «Copia de seguridad» 03-12 02:57 UTC). Las de «Datos diarios» terminaron bien (success); la hora real no coincide con la prevista (10:20 UTC). «Copia de seguridad» terminó con error: «FOREIGN KEY constraint failed» en packages/db/scripts/verify-backup.mjs (el fallo está en el paso de verificación de la copia; no se ha comprobado si la copia en sí quedó guardada); pendiente de revisar. Sin cambios de configuración ni claves creadas.
+- [x] Copia de seguridad del 03-12-2026: no se guardó porque la comprobación fallaba («FOREIGN KEY constraint failed»); la copia era correcta. Corregida la comprobación (T-065) y probada con la base local. Pendiente de publicar en GitHub; después, lanzar una copia a mano para no esperar a la noche. «Datos diarios»: ejecuciones correctas (la hora real de GitHub varía; es normal).
 - [x] Pensión media (total y jubilación) enlazada con PP-PEN-0001 como contexto; aprobado por el propietario y publicado en pruebas (02-12-2026).
 - [x] Salario medio (INE ETCL1527): aprobado y publicado en pruebas el 02-12-2026.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral; interior.gob.es y su Portal Estadístico de Criminalidad responden 403 a clientes automáticos, comprobado el 02-12-2026: solo sería posible con descarga manual del propietario, si lo decide). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.
@@ -117,9 +119,10 @@
 ## Para abrir la web al público (Fase 18) — pendiente del propietario
 - [x] Turnstile creado y buzón activado en pruebas (01-12-2026).
 - [x] Envío de prueba del propietario en el buzón de pruebas: recibido, moderado (spam) y registrado (01-12-2026).
-- [ ] Nombre y correo de contacto del titular para el aviso legal y la privacidad (M-022). Tarea del panel «datos-titular».
-- [ ] Revisión de los textos legales por un profesional. Tarea del panel «revision-legal».
-- [ ] Licencia del código (el repositorio no tiene ninguna). Tarea del panel «licencia-codigo».
+- [x] Titular y correo (M-035), 03-12-2026.
+- [ ] Propietario: texto de financiación para Preguntas frecuentes (por ejemplo, «con fondos propios del titular; sin subvenciones ni donaciones»).
+- [ ] Sin abogado (M-034): revisión conservadora hecha por Claude; falta que el propietario lea y apruebe los textos (tarea del panel «revision-legal»); entonces `LEGAL_DRAFT = false`.
+- [x] Licencia del código: MIT (M-033), 03-12-2026.
 - [x] Textos legales completos en borrador (02-12-2026): aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón, pie con enlaces (docs/08-legal.md § 4).
 - [ ] Si se activa Cloudflare Web Analytics (M-024): actualizar antes /privacidad (hoy dice, con verdad, que no hay analítica) y permitir su script en la CSP.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.
@@ -134,7 +137,7 @@
 - [x] Revisión completa: panel, rutas camufladas, SQL, XSS, secretos e historial, GitHub Actions, dependencias, cabeceras y CSP.
 - [x] Corregidos: carga de código incompatible con Cloudflare (posible error 500 en los botones del panel), `Referer` mal formado (500 → 403), Turnstile ligado al dominio, páginas 404/500 propias, `security.txt` y `SECURITY.md`. Pruebas nuevas en cada caso.
 - [ ] Propietario (tareas del panel): verificación en dos pasos en GitHub y Cloudflare; avisos de seguridad y regla de protección de `main` en GitHub.
-- [ ] Propietario (decisión): las copias cifradas son descargables por cualquiera con cuenta de GitHub (repositorio público). Mantenerlas así (cifradas) o pasarlas a Cloudflare R2 (exige medio de pago registrado). Tarea del panel «decidir-copias».
+- [x] Copias: opción A, cifradas en GitHub (T-064), 03-12-2026.
 - [ ] Con el dominio: regla gratuita de límite de peticiones (tarea «limite-peticiones»).
 - [ ] Antes del 31-10-2027: renovar la fecha de caducidad de `security.txt` (una prueba lo recuerda).
 - [ ] Propietario: recorrer el panel de la web de pruebas con su sesión (último punto de la Fase 17). Tarea del panel «recorrer-panel-pruebas».
