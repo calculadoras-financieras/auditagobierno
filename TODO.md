@@ -101,7 +101,7 @@
 - [ ] Más adelante: mapa de la legislatura y «ver cómo estaba en tal mes» cuando haya evaluaciones.
 - [x] Sistema de evaluación publicado en pruebas (02-12-2026, T-057).
 - [ ] Tras la toma de posesión: proponer en bloque «sin avances acreditados» o el estado que corresponda a cada promesa, con sus pruebas.
-- [x] Listas de espera de junio de 2026: descargado con autorización (03-12-2026), extraído y comprobado (897.259 pacientes; 124 días). Pendiente de publicar en pruebas.
+- [x] Listas de espera de junio de 2026: descargado con autorización (03-12-2026), extraído, comprobado (897.259 pacientes; 124 días) y publicado en pruebas.
 - [x] Informes de Interior descargados por el propietario (03-12-2026) y lector hecho y probado (T-066).
 - [ ] Propietario: aprobar las dos fichas de llegadas irregulares (12 meses y anual) para publicarlas en pruebas; después, proponer su enlace con las promesas de inmigración.
 - [ ] Propietario: si puede, enviar a Claude el enlace exacto de la página de interior.gob.es donde están los informes (la ficha hoy enlaza la portada del Ministerio, porque Claude no puede abrir esa web).
@@ -111,7 +111,7 @@
 - [x] Visados de obra nueva enlazados con PP-VIV-0001 como contexto; aprobado por el propietario («Sí, enlázala») y publicado en pruebas (02-12-2026). 47 enlaces.
 - [x] Pensión media (Seguridad Social): lector de .xlsx, histórico de 76 meses (ago-2020 a nov-2026) y conector que añade cada mes nuevo solo; dos fichas (total y jubilación) aprobadas por el propietario y publicadas en pruebas (02-12-2026).
 - [ ] 03-12-2026: comprobar que la tarea «Datos diarios» de GitHub actualiza la pensión media (primera vez que GitHub consulta www.seg-social.es); si falla, ver el motivo en el panel › Datos.
-- [x] Copia de seguridad del 03-12-2026: no se guardó porque la comprobación fallaba («FOREIGN KEY constraint failed»); la copia era correcta. Corregida la comprobación (T-065) y probada con la base local. Pendiente de publicar en GitHub; después, lanzar una copia a mano para no esperar a la noche. «Datos diarios»: ejecuciones correctas (la hora real de GitHub varía; es normal).
+- [x] Copia de seguridad del 03-12-2026: no se guardó porque la comprobación fallaba («FOREIGN KEY constraint failed»); la copia era correcta. Corregida la comprobación (T-065), publicada y probada en GitHub: copia a mano del 03-12-2026 correcta y guardada. «Datos diarios»: ejecuciones correctas (la hora real de GitHub varía; es normal).
 - [x] Pensión media (total y jubilación) enlazada con PP-PEN-0001 como contexto; aprobado por el propietario y publicado en pruebas (02-12-2026).
 - [x] Salario medio (INE ETCL1527): aprobado y publicado en pruebas el 02-12-2026.
 - [ ] Siguientes estadísticas «movibles» sin API sencilla (requieren conector propio o vía semiautomática): llegadas irregulares (Interior, quincenal), balance de criminalidad (Interior, trimestral; interior.gob.es y su Portal Estadístico de Criminalidad responden 403 a clientes automáticos, comprobado el 02-12-2026: solo sería posible con descarga manual del propietario, si lo decide). Antes también: listas de espera sanitarias (Ministerio de Sanidad), precio del alquiler (INE), salario medio, delincuencia (Ministerio del Interior), llegadas irregulares (Interior), pensión media (Seguridad Social). Antes: ampliar mucho las estadísticas (desigualdad, educación, sanidad, etc.), ordenadas por las preocupaciones del CIS y la relevancia en el debate (petición del propietario, 01-12-2026). Cada indicador con fuente oficial y aprobación del propietario.

@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 03-12-2026 — Interior, listas de espera, copias, licencia, titular, revisión legal y CIS (solo en local)
+## 03-12-2026 — Interior, listas de espera, copias, licencia, titular, revisión legal y CIS (publicado en pruebas, versión 14057f07)
 - **Listas de espera (Sanidad):** informe de junio de 2026 descargado con autorización del propietario: 897.259 pacientes, 124 días de media, 20,9 % más de 6 meses. Cuadra con junio de 2025. El Ministerio ahora da los días sin decimales (margen de medio día en la comprobación). Nota: la diferencia con diciembre de 2025 que publica el informe (+43.750) usa la cifra inicial de diciembre (853.509), no la rectificada (853.740).
 - **Llegadas irregulares (Interior):** lector de los informes que descargó el propietario (6 informes, 2021–2026), con comprobación de sumas, notas del Ministerio, una revisión (2024: +49) y una errata anotada (informe de 2023). Dos fichas nuevas, sin aprobar: últimos 12 meses (nov-2026: 51.934) y anual (T-066). Tarea del panel mensual (solo el informe de fin de mes).
 - **Copia de seguridad:** la de esta noche no se guardó: la comprobación fallaba con la exportación de D1 aunque la copia era correcta. Corregida y probada (T-065). Copias: opción A (T-064).
@@ -9,6 +9,7 @@
 - **Fichas:** se revisan todas antes de abrir (M-032); `preflight-production` lo comprueba, igual que la licencia.
 - **CIS:** sin barómetro nuevo (comprobado); la tarea aparece sola el día 10 del mes siguiente al último barómetro.
 - 371 pruebas; typecheck sin errores; recorrido de la web y del panel en local sin problemas.
+- Con autorización del propietario («Sí, autorizo»): publicado en pruebas, junio de 2026 de listas de espera cargado (las 3 estadísticas), fichas de Interior cargadas sin aprobar, subido a GitHub (comprobaciones en verde) y copia de seguridad lanzada a mano: correcta (438 compromisos, 2.938 observaciones), cifrada y guardada hasta el 03-03-2027.
 
 ## 02-12-2026 — Plan de lanzamiento a coste cero, marca y kit de comunicación (publicado en pruebas, versión d8750a52)
 - **Plan de lanzamiento** (`docs/16-plan-lanzamiento.md`) y **marca y comunicación** (`docs/17-marca-y-comunicacion.md`), pendientes de aprobación del propietario: lanzamiento en dos tiempos (apertura discreta y día de la toma de posesión), contactos, día D hora a hora, redes mínimas para poco tiempo (X y canal de WhatsApp, 20–30 minutos a la semana; el resto solo reservadas), biografías, nota de prensa con huecos, correos, 16 plantillas de publicaciones, respuestas tipo, calendario de 100 días y banco de ideas. Coste: 0 €.
