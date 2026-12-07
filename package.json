@@ -22,7 +22,7 @@
   "devDependencies": {
     "@types/node": "^24.19.4",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.1"
   },
   "overrides": {
     "ws": "8.23.0"
