@@ -64,7 +64,7 @@ Común a todos (`src/http.ts`):
 - En vivo (`npm run smoke -w @ag/connectors`): consulta las APIs reales y muestra lo que se obtendría, sin escribir nada.
 
 ## Seguridad Social — afiliados medios (02-12-2026)
-- Fuente: datos abiertos de la Seguridad Social (catálogo datos.gob.es), consulta guardada PX-Web `af1913af-…` en `w6.seg-social.es` (CSV en Windows-1252, separador «;»). robots.txt: sin restricciones.
+- Fuente: datos abiertos de la Seguridad Social (catálogo datos.gob.es), tabla «2m. Afiliados Total Sistema por sexo, pais y regimen» de PX-Web en `w6.seg-social.es`, pedida con su propio formulario (`pxweb.ts`; CSV en Windows-1252, separador «;»). Hasta el 22-12-2026 se usaba la consulta guardada `af1913af-…`, que dejó de existir (404). robots.txt: no hay.
 - `segsocial.ts`: toma la fila «TOTAL»; los extranjeros son TOTAL menos «724. España» (resta exacta). Media redondeada a la unidad en `valueNumeric`; el original con decimales se conserva.
 
 ## Seguridad Social — pensión media (02-12-2026)

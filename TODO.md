@@ -1,5 +1,12 @@
 # Tareas pendientes
 
+## Pendiente a 22-12-2026
+- [ ] Propietario: volver a entrar en GitHub (`gh auth login`) y autorizar subir los cambios del 22-12.
+- [ ] Propietario: revisar en el panel › Alertas 1 alerta del BOE y 3 del Consejo de Ministros.
+- [ ] Propietario: mover fuera de la carpeta del proyecto las claves de recuperación.
+- [ ] Propietario: si Interior ha publicado el informe de fin de noviembre o posterior, descargarlo.
+- [ ] Asistente: anotar resultados de la Junta Electoral Central cuando se publiquen en el BOE (no localizados el 22-12) y la constitución de las Cortes (23-12).
+
 ## Propietario (decisiones)
 - [x] Aprobar metodología y arquitectura (30-11-2026).
 - [x] Decisiones abiertas resueltas (30-11-2026): M-005, M-006, M-009 a M-012 en `DECISIONS.md`.

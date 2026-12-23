@@ -1,14 +1,15 @@
 // Conector de la Seguridad Social: afiliados medios mensuales (datos abiertos, PX-Web).
-// Fichero: consulta guardada «Afiliados medios por Período, País, Régimen y Sexo» (CSV, Windows-1252, separado por «;»),
-// publicada en datos.gob.es. robots.txt de w6.seg-social.es: no restringe el acceso (comprobado el 02-12-2026).
+// Tabla «Afiliados medios por Período, País, Régimen y Sexo» de PX-Web (CSV, Windows-1252, separado por «;»), pedida
+// con el formulario de la propia tabla (ver pxweb.ts). robots.txt de w6.seg-social.es: no hay (404, 22-12-2026).
 // No se modifica ninguna cifra: se toma la fila «TOTAL» (todas las nacionalidades) y, para los extranjeros,
 // TOTAL menos la fila de España (resta exacta, sin estimaciones). La media se redondea a la unidad en valueNumeric;
 // el valor original con decimales se conserva en valueOriginal.
-import { fetchBytes, type FetchOptions } from './http.ts';
+import type { FetchOptions } from './http.ts';
 import { monthly } from './period.ts';
+import { fetchPxWebCsv } from './pxweb.ts';
 import { ConnectorError, type NormalizedObservation, type SeriesResult } from './types.ts';
 
-export const SEGSOCIAL_AFILIADOS_URL = 'https://w6.seg-social.es/PXWeb/sq/af1913af-e475-4307-84c4-fbd228d2fc07';
+export const SEGSOCIAL_AFILIADOS_URL = 'https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/';
 export type SegSocialSeries = 'total' | 'extranjeros' | 'autonomos';
 /** Columnas del Régimen Especial de Trabajadores Autónomos (RETA): general (NO SETA) y agrarios por cuenta propia (SETA). */
 const RETA_COLS = [/^R.GIMEN ESPECIAL TRABAJADORES AUT.NOMOS\(NO SETA\) TOTAL SEXO$/i, /^R.GIMEN ESPECIAL TRABAJADORES AUT.NOMOS\(SETA\) TOTAL SEXO$/i];
@@ -95,7 +96,13 @@ export function parseSegSocialAfiliados(text: string, series: SegSocialSeries, m
 }
 
 export async function fetchSegSocialAfiliados(series: SegSocialSeries, opts: FetchOptions & { from?: string } = {}): Promise<SeriesResult> {
-  const res = await fetchBytes('segsocial', SEGSOCIAL_AFILIADOS_URL, { timeoutMs: 120_000, ...opts });
+  // Solo lo necesario: meses desde «from», filas TOTAL y España, todos los regímenes y «TOTAL SEXO».
+  const first = (opts.from ?? '2018-01').slice(0, 7).replace('-', '');
+  const res = await fetchPxWebCsv('segsocial', SEGSOCIAL_AFILIADOS_URL, (text, list) =>
+    list === 0 ? /^\d{6}$/.test(text) && text >= first
+      : list === 1 ? text === 'TOTAL' || /^\d+\.\s*España$/i.test(text)
+      : list === 2 ? true
+      : text === 'TOTAL SEXO', 4, opts);
   const text = new TextDecoder('windows-1252').decode(res.bytes);
   const out = parseSegSocialAfiliados(text, series, { sourceUrl: res.url, fetchedAt: res.fetchedAt, payloadSha256: res.sha256 });
   return opts.from ? { ...out, observations: out.observations.filter((o) => o.periodStart >= opts.from!) } : out;

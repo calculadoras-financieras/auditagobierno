@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 03-12-2026
+**Última actualización:** 22-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
 ## Cifras en la web de pruebas (02-12-2026)
@@ -20,6 +20,11 @@
 
 - **Auditoría integral de seguridad (02-12-2026)**: código, configuración y web compilada revisados; cinco fallos corregidos con sus pruebas (docs/06-seguridad.md). 355 pruebas; recorrido completo de la web compilada (627 páginas, 9 descargas) y del panel en local (400 pantallas, 1.921 formularios) sin problemas. Publicado en pruebas (versión b0cedcb8) y en GitHub con autorización del propietario.
 - **Textos legales (02-12-2026)**: aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón y pie con enlaces. Borrador a falta de los datos del titular, la licencia del código y la revisión profesional.
+
+## 22-12-2026
+- Proyecto recuperado en el PC nuevo. Datos de la web de pruebas al día; lector de afiliación arreglado y probado en vivo, **sin subir a GitHub**: la tarea diaria seguirá fallando en esas 3 estadísticas hasta que se suba.
+- Sesión de GitHub (`gh`) caducada: el propietario debe volver a entrar.
+- Dependencias actualizadas en local (ver CHANGELOG).
 
 ## Parcial
 - **Fase 13 (buscador automático)**: busca en los programas descargados y vigila cada día las referencias del Consejo de Ministros (alertas en el panel). Las webs de los partidos y del Congreso no se vigilan (bloqueos y trato desigual, T-058).

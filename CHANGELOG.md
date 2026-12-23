@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 22-12-2026 — PC nuevo, afiliación a la Seguridad Social, datos al día y dependencias (sin subir a GitHub)
+- **PC formateado:** reinstaladas las dependencias; los dos ficheros de claves de recuperación de la carpeta quedan ignorados por Git (`.git/info/exclude`).
+- **Afiliación (3 estadísticas):** fallaba desde el 11-12 (casi todos los días) porque el enlace de «consulta guardada» PX-Web da 404 (el catálogo de datos.gob.es aún apunta a él). Ahora `pxweb.ts` pide la misma tabla oficial con su formulario y descarga el CSV. Octubre coincide con lo ya guardado (22.624.165 afiliados; 3.501.598 autónomos).
+- **Datos (web de pruebas):** captura completa sin errores; BOE (15 a 22-12) y Consejo de Ministros revisados: 1 alerta del BOE y 3 del Consejo pendientes de revisión humana. CIS: el último barómetro sigue siendo el de noviembre (3587).
+- **Dependencias** (solo versiones con 2 semanas o más): astro 7.4.14, @astrojs/cloudflare 14.4.10, wrangler 4.172.1, vitest 5.1.2. Quedan 5 avisos moderados (css-what, a través de astro/svgo).
+- 374 pruebas; typecheck sin errores; compilación correcta.
+
 ## 03-12-2026 — Interior, listas de espera, copias, licencia, titular, revisión legal y CIS (publicado en pruebas, versión 14057f07)
 - **Listas de espera (Sanidad):** informe de junio de 2026 descargado con autorización del propietario: 897.259 pacientes, 124 días de media, 20,9 % más de 6 meses. Cuadra con junio de 2025. El Ministerio ahora da los días sin decimales (margen de medio día en la comprobación). Nota: la diferencia con diciembre de 2025 que publica el informe (+43.750) usa la cifra inicial de diciembre (853.509), no la rectificada (853.740).
 - **Llegadas irregulares (Interior):** lector de los informes que descargó el propietario (6 informes, 2021–2026), con comprobación de sumas, notas del Ministerio, una revisión (2024: +49) y una errata anotada (informe de 2023). Dos fichas nuevas, sin aprobar: últimos 12 meses (nov-2026: 51.934) y anual (T-066). Tarea del panel mensual (solo el informe de fin de mes).
