@@ -11,10 +11,10 @@ El propietario pide participar solo cuando sea imprescindible. Las cifras oficia
 En pruebas: publicadas 5 noticias (2 repetidas descartadas, 1 previsión de fecha pendiente) y las dos fichas de llegadas irregulares con sus datos. Van en la misma versión el cambio de nombre (M-038) y «El tiempo cuenta» (M-039). La web de pruebas no se ha mirado en pantalla tras publicar (está tras Access). Producción sin tocar.
 
 ## El tiempo cuenta (24-12-2026, M-039) — publicado en pruebas
-«Pendiente» en vez de «Sin avances», día de Gobierno en marcador, temas, fichas e imágenes para compartir, aviso en las metas de largo recorrido y explicación en la metodología. 419 pruebas y tipos correctos. Con Gobierno, probado sobre una copia desechable de la base (toma de posesión inventada, ya borrada).
+«Pendiente» (con reloj de arena) en vez de «Sin avances», día de Gobierno en marcador, temas, fichas e imágenes para compartir, aviso en las metas de largo recorrido y explicación en la metodología. 419 pruebas y tipos correctos. Con Gobierno, probado sobre una copia desechable de la base (toma de posesión inventada, ya borrada).
 
 ## Cambio de nombre a Revisando Promesas (24-12-2026) — publicado en pruebas
-Antes, AuditaGobierno (M-038). Cambiado en páginas, imágenes, logotipos, textos y descargas; pruebas: 413 correctas, tipos sin errores y recorrido de 722 páginas y 540 descargas sin restos del nombre anterior. La web de pruebas sigue con el nombre antiguo hasta que el propietario autorice publicarlo. Faltan el dominio y las redes (guía 09). Los nombres internos (repositorio, Cloudflare, carpeta) no cambian (T-070).
+Antes, AuditaGobierno (M-038). Cambiado en páginas, imágenes, logotipos, textos y descargas; pruebas: 413 correctas, tipos sin errores y recorrido de 722 páginas y 540 descargas sin restos del nombre anterior. Publicado en la web de pruebas y en GitHub el 24-12-2026; repasado después: 420 pruebas, 722 páginas y 540 descargas sin fallos ni restos del nombre anterior. Faltan el dominio y las redes (guía 09). Los nombres internos (repositorio, Cloudflare, carpeta) no cambian (T-070).
 
 ## Rediseño, imágenes para compartir, noticias y seguridad (24-12-2026) — publicado en pruebas (versión 545c4c5f) y en GitHub
 **Terminado y probado en local:** vista sencilla de todas las páginas públicas; botón «Compartir» con imagen en promesas, partidos, temas, datos y noticias; noticias en la portada y en `/noticias`, con panel para publicarlas; correcciones de seguridad (docs/06).
