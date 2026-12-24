@@ -42,6 +42,7 @@ async function visit(path: string): Promise<void> {
   const html = await res.text();
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   if (BAD_TEXT.test(text)) problems.push(`${path}: aparece «${BAD_TEXT.exec(text)![0]}» en el texto`);
+  if (/AuditaGobierno/.test(html)) problems.push(`${path}: aparece el nombre anterior de la web`);
   if (!/Iniciativa independiente y no gubernamental/.test(text)) problems.push(`${path}: falta el aviso de independencia`);
   for (const m of html.matchAll(/href="([^"#]*)(#[^"]*)?"/g)) {
     const href = m[1]!;

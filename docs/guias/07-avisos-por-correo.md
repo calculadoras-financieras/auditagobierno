@@ -1,6 +1,6 @@
 # Guía 07 · Recibir un correo cuando falle una tarea automática
 
-Las tareas automáticas de AuditaGobierno (actualización diaria de datos, vigilancia del BOE y del Consejo de Ministros,
+Las tareas automáticas de Revisando Promesas (actualización diaria de datos, vigilancia del BOE y del Consejo de Ministros,
 copia de seguridad y comprobaciones mensuales) se ejecutan en GitHub. Si una falla, GitHub puede enviarle un **correo**.
 Es gratuito. Unos 3 minutos, una sola vez.
 

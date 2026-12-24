@@ -1,6 +1,6 @@
 # Política de seguridad
 
-AuditaGobierno es una iniciativa ciudadana independiente. Agradecemos que nos avise de cualquier fallo de seguridad.
+Revisando Promesas es una iniciativa ciudadana independiente. Agradecemos que nos avise de cualquier fallo de seguridad.
 
 ## Cómo avisar
 

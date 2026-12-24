@@ -28,7 +28,7 @@ check(v['SITE_STAGE'] === 'production', 'Marca de entorno «production»', 'Clau
 check(!!v['CF_ACCESS_TEAM_DOMAIN'] && !!v['CF_ACCESS_AUD'], 'Panel protegido con Cloudflare Access en producción', 'ambos', 'Crear en Access la aplicación del panel (/admin) del dominio propio (guía 03) y copiar sus datos públicos.');
 check(!!v['TURNSTILE_SITE_KEY'], 'Protección antispam del buzón en producción', 'ambos', 'Añadir el dominio propio a Turnstile y guardar la clave secreta en el Worker de producción (guía 05).');
 const astro = readFileSync(join(WEB, 'astro.config.mjs'), 'utf8');
-check(!/auditagobierno\.example/.test(astro), 'Dirección pública de la web en la configuración', 'Claude', 'Sustituir el dominio provisional de astro.config.mjs por el definitivo.');
+check(!/revisandopromesas\.example/.test(astro), 'Dirección pública de la web en la configuración', 'Claude', 'Sustituir el dominio provisional de astro.config.mjs por el definitivo.');
 
 // 3. Base de datos de producción: migraciones pendientes (consulta de solo lectura).
 const req = createRequire(join(WEB, 'package.json'));

@@ -8,7 +8,8 @@ export const SIMPLE: Record<EvaluationStatus, Simple> = {
   cumplido: { one: 'Cumplida', many: 'cumplidas', band: '#0a7a0a' },
   parcialmente_cumplido: { one: 'A medias', many: 'a medias', band: '#56740f' },
   en_ejecucion: { one: 'En marcha', many: 'en marcha', band: '#1b7280' },
-  sin_avances_acreditados: { one: 'Sin avances', many: 'sin avances', band: '#64676c' },
+  // «Pendiente», no «Sin avances»: por definición el plazo no ha vencido y no debe leerse como un fallo (M-039).
+  sin_avances_acreditados: { one: 'Pendiente', many: 'pendientes', band: '#64676c' },
   incumplido: { one: 'Incumplida', many: 'incumplidas', band: '#c22f2f' },
   suspendido_retirado: { one: 'Retirada', many: 'retiradas', band: '#a8481c' },
   modificado: { one: 'Cambiada', many: 'cambiadas', band: '#7a682b' },

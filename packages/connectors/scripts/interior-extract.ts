@@ -17,7 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIR = join(ROOT, 'data', 'raw', 'interior');
 
 function pdftotext(): string {
-  for (const c of [process.env['PDFTOTEXT'], 'pdftotext', 'C:/Program Files/Git/mingw64/bin/pdftotext.exe']) {
+  for (const c of [process.env['PDFTOTEXT'], 'pdftotext', 'C:/Program Files/Git/ucrt64/bin/pdftotext.exe', 'C:/Program Files/Git/mingw64/bin/pdftotext.exe']) {
     if (c && !spawnSync(c, ['-v']).error) return c;
   }
   throw new Error('No se encuentra pdftotext (indique su ruta en la variable PDFTOTEXT)');

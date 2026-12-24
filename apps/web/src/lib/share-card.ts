@@ -82,7 +82,7 @@ function frame(shape: Shape, alt: string, body: string, foot: Foot): string {
     + `<rect width="${w}" height="${h}" fill="${BG}"/>${body}`
     + `<rect x="${M}" y="${h - 132}" width="${inner}" height="2" fill="${LINE}"/>`
     + small(M, h - 98, inner, 23, `Estado a ${foot.date} · ${foot.source}`)
-    + `<text x="${M}" y="${h - 52}" font-size="34" font-weight="700" fill="${TEXT}">Audita<tspan fill="${ACCENT}">Gobierno</tspan></text>`
+    + `<text x="${M}" y="${h - 52}" font-size="34" font-weight="700" fill="${TEXT}">Revisando <tspan fill="${ACCENT}">Promesas</tspan></text>`
     + t(w - M, h - 64, 20, INDEPENDENCE_NOTICE, { fill: MUTED, bold: false, anchor: 'end' })
     + t(w - M, h - 36, 20, foot.link, { fill: ACCENT, bold: false, anchor: 'end' })
     + '</svg>';
@@ -139,19 +139,20 @@ function restLine(counts: Count[], governing: boolean): string {
   return counts.filter((c) => c.n > 0 && !(HEADLINE_STATUSES as string[]).includes(c.status)).map((c) => `${num(c.n)} ${simplePlural(c.status, governing)}`).join(' · ');
 }
 
-export interface ScoreInput { title: string; subtitle: string; counts: Count[]; governing: boolean; category?: string | null; foot: Foot }
+export interface ScoreInput { title: string; subtitle: string; counts: Count[]; governing: boolean; category?: string | null; foot: Foot; /** «Día 30 de 1.461 de Gobierno» */ time?: string }
 /** Marcador: total, muro de cuadraditos y cifras por estado (partido, tema o todo). */
 export function scoreCard(i: ScoreInput, shape: Shape = 'cuadrada'): string {
   const { w } = SIZE[shape];
   const inner = w - 2 * M;
   const alt = `${i.title}. ${i.subtitle}. ${i.governing ? i.counts.map((c) => `${c.n} ${simplePlural(c.status, true)}`).join(', ') : 'Todavía no hay Gobierno: el contador no ha empezado'}.`;
+  const time = i.governing && i.time ? i.time : '';
   const pre = 'El contador empieza cuando haya Gobierno';
   let b = i.category ? illus(i.category, w - 300, shape === 'ancha' ? 20 : 30, 260) : '';
   if (shape === 'ancha') {
     const head = fit(i.title, inner, 76, 62, 34);
     b += block(M, 40, head) + small(M, 158, inner, 28, i.subtitle);
     b += i.governing
-      ? wall(i.counts, M, 180, inner, 120, true) + tiles(i.counts, M, 314, inner, 130, true) + (restLine(i.counts, true) ? small(M, 476, inner, 22, `Y además: ${restLine(i.counts, true)}`) : '')
+      ? wall(i.counts, M, 180, inner, 120, true) + tiles(i.counts, M, 314, inner, 130, true) + small(M, 478, inner, 22, [time, restLine(i.counts, true) && `Y además: ${restLine(i.counts, true)}`].filter(Boolean).join(' · '))
       : wall(i.counts, M, 190, inner, 200, false) + band(M, 408, inner, 70, 'no_evaluable', pre, 34, false);
     return frame(shape, alt, b, i.foot);
   }
@@ -162,8 +163,9 @@ export function scoreCard(i: ScoreInput, shape: Shape = 'cuadrada'): string {
   const top = y + 36;
   if (i.governing) {
     const rest = restLine(i.counts, true);
-    b += wall(i.counts, M, top, inner, 660 - top, true) + tiles(i.counts, M, 684, inner, 190, true);
-    if (rest) b += small(M, 918, inner, 26, `Y además: ${rest}`);
+    b += wall(i.counts, M, top, inner, 660 - top, true) + tiles(i.counts, M, 678, inner, 180, true);
+    if (time) b += small(M, 896, inner, 28, time, TEXT);
+    if (rest) b += small(M, 932, inner, 22, `Y además: ${rest}`);
   } else {
     b += wall(i.counts, M, top, inner, 760 - top, false) + band(M, 790, inner, 118, 'no_evaluable', pre, 42, false);
   }
@@ -200,7 +202,7 @@ export function promiseCard(i: PromiseInput, shape: Shape = 'cuadrada'): string 
   return frame(shape, alt, b, i.foot);
 }
 
-export interface ListInput { party: string; status: string; items: string[]; total: number; governing: boolean; foot: Foot }
+export interface ListInput { party: string; status: string; items: string[]; total: number; governing: boolean; foot: Foot; time?: string }
 /** «PP: 12 promesas cumplidas (de 329)» con las primeras de la lista. Siempre lleva el total. */
 export function listCard(i: ListInput, shape: Shape = 'cuadrada'): string {
   const { w } = SIZE[shape];
@@ -212,7 +214,7 @@ export function listCard(i: ListInput, shape: Shape = 'cuadrada'): string {
   const alt = `${head}, de ${num(i.total)}. ${i.items.slice(0, 5).join('. ')}`;
   const bh = wide ? 96 : 150;
   let b = band(M, wide ? 40 : 56, inner, bh, i.status, head, wide ? 46 : 60, i.governing);
-  b += t(M, (wide ? 40 : 56) + bh + (wide ? 38 : 52), wide ? 26 : 32, `de ${num(i.total)} promesas en total`, { fill: MUTED, bold: false });
+  b += t(M, (wide ? 40 : 56) + bh + (wide ? 38 : 52), wide ? 26 : 32, [`de ${num(i.total)} promesas en total`, i.governing && i.time].filter(Boolean).join(' · '), { fill: MUTED, bold: false });
   let y = wide ? 206 : 300;
   const end = wide ? 470 : 896;
   const max = wide ? 3 : 6;

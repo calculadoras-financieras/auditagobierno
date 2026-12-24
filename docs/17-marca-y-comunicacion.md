@@ -9,7 +9,8 @@
 
 | Pieza | Texto |
 |---|---|
-| Nombre | **AuditaGobierno** (una sola palabra, A y G mayúsculas). Nunca «Audita Gobierno», «AG» a solas ni «Auditoría del Gobierno» |
+| Nombre | **Revisando Promesas** (dos palabras, R y P mayúsculas; decisión M-038, 24-12-2026). Todo junto, solo en direcciones y usuarios. Nunca «RP» a solas ni «Revisando lo Prometido» (se confunde con loprometido.es, otra web) |
+| Usuario en redes | **@revisapromesas** en todas (X admite 15 letras como máximo). Guía 09 |
 | Lema | **Promesas. Datos. Resultados.** |
 | Frase central | Todas las promesas del Gobierno, con su cita literal, su plazo y los datos oficiales para comprobarlas. Sin opiniones: con fuentes. |
 | Descripción corta | Auditoría independiente de las promesas del Gobierno de España: cita literal, plazo y datos oficiales. Sin partidos ni publicidad. |
@@ -115,12 +116,12 @@ pueden cambiar; si alguna no cabe, usar la versión de X.
 > Promesas del Gobierno con cita literal, plazo y datos oficiales para comprobarlas. Iniciativa independiente, no oficial y sin partidos.
 
 **Canal de WhatsApp y de Telegram:**
-> AuditaGobierno: las promesas del Gobierno de España con su cita literal, su plazo y los datos oficiales para comprobar si se
+> Revisando Promesas: las promesas del Gobierno de España con su cita literal, su plazo y los datos oficiales para comprobar si se
 > cumplen. Un resumen a la semana, sin opiniones y con fuentes. Iniciativa independiente: no es una web oficial ni está
 > vinculada a ningún partido. Web: [dominio]
 
 **LinkedIn (página):**
-> AuditaGobierno es una iniciativa ciudadana independiente que reúne las promesas de los partidos del Gobierno de España, con
+> Revisando Promesas es una iniciativa ciudadana independiente que reúne las promesas de los partidos del Gobierno de España, con
 > su cita literal, la página del programa y su plazo, y las compara con los datos oficiales del INE, Eurostat, la Seguridad
 > Social y otros organismos. El método es público, los datos se pueden descargar con licencia CC BY 4.0 y cada corrección
 > queda a la vista. No tiene carácter oficial, no está vinculada a ningún partido y no tiene publicidad.
@@ -129,7 +130,7 @@ pueden cambiar; si alguna no cabe, usar la versión de X.
 > Web independiente que audita las promesas del Gobierno de España con datos oficiales. Astro + Cloudflare.
 
 **Firma de correo:**
-> [Nombre] · AuditaGobierno · [dominio]
+> [Nombre] · Revisando Promesas · [dominio]
 > Promesas. Datos. Resultados. Iniciativa independiente, no oficial.
 
 ## 6. Nota de prensa (borrador)
@@ -138,14 +139,14 @@ Se envía el día D-2 con embargo y se publica en `/prensa` el día D. Las cifra
 
 > **NOTA DE PRENSA · Embargada hasta el [fecha del día D] a las 9:00**
 >
-> **Nace AuditaGobierno, una web independiente que sigue las promesas del nuevo Gobierno con su cita literal y los datos
+> **Nace Revisando Promesas, una web independiente que sigue las promesas del nuevo Gobierno con su cita literal y los datos
 > oficiales**
 >
 > *La web reúne [cifra] compromisos de los programas electorales de [partidos], cada uno con la frase exacta, la página del
 > programa y su plazo, y los compara con [cifra] estadísticas oficiales. Desde hoy, día de la toma de posesión, empieza a
 > contar el tiempo de cada promesa.*
 >
-> [Ciudad], [fecha]. AuditaGobierno ([dominio]) abre hoy al público con un objetivo: que cualquier persona pueda comprobar,
+> [Ciudad], [fecha]. Revisando Promesas ([dominio]) abre hoy al público con un objetivo: que cualquier persona pueda comprobar,
 > con fuentes, qué prometieron los partidos del Gobierno, qué se ha hecho y qué dicen los datos oficiales.
 >
 > Cada promesa tiene su ficha con la cita literal, el enlace al documento original y una copia archivada, la página exacta,
@@ -163,7 +164,7 @@ Se envía el día D-2 con embargo y se publica en `/prensa` el día D. Las cifra
 > datos propios pueden reutilizarse con licencia CC BY 4.0. La inteligencia artificial se usa para localizar documentos y
 > preparar borradores, pero las cifras se calculan con programas deterministas y nada se publica sin revisión humana.
 >
-> **Sobre AuditaGobierno.** [Una o dos frases del propietario: quién está detrás y cómo se financia.]
+> **Sobre Revisando Promesas.** [Una o dos frases del propietario: quién está detrás y cómo se financia.]
 >
 > **Contacto de prensa:** [nombre] · [correo] · [dominio]/prensa (logotipos, imágenes y cifras actualizadas).
 
@@ -176,11 +177,11 @@ Reglas: un correo por persona o redacción (nunca en copia visible a varios), di
 de contacto del medio, el mismo día para todos los medios, un solo recordatorio como máximo y nunca a quien pida no recibir más.
 
 **A medios (secciones de política o de datos):**
-> Asunto: AuditaGobierno: las promesas del nuevo Gobierno, con cita literal y datos oficiales (embargo hasta el [fecha], 9:00)
+> Asunto: Revisando Promesas: las promesas del nuevo Gobierno, con cita literal y datos oficiales (embargo hasta el [fecha], 9:00)
 >
 > Buenos días:
 >
-> Le escribo para presentarle AuditaGobierno ([dominio]), una web independiente que abre el [fecha] y que reúne [cifra]
+> Le escribo para presentarle Revisando Promesas ([dominio]), una web independiente que abre el [fecha] y que reúne [cifra]
 > promesas de los programas de [partidos], cada una con su cita literal, su página y su plazo, junto a [cifra] estadísticas
 > oficiales para comprobar su cumplimiento.
 >
@@ -197,7 +198,7 @@ de contacto del medio, el mismo día para todos los medios, un solo recordatorio
 >
 > Buenos días:
 >
-> Hemos creado AuditaGobierno ([dominio]), una web independiente que sigue las promesas de los partidos del Gobierno con su cita
+> Hemos creado Revisando Promesas ([dominio]), una web independiente que sigue las promesas de los partidos del Gobierno con su cita
 > literal, su plazo y los datos oficiales. Todo el trabajo propio se puede descargar en [dominio]/datos con licencia CC BY 4.0,
 > y el método está publicado en [dominio]/metodologia.
 >
@@ -212,7 +213,7 @@ de contacto del medio, el mismo día para todos los medios, un solo recordatorio
 >
 > Buenos días:
 >
-> Le escribo por si fuera útil para sus clases o para trabajos de fin de grado o de máster. AuditaGobierno ([dominio]) es una
+> Le escribo por si fuera útil para sus clases o para trabajos de fin de grado o de máster. Revisando Promesas ([dominio]) es una
 > web independiente que reúne las promesas de los partidos del Gobierno con su cita literal y su plazo, y las compara con
 > estadísticas oficiales. Los datos se descargan en abierto (CC BY 4.0) y el método es público.
 >
@@ -226,7 +227,7 @@ de contacto del medio, el mismo día para todos los medios, un solo recordatorio
 >
 > Hola, [nombre]:
 >
-> Estoy preparando AuditaGobierno, una web que sigue las promesas del Gobierno con su cita literal y los datos oficiales, y
+> Estoy preparando Revisando Promesas, una web que sigue las promesas del Gobierno con su cita literal y los datos oficiales, y
 > antes de abrirla al público me gustaría que la probaran personas de perfiles y opiniones distintas.
 >
 > Te pediría unos 20 minutos durante las próximas dos semanas: entrar en [dirección de prueba], mirar lo que te interese y
@@ -238,7 +239,7 @@ de contacto del medio, el mismo día para todos los medios, un solo recordatorio
 > [firma]
 
 **Publicación única en comunidades (Menéame, foros de datos abiertos):**
-> AuditaGobierno: las promesas del Gobierno con cita literal, plazo y datos oficiales para comprobarlas. Método público y datos
+> Revisando Promesas: las promesas del Gobierno con cita literal, plazo y datos oficiales para comprobarlas. Método público y datos
 > descargables (CC BY 4.0). [enlace]
 
 Antes de publicar en una comunidad, leer sus normas (algunas no admiten que el autor enlace su propia web).
@@ -249,7 +250,7 @@ Cada publicación lleva **un solo enlace** (a la ficha o a la página concreta) 
 fuente. Nunca se publica una cifra sin su organismo y su fecha. Claude rellena los huecos; el propietario aprueba.
 
 1. **Lanzamiento (fijada):**
-   > Hoy toma posesión el nuevo Gobierno y empieza a contar el tiempo de sus promesas. En AuditaGobierno puedes ver las [cifra]
+   > Hoy toma posesión el nuevo Gobierno y empieza a contar el tiempo de sus promesas. En Revisando Promesas puedes ver las [cifra]
    > promesas de [partidos], con su cita literal, su plazo y los datos oficiales para comprobarlas. Sin opiniones: con fuentes.
    > [dominio]
 
@@ -304,7 +305,7 @@ fuente. Nunca se publica una cifra sin su organismo y su fecha. Claude rellena l
     > promesas hay en cada área. Fuente: Centro de Investigaciones Sociológicas. [enlace]
 
 14. **Datos abiertos:**
-    > Todo el trabajo de AuditaGobierno se puede descargar y reutilizar citando la fuente (CC BY 4.0): promesas, citas,
+    > Todo el trabajo de Revisando Promesas se puede descargar y reutilizar citando la fuente (CC BY 4.0): promesas, citas,
     > evaluaciones y correcciones. [dominio]/datos
 
 15. **Invitación al buzón:**

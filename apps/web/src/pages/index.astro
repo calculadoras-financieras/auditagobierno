@@ -13,7 +13,7 @@ import TopicCard from '../components/TopicCard.astro';
 import { loadNews } from '../lib/news.ts';
 import { cachedCommitments, cachedSparks, isGoverning, KEY_INDICATORS, loadClock, loadDatedPromises, ofParty, partyNames, SHORT_NAME, type DatedPromise } from '../lib/overview.ts';
 import { concernBlocks, currentBarometer } from '../lib/portada.ts';
-import { deadlineState, todayMadrid } from '../lib/legislature.ts';
+import { deadlineState, termProgress, todayMadrid } from '../lib/legislature.ts';
 import { countByStatus } from '../lib/status-style.ts';
 import { formatDate } from '../lib/format.ts';
 
@@ -45,7 +45,7 @@ function big(d: DatedPromise): string {
 }
 const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.public_code === d.code)! }));
 ---
-<Base title="AuditaGobierno · ¿Cumplen lo que prometieron?" description={`${items.length || 'Las'} promesas electorales, una a una: cuáles se cumplen y cuáles no, con datos oficiales.`} current="inicio">
+<Base title="Revisando Promesas · ¿Cumplen lo que prometieron?" description={`${items.length || 'Las'} promesas electorales, una a una: cuáles se cumplen y cuáles no, con datos oficiales.`} current="inicio">
   {failed && <p role="alert" class="panel alert"><strong>No se han podido cargar todos los datos.</strong> Inténtelo más tarde.</p>}
 
   <section class="hero">
@@ -56,7 +56,7 @@ const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.
   {items.length === 0 ? (
     <p class="empty" data-testid="empty-commitments">Todavía no hay promesas publicadas.</p>
   ) : (
-    <div class="boards">{parties.map((p) => <Scoreboard party={p} counts={countByStatus(ofParty(items, p))} governing={governing} />)}</div>
+    <div class="boards">{parties.map((p) => <Scoreboard party={p} counts={countByStatus(ofParty(items, p))} governing={governing} term={termProgress(clock)} />)}</div>
   )}
 
   {clock && <Steps clock={clock} today={today} />}

@@ -8,7 +8,7 @@ import { countByStatus } from '../../lib/status-style.ts';
 const [items, clock] = await Promise.all([cachedCommitments(env.DB), loadClock(env.DB)]);
 const shared = items.filter((i) => i.parties.includes(',')).length;
 ---
-<Base title="Partidos · AuditaGobierno" current="partidos" description="Cuántas promesas hizo cada partido y cuántas se han cumplido.">
+<Base title="Partidos · Revisando Promesas" current="partidos" description="Cuántas promesas hizo cada partido y cuántas se han cumplido.">
   <h1>Cada partido, lo suyo</h1>
   <div class="boards">{partyNames(items).map((p) => <Scoreboard party={p} counts={countByStatus(ofParty(items, p))} governing={isGoverning(clock)} />)}</div>
   <p class="muted">{shared > 0 && <>{shared} promesas son de los dos y cuentan para ambos. </>}<a href="/comparador">Comparar tema por tema</a></p>

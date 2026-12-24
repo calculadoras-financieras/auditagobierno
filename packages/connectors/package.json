@@ -12,6 +12,7 @@
     "smoke": "node scripts/smoke.ts",
     "sanidad-extract": "node scripts/sanidad-extract.ts",
     "interior-extract": "node scripts/interior-extract.ts",
+    "interior-pc": "node scripts/interior-pc.ts",
     "pensiones-extract": "node scripts/pensiones-extract.ts"
   },
   "dependencies": {

@@ -27,7 +27,7 @@ export function renderFeed(origin: string, items: FeedItem[], now: Date): string
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>AuditaGobierno · Novedades</title>
+    <title>Revisando Promesas · Novedades</title>
     <link>${xml(origin)}/</link>
     <description>Evaluaciones de promesas, correcciones, estadísticas nuevas e hitos de la legislatura. Iniciativa independiente y no gubernamental.</description>
     <language>es-es</language>

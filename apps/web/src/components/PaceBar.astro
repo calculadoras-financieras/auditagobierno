@@ -3,11 +3,14 @@
 // Rellena con el acumulado oficial desde la toma de posesión y marca la referencia lineal (no es una predicción).
 // Antes de la toma de posesión solo muestra la meta y, como contexto, los últimos 12 meses publicados.
 import { CAUSALITY_NOTICE } from '@ag/core';
-import type { PaceState } from '../lib/legislature.ts';
+import type { PaceState, Term } from '../lib/legislature.ts';
 import { formatPeriod } from '../lib/format.ts';
 
-interface Props { pace: PaceState; indicatorId: string; indicatorName: string; organism: string }
-const { pace, indicatorId, indicatorName, organism } = Astro.props;
+interface Props { pace: PaceState; indicatorId: string; indicatorName: string; organism: string; term?: Term | null; context?: { id: string; name: string }[] }
+const { pace, indicatorId, indicatorName, organism, term = null, context = [] } = Astro.props;
+// El aviso da datos y deja el juicio al lector (M-039): ni disculpa ni acusa.
+// La frase sobre obras empezadas antes solo es pertinente los dos primeros años.
+const early = term !== null && term.day <= 730;
 const n = (v: number) => Math.round(v).toLocaleString('es-ES');
 const pct = (v: number) => Math.max(0, Math.min(100, (v / pace.target) * 100));
 const filled = pace.cumulative !== null ? pct(pace.cumulative) : 0;
@@ -29,6 +32,12 @@ const label = pace.cumulative !== null
     <span class="fill" style={`width: ${filled}%`}></span>
     {ref !== null && <span class="ref" style={`left: ${ref}%`}></span>}
   </div>
+  {term && (
+    <div class="judge">
+      <p><strong>Juzgue usted.</strong>{` Día ${term.day.toLocaleString('es-ES')} de Gobierno, de ${term.total.toLocaleString('es-ES')}. Construir viviendas lleva tiempo${early ? ': las que se terminan en los primeros meses se empezaron antes' : ''}.${ref !== null ? ' La marca de la barra señala el ritmo que haría falta para llegar a la meta.' : ''}`}</p>
+      {context.length > 0 && <p>Más datos: {context.map((c, i) => <>{i > 0 && ' · '}<a href={`/indicadores/${c.id}`}>{c.name}</a></>)}</p>}
+    </div>
+  )}
   <p class="small muted legend">
     {pace.cumulative !== null ? (
       <>Acumulado de <a href={`/indicadores/${indicatorId}`}>{indicatorName}</a> ({organism}) desde el {formatPeriod(pace.countedFrom ?? '')} hasta {formatPeriod(pace.lastPeriod ?? '')}{pace.lastProvisional && ', con meses provisionales'}.
@@ -60,6 +69,9 @@ const label = pace.cumulative !== null
   .fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--accent); }
   .ref { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: var(--text); border-radius: 2px; }
   .ref-key { display: inline-block; width: 3px; height: 12px; background: var(--text); vertical-align: -1px; margin-right: 2px; }
+  .judge { margin: 12px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+  .judge p { margin: 0; }
+  .judge p + p { margin-top: 6px; font-size: 0.9rem; }
   .legend { margin: 8px 0; }
   .context { border-left: 3px solid var(--line-strong); padding-left: 10px; }
 </style>

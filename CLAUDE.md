@@ -1,6 +1,8 @@
-# CLAUDE.md — Instrucciones permanentes de AuditaGobierno
+# CLAUDE.md — Instrucciones permanentes de Revisando Promesas
 
 Plataforma independiente de auditoría de compromisos políticos en España. Lema: "Promesas. Datos. Resultados."
+
+**Nombre:** hasta el 24-12-2026 se llamó AuditaGobierno (M-038). Conservan ese nombre, a propósito, la carpeta del proyecto, el repositorio de GitHub, los servicios y bases de datos de Cloudflare y los textos ya aprobados (la web los muestra con `withCurrentName`). No cambiarlos sin plan: cambiar `catalog.ts` anula la aprobación de los indicadores.
 
 ## Objetivo de la web (propietario, 23-12-2026) — manda sobre cualquier decisión de diseño
 La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy explícita**, si los partidos que gobiernan cumplen lo que prometieron.
@@ -9,7 +11,7 @@ La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy 
 3. **Sirve igual a quien defiende y a quien critica.** El mismo dato, con la misma claridad, tanto si se ha cumplido como si no. Sin suavizar ni exagerar.
 4. **Todo se comparte.** Cada promesa, partido, tema, dato y noticia tiene su imagen para redes con un botón «Compartir». Toda página o contenido nuevo debe llevarlo. Las imágenes llevan siempre fecha, fuente, total («12 de 329») y aviso de independencia.
 5. **Nada anterior a la toma de posesión es atribuible al nuevo Gobierno**: esos datos son el «punto de partida».
-6. **Noticias diarias**: avances en promesas (solo si los hay en los últimos 7 días) y hechos relevantes del Gobierno (nombramientos, ceses, aprobaciones). Nunca peleas entre partidos. Las publica siempre una persona.
+6. **Noticias diarias**: avances en promesas (solo si los hay en los últimos 7 días) y hechos relevantes del Gobierno (nombramientos, ceses, aprobaciones). Nunca peleas entre partidos. Las oficiales y sin opiniones se publican solas; las dudosas, una persona.
 7. Antes de dar por buena una pantalla, mirarla en móvil y ordenador, en claro y oscuro, y preguntarse: ¿se entiende sin leer?
 
 ## Al empezar cada sesión
@@ -32,12 +34,13 @@ Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar 
 ## El propietario
 - No programa. Comunicación en **español**, sin tecnicismos innecesarios, instrucciones para **Windows** paso a paso (dónde entrar, qué pulsar, qué escribir, qué debe aparecer, qué hacer si falla).
 - Una fase pequeña cada vez. No avanzar sin comprobar que la anterior funciona.
-- Pedir autorización para: metodología, publicación, gastos, seguridad, aspectos legales, despliegues, borrados.
+- **No preguntar lo obvio (propietario, 24-12-2026, M-040).** Datos objetivos y declaraciones literales con fuente comprobada: publicarlos directamente y contarlo después (incluye subir a la web de pruebas y a GitHub). Preguntar solo si hay duda real o interpretación.
+- Pedir autorización para: metodología, evaluaciones de cumplimiento, abrir o cambiar la web pública (producción), gastos, seguridad, aspectos legales, borrados.
 
 ## Reglas inquebrantables
 1. No inventar datos, citas, fechas, minutos, enlaces, cifras ni fuentes. Si algo no se puede verificar, decirlo.
 2. Ninguna estadística sin fuente, fecha de referencia y organismo.
-3. Nada detectado por automatización o IA se publica sin aprobación humana (`approved_by`, `approved_at`).
+3. Lo claro (dato objetivo de fuente oficial, sin interpretar) se publica solo y queda firmado como «Publicación automática» o por delegación; lo dudoso o interpretativo que detecte la automatización o la IA espera aprobación humana (`approved_by`, `approved_at`). Nunca registrar como revisado por una persona lo que no ha visto.
 4. Históricos inmutables: las revisiones crean registros nuevos (`revision_of`), nunca UPDATE/DELETE.
 5. No mezclar metodologías ni series con distinta base sin enlace documentado.
 6. No confundir promesa con resultado, ni intención con promesa. Ante la duda: no es compromiso / "No evaluable".
@@ -59,7 +62,7 @@ Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron 
 Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación
-`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `16-plan-lanzamiento.md` · `17-marca-y-comunicacion.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo, 08 abrir la web al público) · `SOURCES.md` (raíz).
+`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `16-plan-lanzamiento.md` · `17-marca-y-comunicacion.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo, 08 abrir la web al público, 09 comprar el dominio y reservar nombres) · `SOURCES.md` (raíz).
 
 ## Contexto político
 Elecciones generales del 29-11-2026 según prensa; resultados oficiales, investidura y composición del Gobierno **no verificados**. Hipótesis de trabajo: Gobierno PP (principal) + Vox (socio). Guardar fechas con estado `hipótesis` hasta su publicación en el BOE.

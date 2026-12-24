@@ -16,7 +16,7 @@ interface Props {
   ogImage?: string;
   ogAlt?: string;
 }
-const { title, description = `AuditaGobierno — ${TAGLINE}`, current, ogImage = '/og.png', ogAlt = 'AuditaGobierno. Promesas. Datos. Resultados. Iniciativa independiente y no gubernamental.' } = Astro.props;
+const { title, description = `Revisando Promesas — ${TAGLINE}`, current, ogImage = '/og.png', ogAlt = 'Revisando Promesas. Promesas. Datos. Resultados. Iniciativa independiente y no gubernamental.' } = Astro.props;
 const publicSite = isPublicSite();
 const NAV = [
   ['inicio', '/', 'Inicio'],
@@ -40,9 +40,9 @@ const NAV = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="AuditaGobierno · Novedades" href="/novedades.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Revisando Promesas · Novedades" href="/novedades.xml" />
     {/* Vista previa al compartir un enlace (WhatsApp, X, LinkedIn…): sin scripts ni rastreadores de terceros. */}
-    <meta property="og:site_name" content="AuditaGobierno" />
+    <meta property="og:site_name" content="Revisando Promesas" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -60,7 +60,7 @@ const NAV = [
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site">
       <div class="wrap site-top">
-        <a class="brand" href="/" aria-label="AuditaGobierno, inicio">Audita<span>Gobierno</span></a>
+        <a class="brand" href="/" aria-label="Revisando Promesas, inicio">Revisando <span>Promesas</span></a>
         <nav class="site-nav" aria-label="Principal">
           {NAV.map(([key, href, label]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}
         </nav>
@@ -75,7 +75,7 @@ const NAV = [
     </main>
     <footer class="site">
       <div class="wrap">
-        <p class="foot-brand">Audita<span>Gobierno</span> · {TAGLINE}</p>
+        <p class="foot-brand">Revisando <span>Promesas</span> · {TAGLINE}</p>
         <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/comparador">Comparador</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="/buzon">Buzón ciudadano</a> · <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/prensa">Prensa</a> · <a href="/novedades.xml">Novedades (RSS)</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/privacidad#cookies">Cookies</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
         <details><summary>Aviso: no es una web oficial</summary><p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Las estadísticas proceden de organismos oficiales (ver <a href="/fuentes">fuentes</a>) y se reutilizan citando su origen; ante cualquier duda, prevalece el dato publicado por el organismo. Las evaluaciones son análisis propios con su fuente, no resoluciones oficiales.</p></details>
       </div>

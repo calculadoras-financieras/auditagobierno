@@ -1,0 +1,17 @@
+---
+// Cuánto Gobierno ha pasado. Acompaña a las cifras para que «pendiente» no se lea como fallo cuando apenas ha habido tiempo.
+import type { Term } from '../lib/legislature.ts';
+interface Props { term: Term }
+const { term } = Astro.props;
+const n = (v: number) => v.toLocaleString('es-ES');
+---
+<div class="term">
+  <div class="bar" role="img" aria-label={`Ha pasado el ${Math.round(term.pct)} % del tiempo de este Gobierno`}><span style={`width: ${Math.max(1, term.pct)}%`}></span></div>
+  <p><b>Día {n(term.day)}</b> de {n(term.total)}. Sin plazo propio, hay hasta el final de la legislatura.</p>
+</div>
+<style>
+  .bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+  b { color: var(--text); }
+</style>

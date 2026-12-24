@@ -1,5 +1,29 @@
 # Registro de cambios
 
+## 24-12-2026 · Publicación automática de lo claro (M-040)
+- Las noticias de fuente oficial sin valoraciones se publican solas; la prensa y las dudosas esperan (opcional).
+- Migración 0026: usuario «Publicación automática». `news-daily --file … --publicar` para hechos comprobados por el asistente.
+- Publicadas en pruebas 5 noticias y las estadísticas de llegadas irregulares.
+
+## 24-12-2026 · Sin avisos en el PC ni por correo
+- Desactivada la tarea de Windows que abría ventanas. El informe de Interior se pide cuando el propietario pregunta qué falta.
+
+## 24-12-2026 · El tiempo cuenta (M-039)
+- «Sin avances» pasa a mostrarse como «Pendiente» (icono de reloj).
+- Día de Gobierno en marcador, temas, fichas e imágenes para compartir.
+- Aviso en las metas que tardan en verse y apartado «El tiempo cuenta» en la metodología.
+
+## 24-12-2026 — La web pasa a llamarse Revisando Promesas (hecho en local; sin publicar)
+- **Nombre nuevo** en todas las páginas, imágenes para compartir, logotipos, iconos, textos legales, descargas y RSS (M-038, T-070).
+- **Móvil:** el botón de modo claro/oscuro muestra solo el icono en pantallas estrechas, para caber junto al nombre.
+- **Logotipo sobre fondo claro:** corregido un borde blanco casi invisible alrededor del icono.
+- `check-site` y una prueba nueva avisan si reaparece el nombre anterior.
+- **Guía 09**: comprar el dominio y reservar el nombre en redes.
+
+## 24-12-2026 — Aviso mensual del informe de Interior en el PC del propietario (T-071)
+- Ventana de aviso desde el día 3 de cada mes, recogida del PDF de Descargas, comprobación de sumas y botón «Publicar» (sube solo el fichero de cifras). Probado en una copia del proyecto con el informe real de noviembre, y con archivos dañados o de otra fecha.
+- El lector encuentra `pdftotext` en la versión actual de Git para Windows. Las dos series de Interior se revisan a diario.
+
 ## 24-12-2026 — Web más gráfica, imágenes para compartir, noticias y auditoría de seguridad (publicado en pruebas, versión 545c4c5f)
 - **Objetivo de la web** escrito en `CLAUDE.md` (sencilla, gráfica, sin leer, todo se comparte) y en `docs/01`.
 - **Rediseño**: portada, promesas, partidos y temas (páginas nuevas), datos, comparador y fichas. La portada baja de 6.648 a unas 600 palabras; el detalle sigue en las fichas, plegado.

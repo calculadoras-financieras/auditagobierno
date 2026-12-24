@@ -3,10 +3,20 @@
 **Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
+## Publicación automática de lo claro (24-12-2026, M-040) — publicado en pruebas (versión facbbaca)
+El propietario pide participar solo cuando sea imprescindible. Las cifras oficiales y las noticias de fuente oficial sin valoraciones se publican solas (firmadas «Publicación automática», migración 0026). Prensa, opiniones, metodologías y evaluaciones siguen necesitando una persona. 420 pruebas y tipos correctos.
+En pruebas: publicadas 5 noticias (2 repetidas descartadas, 1 previsión de fecha pendiente) y las dos fichas de llegadas irregulares con sus datos. Van en la misma versión el cambio de nombre (M-038) y «El tiempo cuenta» (M-039). La web de pruebas no se ha mirado en pantalla tras publicar (está tras Access). Producción sin tocar.
+
+## El tiempo cuenta (24-12-2026, M-039) — publicado en pruebas
+«Pendiente» en vez de «Sin avances», día de Gobierno en marcador, temas, fichas e imágenes para compartir, aviso en las metas de largo recorrido y explicación en la metodología. 419 pruebas y tipos correctos. Con Gobierno, probado sobre una copia desechable de la base (toma de posesión inventada, ya borrada).
+
+## Cambio de nombre a Revisando Promesas (24-12-2026) — publicado en pruebas
+Antes, AuditaGobierno (M-038). Cambiado en páginas, imágenes, logotipos, textos y descargas; pruebas: 413 correctas, tipos sin errores y recorrido de 722 páginas y 540 descargas sin restos del nombre anterior. La web de pruebas sigue con el nombre antiguo hasta que el propietario autorice publicarlo. Faltan el dominio y las redes (guía 09). Los nombres internos (repositorio, Cloudflare, carpeta) no cambian (T-070).
+
 ## Rediseño, imágenes para compartir, noticias y seguridad (24-12-2026) — publicado en pruebas (versión 545c4c5f) y en GitHub
 **Terminado y probado en local:** vista sencilla de todas las páginas públicas; botón «Compartir» con imagen en promesas, partidos, temas, datos y noticias; noticias en la portada y en `/noticias`, con panel para publicarlas; correcciones de seguridad (docs/06).
 Pruebas: 411 correctas, tipos sin errores, compilación correcta, `npm audit` 0; recorrido de la web compilada (722 páginas y 540 descargas) y del panel (400 pantallas y 1.916 formularios) sin problemas; contraste y ancho comprobados en 9 páginas en móvil, claro y oscuro.
-**Parcial:** la búsqueda diaria de noticias funciona también desde GitHub (24-12: 14 leídas, 4 nuevas). Los avances en promesas no se detectan solos. El menú «Compartir» del móvil no se ha probado en un teléfono real.
+**Parcial:** la búsqueda diaria de noticias funciona también desde GitHub (24-12: 14 leídas, 4 nuevas). Los avances en promesas no se detectan solos. El propietario ha comprobado que «Compartir» funciona (24-12).
 **Publicado con autorización del propietario («Sí, publícalo»):** migración 0025, despliegue y 4 noticias cargadas como pendientes; las aprueba el propietario en el panel. Producción sigue sin tocar. Claves de recuperación fuera de la carpeta (comprobado) y verificación en dos pasos activada (según el propietario).
 
 ## Cifras en la web de pruebas (02-12-2026)

@@ -11,7 +11,7 @@ Código: `packages/connectors/`. Funcionan igual en Node (GitHub Actions) y en C
 | `boe` | API de datos abiertos del BOE (sumario diario) | Lista de disposiciones: identificador, título, sección, departamento, epígrafe, enlaces PDF/HTML/XML | Días sin BOE (domingos) → `null`, no error |
 
 Común a todos (`src/http.ts`):
-- Identificación: `AuditaGobierno/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)`. **No contiene la palabra "Bot"**: el cortafuegos del INE la bloquea con 403 (comprobado el 30-11-2026).
+- Identificación: `RevisandoPromesas/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)`. **No contiene la palabra "Bot"**: el cortafuegos del INE la bloquea con 403 (comprobado el 30-11-2026).
 - Tiempo máximo de 30 s; 2 reintentos con espera creciente (2 s, 8 s) solo ante errores de red, 429 o 5xx. Un 403/4xx no se reintenta (respeto de bloqueos).
 - Huella SHA-256 de cada respuesta.
 - Validación del formato con Zod: si un organismo cambia su formato, el conector falla con un mensaje claro y **no devuelve datos dudosos**.

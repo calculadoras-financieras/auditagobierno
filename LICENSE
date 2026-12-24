@@ -23,10 +23,10 @@ SOFTWARE.
 -------------------------------------------------------------------------------
 Alcance (nota en español, no forma parte de la licencia MIT):
 La licencia MIT se aplica solo al CÓDIGO de este repositorio. No se aplica:
-  - a los datos propios de AuditaGobierno (fichas, evaluaciones, correcciones),
+  - a los datos propios de Revisando Promesas (fichas, evaluaciones, correcciones),
     que tienen licencia Creative Commons Reconocimiento 4.0 (CC BY 4.0);
   - a los contenidos de terceros (citas de programas y declaraciones, estadísticas
     oficiales, documentos enlazados), que mantienen sus propias condiciones;
-  - al nombre, el logotipo y las imágenes de marca de AuditaGobierno
+  - al nombre, el logotipo y las imágenes de marca de Revisando Promesas
     (apps/web/public/), que no se pueden usar para sugerir que una web o un
-    proyecto derivado es AuditaGobierno o está respaldado por ella.
+    proyecto derivado es Revisando Promesas o está respaldado por ella.

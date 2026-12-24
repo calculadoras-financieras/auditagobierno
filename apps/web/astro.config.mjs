@@ -8,7 +8,7 @@ export default defineConfig({
   output: 'server',
   // Sin sesiones de Astro: evitaría crear un almacén KV innecesario. El panel usará Cloudflare Access (Fase 6).
   session: false,
-  site: 'https://auditagobierno.example', // provisional: se sustituirá por el dominio real (Fase 18)
+  site: 'https://revisandopromesas.example', // provisional: se sustituirá por el dominio real (Fase 18)
   adapter: cloudflare({
     // No usamos el servicio de imágenes de pago de Cloudflare: las imágenes se sirven tal cual.
     imageService: 'passthrough',

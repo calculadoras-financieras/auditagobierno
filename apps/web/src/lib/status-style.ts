@@ -14,7 +14,7 @@ const ICONS: Record<EvaluationStatus, string> = {
   cumplido: `${C}<path d="m8 12.5 2.8 2.8L16.5 9.5"/>`,
   parcialmente_cumplido: `${C}<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>`,
   en_ejecucion: `${C}<path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke="none"/>`,
-  sin_avances_acreditados: `${C}<path d="M10 9v6M14 9v6"/>`,
+  sin_avances_acreditados: `${C}<path d="M12 7v5.2l3.2 2"/>`, // reloj: falta tiempo, no está parada
   incumplido: `${C}<path d="m9 9 6 6M15 9l-6 6"/>`,
   suspendido_retirado: `${C}<path d="m5.7 5.7 12.6 12.6"/>`,
   modificado: `<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m14 8 3 3"/>`,

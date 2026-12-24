@@ -1,4 +1,4 @@
-// Noticias (0025): nada se publica sin una persona, lo publicado no se reescribe y no hay «avances» antes del Gobierno.
+// Noticias (0025, M-040): solo lo claro se publica sin una persona, lo publicado no se reescribe y no hay «avances» antes del Gobierno.
 // Datos FICTICIOS sobre SQLite con las migraciones reales.
 import { beforeEach, describe, expect, test } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
@@ -31,8 +31,8 @@ describe('noticias', () => {
   });
 
   test('entra pendiente, no es pública y no se repite', async () => {
-    expect(await saveDrafts(db, [draft(), draft()], 'regla')).toEqual({ added: 1, pending: 1 });
-    expect(await saveDrafts(db, [draft()], 'regla')).toEqual({ added: 0, pending: 1 });
+    expect(await saveDrafts(db, [draft(), draft()], 'regla')).toEqual({ added: 1, published: 0, pending: 1 });
+    expect(await saveDrafts(db, [draft()], 'regla')).toEqual({ added: 0, published: 0, pending: 1 });
     expect(await db.query('SELECT * FROM v_public_news')).toHaveLength(0);
   });
   test('no se puede insertar ya publicada, ni publicar sin una persona con permiso', async () => {
@@ -58,6 +58,18 @@ describe('noticias', () => {
     expect(NewsDraft.safeParse({ ...draft(), url: 'http://x.invalid' }).success).toBe(false);
     const DIR = join(MIG, '..', '..', '..', 'data', 'noticias');
     for (const f of readdirSync(DIR)) for (const n of JSON.parse(readFileSync(join(DIR, f), 'utf8'))) expect(NewsDraft.safeParse(n).success, f).toBe(true);
+  });
+  test('lo oficial y sin valoraciones se publica solo; la prensa y la opinión esperan', async () => {
+    const oficial = (n: number, titular: string, medio = 'La Moncloa') => draft({ tipo_fuente: 'oficial', medio, titular, url: `https://medio.invalid/o${n}` });
+    const list = [
+      oficial(1, 'El Consejo de Ministros aprueba el real decreto de prueba'),
+      oficial(2, 'La ministra destaca la reforma del plan de prueba'),
+      oficial(3, 'Real Decreto por el que se nombra Ministra de «Prueba»', 'BOE'),
+      draft({ titular: 'Fulana, nombrada ministra de Sanidad' }),
+    ];
+    expect(await saveDrafts(db, list, 'regla')).toEqual({ added: 4, published: 2, pending: 2 });
+    expect(await saveDrafts(db, list, 'regla')).toEqual({ added: 0, published: 0, pending: 2 });
+    expect(await db.query(`SELECT 1 FROM audit_log WHERE actor = 'u-automatico'`)).toHaveLength(2);
   });
   test('del canal solo pasa lo reciente y relevante', () => {
     const e = (title: string, date: string) => ({ title, date, description: '', url: 'https://www.europapress.es/x' });

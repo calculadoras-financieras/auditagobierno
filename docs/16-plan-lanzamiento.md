@@ -73,7 +73,7 @@ muestra un hueco hasta que el propietario aporte sus datos, que es T8). **Pendie
 | P5 | **Segunda persona revisora** (ideal: de otra sensibilidad política) con rol de «revisor» en el panel | Variable |
 | P6 | **Lista de contactos de prensa** (§ 5), con direcciones públicas de redacción o formularios de contacto de cada medio | 2 horas |
 | P7 | Aprobar la **nota de prensa** y los textos de redes que redacte Claude | 1 hora |
-| P8 | Activar una **alerta gratuita de Google** con «AuditaGobierno» para enterarse de cada mención | 5 minutos |
+| P8 | Activar una **alerta gratuita de Google** con «Revisando Promesas» para enterarse de cada mención | 5 minutos |
 
 ## 5. A quién contárselo (sin pagar nada)
 
@@ -132,7 +132,7 @@ dicen los datos»; el enlace a la ficha. Vídeo (Instagram, TikTok, YouTube): so
 |---|---|
 | Visitas y páginas más vistas | Cloudflare Web Analytics (sin cookies, M-024) |
 | Búsquedas con las que llegan | Google Search Console y Bing Webmaster Tools |
-| Menciones en medios y webs | Alerta de Google «AuditaGobierno» |
+| Menciones en medios y webs | Alerta de Google «Revisando Promesas» |
 | Descargas de datos abiertos | Visitas a `/datos/…` en la analítica |
 | Seguidores y difusión | Estadísticas propias de cada red |
 | Participación | Mensajes del buzón y peticiones de rectificación |

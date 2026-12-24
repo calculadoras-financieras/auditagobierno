@@ -33,7 +33,7 @@
 
     const say = (s: string) => { msg.textContent = s; };
     const src = () => cur.card + (cur.shape === 'ancha' ? '?f=ancha' : '');
-    const fileName = () => `auditagobierno-${cur.card.replace(/^\/tarjeta\//, '').replace(/\.svg$/, '').replace(/[^A-Za-z0-9-]+/g, '-')}${cur.shape === 'ancha' ? '-horizontal' : ''}.png`;
+    const fileName = () => `revisando-promesas-${cur.card.replace(/^\/tarjeta\//, '').replace(/\.svg$/, '').replace(/[^A-Za-z0-9-]+/g, '-')}${cur.shape === 'ancha' ? '-horizontal' : ''}.png`;
 
     async function render() {
       const me = ++job;

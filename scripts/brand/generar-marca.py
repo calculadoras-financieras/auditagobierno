@@ -1,4 +1,4 @@
-# Genera las piezas de marca de AuditaGobierno (icono, logotipo, imagen para compartir) de forma determinista.
+# Genera las piezas de marca de Revisando Promesas (icono, logotipo, imagen para compartir) de forma determinista.
 # Identidad: docs/14-identidad-visual.md y docs/17-marca-y-comunicacion.md. Sin colores de partido ni símbolos oficiales.
 # Uso (desde la raíz): python -I scripts/brand/generar-marca.py
 # Necesita Pillow y la letra Georgia (instalada en Windows). Escribe en apps/web/public/.
@@ -24,7 +24,7 @@ def font(name, size):
 
 # ── Icono: tres barras (datos) dentro de una lupa (auditar). Neutral: sin marca de «cumplido» ni colores de estado.
 # Geometría en una rejilla de 64 × 64 (la misma que favicon.svg).
-ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AuditaGobierno">
+ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Revisando Promesas">
   <rect width="64" height="64" rx="14" fill="#111316"/>
   <circle cx="28" cy="28" r="17" fill="none" stroke="#a9bfd4" stroke-width="5"/>
   <line x1="40.5" y1="40.5" x2="53" y2="53" stroke="#a9bfd4" stroke-width="7" stroke-linecap="round"/>
@@ -55,10 +55,10 @@ def icon(size, bg=BG, ring=ACCENT, bars=TEXT, radius=True):
 
 def wordmark(draw, x, y, size, text_color, accent_color):
     f = font('georgiab.ttf', size)
-    draw.text((x, y), 'Audita', font=f, fill=text_color)
-    w = draw.textlength('Audita', font=f)
-    draw.text((x + w, y), 'Gobierno', font=f, fill=accent_color)
-    return w + draw.textlength('Gobierno', font=f)
+    draw.text((x, y), 'Revisando ', font=f, fill=text_color)
+    w = draw.textlength('Revisando ', font=f)
+    draw.text((x + w, y), 'Promesas', font=f, fill=accent_color)
+    return w + draw.textlength('Promesas', font=f)
 
 # Iconos
 open(os.path.join(OUT, 'favicon.svg'), 'w', encoding='utf-8', newline='\n').write(ICON_SVG)
@@ -72,9 +72,9 @@ icon(400, radius=False).convert('RGB').save(os.path.join(PRENSA, 'avatar-redes-4
 def logo(bg, text_color, accent_color, ring, bars, icon_bg, transparent=False):
     f = font('georgiab.ttf', 150)
     probe = ImageDraw.Draw(Image.new('RGB', (1, 1)))
-    W, H = int(390 + probe.textlength('AuditaGobierno', font=f) + 70), 400
+    W, H = int(390 + probe.textlength('Revisando Promesas', font=f) + 70), 400
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0) if transparent else bg)
-    im.alpha_composite(icon(280, bg=icon_bg, ring=ring, bars=bars), (60, 60))
+    im.alpha_composite(icon(280, bg=icon_bg, ring=ring, bars=bars, radius=icon_bg != bg), (60, 60))
     d = ImageDraw.Draw(im)
     wordmark(d, 390, 118, 150, text_color, accent_color)
     return im
@@ -83,7 +83,7 @@ logo(BG, TEXT, ACCENT, ACCENT, TEXT, BG).convert('RGB').save(os.path.join(PRENSA
 logo(L_BG, L_TEXT, L_ACCENT, L_ACCENT, L_TEXT, L_BG).convert('RGB').save(os.path.join(PRENSA, 'logo-fondo-claro.png'))
 logo(None, L_TEXT, L_ACCENT, ACCENT, TEXT, BG, transparent=True).save(os.path.join(PRENSA, 'logo-transparente.png'))
 
-LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" role="img" aria-label="AuditaGobierno">
+LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" role="img" aria-label="Revisando Promesas">
   <g transform="translate(15 15) scale(1.09375)">
     <rect width="64" height="64" rx="14" fill="#111316"/>
     <circle cx="28" cy="28" r="17" fill="none" stroke="#a9bfd4" stroke-width="5"/>
@@ -92,7 +92,7 @@ LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" role
     <rect x="25.75" y="21" width="4.5" height="16" rx="1.5" fill="#ecebe6"/>
     <rect x="32.5" y="24" width="4.5" height="13" rx="1.5" fill="#ecebe6"/>
   </g>
-  <text x="97" y="64" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="37" fill="#1d1d1b">Audita<tspan fill="#34495e">Gobierno</tspan></text>
+  <text x="97" y="64" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="37" fill="#1d1d1b">Revisando <tspan fill="#34495e">Promesas</tspan></text>
 </svg>
 """
 open(os.path.join(PRENSA, 'logo.svg'), 'w', encoding='utf-8', newline='\n').write(LOGO_SVG)

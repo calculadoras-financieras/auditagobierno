@@ -8,6 +8,7 @@ import ShareButton from '../../components/ShareButton.astro';
 import StatusBand from '../../components/StatusBand.astro';
 import { cachedCommitments, isGoverning, loadClock, ofParty, partyBySlug } from '../../lib/overview.ts';
 import { partyName, partyThe, simplePlural } from '../../lib/simple-status.ts';
+import { termProgress } from '../../lib/legislature.ts';
 import { ogFor } from '../../lib/og.ts';
 import { countByStatus } from '../../lib/status-style.ts';
 
@@ -21,9 +22,9 @@ const counts = countByStatus(items);
 const name = partyName(party);
 const byTopic = (list: typeof items) => [...Map.groupBy(list, (i) => i.category_name)];
 ---
-<Base title={`¿Cumple ${partyThe(party)}? · AuditaGobierno`} current="partidos" description={`Las ${items.length} promesas de ${name}, una a una, y cómo va cada una.`} ogImage={ogFor.party(party)} ogAlt={`¿Cumple ${partyThe(party)} lo que prometió?`}>
+<Base title={`¿Cumple ${partyThe(party)}? · Revisando Promesas`} current="partidos" description={`Las ${items.length} promesas de ${name}, una a una, y cómo va cada una.`} ogImage={ogFor.party(party)} ogAlt={`¿Cumple ${partyThe(party)} lo que prometió?`}>
   <h1>¿Cumple {partyThe(party)}?</h1>
-  <Scoreboard party={party} counts={counts} governing={governing} cta={false} cols={48} />
+  <Scoreboard party={party} counts={counts} governing={governing} cta={false} cols={48} term={termProgress(clock)} />
   {counts.map((c) => {
     const list = items.filter((i) => i.evaluation_status === c.status);
     return (

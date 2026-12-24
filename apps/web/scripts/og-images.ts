@@ -11,7 +11,7 @@ const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
 mkdirSync(`${PUBLIC}/og`, { recursive: true });
 const T = (y: number, size: number, s: string, fill = '#f3f2ee', extra = '') => `<text x="600" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${fill}" ${extra}>${s}</text>`;
 const svg = (body: string) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="'Segoe UI', Roboto, Arial, sans-serif"><rect width="1200" height="630" fill="#111316"/>${body}`
-  + `<text x="600" y="548" text-anchor="middle" font-size="44" font-weight="700" fill="#f3f2ee">Audita<tspan fill="#a9bfd4">Gobierno</tspan></text>`
+  + `<text x="600" y="548" text-anchor="middle" font-size="44" font-weight="700" fill="#f3f2ee">Revisando <tspan fill="#a9bfd4">Promesas</tspan></text>`
   + '<text x="600" y="592" text-anchor="middle" font-size="24" fill="#b9bbbe">Iniciativa independiente y no gubernamental</text></svg>');
 const save = (path: string, body: string) => sharp(svg(body)).png({ palette: true, compressionLevel: 9 }).toFile(PUBLIC + path);
 let n = 0;

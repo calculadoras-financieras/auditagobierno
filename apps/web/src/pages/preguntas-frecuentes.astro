@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import { filled, OWNER } from '../lib/legal.ts';
 
 const QA: { id: string; q: string; a: string; links?: [string, string][] }[] = [
-  { id: 'que-es', q: '¿Qué es AuditaGobierno?',
+  { id: 'que-es', q: '¿Qué es Revisando Promesas?',
     a: 'Una web que reúne las promesas de los partidos del Gobierno, con su cita literal, la página del programa y su plazo, y las compara con los datos oficiales para ver qué se ha cumplido. Promesas. Datos. Resultados.' },
   { id: 'oficial', q: '¿Es una web oficial o de un partido?',
     a: `No. ${INDEPENDENCE_NOTICE}. No forma parte de ninguna administración, no está vinculada a ningún partido y no pide el voto.` },
@@ -30,12 +30,12 @@ const QA: { id: string; q: string; a: string; links?: [string, string][] }[] = [
   { id: 'causalidad', q: 'Si una estadística mejora, ¿es mérito del Gobierno?',
     a: 'No necesariamente. Que un dato suba o baje no demuestra por sí solo que el Gobierno sea el responsable: influyen muchas otras cosas. Por eso la web nunca atribuye automáticamente un resultado al Gobierno (correlación no es causalidad).' },
   { id: 'ia', q: '¿Se usa inteligencia artificial?',
-    a: 'Sí, para encontrar posibles compromisos y documentos y para preparar borradores. Las cifras y los cálculos se hacen siempre con programas deterministas, nunca con inteligencia artificial, y nada se publica sin que una persona lo apruebe.' },
+    a: 'Sí, para encontrar posibles compromisos y documentos y para preparar borradores. Las cifras y los cálculos se hacen siempre con programas deterministas, nunca con inteligencia artificial. Los datos oficiales se publican solos; lo que exige interpretar, como decidir si una promesa se ha cumplido, lo aprueba una persona.' },
   { id: 'error', q: 'He encontrado un error, o soy una persona aludida y quiero responder',
     a: 'Escríbanos por el buzón con la fuente. Revisamos cada petición; si hay un error, se corrige y queda a la vista en el historial de correcciones, sin borrar lo anterior.',
     links: [['/buzon', 'Buzón'], ['/correcciones', 'Correcciones']] },
   { id: 'reutilizar', q: '¿Puedo reutilizar los datos?',
-    a: 'Sí. Los datos propios tienen licencia Creative Commons Reconocimiento 4.0 (CC BY 4.0): puede usarlos citando «AuditaGobierno» y el enlace. Las estadísticas oficiales mantienen las condiciones de su organismo. El código de la web es abierto, con licencia MIT.',
+    a: 'Sí. Los datos propios tienen licencia Creative Commons Reconocimiento 4.0 (CC BY 4.0): puede usarlos citando «Revisando Promesas» y el enlace. Las estadísticas oficiales mantienen las condiciones de su organismo. El código de la web es abierto, con licencia MIT.',
     links: [['/datos', 'Datos abiertos'], ['/prensa', 'Prensa']] },
   { id: 'seguir', q: '¿Cómo puedo seguir las novedades?',
     a: 'Con el canal de novedades (RSS), que no pide ningún dato: evaluaciones de promesas, correcciones, estadísticas nuevas e hitos de la legislatura.',
@@ -45,7 +45,7 @@ const QA: { id: string; q: string; a: string; links?: [string, string][] }[] = [
     links: [['/privacidad', 'Privacidad y cookies']] },
 ];
 ---
-<Base title="Preguntas frecuentes · AuditaGobierno" description="Qué es AuditaGobierno, quién está detrás, por qué todo aparece como «No evaluable», de dónde salen los datos y cómo reutilizarlos.">
+<Base title="Preguntas frecuentes · Revisando Promesas" description="Qué es Revisando Promesas, quién está detrás, por qué todo aparece como «No evaluable», de dónde salen los datos y cómo reutilizarlos.">
   <article class="page">
     <h1>Preguntas frecuentes</h1>
     <nav aria-label="Preguntas" class="toc">

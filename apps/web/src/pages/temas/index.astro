@@ -14,7 +14,7 @@ const topics = barometer
   ? concernBlocks(barometer.data, items, [...names.keys()]).map((b) => ({ id: b.categoryId, concern: b.area?.espana ?? null, items: b.items }))
   : [...names.keys()].map((id) => ({ id, concern: null, items: items.filter((i) => i.category_id === id) }));
 ---
-<Base title="Temas · AuditaGobierno" current="temas" description="Las promesas, tema por tema: vivienda, empleo, sanidad…">
+<Base title="Temas · Revisando Promesas" current="temas" description="Las promesas, tema por tema: vivienda, empleo, sanidad…">
   <h1>Elija un tema</h1>
   <div class="grid topics">{topics.map((t) => <TopicCard id={t.id} name={names.get(t.id) ?? t.id} counts={countByStatus(t.items)} concern={t.concern} governing={isGoverning(clock)} />)}</div>
   {barometer && <p class="small muted">«Preocupa»: % de personas que lo citan como problema de España. Fuente: <a href={barometer.data.url} rel="noopener" target="_blank">CIS, {barometer.data.titulo}</a>, {formatDate(barometer.data.publicado)}. La relación entre cada tema y la categoría del CIS es un criterio propio: <a href="/metodologia#portada">cómo se elige</a>.</p>}

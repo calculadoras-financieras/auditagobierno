@@ -2,7 +2,7 @@
 import { CAUSALITY_NOTICE } from '@ag/core';
 import { pagesLabel } from './commitments.ts';
 import { formatPeriod } from './format.ts';
-import { deadlineState, todayMadrid } from './legislature.ts';
+import { deadlineState, termProgress, todayMadrid } from './legislature.ts';
 import { getNews, SECTION_LABEL } from './news.ts';
 import { cachedCommitments, cachedSparks, isGoverning, loadClock, loadDatedPromises, ofParty, partyBySlug, partyNames } from './overview.ts';
 import { dataCard, listCard, newsCard, promiseCard, scoreCard, type Shape } from './share-card.ts';
@@ -21,7 +21,10 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
   const kind = m[2] ?? 'marcador';
   const id = m[3] ?? '';
   const today = todayMadrid();
-  const governing = isGoverning(await loadClock(db, today));
+  const clock = await loadClock(db, today);
+  const governing = isGoverning(clock);
+  const term = termProgress(clock);
+  const time = term ? `Día ${term.day.toLocaleString('es-ES')} de ${term.total.toLocaleString('es-ES')} de Gobierno` : undefined;
   const foot = (source: string, path: string) => ({ date: dmy(today), source, link: `${host}${path}` });
 
   if (kind === 'noticia') {
@@ -42,13 +45,13 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
   const items = await cachedCommitments(db);
   const source = 'Fuente: programas electorales';
   if (kind === 'marcador') {
-    return items.length ? scoreCard({ title: '¿Cumplen lo que prometieron?', subtitle: `${items.length} promesas de ${joinY(partyNames(items).map(partyName))}`, counts: countByStatus(items), governing, foot: foot(source, '/') }, shape) : null;
+    return items.length ? scoreCard({ title: '¿Cumplen lo que prometieron?', subtitle: `${items.length} promesas de ${joinY(partyNames(items).map(partyName))}`, counts: countByStatus(items), governing, time, foot: foot(source, '/') }, shape) : null;
   }
   if (kind === 'partido') {
     const p = partyBySlug(items, id);
     if (!p) return null;
     const own = ofParty(items, p);
-    return scoreCard({ title: `¿Cumple ${partyThe(p)}?`, subtitle: `${own.length} promesas de su programa electoral`, counts: countByStatus(own), governing, foot: foot(programme(p), `/partidos/${id}`) }, shape);
+    return scoreCard({ title: `¿Cumple ${partyThe(p)}?`, subtitle: `${own.length} promesas de su programa electoral`, counts: countByStatus(own), governing, time, foot: foot(programme(p), `/partidos/${id}`) }, shape);
   }
   if (kind === 'lista') {
     const sep = id.indexOf('-');
@@ -57,13 +60,13 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
     if (!p || !(STATUS_ORDER as string[]).includes(status)) return null;
     const own = ofParty(items, p);
     const list = own.filter((i) => i.evaluation_status === status);
-    return list.length ? listCard({ party: partyName(p), status, items: list.map((i) => i.normalized_text), total: own.length, governing, foot: foot(programme(p), `/partidos/${id.slice(0, sep)}`) }, shape) : null;
+    return list.length ? listCard({ party: partyName(p), status, items: list.map((i) => i.normalized_text), total: own.length, governing, time, foot: foot(programme(p), `/partidos/${id.slice(0, sep)}`) }, shape) : null;
   }
   if (kind === 'tema') {
     const list = items.filter((i) => i.category_id === id);
     if (!list.length) return null;
     const by = partyNames(list).map((p) => `${ofParty(list, p).length} ${ofPartyName(p)}`).join(' · ');
-    return scoreCard({ title: list[0]!.category_name, subtitle: `${list.length} ${list.length === 1 ? 'promesa' : 'promesas'}: ${by}`, counts: countByStatus(list), governing, category: id, foot: foot(source, `/temas/${id}`) }, shape);
+    return scoreCard({ title: list[0]!.category_name, subtitle: `${list.length} ${list.length === 1 ? 'promesa' : 'promesas'}: ${by}`, counts: countByStatus(list), governing, time, category: id, foot: foot(source, `/temas/${id}`) }, shape);
   }
   // Una promesa.
   const c = items.find((i) => i.public_code === id);
@@ -77,9 +80,10 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
     const d = plazo ? deadlineState(plazo, (await loadClock(db, today))!.inauguration, today) : null;
     const ev = c.evaluation_status === 'no_evaluable' ? null : await db.prepare('SELECT evaluated_at FROM v_public_evaluations WHERE commitment_id = ? ORDER BY evaluated_at DESC LIMIT 1').bind(c.id).first<{ evaluated_at: string }>();
     note = [
+      term ? `Día ${term.day.toLocaleString('es-ES')} de Gobierno.` : '',
       ev ? `Última revisión: ${dmy(ev.evaluated_at.slice(0, 10))}.` : 'Aún sin evaluación aprobada.',
       d?.due ? (d.expired ? `El plazo venció el ${formatPeriod(d.due)}.` : `Plazo: ${formatPeriod(d.due)} (quedan ${d.daysLeft} días).`) : c.deadline_text ? `Plazo: ${c.deadline_text}.` : 'Plazo: final de la legislatura.',
-    ].join(' ');
+    ].filter(Boolean).join(' ');
   }
   const where = st?.kind === 'programa_electoral' ? `programa electoral ${joinY(c.parties.split(', ').map(ofPartyName))}` : 'declaración pública';
   return promiseCard({

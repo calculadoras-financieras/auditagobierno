@@ -8,6 +8,8 @@ import ConcernBlock from '../../components/ConcernBlock.astro';
 import IndicatorCard from '../../components/IndicatorCard.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import StatusTiles from '../../components/StatusTiles.astro';
+import TermNote from '../../components/TermNote.astro';
+import { termProgress } from '../../lib/legislature.ts';
 import Wall from '../../components/Wall.astro';
 import { cachedCommitments, cachedSparks, isGoverning, loadClock, ofParty, partyNames } from '../../lib/overview.ts';
 import { currentBarometer } from '../../lib/portada.ts';
@@ -24,14 +26,16 @@ const data = [...sparks.values()].filter((s) => s.categoryId === id);
 const barometer = currentBarometer(import.meta.env.DEV);
 const area = barometer?.data.areas.find((a) => a.categoria === id) ?? null;
 const SHOWN = 12;
+const term = termProgress(clock);
 ---
-<Base title={`${name}: qué prometieron · AuditaGobierno`} current="temas" description={`${items.length} promesas sobre ${name.toLowerCase()} y cómo va cada una.`}>
+<Base title={`${name}: qué prometieron · Revisando Promesas`} current="temas" description={`${items.length} promesas sobre ${name.toLowerCase()} y cómo va cada una.`}>
   <nav class="crumbs" aria-label="Ruta"><a href="/temas">Temas</a> › {name}</nav>
   <h1>{name}</h1>
   <section class="panel top">
     <p class="who">{partyNames(items).map((p) => <span><b>{ofParty(items, p).length}</b> promesas {partyName(p) === 'PP' ? 'del' : 'de'} {partyName(p)}</span>)}</p>
     <Wall counts={countByStatus(items)} governing={governing} label={`Promesas de ${name}`} cols={Math.max(12, Math.min(40, items.length))} />
     {governing && <StatusTiles counts={countByStatus(items)} href={(s) => `/compromisos?categoria=${id}&estado=${s}`} />}
+    {term && <TermNote term={term} />}
     <ShareButton card={`tema/${id}`} url={`/temas/${id}`} text={`${name}: ${items.length} promesas. ¿Se cumplen?`} />
   </section>
   {area && barometer && <ConcernBlock categoryId={id} area={area} ageGroups={barometer.data.grupos_edad} ageScaleMax={Math.max(...barometer.data.areas.flatMap((a) => a.personal_por_edad.map((v) => v ?? 0)))} source={barometer.data} />}

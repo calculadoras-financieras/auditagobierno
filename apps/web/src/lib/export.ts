@@ -39,7 +39,7 @@ export function toJson(d: Dataset, rows: Row[], generatedAt: string, site: strin
         titulo: d.title,
         descripcion: d.description,
         licencia: d.license,
-        editor: 'AuditaGobierno (iniciativa independiente y no gubernamental)',
+        editor: 'Revisando Promesas (iniciativa independiente y no gubernamental)',
         url: `${site}/datos`,
         generado: generatedAt,
         filas: rows.length,
@@ -54,9 +54,9 @@ export function toJson(d: Dataset, rows: Row[], generatedAt: string, site: strin
 
 // ------------------------------------------------------------------------------------------------- conjuntos
 
-const OWN = 'Datos propios de AuditaGobierno: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es). Cite «AuditaGobierno» y el enlace.';
+const OWN = 'Datos propios de Revisando Promesas: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es). Cite «Revisando Promesas» y el enlace.';
 const QUOTES = 'Las citas son fragmentos breves de documentos de terceros, reproducidos con fines de análisis (art. 32 LPI); sus derechos pertenecen a sus autores. Consulte siempre el documento original enlazado.';
-const STATS = 'Datos estadísticos del organismo indicado en cada fila (INE, Eurostat), reutilizados citando la fuente según sus condiciones de reutilización. AuditaGobierno no los modifica.';
+const STATS = 'Datos estadísticos del organismo indicado en cada fila (INE, Eurostat), reutilizados citando la fuente según sus condiciones de reutilización. Revisando Promesas no los modifica.';
 
 export const DATASETS: Dataset[] = [
   {
@@ -80,7 +80,7 @@ export const DATASETS: Dataset[] = [
       { key: 'responsabilidad', label: 'electoral, ejecutiva o ambas' },
       { key: 'estado', label: 'Estado de cumplimiento' },
       { key: 'ultima_evaluacion', label: 'Fecha de la última evaluación aprobada' },
-      { key: 'publicado', label: 'Fecha de publicación en AuditaGobierno' },
+      { key: 'publicado', label: 'Fecha de publicación en Revisando Promesas' },
       { key: 'pendiente_revision', label: 'sí = publicada por el asistente con autorización del responsable y aún sin su revisión' },
       { key: 'url', label: 'Ficha pública' },
     ],
@@ -165,7 +165,7 @@ export const DATASETS: Dataset[] = [
       { key: 'area', label: 'Área temática' },
       { key: 'url_fuente', label: 'Fuente oficial' },
       { key: 'url_metodologia', label: 'Metodología del organismo' },
-      { key: 'publicado', label: 'Fecha de publicación en AuditaGobierno' },
+      { key: 'publicado', label: 'Fecha de publicación en Revisando Promesas' },
     ],
     load: async (db) => {
       const { results } = await db

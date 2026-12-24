@@ -99,6 +99,14 @@ export function legislatureClock(events: LegislatureEvent[], today: string): Clo
   };
 }
 
+/** Cuánto ha pasado del tiempo de este Gobierno: de la toma de posesión al final de la legislatura. */
+export interface Term { day: number; total: number; pct: number }
+export function termProgress(clock: Clock | null): Term | null {
+  if (!clock || clock.dayOfGovernment === null || clock.daysToEnd === null) return null;
+  const total = clock.dayOfGovernment + clock.daysToEnd;
+  return { day: clock.dayOfGovernment, total, pct: (clock.dayOfGovernment / total) * 100 };
+}
+
 // ── Plazos ──
 export type Plazo =
   | { que: string; desde: 'toma_de_posesion'; dias: number }

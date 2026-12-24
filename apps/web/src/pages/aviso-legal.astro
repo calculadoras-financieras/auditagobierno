@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import { filled, LEGAL_DRAFT, LEGAL_UPDATED, OWNER } from '../lib/legal.ts';
 import { REPO_URL } from '../lib/security-txt.ts';
 ---
-<Base title="Aviso legal · AuditaGobierno" description="Titular, finalidad, condiciones de uso, responsabilidad y reutilización de AuditaGobierno.">
+<Base title="Aviso legal · Revisando Promesas" description="Titular, finalidad, condiciones de uso, responsabilidad y reutilización de Revisando Promesas.">
   <article class="legal">
     <h1>Aviso legal y condiciones de uso</h1>
     {LEGAL_DRAFT && <p class="panel draft" role="note">Borrador: pendiente de la aprobación final del titular antes de abrir la web al público.</p>}
@@ -15,7 +15,7 @@ import { REPO_URL } from '../lib/security-txt.ts';
     <h2 id="titular">1. Titular</h2>
     <p>
       En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE):
-      AuditaGobierno es una iniciativa de {filled(OWNER.name, 'nombre y apellidos del titular')}, a título personal y sin ánimo de lucro.
+      Revisando Promesas es una iniciativa de {filled(OWNER.name, 'nombre y apellidos del titular')}, a título personal y sin ánimo de lucro.
       No es una actividad económica: la web no tiene publicidad, no vende nada, no cobra por ningún servicio y no recibe ingresos por su contenido.
       {OWNER.nif && <>NIF: {OWNER.nif}. </>}
       Contacto: {OWNER.email ? <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> : filled('', 'correo de contacto')}.
@@ -42,7 +42,7 @@ import { REPO_URL } from '../lib/security-txt.ts';
     <p>
       Usamos programas automáticos, incluida inteligencia artificial, para encontrar posibles compromisos y documentos y para preparar borradores.
       Las cifras y los cálculos estadísticos se hacen siempre con programas deterministas, nunca con inteligencia artificial.
-      Ningún contenido detectado automáticamente se publica sin que una persona lo apruebe, y cada aprobación queda registrada (quién y cuándo).
+      Solo se publican automáticamente datos objetivos de fuentes oficiales; lo que exige interpretar lo decide una persona. Cada publicación queda registrada.
       El titular asume la responsabilidad editorial de todo lo publicado, lo haya preparado una persona o una herramienta automática.
     </p>
 
@@ -61,13 +61,13 @@ import { REPO_URL } from '../lib/security-txt.ts';
       o tratamiento de datos. Si un enlace deja de funcionar, puede avisarnos por el <a href="/buzon">buzón</a>.
     </p>
 
-    <h2 id="reutilizacion">7. Reutilización de los datos y del contenido de AuditaGobierno</h2>
+    <h2 id="reutilizacion">7. Reutilización de los datos y del contenido de Revisando Promesas</h2>
     <p>
       Los datos propios se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener noreferrer" target="_blank">Creative Commons Reconocimiento 4.0 (CC BY 4.0)</a>:
-      pueden reutilizarse citando «AuditaGobierno» y el enlace. Descárguelos en <a href="/datos">datos abiertos</a>.
+      pueden reutilizarse citando «Revisando Promesas» y el enlace. Descárguelos en <a href="/datos">datos abiertos</a>.
       La licencia no cubre los contenidos de terceros (citas, estadísticas oficiales), que mantienen sus propias condiciones.
       El código fuente es abierto y está en <a href={REPO_URL} rel="noopener noreferrer">GitHub</a> con licencia MIT, que se aplica solo al código: no a los datos
-      (CC BY 4.0), ni a los contenidos de terceros, ni al nombre y el logotipo de AuditaGobierno, que no pueden usarse para presentar otra web como esta.
+      (CC BY 4.0), ni a los contenidos de terceros, ni al nombre y el logotipo de Revisando Promesas, que no pueden usarse para presentar otra web como esta.
     </p>
 
     <h2 id="uso">8. Condiciones de uso</h2>

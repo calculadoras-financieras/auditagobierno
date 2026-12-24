@@ -28,7 +28,7 @@ const link = (over: Partial<Filters> & { pagina?: number }) => {
   return `/compromisos${p.size ? `?${p}` : ''}`;
 };
 ---
-<Base title="Todas las promesas · AuditaGobierno" current="compromisos" description="Busque cualquier promesa y vea si se ha cumplido.">
+<Base title="Todas las promesas · Revisando Promesas" current="compromisos" description="Busque cualquier promesa y vea si se ha cumplido.">
   <h1>{cats.find(([id]) => id === filters.categoria)?.[1] ?? 'Todas las promesas'}</h1>
   <form class="search" method="get" action="/compromisos" role="search">
     <input type="text" name="q" value={filters.q ?? ''} placeholder="Buscar: vivienda, impuestos, sanidad…" aria-label="Buscar una promesa" minlength="2" maxlength="60" />

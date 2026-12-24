@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tipos y reglas de dominio de AuditaGobierno (sin red ni base de datos).",
+  "description": "Tipos y reglas de dominio de Revisando Promesas (sin red ni base de datos).",
   "exports": {
     ".": "./src/index.ts"
   },

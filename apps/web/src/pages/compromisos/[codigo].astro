@@ -18,7 +18,7 @@ import { getSeries, getVerifiedLegislatureStart, toChartPoints } from '../../lib
 import { formatDate, formatPeriod, isProvisional } from '../../lib/format.ts';
 import Quote from '../../components/StatementQuote.astro';
 import PaceBar from '../../components/PaceBar.astro';
-import { deadlineState, legislatureClock, loadLegislatureEvents, paceState, todayMadrid } from '../../lib/legislature.ts';
+import { deadlineState, legislatureClock, loadLegislatureEvents, paceState, termProgress, todayMadrid } from '../../lib/legislature.ts';
 
 const code = Astro.params.codigo ?? '';
 const data = /^[A-Z]{2,5}-[A-Z]{3}-\d{4}$/.test(code) ? await getCommitment(env.DB, code) : null;
@@ -57,6 +57,14 @@ const marker = legislature ? { date: legislature.start_date, label: 'Inicio del 
 const promises = statements.filter((s) => isPromise(s.statement_kind));
 const related = statements.filter((s) => !isPromise(s.statement_kind));
 const firstSource = promises[0] ?? statements[0];
+// Tiempo: mientras no haya resultado, se dice cuánto ha pasado y si sigue en plazo. Solo se afirma «en plazo» si se sabe:
+// plazos de la metodología sin vencer o, si la promesa no fijó ninguno, el final de la legislatura.
+const term = termProgress(clock);
+const open = ['no_evaluable', 'sin_avances_acreditados', 'en_ejecucion'].includes(c.evaluation_status);
+const nextDue = deadlines.filter((d) => d.due && !d.expired).map((d) => d.due!).sort()[0] ?? null;
+const inTime = deadlines.length > 0
+  ? deadlines.every((d) => !d.expired) && nextDue ? `Aún en plazo: hasta el ${formatPeriod(nextDue)}.` : null
+  : !c.deadline_text && !c.deadline_date && legEnd ? `Aún en plazo: hasta el final de la legislatura (${formatPeriod(legEnd)}).` : null;
 const governing = !!inauguration;
 const who = whoPromised(c.parties);
 // Camino de una promesa: de «por empezar» a su resultado. Se marca el punto en el que está.
@@ -64,7 +72,7 @@ const PATH = ['no_evaluable', 'sin_avances_acreditados', 'en_ejecucion', 'parcia
 const at = PATH.indexOf(c.evaluation_status);
 const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_date) : 'Final de la legislatura');
 ---
-<Base title={`${who}: ${c.normalized_text}`} description={`Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}. Cita, fuente y datos en AuditaGobierno.`} current="compromisos" ogImage={ogFor.promise(c.parties, c.evaluation_status, governing)} ogAlt={`${who}. Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}.`}>
+<Base title={`${who}: ${c.normalized_text}`} description={`Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}. Cita, fuente y datos en Revisando Promesas.`} current="compromisos" ogImage={ogFor.promise(c.parties, c.evaluation_status, governing)} ogAlt={`${who}. Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}.`}>
   <section class="hero">
     <Illustration category={c.category_id} class="hero-illus" size={280} />
     <nav class="crumbs" aria-label="Ruta"><a href="/compromisos">Promesas</a> › <a href={`/temas/${c.category_id}`}>{c.category_name}</a></nav>
@@ -76,6 +84,13 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
         ? <>{evaluation.justification} <span class="muted">({formatDate(evaluation.evaluated_at)})</span></>
         : governing ? 'Todavía sin evaluación aprobada.' : 'Todavía no hay Gobierno: el plazo empieza con su toma de posesión.'}
     </p>
+    {term && open && (
+      <div class="time">
+        <div class="time-bar" aria-hidden="true"><span style={`width: ${Math.max(1, term.pct)}%`}></span></div>
+        <p><b>Día {term.day.toLocaleString('es-ES')}</b> de Gobierno. {inTime}</p>
+        {c.evaluation_status === 'sin_avances_acreditados' && <p class="muted">Todavía no consta ningún paso oficial publicado.</p>}
+      </div>
+    )}
     <ol class="path" aria-label="Camino de la promesa">
       {PATH.map((s, i) => (
         <li class:list={[{ on: i === at, past: at >= 0 && i < at }]} aria-current={i === at ? 'step' : undefined}>
@@ -86,7 +101,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     </ol>
     <ShareButton size="lg" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${who}: ${c.normalized_text}`} label="Compartir esta promesa" />
     {c.pending_review ? (
-      <p class="pending-review">Ficha preparada por el asistente de AuditaGobierno y publicada con autorización del responsable de la web, <strong>pendiente de su revisión</strong>. La cita y la página se han comprobado automáticamente en el documento original.</p>
+      <p class="pending-review">Ficha preparada por el asistente de Revisando Promesas y publicada con autorización del responsable de la web, <strong>pendiente de su revisión</strong>. La cita y la página se han comprobado automáticamente en el documento original.</p>
     ) : null}
     {corrections.length > 0 && (
       <p class="corrected">Corregido el {formatDate(corrections[0])}. <a href="/correcciones">Ver el historial de correcciones</a>.</p>
@@ -111,7 +126,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     )}
   </div>
 
-  {pace && targetIndicator && <PaceBar pace={pace} indicatorId={targetIndicator.id} indicatorName={targetIndicator.name} organism={targetIndicator.organism} />}
+  {pace && targetIndicator && <PaceBar pace={pace} indicatorId={targetIndicator.id} indicatorName={targetIndicator.name} organism={targetIndicator.organism} term={term} context={indicators.filter((i) => i.id !== targetIndicator.id)} />}
 
   <div class:list={['two', { single: !main }]}>
     <section class="panel said" aria-labelledby="dijo">
@@ -266,6 +281,10 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
 </Base>
 
 <style>
+  .time { max-width: 640px; margin: 10px 0; }
+  .time p { margin: 6px 0 0; }
+  .time-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .time-bar span { display: block; height: 100%; background: var(--accent); }
   .hero { position: relative; overflow: hidden; padding: 20px 0 18px; }
   .hero :global(.hero-illus) { position: absolute; right: -20px; top: 0; color: var(--illus); z-index: 0; pointer-events: none; }
   .hero > :not(:global(.hero-illus)) { position: relative; z-index: 1; }

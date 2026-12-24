@@ -1,4 +1,5 @@
 // Consultas públicas de compromisos (solo vistas v_public_*).
+import { withCurrentName } from '@ag/core';
 import type { Objetivo, Plazo } from './legislature.ts';
 
 export interface CommitmentListItem {
@@ -161,7 +162,7 @@ export async function getCommitment(db: D1Database, code: string) {
     /** Historial completo de evaluaciones aprobadas (la más reciente primero), cada una con sus pruebas oficiales. */
     evaluations: evaluations.map((e) => ({ ...e, evidences: evs.filter((x) => x.evaluation_id === e.id) })),
     corrections: ((corrections?.results ?? []) as { corrected_at: string }[]).map((r) => r.corrected_at),
-    methodology: m ? { ...m, detail: parseJson<MethodologyDetail>(m.formula_json), criteria: parseJson<Record<string, string>>(m.criteria_json) } : null,
+    methodology: m ? { ...m, description_plain: withCurrentName(m.description_plain), detail: parseJson<MethodologyDetail>(withCurrentName(m.formula_json)), criteria: parseJson<Record<string, string>>(withCurrentName(m.criteria_json)) } : null,
   };
 }
 

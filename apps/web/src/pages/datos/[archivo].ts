@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ params, url }) => {
     return new Response(body, {
       headers: {
         'content-type': csv ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8',
-        'content-disposition': `${csv ? 'attachment' : 'inline'}; filename="auditagobierno-${d.id}.${m[2]}"`,
+        'content-disposition': `${csv ? 'attachment' : 'inline'}; filename="revisando-promesas-${d.id}.${m[2]}"`,
         'cache-control': 'public, max-age=3600',
         'access-control-allow-origin': '*',
         'x-content-type-options': 'nosniff',

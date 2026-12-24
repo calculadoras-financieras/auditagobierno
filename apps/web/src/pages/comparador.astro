@@ -24,7 +24,7 @@ const columns: string[] = parties.length ? [parties[0]!, '__shared', ...parties.
 const colLabel = (c: string) => (c === '__shared' ? `De ${parties.length === 2 ? 'los dos' : 'varios partidos'}` : c);
 const sharedTotal = items.filter((i) => i.parties.includes(',')).length;
 ---
-<Base title="Comparador PP y VOX · AuditaGobierno" current="partidos" description="Los compromisos de cada partido, área por área, uno junto a otro.">
+<Base title="Comparador PP y VOX · Revisando Promesas" current="partidos" description="Los compromisos de cada partido, área por área, uno junto a otro.">
   <div class="head">
     <h1>{joinY(parties.map(partyName)) || 'Partidos'}, tema a tema</h1>
   </div>

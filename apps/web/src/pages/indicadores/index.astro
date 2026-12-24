@@ -17,7 +17,7 @@ for (const i of indicators) {
   groups.set(k, [...(groups.get(k) ?? []), i]);
 }
 ---
-<Base title="Cómo va España: datos oficiales · AuditaGobierno" current="indicadores">
+<Base title="Cómo va España: datos oficiales · Revisando Promesas" current="indicadores">
   <h1>Cómo va España</h1>
   <p class="lead">{governing ? CAUSALITY_NOTICE : 'Datos oficiales anteriores al nuevo Gobierno: el punto de partida.'}</p>
   <nav class="jump" aria-label="Temas">{[...groups.keys()].map((cat) => <a href={`#${anchor(cat)}`}>{cat}</a>)}</nav>

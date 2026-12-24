@@ -23,4 +23,9 @@ import code from '../inline/theme-toggle.js?raw';
   .i-moon { display: none; }
   :global(:root[data-theme='light']) .i-sun { display: none; }
   :global(:root[data-theme='light']) .i-moon { display: inline; }
+  /* En el móvil, solo el icono: así cabe junto al nombre de la web. El texto sigue para los lectores de pantalla. */
+  @media (max-width: 480px) {
+    .theme-toggle { padding: 10px; }
+    .label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
 </style>

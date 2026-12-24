@@ -7,10 +7,10 @@ import { listCorrections } from '../lib/transparency.ts';
 
 const corrections = await listCorrections(env.DB);
 ---
-<Base title="Correcciones · AuditaGobierno" current="correcciones" description="Historial público de correcciones de AuditaGobierno.">
+<Base title="Correcciones · Revisando Promesas" current="correcciones" description="Historial público de correcciones de Revisando Promesas.">
   <h1>Correcciones</h1>
   <p class="lead">
-    Cuando AuditaGobierno se equivoca, lo corrige a la vista: aquí figura cada corrección, qué decía, qué dice ahora y por qué.
+    Cuando Revisando Promesas se equivoca, lo corrige a la vista: aquí figura cada corrección, qué decía, qué dice ahora y por qué.
     La información publicada nunca se borra. Si detecta un error, comuníquelo por el <a href="/buzon">buzón</a>.
   </p>
   {corrections.length === 0 ? (

@@ -1,4 +1,4 @@
-// Vocabulario de dominio de AuditaGobierno.
+// Vocabulario de dominio de Revisando Promesas.
 // Estas listas DEBEN coincidir con las restricciones CHECK de packages/db/migrations;
 // una prueba automática (test/domain-vs-sql.test.ts) lo comprueba en cada cambio.
 // Las explicaciones públicas proceden de docs/04-metodologia.md (aprobada el 30-11-2026).
@@ -76,6 +76,11 @@ export type Periodicity = (typeof PERIODICITIES)[number];
 
 export const USER_ROLES = ['revisor', 'editor', 'admin'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
+
+/** Nombre público de la web (decisión M-038). Hasta el 24-12-2026 se llamó «AuditaGobierno». */
+export const SITE_NAME = 'Revisando Promesas';
+/** Los textos aprobados con el nombre anterior no se modifican en la base de datos (cambiarlos anularía su aprobación): se muestran con el actual. */
+export const withCurrentName = (s: string) => s.replaceAll('AuditaGobierno', SITE_NAME);
 
 /** Aviso obligatorio de independencia (decisión M-012). */
 export const INDEPENDENCE_NOTICE = 'Iniciativa independiente y no gubernamental';

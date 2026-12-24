@@ -1,12 +1,18 @@
 # Tareas pendientes
 
+
 ## Pendiente a 24-12-2026
+- [ ] Propietario: comprar revisandopromesas.es y .com y reservar @revisapromesas en redes (guía 09).
+- [ ] Asistente, **antes de abrir al público**: tras publicar una versión nueva, la copia de 5 minutos de cada página puede pedir los estilos de la versión anterior y verse sin diseño (visto en local el 24-12; en la web de pruebas no hay copia). Solución prevista: que la copia dependa de la versión publicada (`lib/page-cache.ts`).
 - [x] Publicación del rediseño en la web de pruebas autorizada y hecha (24-12).
-- [ ] Propietario: validar las palabras sencillas (M-036) y las fuentes de noticias (M-037).
-- [ ] Propietario: cada día, panel › Noticias: publicar o descartar.
+- [ ] Propietario: validar las fuentes de noticias (M-037). Las palabras sencillas (M-036), aprobadas el 24-12.
 - [x] Propietario: verificación en dos pasos en GitHub y Cloudflare (24-12, según el propietario).
 - [ ] Propietario: proteger la rama `main` en GitHub (panel › Tareas).
-- [ ] Propietario: descargar el informe de Interior a 15-12-2026 (según la prensa ya está publicado) y aprobar las dos fichas de llegadas irregulares.
+- [ ] Propietario: a primeros de enero, descargar el informe de Interior a 31-12-2026 (el del 15-12 no hace falta: solo se usan los de fin de mes, T-066).
+- [x] Programa en el PC del propietario para el informe de Interior (T-071), probado con el informe de noviembre.
+- [ ] Cada vez que el propietario pregunte qué falta: mirar si toca el informe de Interior del mes anterior (desde el día 3) y pedírselo (T-072).
+- [ ] Al abrir la web al público: preparar un aviso por correo solo si la web entera se cae (T-072).
+- [ ] Enero de 2027: comprobar el primer uso real del aviso de Interior (informe a 31-12-2026).
 - [x] Asistente (24-12, todo correcto): tras publicar, comprobar «Comprobaciones» y «Datos diarios» en GitHub y que La Moncloa y Europa Press responden desde allí.
 - [ ] Asistente: quitar `LegislatureClock.astro` si nadie lo usa (la portada ya no lo usa).
 
@@ -15,7 +21,7 @@
 - [x] Asistente: «Comprobaciones» de GitHub corregida; en verde el 24-12.
 - [ ] Propietario: revisar en el panel › Alertas 1 alerta del BOE y 3 del Consejo de Ministros.
 - [x] Propietario: claves de recuperación fuera de la carpeta del proyecto (24-12, comprobado).
-- [ ] Propietario: si Interior ha publicado el informe de fin de noviembre o posterior, descargarlo.
+- [x] Informe de Interior a 30-11-2026: ya descargado y leído.
 - [ ] Asistente: anotar resultados de la Junta Electoral Central cuando se publiquen en el BOE (no localizados el 22-12) y la constitución de las Cortes (23-12).
 
 ## Propietario (decisiones)
@@ -122,7 +128,7 @@
 - [x] Listas de espera de junio de 2026: descargado con autorización (03-12-2026), extraído, comprobado (897.259 pacientes; 124 días) y publicado en pruebas.
 - [x] Informes de Interior descargados por el propietario (03-12-2026) y lector hecho y probado (T-066).
 - [ ] Propietario: aprobar las dos fichas de llegadas irregulares (12 meses y anual) para publicarlas en pruebas; después, proponer su enlace con las promesas de inmigración.
-- [ ] Propietario: si puede, enviar a Claude el enlace exacto de la página de interior.gob.es donde están los informes (la ficha hoy enlaza la portada del Ministerio, porque Claude no puede abrir esa web).
+- [x] (24-12, localizado) Propietario: si puede, enviar a Claude el enlace exacto de la página de interior.gob.es donde están los informes (la ficha hoy enlaza la portada del Ministerio, porque Claude no puede abrir esa web).
 - [x] Tareas programadas de GitHub: empezaron a ejecutarse solas el 02-12-2026 (Comprobaciones mensuales 05:38 UTC, Datos diarios 07:59 UTC). El panel › Datos avisa si pasan más de 36 h sin consultar.
 - [x] Visados de obra nueva (Ministerio de Transportes): columnas confirmadas el 02-12-2026 con la tabla del Centro Regional de Estadística de Murcia y las cifras de 2024 del Ministerio (127.721); ficha y conector hechos, 104 meses cargados y probados en local.
 - [x] Visados de obra nueva: aprobada por el propietario y publicada en pruebas (02-12-2026; 104 meses, 51 estadísticas públicas).

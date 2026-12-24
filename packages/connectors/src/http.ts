@@ -6,7 +6,7 @@ import { ConnectorError } from './types.ts';
  * Identificación del cliente. No incluye la palabra "Bot" porque el cortafuegos del INE la bloquea (403);
  * sí incluye el nombre del proyecto y la URL pública para que el organismo sepa quién consulta.
  */
-export const USER_AGENT = 'AuditaGobierno/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)';
+export const USER_AGENT = 'RevisandoPromesas/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)';
 
 export interface FetchOptions {
   accept?: string;

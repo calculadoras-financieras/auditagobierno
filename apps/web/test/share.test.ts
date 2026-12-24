@@ -31,6 +31,16 @@ describe('palabras sencillas', () => {
     expect(new Set(EVALUATION_STATUSES.map((s) => simpleLabel(s, true))).size).toBe(EVALUATION_STATUSES.length);
     expect(simpleLabel('algo-raro', true)).toBe('Sin evaluar');
   });
+  test('mientras no venza el plazo es «Pendiente», no un fallo', () => {
+    expect(simpleLabel('sin_avances_acreditados', true)).toBe('Pendiente');
+  });
+  test('las imágenes dicen cuánto Gobierno ha pasado', () => {
+    for (const s of SHAPES) {
+      const time = 'Día 30 de 1.400 de Gobierno';
+      expect(scoreCard({ title: 'x', subtitle: 'y', counts: [{ status: 'sin_avances_acreditados', n: 9 }], governing: true, time, foot }, s)).toContain(time);
+      expect(listCard({ party: 'PP', status: 'sin_avances_acreditados', items: ['Una'], total: 9, governing: true, time, foot }, s)).toContain(time);
+    }
+  });
   test('quién lo prometió', () => {
     expect(whoPromised('PP')).toBe('El PP prometió');
     expect(whoPromised('PP, VOX')).toBe('El PP y Vox prometieron');
@@ -62,7 +72,7 @@ describe('imágenes', () => {
   test('el marcador enseña las cuatro cifras aunque sean 0 y el resto de estados', () => {
     for (const s of SHAPES) {
       const svg = scoreCard({ title: 'x', subtitle: 'y', counts: [{ status: 'cumplido', n: 7 }, { status: 'parcialmente_cumplido', n: 2 }], governing: true, foot }, s);
-      for (const w of ['Cumplidas', 'En marcha', 'Sin avances', 'Incumplidas', '2 a medias']) expect(svg).toContain(w);
+      for (const w of ['Cumplidas', 'En marcha', 'Pendientes', 'Incumplidas', '2 a medias']) expect(svg).toContain(w);
     }
   });
   test('antes del Gobierno el marcador no da cifras de cumplimiento', () => {

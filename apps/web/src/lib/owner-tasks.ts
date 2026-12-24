@@ -250,7 +250,7 @@ export const OWNER_TASKS: OwnerTask[] = [
     steps: () => [
       'Espere a que Claude le diga que el dominio ya está conectado a la web.',
       'Entre en https://one.dash.cloudflare.com (Zero Trust) › menú izquierdo «Access» › «Applications» › «Add an application» › «Self-hosted».',
-      'Application name: «AuditaGobierno panel». En «Application domain» escriba su dominio y, en «Path», escriba: admin',
+      'Application name: «Revisando Promesas panel». En «Application domain» escriba su dominio y, en «Path», escriba: admin',
       'Pulse «Next». En la política: Policy name «Solo propietario», Action «Allow»; en «Include» elija «Emails» y escriba su correo (el mismo con el que entra en el panel de pruebas).',
       'Pulse «Next» y «Add application» (o «Save»). No cambie nada más.',
       'Escriba a Claude: «Access de producción hecho». Claude leerá los dos datos técnicos que necesita la web (no son secretos) y comprobará que /admin pide identificación.',
@@ -335,10 +335,10 @@ export const OWNER_TASKS: OwnerTask[] = [
     everyDays: 30,
     why: 'La web del Ministerio del Interior no deja descargar a los programas automáticos: sin su descarga, el dato no se actualiza. Solo hace falta el informe que termina el último día de cada mes (sale en los primeros días del mes siguiente).',
     steps: () => [
-      'Abra www.interior.gob.es con su navegador y busque el «Informe quincenal de inmigración irregular» más reciente (si no lo encuentra, busque en Google «informe quincenal inmigración irregular interior.gob.es» y abra solo resultados de interior.gob.es).',
-      'Compruebe que el nombre del archivo termina en el último día de un mes (por ejemplo, «…al_31-12-2026.pdf» o «…al_31-01-2027.pdf»). Si el más reciente acaba el día 15, espere al siguiente.',
-      'Descárguelo sin cambiarle el nombre y muévalo a la carpeta Escritorio › AuditaGobierno › data › raw › interior.',
-      'Escriba a Claude: «Hay un informe nuevo de Interior». Claude leerá las cifras, comprobará que cuadran y le enseñará la tabla antes de publicar.',
+      'Desde el día 3 de cada mes, su PC le avisa a las 11:00 (o al encenderlo) con una ventana de Revisando Promesas. Pulse «Abrir la página».',
+      'En https://www.interior.gob.es/opencms/es/prensa/balances-e-informes/ descargue el informe de inmigración irregular que termina el último día del mes, sin cambiarle el nombre. Si solo está el del día 15, pulse «Mañana».',
+      'Espere a que salga la ventana con las cifras, compárelas con el PDF y pulse «Publicar».',
+      'Si la ventana no aparece, guarde el PDF en Escritorio › AuditaGobierno › data › raw › interior y escriba a Claude: «Hay un informe nuevo de Interior». (Guía 06 del proyecto.)',
       'Pulse «Hecho» aquí.',
     ],
   },
@@ -396,9 +396,9 @@ export const OWNER_TASKS: OwnerTask[] = [
   },
   {
     id: 'noticias-por-publicar',
-    title: 'Publicar o descartar las noticias del día',
-    everyDays: 1,
-    why: 'La búsqueda diaria deja aquí las noticias que encuentra. Ninguna sale en la portada hasta que usted la publica.',
+    title: 'Noticias dudosas (opcional)',
+    everyDays: 7,
+    why: 'Las noticias de fuentes oficiales se publican solas. Aquí quedan solo las de prensa o con opiniones: si no hace nada, simplemente no salen.',
     steps: () => [
       'Pulse el botón de abajo para abrir las noticias por publicar.',
       'En cada una, pulse «Abrir la noticia» y compruebe que el titular dice lo mismo que el medio, sin opiniones.',

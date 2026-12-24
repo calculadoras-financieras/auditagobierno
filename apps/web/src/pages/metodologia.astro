@@ -3,10 +3,10 @@
 import { EVALUATION_STATUSES, EVALUATION_STATUS_INFO, CAUSALITY_NOTICE } from '@ag/core';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Metodología · AuditaGobierno" current="metodologia" description="Cómo decide AuditaGobierno qué es un compromiso, cómo lo verifica y cómo mide su cumplimiento.">
+<Base title="Metodología · Revisando Promesas" current="metodologia" description="Cómo decide Revisando Promesas qué es un compromiso, cómo lo verifica y cómo mide su cumplimiento.">
   <h1>Metodología</h1>
   <p class="lead">
-    Estas son las reglas que AuditaGobierno aplica a todos los partidos por igual. Se publicaron antes de evaluar ningún compromiso
+    Estas son las reglas que Revisando Promesas aplica a todos los partidos por igual. Se publicaron antes de evaluar ningún compromiso
     y cualquier cambio quedará registrado.
   </p>
   <nav class="toc" aria-label="Contenido">
@@ -68,18 +68,21 @@ import Base from '../layouts/Base.astro';
   </dl>
   <p>Un compromiso nuevo empieza como «No evaluable» o «Sin avances acreditados», nunca como «Incumplido».</p>
 
+  <h2 id="tiempo">El tiempo cuenta</h2>
+  <p>Muchas promesas necesitan meses o años. Por eso, mientras el plazo no ha vencido, una promesa sin pasos oficiales se muestra como «Pendiente», junto a los días de Gobierno que han pasado. Sin plazo propio, solo puede darse por incumplida al acabar la legislatura, salvo que se decida expresamente lo contrario. Vale igual para todos los partidos.</p>
+
   <h2 id="indicadores">Cómo se eligen los indicadores</h2>
   <ul>
     <li>Solo estadísticas de organismos oficiales (INE, Eurostat y, más adelante, Banco de España, Seguridad Social, IGAE…), con definición y metodología publicadas.</li>
-    <li>Cada indicador tiene una ficha aprobada por una persona antes de mostrar sus datos.</li>
+    <li>Cada indicador tiene su ficha metodológica publicada antes de mostrar sus datos.</li>
     <li>Se conserva el valor tal como lo publica el organismo, su estado (provisional, adelantado, definitivo) y todas sus revisiones.</li>
     <li><strong>Cuando dos organismos dan cifras distintas</strong> para lo mismo (por ejemplo, el paro de la EPA y el de Eurostat) se muestran las dos con su explicación; ninguna se presenta como «la correcta».</li>
     <li>{CAUSALITY_NOTICE}</li>
   </ul>
 
   <h2 id="revision">Cómo funciona la revisión humana</h2>
-  <p>Ningún compromiso, metodología, indicador ni evaluación se publica sin la aprobación de una persona con rol de editor. La base de datos lo impide técnicamente: lo que entra de forma automática queda «en revisión» y es invisible. Cada aprobación queda registrada con su autor y su fecha.</p>
-  <p>Excepción para las fichas de los programas electorales de 2026: por decisión del responsable de la web, las preparadas por el asistente de AuditaGobierno (con la cita y la página comprobadas automáticamente en el documento original) se publican con su autorización y él las revisa después. Mientras no lo haga, cada una lo indica con el aviso «pendiente de revisión». Las evaluaciones de cumplimiento no tienen esta excepción: siempre las aprueba una persona antes de publicarse.</p>
+  <p>Los datos objetivos se publican sin esperar a nadie: las cifras de las estadísticas oficiales y las noticias de fuentes oficiales que solo cuentan hechos. Lo que exige interpretar (una metodología, una evaluación de cumplimiento, una noticia de prensa o cualquier caso dudoso) no se publica sin la decisión de una persona. Cada publicación queda registrada con su fecha y con quién la hizo, o con la indicación de que fue automática.</p>
+  <p>Excepción para las fichas de los programas electorales de 2026: por decisión del responsable de la web, las preparadas por el asistente de Revisando Promesas (con la cita y la página comprobadas automáticamente en el documento original) se publican con su autorización y él las revisa después. Mientras no lo haga, cada una lo indica con el aviso «pendiente de revisión». Las evaluaciones de cumplimiento no tienen esta excepción: siempre las aprueba una persona antes de publicarse.</p>
 
   <h2 id="actualizacion">Cómo se actualizan los datos</h2>
   <ul>
@@ -105,7 +108,7 @@ import Base from '../layouts/Base.astro';
   <ul>
     <li>Se usa el último barómetro publicado y aprobado por una persona; los anteriores se conservan en el historial.</li>
     <li>
-      Cada tema de AuditaGobierno se relaciona con <strong>una sola</strong> categoría del CIS, sin sumar categorías (las respuestas
+      Cada tema de Revisando Promesas se relaciona con <strong>una sola</strong> categoría del CIS, sin sumar categorías (las respuestas
       se solapan). Este criterio es propio: vivienda → «La vivienda»; economía → «La crisis económica, los problemas de índole
       económica»; empleo → «Los problemas relacionados con la calidad del empleo»; inmigración → «La inmigración»; sanidad →
       «La sanidad»; fiscalidad → «La subida de los impuestos»; pensiones → «Las pensiones»; energía → «La subida de tarifas
@@ -118,7 +121,7 @@ import Base from '../layouts/Base.astro';
   <p>
     En la portada, las tarjetas y las imágenes para compartir, los estados se escriben con palabras corrientes. Es solo una forma de
     decirlo: el estado oficial y sus criterios son los de esta página. Cumplido → «Cumplida»; parcialmente cumplido → «A medias»; en
-    ejecución → «En marcha»; sin avances acreditados → «Sin avances»; incumplido → «Incumplida»; suspendido o retirado →
+    ejecución → «En marcha»; sin avances acreditados → «Pendiente» (el plazo no ha vencido: no es un incumplimiento); incumplido → «Incumplida»; suspendido o retirado →
     «Retirada»; modificado → «Cambiada»; no evaluable → «Por empezar» antes de la toma de posesión y «Sin evaluar» después.
   </p>
 

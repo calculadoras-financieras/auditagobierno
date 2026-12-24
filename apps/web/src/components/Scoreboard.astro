@@ -3,11 +3,13 @@
 import ShareButton from './ShareButton.astro';
 import StatusBand from './StatusBand.astro';
 import StatusTiles from './StatusTiles.astro';
+import TermNote from './TermNote.astro';
+import type { Term } from '../lib/legislature.ts';
 import Wall from './Wall.astro';
 import { partyName, partyThe } from '../lib/simple-status.ts';
 import { partySlug } from '../lib/overview.ts';
-interface Props { party: string; counts: { status: string; n: number }[]; governing: boolean; level?: 2 | 3; cta?: boolean; cols?: number }
-const { party, counts, governing, level = 2, cta = true, cols } = Astro.props;
+interface Props { party: string; counts: { status: string; n: number }[]; governing: boolean; level?: 2 | 3; cta?: boolean; cols?: number; term?: Term | null }
+const { party, counts, governing, level = 2, cta = true, cols, term = null } = Astro.props;
 const total = counts.reduce((s, c) => s + c.n, 0);
 const H = `h${level}` as 'h2';
 const slug = partySlug(party);
@@ -18,6 +20,7 @@ const slug = partySlug(party);
   {governing
     ? <StatusTiles counts={counts} href={(s) => `/partidos/${slug}#${s}`} />
     : <div class="pre"><StatusBand status="no_evaluable" governing={false} label="El contador empieza cuando haya Gobierno" /></div>}
+  {term && <TermNote term={term} />}
   <footer>
     {cta && <a class="btn" href={`/partidos/${slug}`}>Ver las promesas</a>}
     <ShareButton card={`partido/${slug}`} url={`/partidos/${slug}`} text={`¿Cumple ${partyThe(party)} lo que prometió? ${total} promesas, una a una.`} />

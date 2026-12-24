@@ -1,7 +1,7 @@
 // Herramientas de evidencias: huella digital de documentos, comprobación de enlaces y copias archivadas.
 import { createHash } from 'node:crypto';
 
-export const USER_AGENT = 'AuditaGobierno/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)';
+export const USER_AGENT = 'RevisandoPromesas/0.1 (+https://github.com/calculadoras-financieras/auditagobierno)';
 
 /** Descarga un documento y calcula su huella SHA-256 sin guardarlo en el repositorio. */
 export async function hashUrl(url: string, fetchImpl: typeof fetch = fetch): Promise<{ sha256: string; bytes: number; contentType: string | null }> {

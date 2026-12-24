@@ -1,7 +1,7 @@
 ---
 // Ficha pública de un indicador: último dato, gráfica, comparación entre organismos, ficha metodológica y datos.
 import { env } from 'cloudflare:workers';
-import { CAUSALITY_NOTICE } from '@ag/core';
+import { CAUSALITY_NOTICE, withCurrentName } from '@ag/core';
 import Base from '../../layouts/Base.astro';
 import LineChart from '../../components/LineChart.astro';
 import Illustration from '../../components/Illustration.astro';
@@ -56,7 +56,7 @@ for (const rel of relations.filter((r) => r.relation === 'misma_magnitud_otra_fu
 const short = indicator.unit.startsWith('%') ? ' %' : '';
 const withOrganism = (name: string, organism: string) => (name.includes(organism) ? name : `${name} (${organism})`);
 ---
-<Base title={`${indicator.name} · AuditaGobierno`} description={indicator.definition} current="indicadores">
+<Base title={`${indicator.name} · Revisando Promesas`} description={indicator.definition} current="indicadores">
   <section class="hero">
     <Illustration category={indicator.category_id} class="hero-illus" size={240} />
     <nav class="crumbs" aria-label="Ruta"><a href="/indicadores">Datos</a> › {indicator.category_name}</nav>
@@ -110,7 +110,7 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
     <dd>{indicator.unit} · {indicator.territorial_coverage} · {PERIODICITY_LABEL[indicator.periodicity] ?? indicator.periodicity}</dd>
     {last && <><dt>Último dato</dt><dd>{formatPeriod(last.period)}: {statusLabel(last.data_status)}, capturado el {formatDate(last.captured_at)}</dd></>}
     <dt>Cómo se elabora y limitaciones</dt>
-    <dd>{indicator.methodology_text}</dd>
+    <dd>{indicator.methodology_text && withCurrentName(indicator.methodology_text)}</dd>
     <dt>Organismo</dt>
     <dd>{indicator.organism} (código de serie: <code>{indicator.source_series_code}</code>)</dd>
     <dt>Fuente oficial</dt>
@@ -120,8 +120,8 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
     <dt>Revisiones</dt>
     <dd>
       {revised === 0
-        ? 'Ningún dato ha sido corregido por el organismo desde que AuditaGobierno empezó a capturarlo.'
-        : `${revised} periodo(s) corregido(s) por el organismo; AuditaGobierno conserva todas las versiones.`}
+        ? 'Ningún dato ha sido corregido por el organismo desde que Revisando Promesas empezó a capturarlo.'
+        : `${revised} periodo(s) corregido(s) por el organismo; Revisando Promesas conserva todas las versiones.`}
     </dd>
     <dt>Ficha aprobada</dt>
     <dd>{formatDate(indicator.approved_at) ?? '—'}, tras revisión humana.</dd>

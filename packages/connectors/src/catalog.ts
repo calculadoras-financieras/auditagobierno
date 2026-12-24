@@ -799,7 +799,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.interior.gob.es/",
     territorialCoverage: 'España',
     historyFrom: '2020-01-01',
-    refresh: { check: "semanal", calendar: "El Ministerio publica un informe cada quincena; el de final de mes, en los primeros días del mes siguiente. Lo descarga el titular (tarea del panel).", maxAgeDays: 45, ownerTask: 'interior-llegadas' },
+    refresh: { check: "diaria", calendar: "El Ministerio publica un informe cada quincena; el de final de mes, en los primeros días del mes siguiente. Lo descarga el titular (tarea del panel).", maxAgeDays: 45, ownerTask: 'interior-llegadas' },
     notes: "Informes en data/raw/interior (fuera de Git), cifras en data/series/interior-llegadas.json. Comprobado el 03-12-2026: nov-2026 = 49.410 + 36.775 − 34.251 = 51.934. La página exacta de los informes no se pudo comprobar (interior.gob.es responde 403 a programas): se indica la web del Ministerio. Relacionado con las promesas de inmigración de PP y VOX.",
   },
   {
@@ -817,7 +817,7 @@ export const CATALOG: CatalogEntry[] = [
     sourcePage: "https://www.interior.gob.es/",
     territorialCoverage: 'España',
     historyFrom: '2020-01-01',
-    refresh: { check: "mensual", calendar: "Una vez al año, con el informe acumulado a 31 de diciembre (primeros días de enero). Lo descarga el titular.", maxAgeDays: 400, ownerTask: 'interior-llegadas' },
+    refresh: { check: "diaria", calendar: "Una vez al año, con el informe acumulado a 31 de diciembre (primeros días de enero). Lo descarga el titular.", maxAgeDays: 400, ownerTask: 'interior-llegadas' },
     notes: "2020 sale de la columna de comparación del informe de 2021. Revisión del Ministerio: 2024 pasó de 63.970 a 64.019 (informe de 2025). Errata en el informe de 2023 (columna de 2022, Península y Baleares 12.995 en lugar de 12.955): esa columna no se usa.",
   },
   {
