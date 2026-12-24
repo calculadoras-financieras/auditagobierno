@@ -3,11 +3,11 @@
 **Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
-## Rediseño, imágenes para compartir, noticias y seguridad (24-12-2026) — SOLO EN LOCAL, sin publicar ni subir
+## Rediseño, imágenes para compartir, noticias y seguridad (24-12-2026) — publicado en pruebas (versión 545c4c5f) y en GitHub
 **Terminado y probado en local:** vista sencilla de todas las páginas públicas; botón «Compartir» con imagen en promesas, partidos, temas, datos y noticias; noticias en la portada y en `/noticias`, con panel para publicarlas; correcciones de seguridad (docs/06).
 Pruebas: 411 correctas, tipos sin errores, compilación correcta, `npm audit` 0; recorrido de la web compilada (722 páginas y 540 descargas) y del panel (400 pantallas y 1.916 formularios) sin problemas; contraste y ancho comprobados en 9 páginas en móvil, claro y oscuro.
-**Parcial:** la búsqueda diaria de noticias funciona en local; falta comprobarla desde GitHub. Los avances en promesas no se detectan solos. El menú «Compartir» del móvil no se ha probado en un teléfono real.
-**Para publicar en pruebas (con autorización):** migración 0025, despliegue, cargar `data/noticias/2026-12-23.json`, confirmar cambios y subir a GitHub.
+**Parcial:** la búsqueda diaria de noticias funciona también desde GitHub (24-12: 14 leídas, 4 nuevas). Los avances en promesas no se detectan solos. El menú «Compartir» del móvil no se ha probado en un teléfono real.
+**Publicado con autorización del propietario («Sí, publícalo»):** migración 0025, despliegue y 4 noticias cargadas como pendientes; las aprueba el propietario en el panel. Producción sigue sin tocar. Claves de recuperación fuera de la carpeta (comprobado) y verificación en dos pasos activada (según el propietario).
 
 ## Cifras en la web de pruebas (02-12-2026)
 - 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).

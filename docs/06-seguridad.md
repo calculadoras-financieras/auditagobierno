@@ -88,7 +88,7 @@ Riesgos que quedan (decisión o acción del propietario, todas con tarea en el p
 
 **¿Puede alguien editar la web?** Con lo revisado, no sin entrar en la cuenta de Cloudflare o de GitHub del propietario: el panel exige
 Cloudflare Access y además comprueba el usuario y su permiso. El punto más delicado son, por tanto, esas dos cuentas.
-No se ha encontrado ningún problema crítico en el código. Corregido (en local, pendiente de publicar):
+No se ha encontrado ningún problema crítico en el código. Corregido y publicado en pruebas el 24-12-2026:
 1. **Agotar el cupo gratuito de la base de datos** (importante): añadiendo parámetros inventados a una dirección (`/?x=1`, `/?x=2`…) se
    evitaba la caché y cada visita leía entre 8.000 y 14.000 filas; unos cientos de visitas dejaban la web sin datos hasta el día siguiente.
    Ahora se redirige a la dirección limpia sin tocar la base (`lib/page-cache.ts`) y las consultas grandes se guardan un minuto
@@ -100,5 +100,5 @@ No se ha encontrado ningún problema crítico en el código. Corregido (en local
 Lo nuevo se ha hecho con las mismas reglas: las imágenes escapan todo el texto y solo usan datos publicados; compartir no carga nada
 de las redes sociales; las noticias solo admiten enlaces `https`, y la propia base de datos impide publicarlas sin un editor.
 
-Pendiente del propietario: sacar de la carpeta del proyecto los ficheros con claves de recuperación; verificación en dos pasos en GitHub
-y Cloudflare; proteger la rama `main`; límite de peticiones cuando haya dominio.
+Hecho por el propietario (24-12-2026): claves de recuperación fuera de la carpeta y verificación en dos pasos en GitHub y Cloudflare.
+Pendiente: proteger la rama `main`; límite de peticiones cuando haya dominio.

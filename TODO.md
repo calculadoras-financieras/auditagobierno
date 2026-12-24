@@ -1,19 +1,20 @@
 # Tareas pendientes
 
 ## Pendiente a 24-12-2026
-- [ ] Propietario: autorizar la publicación del rediseño en la web de pruebas (migración 0025, despliegue, noticias y subida a GitHub).
+- [x] Publicación del rediseño en la web de pruebas autorizada y hecha (24-12).
 - [ ] Propietario: validar las palabras sencillas (M-036) y las fuentes de noticias (M-037).
 - [ ] Propietario: cada día, panel › Noticias: publicar o descartar.
-- [ ] Propietario: verificación en dos pasos en GitHub y Cloudflare; proteger la rama `main`.
+- [x] Propietario: verificación en dos pasos en GitHub y Cloudflare (24-12, según el propietario).
+- [ ] Propietario: proteger la rama `main` en GitHub (panel › Tareas).
 - [ ] Propietario: descargar el informe de Interior a 15-12-2026 (según la prensa ya está publicado) y aprobar las dos fichas de llegadas irregulares.
-- [ ] Asistente: tras publicar, comprobar «Comprobaciones» y «Datos diarios» en GitHub y que La Moncloa y Europa Press responden desde allí.
+- [x] Asistente (24-12, todo correcto): tras publicar, comprobar «Comprobaciones» y «Datos diarios» en GitHub y que La Moncloa y Europa Press responden desde allí.
 - [ ] Asistente: quitar `LegislatureClock.astro` si nadie lo usa (la portada ya no lo usa).
 
 ## Pendiente a 22-12-2026
 - [x] Propietario: volver a entrar en GitHub y autorizar subir los cambios del 22-12 (23-12).
-- [ ] Asistente: «Comprobaciones» de GitHub falla por vulnerabilidad alta en `domutils`: corregido en local (0 avisos); falta subirlo y volver a comprobar.
+- [x] Asistente: «Comprobaciones» de GitHub corregida; en verde el 24-12.
 - [ ] Propietario: revisar en el panel › Alertas 1 alerta del BOE y 3 del Consejo de Ministros.
-- [ ] Propietario: mover fuera de la carpeta del proyecto las claves de recuperación.
+- [x] Propietario: claves de recuperación fuera de la carpeta del proyecto (24-12, comprobado).
 - [ ] Propietario: si Interior ha publicado el informe de fin de noviembre o posterior, descargarlo.
 - [ ] Asistente: anotar resultados de la Junta Electoral Central cuando se publiquen en el BOE (no localizados el 22-12) y la constitución de las Cortes (23-12).
 

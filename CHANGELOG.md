@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## 24-12-2026 — Web más gráfica, imágenes para compartir, noticias y auditoría de seguridad (solo en local, sin publicar)
+## 24-12-2026 — Web más gráfica, imágenes para compartir, noticias y auditoría de seguridad (publicado en pruebas, versión 545c4c5f)
 - **Objetivo de la web** escrito en `CLAUDE.md` (sencilla, gráfica, sin leer, todo se comparte) y en `docs/01`.
 - **Rediseño**: portada, promesas, partidos y temas (páginas nuevas), datos, comparador y fichas. La portada baja de 6.648 a unas 600 palabras; el detalle sigue en las fichas, plegado.
 - **Compartir**: cada promesa, partido, tema, dato y noticia genera su imagen (cuadrada u horizontal) con un botón.
