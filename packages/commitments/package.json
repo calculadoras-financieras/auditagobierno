@@ -34,6 +34,7 @@
     "legislature": "node scripts/legislature.ts",
     "evaluations-load": "node scripts/evaluations-load.ts",
     "cm-daily": "node scripts/cm-daily.ts",
+    "news-daily": "node scripts/news-daily.ts",
     "verify-quotes": "node scripts/verify-quotes.ts"
   },
   "dependencies": {

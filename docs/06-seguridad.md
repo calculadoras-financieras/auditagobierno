@@ -83,3 +83,22 @@ Riesgos que quedan (decisión o acción del propietario, todas con tarea en el p
   privada: guardarlas en Cloudflare R2 (exige registrar un medio de pago aunque el uso sea gratuito): decisión del propietario.
 - Límite de peticiones en el borde (regla gratuita de Cloudflare) cuando exista el dominio público (tarea «limite-peticiones»).
 - El token `CLOUDFLARE_API_TOKEN` (D1:Edit) alcanza las dos bases; producción exige `--confirm-production`.
+
+## Auditoría de seguridad (23-12-2026)
+
+**¿Puede alguien editar la web?** Con lo revisado, no sin entrar en la cuenta de Cloudflare o de GitHub del propietario: el panel exige
+Cloudflare Access y además comprueba el usuario y su permiso. El punto más delicado son, por tanto, esas dos cuentas.
+No se ha encontrado ningún problema crítico en el código. Corregido (en local, pendiente de publicar):
+1. **Agotar el cupo gratuito de la base de datos** (importante): añadiendo parámetros inventados a una dirección (`/?x=1`, `/?x=2`…) se
+   evitaba la caché y cada visita leía entre 8.000 y 14.000 filas; unos cientos de visitas dejaban la web sin datos hasta el día siguiente.
+   Ahora se redirige a la dirección limpia sin tocar la base (`lib/page-cache.ts`) y las consultas grandes se guardan un minuto
+   en memoria (`lib/memo.ts`). El riesgo se reduce, no desaparece: hace falta la regla de límite de peticiones con el dominio propio.
+2. **Texto ajeno en el buzón**: `/buzon?motivo=…` mostraba cualquier texto de la dirección. Ahora solo avisos de una lista cerrada.
+3. **Dependencias**: 6 avisos (2 altos) en herramientas de compilación; ahora 0. Hacían fallar «Comprobaciones» en GitHub.
+4. **Buzón**: se rechazan envíos sin tamaño declarado o demasiado grandes.
+
+Lo nuevo se ha hecho con las mismas reglas: las imágenes escapan todo el texto y solo usan datos publicados; compartir no carga nada
+de las redes sociales; las noticias solo admiten enlaces `https`, y la propia base de datos impide publicarlas sin un editor.
+
+Pendiente del propietario: sacar de la carpeta del proyecto los ficheros con claves de recuperación; verificación en dos pasos en GitHub
+y Cloudflare; proteger la rama `main`; límite de peticiones cuando haya dominio.

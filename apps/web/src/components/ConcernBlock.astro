@@ -1,44 +1,25 @@
 ---
-// Bloque de un área en «Lo que más preocupa»: dibujo, cifras del CIS (problema de España y personal, en barras),
-// desglose por edad de la preocupación personal y los compromisos del área.
-import Illustration from './Illustration.astro';
-import CommitmentCard from './CommitmentCard.astro';
-import IndicatorCard from './IndicatorCard.astro';
-import type { BarometerArea } from '../lib/portada.ts';
-import type { CommitmentListItem } from '../lib/commitments.ts';
-import type { SparkInfo } from '../lib/panels.ts';
+// Cuánto preocupa un tema según el CIS: a España, personalmente y por edad.
+import type { Barometer, BarometerArea } from '../lib/portada.ts';
 import { fmtNumber } from '../lib/chart.ts';
+import { formatDate } from '../lib/format.ts';
 
 interface Props {
   categoryId: string;
-  categoryName: string;
-  area: BarometerArea | null;
+  area: BarometerArea;
   ageGroups: string[];
-  items: CommitmentListItem[];
-  sparkFor: (id: string) => SparkInfo | undefined;
   /** Máximo común de todas las áreas: la misma escala en todas las gráficas por edad (comparables entre sí). */
   ageScaleMax: number;
-  /** Indicadores oficiales del área (el «estado del país» en ese tema). */
-  indicators?: SparkInfo[];
+  source: Barometer;
 }
-const { categoryId, categoryName, area, ageGroups, items, sparkFor, ageScaleMax, indicators = [] } = Astro.props;
-const SHOWN = 6;
-const shown = items.slice(0, SHOWN);
+const { categoryId, area, ageGroups, ageScaleMax, source } = Astro.props;
 const f = (v: number | null) => (v === null ? 'sin casos' : `${fmtNumber(v, 1)} %`);
 const ageMax = Math.max(1, ageScaleMax);
-const peak = area ? area.personal_por_edad.indexOf(Math.max(...area.personal_por_edad.map((v) => v ?? 0))) : -1;
+const peak = area.personal_por_edad.indexOf(Math.max(...area.personal_por_edad.map((v) => v ?? 0)));
 ---
 <section class="concern" aria-labelledby={`c-${categoryId}`}>
+  <h2 id={`c-${categoryId}`}>Cuánto preocupa</h2>
   <div class="concern-head panel">
-    <div class="who">
-      <Illustration category={categoryId} class="concern-illus" size={52} />
-      <div>
-        <h3 id={`c-${categoryId}`}>{categoryName}</h3>
-        <span class="cis-label">{area ? `CIS: «${area.problema_cis}»` : 'El CIS no tiene una categoría equivalente'}</span>
-      </div>
-    </div>
-    {area && (
-      <>
         <div class="bars">
           <div class="bar-row">
             <span class="bar-label">Problema de España</span>
@@ -63,36 +44,17 @@ const peak = area ? area.personal_por_edad.indexOf(Math.max(...area.personal_por
             ))}
           </div>
         </figure>
-      </>
-    )}
   </div>
-  {indicators.length > 0 && (
-    <>
-      <h4 class="sub">Qué dicen los datos <span class="muted">· {indicators.length} indicador{indicators.length === 1 ? '' : 'es'} oficial{indicators.length === 1 ? '' : 'es'}</span></h4>
-      <div class="grid">{indicators.map((s) => <IndicatorCard spark={s} />)}</div>
-    </>
-  )}
-  <h4 class="sub">Qué se prometió <span class="muted">· {items.length} compromiso{items.length === 1 ? '' : 's'}</span></h4>
-  <div class="grid">{shown.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
-  {items.length > SHOWN && (
-    <p class="more"><a href={`/compromisos?categoria=${categoryId}`}>Ver los {items.length} compromisos de {categoryName.toLowerCase()} →</a></p>
-  )}
+  <p class="small muted">Fuente: {source.fuente}, {source.titulo} (estudio {source.estudio}), categoría «{area.problema_cis}». Trabajo de campo: {source.trabajo_de_campo.toLowerCase()}. Publicado el {formatDate(source.publicado)}. {source.medida}. {source.documentos.map((d, i) => <>{i > 0 && ' · '}<a href={d.url} rel="noopener" target="_blank">{d.titulo.toLowerCase()}</a></>)}</p>
 </section>
 
 <style>
   .concern { margin: 18px 0 30px; }
-  .sub { font-size: 0.95rem; margin: 16px 0 8px; }
-  .sub .muted { font-weight: 400; }
-  .more { margin: 10px 0 0; font-size: 0.92rem; }
-  .concern-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px 24px; align-items: center; margin-bottom: 12px; }
+  .concern-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px 24px; align-items: center; margin-bottom: 12px; }
   @media (max-width: 900px) { .concern-head { grid-template-columns: 1fr; } }
-  .who { display: flex; align-items: center; gap: 12px; }
-  .who :global(.concern-illus) { color: var(--accent); flex: none; }
-  .who h3 { font-size: 1.35rem; }
-  .cis-label { font-size: 0.78rem; color: var(--muted); }
   .bars { display: grid; gap: 8px; }
-  .bar-row { display: grid; grid-template-columns: 9.5em minmax(40px, 1fr) 4.2em; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
-  .bar-row strong { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--text); text-align: right; white-space: nowrap; }
+  .bar-row { display: grid; grid-template-columns: 9.5em minmax(40px, 1fr) 4.6em; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
+  .bar-row strong { font-weight: 800; font-size: 1.15rem; color: var(--text); text-align: right; white-space: nowrap; }
   .bar { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
   .fill { display: block; height: 100%; border-radius: 5px; }
   .fill.s1 { background: var(--c-s1); }

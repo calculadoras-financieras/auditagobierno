@@ -1,0 +1,21 @@
+---
+// «Muro» de promesas: un cuadradito por promesa, del color de su estado. Antes del Gobierno, todos huecos.
+import { simplePlural } from '../lib/simple-status.ts';
+import { STATUS_ORDER, statusColor } from '../lib/status-style.ts';
+interface Props { counts: { status: string; n: number }[]; governing: boolean; label: string; cols?: number }
+const { counts, governing, label, cols = 30 } = Astro.props;
+const cells = STATUS_ORDER.flatMap((s) => Array.from({ length: counts.find((c) => c.status === s)?.n ?? 0 }, () => s));
+const rows = Math.ceil(cells.length / cols);
+const text = counts.map((c) => `${c.n} ${simplePlural(c.status, governing)}`).join(', ');
+---
+{cells.length > 0 && (
+  <svg class="wall" viewBox={`0 0 ${cols * 10 - 2} ${rows * 10 - 2}`} role="img" aria-label={`${label}: ${text}`}>
+    {cells.map((s, i) => {
+      const x = (i % cols) * 10, y = Math.floor(i / cols) * 10;
+      return s === 'no_evaluable'
+        ? <rect x={x + 0.5} y={y + 0.5} width="7" height="7" rx="1.4" fill="none" stroke="var(--st-no_evaluable)" stroke-width="1" />
+        : <rect x={x} y={y} width="8" height="8" rx="1.4" fill={statusColor(s)} />;
+    })}
+  </svg>
+)}
+<style>.wall { display: block; width: 100%; height: auto; }</style>

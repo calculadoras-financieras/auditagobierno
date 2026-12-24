@@ -1,0 +1,149 @@
+---
+// Ventana única de compartir: vista previa de la imagen y botones. La imagen se crea en el propio aparato de quien la
+// comparte (SVG → PNG); los botones de redes son enlaces normales, sin programas ni rastreadores de esas empresas.
+---
+<dialog class="sd" id="compartir" aria-labelledby="sd-t">
+  <div class="sd-head"><h2 id="sd-t">Compartir</h2><button type="button" data-sd="close" aria-label="Cerrar">✕</button></div>
+  <img class="sd-img" data-sd="img" alt="" width="1080" height="1080" />
+  <div class="sd-shape" role="group" aria-label="Forma de la imagen">
+    <button type="button" data-sd="cuadrada" aria-pressed="true">Cuadrada</button><button type="button" data-sd="ancha" aria-pressed="false">Horizontal</button>
+  </div>
+  <div class="sd-main">
+    <button type="button" class="big" data-sd="native" hidden>Compartir la imagen</button>
+    <button type="button" class="big" data-sd="download">Descargar la imagen</button>
+    <button type="button" data-sd="copy" hidden>Copiar la imagen</button>
+    <button type="button" data-sd="link">Copiar el enlace</button>
+  </div>
+  <p class="sd-or">O enviar el enlace por</p>
+  <div class="sd-nets">
+    <a data-net="wa" rel="noopener noreferrer" target="_blank">WhatsApp</a><a data-net="x" rel="noopener noreferrer" target="_blank">X</a><a data-net="fb" rel="noopener noreferrer" target="_blank">Facebook</a><a data-net="tg" rel="noopener noreferrer" target="_blank">Telegram</a>
+  </div>
+  <p class="sd-msg" data-sd="msg" role="status"></p>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('compartir') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    const el = <T extends HTMLElement>(k: string) => dlg.querySelector<T>(`[data-sd="${k}"]`)!;
+    const img = el<HTMLImageElement>('img');
+    const msg = el('msg');
+    let cur = { card: '', url: '', text: '', shape: 'cuadrada' };
+    let png: Blob | null = null;
+    let job = 0;
+
+    const say = (s: string) => { msg.textContent = s; };
+    const src = () => cur.card + (cur.shape === 'ancha' ? '?f=ancha' : '');
+    const fileName = () => `auditagobierno-${cur.card.replace(/^\/tarjeta\//, '').replace(/\.svg$/, '').replace(/[^A-Za-z0-9-]+/g, '-')}${cur.shape === 'ancha' ? '-horizontal' : ''}.png`;
+
+    async function render() {
+      const me = ++job;
+      png = null;
+      const [w, h] = cur.shape === 'ancha' ? [1200, 630] : [1080, 1080];
+      img.width = w; img.height = h;
+      img.src = src();
+      img.alt = cur.text;
+      for (const k of ['native', 'download', 'copy']) el<HTMLButtonElement>(k).disabled = true;
+      say('Preparando la imagen…');
+      try {
+        const res = await fetch(src());
+        if (!res.ok) throw new Error(String(res.status));
+        const svg = await res.text();
+        const pic = new Image();
+        pic.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        await pic.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d')!.drawImage(pic, 0, 0, w, h);
+        const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/png'));
+        if (me !== job) return;
+        if (!blob) throw new Error('png');
+        png = blob;
+        img.src = canvas.toDataURL('image/png'); // así también se puede guardar manteniendo pulsada la imagen
+        const file = new File([blob], fileName(), { type: 'image/png' });
+        const native = !!navigator.canShare?.({ files: [file] });
+        el('native').hidden = !native;
+        el('download').classList.toggle('big', !native);
+        el('copy').hidden = !(window.ClipboardItem && navigator.clipboard?.write);
+        for (const k of ['native', 'download', 'copy']) el<HTMLButtonElement>(k).disabled = false;
+        say('');
+      } catch {
+        if (me === job) say('No se ha podido crear la imagen. Puede compartir el enlace.');
+      }
+    }
+
+    function open(a: HTMLAnchorElement) {
+      cur = { card: new URL(a.href).pathname, url: new URL(a.dataset.url || location.pathname, location.origin).toString(), text: a.dataset.text ?? document.title, shape: 'cuadrada' };
+      setShape('cuadrada');
+      const u = encodeURIComponent(cur.url), t = encodeURIComponent(cur.text);
+      const nets: Record<string, string> = {
+        wa: `https://wa.me/?text=${encodeURIComponent(`${cur.text} ${cur.url}`)}`,
+        x: `https://twitter.com/intent/tweet?text=${t}&url=${u}`,
+        fb: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+        tg: `https://t.me/share/url?url=${u}&text=${t}`,
+      };
+      dlg!.querySelectorAll<HTMLAnchorElement>('[data-net]').forEach((n) => { n.href = nets[n.dataset.net!]!; });
+      dlg!.showModal();
+    }
+    function setShape(shape: string) {
+      cur.shape = shape;
+      for (const s of ['cuadrada', 'ancha']) el(s).setAttribute('aria-pressed', String(s === shape));
+      void render();
+    }
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[data-share]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      open(a);
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    el('close').addEventListener('click', () => dlg.close());
+    el('cuadrada').addEventListener('click', () => setShape('cuadrada'));
+    el('ancha').addEventListener('click', () => setShape('ancha'));
+    el('native').addEventListener('click', async () => {
+      if (!png) return;
+      try {
+        await navigator.share({ files: [new File([png], fileName(), { type: 'image/png' })], text: `${cur.text} ${cur.url}` });
+      } catch (err) { if ((err as Error).name !== 'AbortError') say('Este aparato no deja compartirla así. Pulse «Descargar la imagen».'); }
+    });
+    el('download').addEventListener('click', () => {
+      if (!png) return;
+      const href = URL.createObjectURL(png);
+      const a = document.createElement('a');
+      a.href = href; a.download = fileName();
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 10_000);
+      say('Imagen guardada en Descargas.');
+    });
+    el('copy').addEventListener('click', async () => {
+      if (!png) return;
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); say('Imagen copiada. Ya puede pegarla donde quiera.'); } catch { say('No se ha podido copiar. Pulse «Descargar la imagen».'); }
+    });
+    el('link').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(cur.url); say('Enlace copiado.'); } catch { say(cur.url); }
+    });
+  }
+</script>
+
+<style>
+  .sd { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box; padding: 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--text); }
+  .sd::backdrop { background: rgb(0 0 0 / 0.65); }
+  .sd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sd-head h2 { margin: 0; font-size: 1.3rem; }
+  .sd-head button { min-width: 40px; min-height: 40px; border: 0; background: transparent; font-size: 1.1rem; }
+  .sd-img { display: block; width: 100%; height: auto; max-height: 46dvh; object-fit: contain; border-radius: 10px; background: #111316; }
+  .sd-shape { display: flex; justify-content: center; gap: 6px; margin: 10px 0; }
+  .sd-shape button { font-size: 0.85rem; border-radius: 999px; padding: 4px 14px; }
+  .sd-shape button[aria-pressed='true'] { background: var(--surface-2); border-color: var(--accent); font-weight: 600; }
+  .sd-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sd-main button { min-height: 44px; font-weight: 600; }
+  .sd-main button[hidden] { display: none; }
+  .sd-main .big { grid-column: 1 / -1; min-height: 50px; background: var(--accent); color: var(--bg); border-color: var(--accent); font-size: 1.05rem; }
+  .sd-main button:disabled { opacity: 0.55; cursor: progress; }
+  .sd-or { margin: 12px 0 6px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .sd-nets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sd-nets a { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 600; }
+  @media (max-width: 440px) { .sd-nets { grid-template-columns: 1fr 1fr; } }
+  .sd-nets a:hover { border-color: var(--accent); }
+  .sd-msg { min-height: 1.4em; margin: 8px 0 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+</style>

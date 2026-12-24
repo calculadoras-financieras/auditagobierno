@@ -4,22 +4,27 @@
 import { INDEPENDENCE_NOTICE, TAGLINE } from '@ag/core';
 import '../styles/theme.css';
 import ThemeInit from '../components/ThemeInit.astro';
+import ShareDialog from '../components/ShareDialog.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { isPublicSite } from '../lib/site.ts';
 
 interface Props {
   title: string;
   description?: string;
-  current?: 'inicio' | 'compromisos' | 'comparador' | 'indicadores' | 'datos' | 'buzon' | 'metodologia' | 'fuentes' | 'correcciones';
+  current?: 'inicio' | 'compromisos' | 'partidos' | 'temas' | 'noticias' | 'indicadores' | 'datos' | 'buzon' | 'metodologia' | 'fuentes' | 'correcciones';
+  /** Imagen de la vista previa al pegar el enlace en una red (en public/og/). */
+  ogImage?: string;
+  ogAlt?: string;
 }
-const { title, description = `AuditaGobierno — ${TAGLINE}`, current } = Astro.props;
+const { title, description = `AuditaGobierno — ${TAGLINE}`, current, ogImage = '/og.png', ogAlt = 'AuditaGobierno. Promesas. Datos. Resultados. Iniciativa independiente y no gubernamental.' } = Astro.props;
 const publicSite = isPublicSite();
 const NAV = [
   ['inicio', '/', 'Inicio'],
-  ['compromisos', '/compromisos', 'Compromisos'],
-  ['comparador', '/comparador', 'Comparador'],
-  ['indicadores', '/indicadores', 'Indicadores'],
-  ['metodologia', '/metodologia', 'Metodología'],
+  ['compromisos', '/compromisos', 'Promesas'],
+  ['partidos', '/partidos', 'Partidos'],
+  ['temas', '/temas', 'Temas'],
+  ['indicadores', '/indicadores', 'Datos'],
+  ['noticias', '/noticias', 'Noticias'],
 ] as const;
 ---
 <!doctype html>
@@ -43,10 +48,10 @@ const NAV = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={`${Astro.url.origin}${Astro.url.pathname}`} />
-    <meta property="og:image" content={`${Astro.url.origin}/og.png`} />
+    <meta property="og:image" content={`${Astro.url.origin}${ogImage}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AuditaGobierno. Promesas. Datos. Resultados. Iniciativa independiente y no gubernamental." />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={`${Astro.url.origin}${Astro.url.pathname}`} />
     <ThemeInit />
@@ -62,7 +67,7 @@ const NAV = [
         <ThemeToggle />
       </div>
       <div class="notice-top">
-        <div class="wrap">{INDEPENDENCE_NOTICE} · Sin afiliación a ningún partido · No es una web oficial{!publicSite && ' · Versión de desarrollo'}</div>
+        <div class="wrap">{INDEPENDENCE_NOTICE}<span class="wide-only"> · Sin afiliación a ningún partido</span> · No es una web oficial{!publicSite && ' · Versión de desarrollo'}</div>
       </div>
     </header>
     <main id="contenido" class="wrap">
@@ -71,10 +76,11 @@ const NAV = [
     <footer class="site">
       <div class="wrap">
         <p class="foot-brand">Audita<span>Gobierno</span> · {TAGLINE}</p>
-        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="/buzon">Buzón ciudadano</a> · <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/prensa">Prensa</a> · <a href="/novedades.xml">Novedades (RSS)</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/privacidad#cookies">Cookies</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
-        <p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Las estadísticas proceden de organismos oficiales (ver <a href="/fuentes">fuentes</a>) y se reutilizan citando su origen; ante cualquier duda, prevalece el dato publicado por el organismo. Las evaluaciones son análisis propios con su fuente, no resoluciones oficiales.</p>
+        <p class="foot-links"><a href="/metodologia">Metodología</a> · <a href="/comparador">Comparador</a> · <a href="/fuentes">Fuentes</a> · <a href="/correcciones">Correcciones</a> · <a href="/datos">Datos abiertos</a> · <a href="/buzon">Buzón ciudadano</a> · <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/prensa">Prensa</a> · <a href="/novedades.xml">Novedades (RSS)</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/privacidad#cookies">Cookies</a> · <a href="https://github.com/calculadoras-financieras/auditagobierno" rel="noopener">Código abierto</a></p>
+        <details><summary>Aviso: no es una web oficial</summary><p>{INDEPENDENCE_NOTICE}. No tiene carácter oficial ni está vinculada a ningún partido ni administración. Las estadísticas proceden de organismos oficiales (ver <a href="/fuentes">fuentes</a>) y se reutilizan citando su origen; ante cualquier duda, prevalece el dato publicado por el organismo. Las evaluaciones son análisis propios con su fuente, no resoluciones oficiales.</p></details>
       </div>
     </footer>
+    <ShareDialog />
   </body>
 </html>
 
@@ -94,9 +100,13 @@ const NAV = [
   main { padding-bottom: 32px; }
   footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 28px; color: var(--muted); font-size: 0.88rem; background: var(--surface); }
   .foot-brand { font-family: var(--serif); font-size: 1.1rem; color: var(--text); margin: 0 0 6px; }
-  .foot-links { margin: 0 0 6px; }
-  @media (max-width: 640px) {
-    .site-nav { order: 3; margin-left: 0; width: 100%; }
+  .foot-links { margin: 0 0 6px; line-height: 2; }
+  footer summary { cursor: pointer; }
+  @media (max-width: 400px) { .site-nav { font-size: 0.86rem; } }
+  @media (max-width: 760px) {
+    .site-nav { order: 3; margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
+    .wide-only { display: none; }
+    .site-nav a { white-space: nowrap; padding: 8px 0; }
     .site-top :global(.theme-toggle) { margin-left: auto; }
   }
 </style>

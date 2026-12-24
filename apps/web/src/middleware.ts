@@ -2,7 +2,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { env } from 'cloudflare:workers';
 import { authenticate } from './lib/admin-auth.ts';
-import { cacheCopy, edgeCache, isCacheableRequest, isCacheableResponse } from './lib/page-cache.ts';
+import { cacheCopy, canonicalSearch, edgeCache, isCacheableRequest, isCacheableResponse, usesCanonicalSearch } from './lib/page-cache.ts';
 import { applySecurityHeaders } from './lib/security-headers.ts';
 
 function secure(res: Response): Response {
@@ -20,6 +20,15 @@ function secure(res: Response): Response {
 export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname;
   if (!(path === '/admin' || path.startsWith('/admin/'))) {
+    // Direcciones con parámetros que la página no usa: se redirige a la limpia (protege el cupo de la base de datos).
+    if (usesCanonicalSearch(context.request.method, path)) {
+      const clean = canonicalSearch(path, context.url.search);
+      if (clean !== null) {
+        const to = new URL(context.url);
+        to.search = clean;
+        return secure(new Response(null, { status: 302, headers: { location: to.toString(), 'cache-control': 'no-store' } }));
+      }
+    }
     // Páginas públicas: caché en el borde (lib/page-cache.ts). En desarrollo, nunca (se verían cambios con retraso).
     const cache = import.meta.env.DEV ? null : edgeCache();
     const cacheable = cache !== null && isCacheableRequest(context.request.method, path);

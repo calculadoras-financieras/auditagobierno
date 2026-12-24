@@ -1,0 +1,51 @@
+---
+// Un partido: su marcador y sus promesas agrupadas por cómo van. Cada grupo se puede compartir como imagen.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import PromiseRow from '../../components/PromiseRow.astro';
+import Scoreboard from '../../components/Scoreboard.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import StatusBand from '../../components/StatusBand.astro';
+import { cachedCommitments, isGoverning, loadClock, ofParty, partyBySlug } from '../../lib/overview.ts';
+import { partyName, partyThe, simplePlural } from '../../lib/simple-status.ts';
+import { ogFor } from '../../lib/og.ts';
+import { countByStatus } from '../../lib/status-style.ts';
+
+const slug = Astro.params.partido ?? '';
+const [all, clock] = await Promise.all([cachedCommitments(env.DB), loadClock(env.DB)]);
+const party = partyBySlug(all, slug);
+if (!party) return new Response('Partido no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+const governing = isGoverning(clock);
+const items = ofParty(all, party);
+const counts = countByStatus(items);
+const name = partyName(party);
+const byTopic = (list: typeof items) => [...Map.groupBy(list, (i) => i.category_name)];
+---
+<Base title={`¿Cumple ${partyThe(party)}? · AuditaGobierno`} current="partidos" description={`Las ${items.length} promesas de ${name}, una a una, y cómo va cada una.`} ogImage={ogFor.party(party)} ogAlt={`¿Cumple ${partyThe(party)} lo que prometió?`}>
+  <h1>¿Cumple {partyThe(party)}?</h1>
+  <Scoreboard party={party} counts={counts} governing={governing} cta={false} cols={48} />
+  {counts.map((c) => {
+    const list = items.filter((i) => i.evaluation_status === c.status);
+    return (
+      <section id={c.status} class="group">
+        <div class="gh">
+          <StatusBand status={c.status} governing={governing} label={`${c.n} ${simplePlural(c.status, governing)}`} />
+          {(governing || c.status !== 'no_evaluable') && <ShareButton card={`lista/${slug}-${c.status}`} url={`/partidos/${slug}#${c.status}`} text={`${name}: ${c.n} promesas ${simplePlural(c.status, governing)}, de ${items.length}.`} />}
+        </div>
+        {byTopic(list).map(([topic, l]) => (
+          <details class="more" open={list.length <= 12}>
+            <summary>{topic} <span class="muted">· {l.length}</span></summary>
+            <ul class="more-body">{l.map((i) => <PromiseRow item={i} governing={governing} />)}</ul>
+          </details>
+        ))}
+      </section>
+    );
+  })}
+</Base>
+<style>
+  .group { margin-top: 28px; scroll-margin-top: 12px; }
+  .gh { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .gh :global(.band) { border-radius: 10px; font-size: 1.2rem; }
+  .more { margin: 8px 0; }
+  ul { list-style: none; margin: 0; }
+</style>

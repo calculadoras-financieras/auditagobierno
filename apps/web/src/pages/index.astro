@@ -1,207 +1,117 @@
 ---
-// Portada (Fase 5): todo de un vistazo. Estado global, lo que más preocupa según el CIS con sus compromisos,
-// todos los temas y los indicadores oficiales. Sin cifras inventadas: si no hay datos, se dice.
+// Portada: se entiende en cinco segundos y casi sin leer. Un cuadradito por promesa y su color dice cómo va.
+// Todo el detalle (cifras del CIS, todos los indicadores, metodología) está a un toque, en Temas, Datos y Metodología.
 import { env } from 'cloudflare:workers';
-import { CAUSALITY_NOTICE } from '@ag/core';
 import Base from '../layouts/Base.astro';
 import CommitmentCard from '../components/CommitmentCard.astro';
 import IndicatorCard from '../components/IndicatorCard.astro';
-import Illustration from '../components/Illustration.astro';
-import StatusBar from '../components/StatusBar.astro';
-import { getAuditStatus } from '../lib/status.ts';
-import { listCommitments } from '../lib/commitments.ts';
-import { commitmentIndicatorLinks, loadIndicatorSparks } from '../lib/panels.ts';
-import { countByStatus } from '../lib/status-style.ts';
+import NewsWidget from '../components/NewsWidget.astro';
+import Scoreboard from '../components/Scoreboard.astro';
+import ShareButton from '../components/ShareButton.astro';
+import Steps from '../components/Steps.astro';
+import TopicCard from '../components/TopicCard.astro';
+import { loadNews } from '../lib/news.ts';
+import { cachedCommitments, cachedSparks, isGoverning, KEY_INDICATORS, loadClock, loadDatedPromises, ofParty, partyNames, SHORT_NAME, type DatedPromise } from '../lib/overview.ts';
 import { concernBlocks, currentBarometer } from '../lib/portada.ts';
-import ConcernBlock from '../components/ConcernBlock.astro';
+import { deadlineState, todayMadrid } from '../lib/legislature.ts';
+import { countByStatus } from '../lib/status-style.ts';
 import { formatDate } from '../lib/format.ts';
-import LegislatureClock from '../components/LegislatureClock.astro';
-import { legislatureClock, loadLegislatureEvents, todayMadrid } from '../lib/legislature.ts';
 
-const [status, commitments, sparks, links, legEvents] = await Promise.all([
-  getAuditStatus(env.DB),
-  listCommitments(env.DB, {}).catch(() => []),
-  loadIndicatorSparks(env.DB).catch(() => new Map()),
-  commitmentIndicatorLinks(env.DB).catch(() => new Map<string, string>()),
-  loadLegislatureEvents(env.DB).catch(() => []),
-]);
 const today = todayMadrid();
-const clock = legislatureClock(legEvents, today);
-const sparkFor = (id: string) => {
-  const i = links.get(id);
-  const s = i ? sparks.get(i) : undefined;
-  return s?.svg ? s : undefined;
-};
-const counts = countByStatus(commitments);
-const parties = [...new Set(commitments.flatMap((c) => c.parties.split(',').map((p) => p.trim())))].sort();
+let failed = false;
+const safe = <T,>(p: Promise<T>, empty: T) => p.catch((e) => { console.error('portada', e); failed = true; return empty; });
+const [items, sparks, clock, news] = await Promise.all([
+  safe(cachedCommitments(env.DB), []), safe(cachedSparks(env.DB), new Map()), safe(loadClock(env.DB, today), null), safe(loadNews(env.DB, 30), []),
+]);
+const dated = await safe(loadDatedPromises(env.DB, items), []);
+const governing = isGoverning(clock);
+const parties = partyNames(items);
 const barometer = currentBarometer(import.meta.env.DEV);
+const cats = [...new Map(items.map((i) => [i.category_id, i.category_name])).entries()];
+const topics = barometer
+  ? concernBlocks(barometer.data, items, cats.map(([id]) => id)).slice(0, 8).map((b) => ({ id: b.categoryId, concern: b.area?.espana ?? null, items: b.items }))
+  : cats.slice(0, 8).map(([id]) => ({ id, concern: null, items: items.filter((i) => i.category_id === id) }));
+const key = KEY_INDICATORS.map((id) => sparks.get(id)).filter((s) => !!s);
 
-// Temas con compromisos publicados, en el orden oficial de áreas.
-const topics = status.categories
-  .map((cat) => ({ ...cat, items: commitments.filter((c) => c.category_id === cat.id) }))
-  .filter((t) => t.items.length > 0);
-// «El estado del país en datos»: indicadores por área, primero las que más preocupan según el CIS.
-const areaOrder = [
-  ...(barometer ? concernBlocks(barometer.data, commitments, status.categories.map((c) => c.id)).map((b) => b.categoryId) : []),
-  ...status.categories.map((c) => c.id),
-].filter((id, i, a) => a.indexOf(id) === i);
-const indicatorGroups = areaOrder
-  .map((id) => ({ id, name: status.categories.find((c) => c.id === id)?.name ?? id, items: [...sparks.values()].filter((s) => s.categoryId === id) }))
-  .filter((g) => g.items.length > 0);
-const allEvaluable = counts.length === 1 && counts[0]?.status === 'no_evaluable';
+/** Dato grande de cada promesa con fecha o cifra. */
+function big(d: DatedPromise): string {
+  if (d.objetivo) return d.objetivo.valor === 1_000_000 ? '1 millón' : d.objetivo.valor.toLocaleString('es-ES');
+  const st = deadlineState(d.plazo!, clock?.inauguration ?? null, today);
+  if (governing && st.expired) return 'Plazo vencido';
+  if (governing && st.daysLeft !== null) return `Quedan ${st.daysLeft.toLocaleString('es-ES')} días`;
+  if ('dias' in d.plazo!) return `${d.plazo.dias} días`;
+  if ('meses' in d.plazo!) return `${d.plazo.meses} meses`;
+  return `Hasta ${d.plazo!.fecha.slice(0, 4)}`;
+}
+const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.public_code === d.code)! }));
 ---
-<Base title="AuditaGobierno · Promesas. Datos. Resultados." current="inicio">
-  {status.database === 'error' && (
-    <p role="alert" class="panel alert"><strong>No se ha podido consultar la base de datos.</strong> Inténtelo más tarde.</p>
-  )}
+<Base title="AuditaGobierno · ¿Cumplen lo que prometieron?" description={`${items.length || 'Las'} promesas electorales, una a una: cuáles se cumplen y cuáles no, con datos oficiales.`} current="inicio">
+  {failed && <p role="alert" class="panel alert"><strong>No se han podido cargar todos los datos.</strong> Inténtelo más tarde.</p>}
 
   <section class="hero">
-    <div class="hero-text">
-      <p class="kicker">Auditoría independiente de compromisos políticos</p>
-      <h1>Promesas. Datos. Resultados.</h1>
-      <p class="lead">Qué prometieron los partidos del Gobierno, qué se ha hecho y qué dicen los datos oficiales.</p>
-    </div>
-    <div class="panel hero-status">
-      {commitments.length === 0 ? (
-        <p class="empty" data-testid="empty-commitments">
-          Todavía no hay compromisos publicados. Cada compromiso se publica solo cuando una persona ha comprobado la fuente
-          original y aprobado la ficha.
-        </p>
-      ) : (
-        <>
-          <p class="hero-count"><span>{commitments.length}</span> compromisos en seguimiento</p>
-          <StatusBar counts={counts} label="Estado de los compromisos" />
-          {allEvaluable && (
-            <p class="small muted">
-              Aún no se puede evaluar ninguno: la evaluación empieza cuando el nuevo Gobierno tome posesión, según el BOE.
-              «No evaluable» no significa incumplido.
-            </p>
-          )}
-        </>
-      )}
-    </div>
+    <h1>¿Cumplen lo que prometieron?</h1>
+    <p>Un cuadrado, una promesa. {governing ? 'El color dice cómo va.' : 'Se irán coloreando cuando haya Gobierno.'}</p>
   </section>
 
-  {clock && <LegislatureClock clock={clock} today={today} />}
-
-  <div class="stats">
-    <div class="stat"><span class="stat-label">Compromisos publicados</span><span class="stat-value">{status.commitmentsPublished}</span><span class="stat-sub">con cita y fuente original</span></div>
-    <a class="stat stat-link" href="/comparador"><span class="stat-label">Partidos</span><span class="stat-value">{parties.length}</span><span class="stat-sub">{parties.join(' · ') || '—'} · ver el comparador</span></a>
-    <div class="stat"><span class="stat-label">Indicadores oficiales</span><span class="stat-value">{status.indicatorsPublished}</span><span class="stat-sub">INE y Eurostat</span></div>
-    <div class="stat"><span class="stat-label">Datos actualizados</span><span class="stat-value small-value">{formatDate(status.lastObservationCapturedAt) ?? 'Sin datos'}</span><span class="stat-sub">captura automática diaria</span></div>
-  </div>
-
-  {barometer ? (
-    <section class="concerns" aria-labelledby="preocupa">
-      <h2 id="preocupa">Lo que más preocupa</h2>
-      {barometer.pending && (
-        <p class="pending" role="note">Pendiente de aprobación: este bloque solo se ve en el ordenador de desarrollo hasta que el propietario apruebe las cifras.</p>
-      )}
-      <p class="muted small">
-        Cada tema con compromisos, ordenado por lo que preocupa según el barómetro del CIS: como problema de España
-        <span class="key s1" aria-hidden="true"></span> y como problema que afecta personalmente <span class="key s2" aria-hidden="true"></span>.
-      </p>
-      {concernBlocks(barometer.data, commitments, status.categories.map((c) => c.id)).map((blk) => (
-        <ConcernBlock
-          categoryId={blk.categoryId}
-          categoryName={status.categories.find((c) => c.id === blk.categoryId)?.name ?? blk.categoryId}
-          area={blk.area}
-          ageGroups={barometer.data.grupos_edad}
-          items={blk.items}
-          sparkFor={sparkFor}
-          indicators={[...sparks.values()].filter((s) => s.categoryId === blk.categoryId)}
-          ageScaleMax={Math.max(...barometer.data.areas.flatMap((a) => a.personal_por_edad.map((v) => v ?? 0)))}
-        />
-      ))}
-      <p class="source">
-        Fuente: {barometer.data.fuente}, {barometer.data.titulo} (estudio {barometer.data.estudio}). Trabajo de campo:
-        {' '}{barometer.data.trabajo_de_campo.toLowerCase()}. Publicado el {formatDate(barometer.data.publicado)}.
-        {' '}{barometer.data.medida}. Documentos: {barometer.data.documentos.map((d, i) => <>{i > 0 && ' · '}<a href={d.url} rel="noopener" target="_blank">{d.titulo.toLowerCase()}</a></>)}.
-        La relación entre cada tema y la categoría del CIS es un criterio propio: <a href="/metodologia#portada">cómo se elige</a>.
-      </p>
-    </section>
+  {items.length === 0 ? (
+    <p class="empty" data-testid="empty-commitments">Todavía no hay promesas publicadas.</p>
   ) : (
-    commitments.length > 0 && (
-      <section aria-labelledby="compromisos">
-        <h2 id="compromisos">Compromisos</h2>
-        <div class="grid">{commitments.map((c) => <CommitmentCard item={c} spark={sparkFor(c.id)} />)}</div>
-      </section>
-    )
+    <div class="boards">{parties.map((p) => <Scoreboard party={p} counts={countByStatus(ofParty(items, p))} governing={governing} />)}</div>
   )}
 
-  {!barometer && topics.length > 0 && (
-    <section aria-labelledby="temas">
-      <h2 id="temas">Todos los temas</h2>
-      <div class="grid topics">
-        {topics.map((t) => (
-          <a class="topic" href={`/compromisos?categoria=${t.id}`}>
-            <Illustration category={t.id} class="topic-illus" size={96} />
-            <h3>{t.name}</h3>
-            <span class="topic-n">{t.items.length} compromiso{t.items.length === 1 ? '' : 's'}</span>
-            <StatusBar counts={countByStatus(t.items)} legend={false} size="sm" label={`Estado de los compromisos de ${t.name}`} />
-          </a>
-        ))}
-      </div>
+  {clock && <Steps clock={clock} today={today} />}
+
+  <NewsWidget items={news} today={today} />
+
+  {datedCards.length > 0 && (
+    <section aria-labelledby="fecha">
+      <div class="sec-head"><h2 id="fecha">Promesas con fecha o cifra</h2><a href="/compromisos">Ver todas</a></div>
+      <div class="grid wide">{datedCards.map(({ d, item }) => <CommitmentCard item={item} governing={governing} big={big(d)} />)}</div>
     </section>
   )}
 
-  <section aria-labelledby="indicadores">
-    <h2 id="indicadores">El estado del país en datos</h2>
-    <p class="muted small">Todos los indicadores oficiales, agrupados por tema y en el orden de lo que más preocupa según el CIS. Cada uno enlaza a su ficha con la fuente y la serie completa.</p>
-    {sparks.size === 0 ? (
-      <p class="empty" data-testid="empty-indicators">Todavía no hay indicadores oficiales publicados.</p>
-    ) : (
-      <>
-        {indicatorGroups.map((g) => (
-          <>
-            <h3 class="ind-area">{g.name} <span class="muted">· {g.items.length}</span></h3>
-            <div class="grid">{g.items.map((s) => <IndicatorCard spark={s} />)}</div>
-          </>
-        ))}
-        <p class="notice">{CAUSALITY_NOTICE}</p>
-      </>
-    )}
-  </section>
+  {topics.length > 0 && (
+    <section aria-labelledby="temas">
+      <div class="sec-head"><h2 id="temas">{barometer ? 'Lo que más preocupa' : 'Temas'}</h2><a href="/temas">Todos los temas</a></div>
+      <div class="grid topics">{topics.map((t) => <TopicCard id={t.id} name={cats.find(([id]) => id === t.id)?.[1] ?? t.id} counts={countByStatus(t.items)} concern={t.concern} governing={governing} />)}</div>
+      {barometer && <p class="src">{barometer.pending && 'Pendiente de aprobación (solo se ve en desarrollo). '}% de personas que lo citan como problema de España. Fuente: <a href={barometer.data.url} rel="noopener" target="_blank">CIS, {barometer.data.titulo}</a>, {formatDate(barometer.data.publicado)}. <a href="/metodologia#portada">Cómo se elige</a>.</p>}
+    </section>
+  )}
 
-  <section class="panel transparency">
-    <h2>Cómo trabajamos</h2>
-    <ul>
-      <li><a href="/comparador">Comparador</a>: los compromisos de cada partido, área por área.</li>
-      <li><a href="/metodologia">Metodología</a>: qué es un compromiso, cómo se verifica y cómo se evalúa.</li>
-      <li><a href="/fuentes">Fuentes vigiladas</a>: organismos oficiales consultados y su última revisión ({formatDate(status.lastSourceCheckAt) ?? 'pendiente'}).</li>
-      <li><a href="/buzon">Buzón ciudadano</a>: envíenos una promesa que falta, otra declaración o un error, con su fuente.</li>
-      <li><a href="/datos">Datos abiertos</a>: todo lo publicado, en CSV y JSON, con licencia CC BY 4.0.</li>
-      <li><a href="/correcciones">Correcciones</a>: todo error corregido queda a la vista.</li>
-    </ul>
+  {key.length > 0 && (
+    <section aria-labelledby="datos">
+      <div class="sec-head"><h2 id="datos">{governing ? 'Cómo va España' : 'El punto de partida'}</h2><a href="/indicadores">Todos los datos</a></div>
+      <p class="src">{governing ? 'Que un dato suba o baje no demuestra por sí solo que sea por el Gobierno.' : 'Así está España antes del nuevo Gobierno: estos datos no son mérito ni culpa suya.'}</p>
+      <div class="grid wide">{key.map((s) => <IndicatorCard spark={s} name={SHORT_NAME[s.indicatorId]} />)}</div>
+    </section>
+  )}
+
+  <section class="how" aria-labelledby="como">
+    <h2 id="como">Cómo funciona</h2>
+    <ol>
+      <li><b>1</b><span><strong>Prometen</strong> Cita exacta, con su página.</span></li>
+      <li><b>2</b><span><strong>Comprobamos</strong> BOE y datos oficiales.</span></li>
+      <li><b>3</b><span><strong>Usted lo comparte</strong> A favor o en contra: el dato es el mismo.</span></li>
+    </ol>
+    <p><a href="/metodologia">Metodología</a> · <a href="/preguntas-frecuentes">Preguntas frecuentes</a> · <a href="/buzon">Avisar de un error o de una promesa que falta</a></p>
+    <ShareButton size="lg" card="marcador" url="/" text="¿Cumplen lo que prometieron? Todas las promesas, una a una." label="Compartir esta web" />
   </section>
 </Base>
 
 <style>
   .alert { margin-top: 16px; }
-  .stat-link { color: var(--text); text-decoration: none; }
-  .stat-link:hover, .stat-link:focus-visible { border-color: var(--line-strong); color: var(--text); }
-  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 28px 0 20px; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0 8px; }
-  .lead { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 36ch; }
-  .hero-count { margin: 0 0 10px; color: var(--muted); }
-  .hero-count span { font-family: var(--serif); font-size: 2rem; color: var(--text); margin-right: 4px; }
-  .small-value { font-size: 1.15rem !important; padding: 8px 0 6px; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
-
-  .pending { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px 12px; color: var(--muted); font-size: 0.88rem; }
-  .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
-  .key.s1 { background: var(--c-s1); }
-  .key.s2 { background: var(--c-s2); }
-  .source { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
-
-  .topic { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 16px; min-height: 120px; box-sizing: border-box;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; }
-  .topic:hover, .topic:focus-visible { border-color: var(--line-strong); color: var(--text); }
-  .topic > :global(.topic-illus) { position: absolute; right: -10px; top: -8px; color: var(--illus); }
-  .topic > :not(:global(.topic-illus)) { position: relative; }
-  .topic-n { font-size: 0.85rem; color: var(--muted); margin-bottom: auto; }
-  .transparency { margin-top: 40px; }
-  .ind-area { font-size: 1.05rem; margin: 22px 0 8px; }
-  .ind-area .muted { font-weight: 400; }
-  .transparency ul { margin: 0; padding-left: 18px; }
+  .hero { padding: 26px 0 16px; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0; }
+  .hero p { margin: 6px 0 0; font-size: 1.1rem; color: var(--muted); }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin-bottom: 14px; }
+  .topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+  @media (min-width: 900px) { .topics { grid-template-columns: repeat(4, 1fr); } }
+  .src { font-size: 0.85rem; color: var(--muted); margin: 10px 0; }
+  .how { margin-top: 44px; text-align: center; }
+  .how ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; text-align: left; }
+  .how li { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .how li b { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 1.3rem; }
+  .how li strong { display: block; font-size: 1.1rem; }
+  .how li span { color: var(--muted); font-size: 0.92rem; }
+  .how li strong { color: var(--text); }
 </style>

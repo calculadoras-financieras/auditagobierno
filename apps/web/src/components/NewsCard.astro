@@ -1,0 +1,25 @@
+---
+// Una noticia publicada: titular propio, medio y enlace. Los avances llevan además a la promesa.
+import ShareButton from './ShareButton.astro';
+import { newsDay, type NewsItem } from '../lib/news.ts';
+interface Props { item: NewsItem; today: string }
+const { item: n, today } = Astro.props;
+---
+<article class="news">
+  <p class="meta"><b>{newsDay(n.news_date, today)}</b> · {n.source_name}{n.source_kind === 'prensa' && <span class="kind"> · prensa</span>}{n.source_kind === 'oficial' && <span class="kind"> · fuente oficial</span>}</p>
+  <h3><a href={n.source_url} rel="noopener" target="_blank">{n.headline}</a></h3>
+  {n.public_code && <p class="to"><a href={`/compromisos/${n.public_code}`}>Ver la promesa</a></p>}
+  <ShareButton size="icon" card={`noticia/${n.id}`} url={n.public_code ? `/compromisos/${n.public_code}` : '/noticias'} text={n.headline} />
+</article>
+<style>
+  .news { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .news:first-child { border-top: 0; padding-top: 0; }
+  .news > * { grid-column: 1; }
+  .news > :global(.share) { grid-column: 2; grid-row: 1 / span 3; }
+  .meta { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .meta b { color: var(--accent); }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin-top: 2px; letter-spacing: 0; }
+  h3 a { color: var(--text); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .to { margin: 4px 0 0; font-size: 0.88rem; }
+</style>

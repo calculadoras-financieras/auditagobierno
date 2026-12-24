@@ -1,0 +1,27 @@
+---
+// Botón «Compartir»: abre la ventana con la imagen lista (ShareDialog). Sin JavaScript es un enlace normal a la imagen.
+interface Props {
+  /** Ruta de la imagen sin /tarjeta/ ni .svg, p. ej. «promesa/PP-VIV-0001». */
+  card: string;
+  /** Página que se comparte con la imagen. */
+  url: string;
+  /** Frase que acompaña a la imagen. */
+  text: string;
+  label?: string;
+  size?: 'icon' | 'md' | 'lg';
+}
+const { card, url, text, label = 'Compartir', size = 'md' } = Astro.props;
+---
+<a class:list={['share', size]} href={`/tarjeta/${card}.svg`} data-share data-url={url} data-text={text} rel="nofollow" aria-label={size === 'icon' ? `Compartir: ${text}` : undefined} title={size === 'icon' ? 'Compartir' : undefined}>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" /></svg>
+  {size !== 'icon' && <span>{label}</span>}
+</a>
+
+<style>
+  .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; font-weight: 600; font-size: 0.92rem; text-decoration: none; background: var(--accent); color: var(--bg); position: relative; z-index: 2; white-space: nowrap; }
+  .share:hover { background: var(--text); color: var(--bg); }
+  .share.lg { min-height: 48px; padding: 0 22px; font-size: 1.02rem; }
+  .share.icon { width: 40px; padding: 0; background: var(--surface-2); color: var(--text); border: 1px solid var(--line-strong); }
+  .share.icon:hover { background: var(--accent); color: var(--bg); }
+  @media print { .share { display: none; } }
+</style>

@@ -1,0 +1,26 @@
+---
+// Un tema: dibujo, nombre, cuánto preocupa (CIS) y cómo van sus promesas.
+import Illustration from './Illustration.astro';
+import StatusBar from './StatusBar.astro';
+import { fmtNumber } from '../lib/chart.ts';
+interface Props { id: string; name: string; counts: { status: string; n: number }[]; concern?: number | null; governing: boolean }
+const { id, name, counts, concern = null, governing } = Astro.props;
+const n = counts.reduce((s, c) => s + c.n, 0);
+---
+<a class="topic" href={`/temas/${id}`}>
+  <Illustration category={id} class="topic-illus" size={56} />
+  <h3>{name}</h3>
+  {concern !== null && <><span class="cbar" aria-hidden="true"><span style={`width: ${concern}%`}></span></span><span class="c">Preocupa al <b>{fmtNumber(concern, 1)} %</b></span></>}
+  <span class="n"><b>{n}</b> {n === 1 ? 'promesa' : 'promesas'}</span>
+  {governing && <StatusBar counts={counts} legend={false} size="sm" label={`Promesas de ${name}`} />}
+</a>
+<style>
+  .topic { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; min-width: 0; }
+  .topic:hover { border-color: var(--accent); color: var(--text); }
+  .topic > :global(.topic-illus) { color: var(--accent); }
+  .topic h3 { font-family: var(--sans); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; overflow-wrap: anywhere; }
+  .cbar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .cbar span { display: block; height: 100%; background: var(--c-s1); border-radius: 4px; }
+  .c, .n { font-size: 0.85rem; color: var(--muted); }
+  .c b, .n b { color: var(--text); }
+</style>

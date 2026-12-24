@@ -1,35 +1,34 @@
 ---
-// Panel de un indicador oficial: último dato grande, minigráfica de 5 años y organismo.
+// Tarjeta de un dato oficial: cifra grande, cuánto era hace un año y la línea de los últimos 5 años.
 import Illustration from './Illustration.astro';
+import ShareButton from './ShareButton.astro';
 import type { SparkInfo } from '../lib/panels.ts';
-
-interface Props {
-  spark: SparkInfo;
-  provisional?: boolean;
-}
-const { spark: s, provisional = false } = Astro.props;
+interface Props { spark: SparkInfo; name?: string }
+const { spark: s, name } = Astro.props;
+const showUnit = !s.unit.startsWith('%');
+const arrow = s.trend === 1 ? '▲' : s.trend === -1 ? '▼' : '=';
 ---
-<a class="icard" href={`/indicadores/${s.indicatorId}`}>
+<article class="icard">
   <Illustration category={s.categoryId} class="icard-illus" size={110} />
-  <span class="kicker">{s.organism}</span>
-  <h3 class="icard-title">{s.name}</h3>
-  <span class="icard-value">{s.value}</span>
-  <span class="icard-period">{s.period}{provisional ? ' · provisional' : ''}</span>
+  <h3><a href={`/indicadores/${s.indicatorId}`}>{name ?? s.name}</a></h3>
+  <p class="icard-value">{s.value}{showUnit && <small> {s.unit}</small>}</p>
+  <p class="icard-ago">{s.yearAgo ? <><span aria-hidden="true">{arrow}</span> Hace un año: <b>{s.yearAgo.value}</b></> : ' '}</p>
   <Fragment set:html={s.svgWide} />
-  <span class="icard-foot">Últimos 5 años</span>
-</a>
-
+  <p class="icard-foot"><span>{s.period}{s.provisional ? ' · provisional' : ''} · {s.organism}</span>
+    <ShareButton size="icon" card={`dato/${s.indicatorId}`} url={`/indicadores/${s.indicatorId}`} text={`${name ?? s.name}: ${s.value}${showUnit ? ` ${s.unit}` : ''} (${s.period}). Fuente: ${s.organism}.`} /></p>
+</article>
 <style>
-  .icard {
-    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 16px; box-sizing: border-box;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none;
-  }
-  .icard:hover, .icard:focus-visible { border-color: var(--line-strong); color: var(--text); }
-  .icard > :global(.icard-illus) { position: absolute; right: -12px; top: -10px; color: var(--illus); pointer-events: none; }
-  .icard > :not(:global(.icard-illus)) { position: relative; }
-  .icard-title { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; padding-right: 60px; }
-  .icard-value { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-top: 6px; }
-  .icard-period { font-size: 0.8rem; color: var(--muted); }
-  .icard :global(.spark) { width: 100%; height: auto; margin-top: 8px; }
-  .icard-foot { font-size: 0.72rem; color: var(--muted); }
+  .icard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+  .icard:hover, .icard:focus-within { border-color: var(--line-strong); }
+  .icard > :global(.icard-illus) { position: absolute; right: -14px; top: -10px; color: var(--illus); pointer-events: none; }
+  .icard > p { position: relative; }
+  .icard h3 { font-family: var(--sans); font-weight: 600; font-size: 1rem; line-height: 1.3; padding-right: 50px; letter-spacing: 0; }
+  .icard h3 a { color: var(--text); text-decoration: none; }
+  .icard h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .icard-value { margin: 4px 0 0; font-size: 2.1rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .icard-value small { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .icard-ago { margin: 0; font-size: 0.88rem; color: var(--muted); }
+  .icard-ago b { color: var(--text); }
+  .icard :global(.spark) { width: 100%; height: auto; margin-top: 6px; }
+  .icard-foot { margin: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
 </style>

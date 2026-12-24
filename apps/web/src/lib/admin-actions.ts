@@ -17,6 +17,7 @@ export type ActionName =
   | 'aceptar_candidato' | 'rechazar_candidato' | 'duplicado_candidato'
   | 'aceptar_medida' | 'rechazar_medida' | 'declaracion_existente' | 'separar_repeticion'
   | 'moderar_sugerencia' | 'borrar_datos_sugerencia' | 'corregir_dato' | 'publicar_lote' | 'criterio_candidato' | 'revisar_publicacion'
+  | 'publicar_noticia' | 'descartar_noticia' | 'retirar_noticia'
   | 'anotar_hito' | 'tarea_hecha' | 'aprobar_evaluacion' | 'rechazar_evaluacion';
 
 export interface ActionInput {
@@ -289,6 +290,26 @@ export async function performAction(db: D1Database, user: AdminUser, input: Acti
           audit(user, 'aprobar_evaluacion', 'evaluations', ev.id, `${ev.status}. ${nota}`.trim()),
         ]);
         return { ok: true, message: `Evaluación de ${ev.public_code} aprobada: el compromiso pasa a «${ev.status.replaceAll('_', ' ')}».` };
+      }
+      case 'publicar_noticia':
+      case 'descartar_noticia':
+      case 'retirar_noticia': {
+        // Noticias (0025): la búsqueda diaria deja borradores; una persona los publica (puede retocar el titular), descarta o retira.
+        const deny = needApprover(); if (deny) return deny;
+        if (!UUID.test(objetivo)) return { ok: false, message: 'Noticia no válida.' };
+        const n = await db.prepare('SELECT status, headline FROM news_items WHERE id = ?').bind(objetivo).first<{ status: string; headline: string }>();
+        if (!n) return { ok: false, message: 'La noticia no existe.' };
+        const from = accion === 'retirar_noticia' ? 'publicada' : 'pendiente';
+        if (n.status !== from) return { ok: false, message: `Esa noticia ya no está ${from}.` };
+        if (accion === 'retirar_noticia' && nota.trim().length < 5) return { ok: false, message: 'Indica por qué se retira la noticia.' };
+        const status = accion === 'publicar_noticia' ? 'publicada' : accion === 'descartar_noticia' ? 'descartada' : 'retirada';
+        const headline = accion === 'publicar_noticia' ? ((input.extra['titular'] ?? '').replace(/\s+/g, ' ').trim() || n.headline) : n.headline;
+        if (headline.length < 10 || headline.length > 200) return { ok: false, message: 'El titular debe tener entre 10 y 200 caracteres.' };
+        await run(db, [
+          `UPDATE news_items SET status = ${sqlValue(status)}, headline = ${sqlValue(headline)}, approved_by = ${sqlValue(user.id)}, approved_at = ${now}, decision_note = ${sqlValue(nota.trim().slice(0, 1000) || null)} WHERE id = ${sqlValue(objetivo)} AND status = ${sqlValue(from)};`,
+          audit(user, accion, 'news_items', objetivo, `${headline}. ${nota}`.trim()),
+        ]);
+        return { ok: true, message: `Noticia ${status}.` };
       }
       case 'tarea_hecha': {
         // Tareas periódicas del propietario: «Hecho» queda registrado (no se puede deshacer ni borrar).

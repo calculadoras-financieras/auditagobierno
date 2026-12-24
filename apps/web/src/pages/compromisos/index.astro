@@ -1,82 +1,82 @@
 ---
-// Catálogo público de compromisos en paneles, con filtros (partido, área, estado, tipo). Funciona sin JavaScript.
+// Todas las promesas: buscador, botones rápidos por partido y estado, y el resto de filtros plegado. Funciona sin JavaScript.
 import { env } from 'cloudflare:workers';
-import { EVALUATION_STATUSES, COMMITMENT_TYPES } from '@ag/core';
+import { COMMITMENT_TYPES } from '@ag/core';
 import Base from '../../layouts/Base.astro';
 import CommitmentCard from '../../components/CommitmentCard.astro';
-import StatusBar from '../../components/StatusBar.astro';
-import { cleanFilters, filterOptions, listCommitments, TYPE_LABEL } from '../../lib/commitments.ts';
-import { commitmentSparks } from '../../lib/panels.ts';
-import { countByStatus, statusLabel } from '../../lib/status-style.ts';
+import { cleanFilters, filterCommitments, TYPE_LABEL, type Filters } from '../../lib/commitments.ts';
+import { cachedCommitments, isGoverning, loadClock, partyNames, partySlug } from '../../lib/overview.ts';
+import { partyName, simpleLabel } from '../../lib/simple-status.ts';
+import { countByStatus } from '../../lib/status-style.ts';
 
 const filters = cleanFilters(Astro.url.searchParams);
-const [items, options, sparks] = await Promise.all([
-  listCommitments(env.DB, filters),
-  filterOptions(env.DB),
-  commitmentSparks(env.DB).catch(() => new Map()),
-]);
+const [all, clock] = await Promise.all([cachedCommitments(env.DB), loadClock(env.DB)]);
+const governing = isGoverning(clock);
+const items = filterCommitments(all, filters);
+const PAGE = 24;
+const pages = Math.max(1, Math.ceil(items.length / PAGE));
+const page = Math.min(pages, Math.max(1, Number(Astro.url.searchParams.get('pagina')) || 1));
 const anyFilter = Object.values(filters).some(Boolean);
-const catName = options.categories.find((c) => c.id === filters.categoria)?.name;
+const cats = [...new Map(all.map((c) => [c.category_id, c.category_name]))];
+const statuses = countByStatus(all);
+// El orden de los parámetros es siempre el mismo que en lib/page-cache.ts (dirección canónica).
+const link = (over: Partial<Filters> & { pagina?: number }) => {
+  const f = { ...filters, ...over };
+  const p = new URLSearchParams();
+  for (const k of ['partido', 'categoria', 'estado', 'tipo', 'q'] as const) if (f[k]) p.set(k, f[k]!);
+  if (over.pagina && over.pagina > 1) p.set('pagina', String(over.pagina));
+  return `/compromisos${p.size ? `?${p}` : ''}`;
+};
 ---
-<Base title="Compromisos · AuditaGobierno" current="compromisos">
-  <div class="head">
-    <div>
-      <p class="kicker">Compromisos políticos</p>
-      <h1>{catName ?? 'Qué prometieron'}</h1>
-      <p class="lead">Cada panel es una promesa con su cita literal y su fuente. Pulse en uno para ver la explicación completa.</p>
-    </div>
-    {items.length > 0 && (
-      <div class="panel head-status">
-        <p class="count"><span>{items.length}</span> compromiso{items.length === 1 ? '' : 's'}{anyFilter ? ' con estos filtros' : ''}</p>
-        <StatusBar counts={countByStatus(items)} label="Estado de los compromisos mostrados" />
-      </div>
-    )}
-  </div>
-
-  <form class="filters panel" method="get" action="/compromisos">
-    <label>Partido
-      <select name="partido">
-        <option value="">Todos</option>
-        {options.parties.map((p) => <option value={p.id} selected={filters.partido === p.id}>{p.acronym} ({p.n})</option>)}
-      </select>
-    </label>
-    <label>Área
-      <select name="categoria">
-        <option value="">Todas</option>
-        {options.categories.map((c) => <option value={c.id} selected={filters.categoria === c.id}>{c.name} ({c.n})</option>)}
-      </select>
-    </label>
-    <label>Estado
-      <select name="estado">
-        <option value="">Todos</option>
-        {EVALUATION_STATUSES.map((s) => <option value={s} selected={filters.estado === s}>{statusLabel(s)}</option>)}
-      </select>
-    </label>
-    <label>Tipo
-      <select name="tipo">
-        <option value="">Todos</option>
-        {COMMITMENT_TYPES.map((t) => <option value={t} selected={filters.tipo === t}>{TYPE_LABEL[t]}</option>)}
-      </select>
-    </label>
-    <button type="submit" class="btn-primary">Filtrar</button>
-    {anyFilter && <a href="/compromisos">Quitar filtros</a>}
+<Base title="Todas las promesas · AuditaGobierno" current="compromisos" description="Busque cualquier promesa y vea si se ha cumplido.">
+  <h1>{cats.find(([id]) => id === filters.categoria)?.[1] ?? 'Todas las promesas'}</h1>
+  <form class="search" method="get" action="/compromisos" role="search">
+    <input type="text" name="q" value={filters.q ?? ''} placeholder="Buscar: vivienda, impuestos, sanidad…" aria-label="Buscar una promesa" minlength="2" maxlength="60" />
+    <button type="submit" class="btn-primary">Buscar</button>
+    {filters.partido && <input type="hidden" name="partido" value={filters.partido} />}
+    {filters.categoria && <input type="hidden" name="categoria" value={filters.categoria} />}
+    {filters.estado && <input type="hidden" name="estado" value={filters.estado} />}
   </form>
-
-  {items.length === 0 ? (
-    <p class="empty">
-      {anyFilter ? 'Ningún compromiso publicado cumple estos filtros.' : 'Todavía no hay compromisos publicados. Están en preparación a partir de los programas electorales oficiales y se publicarán tras su revisión humana.'}
-    </p>
-  ) : (
-    <div class="grid">{items.map((c) => <CommitmentCard item={c} spark={sparks.get(c.id)} />)}</div>
+  <nav class="pills" aria-label="Partido">
+    <a href={link({ partido: undefined })} aria-current={!filters.partido ? 'true' : undefined}>Todos</a>
+    {partyNames(all).map((p) => <a href={link({ partido: partySlug(p) })} aria-current={filters.partido === partySlug(p) ? 'true' : undefined}>{partyName(p)}</a>)}
+    {statuses.length > 1 && <span class="sep" aria-hidden="true"></span>}
+    {statuses.length > 1 && statuses.map((s) => <a href={link({ estado: filters.estado === s.status ? undefined : s.status })} aria-current={filters.estado === s.status ? 'true' : undefined}>{simpleLabel(s.status, governing)} · {s.n}</a>)}
+  </nav>
+  <details class="filters" open={!!filters.tipo}>
+    <summary>Más filtros</summary>
+    <form method="get" action="/compromisos">
+      {filters.partido && <input type="hidden" name="partido" value={filters.partido} />}
+      <label>Tema <select name="categoria"><option value="">Todos</option>{cats.map(([id, n]) => <option value={id} selected={filters.categoria === id}>{n}</option>)}</select></label>
+      {filters.estado && <input type="hidden" name="estado" value={filters.estado} />}
+      <label>Tipo <select name="tipo"><option value="">Todos</option>{COMMITMENT_TYPES.map((t) => <option value={t} selected={filters.tipo === t}>{TYPE_LABEL[t]}</option>)}</select></label>
+      <button type="submit">Aplicar</button>
+    </form>
+  </details>
+  <p class="count"><b>{items.length}</b> {items.length === 1 ? 'promesa' : 'promesas'}{anyFilter && <> · <a href="/compromisos">Quitar filtros</a></>}</p>
+  {items.length === 0
+    ? <p class="empty">{anyFilter ? 'Ninguna promesa coincide. Pruebe con otra palabra.' : 'Todavía no hay promesas publicadas.'}</p>
+    : <div class="grid wide">{items.slice((page - 1) * PAGE, page * PAGE).map((c) => <CommitmentCard item={c} governing={governing} />)}</div>}
+  {pages > 1 && (
+    <nav class="pager" aria-label="Páginas">
+      {page > 1 ? <a class="btn" rel="prev" href={link({ pagina: page - 1 })}>← Anterior</a> : <span></span>}
+      <span>{page} de {pages}</span>
+      {page < pages ? <a class="btn" rel="next" href={link({ pagina: page + 1 })}>Siguiente →</a> : <span></span>}
+    </nav>
   )}
 </Base>
-
 <style>
-  .head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: end; padding: 24px 0 8px; }
-  @media (max-width: 760px) { .head { grid-template-columns: 1fr; } }
-  .lead { color: var(--muted); margin: 0; }
-  .count { margin: 0 0 8px; color: var(--muted); }
-  .count span { font-family: var(--serif); font-size: 1.8rem; color: var(--text); margin-right: 4px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0 20px; padding: 12px 16px; }
-  .filters label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 4px; }
+  .search { display: flex; gap: 8px; margin: 10px 0 14px; }
+  .search input[type='text'] { flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; font-size: 1.05rem; padding: 0 16px; border-radius: 999px; }
+  .search button { border-radius: 999px; padding: 0 20px; font-weight: 600; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.92rem; }
+  .pills a[aria-current] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .sep { width: 1px; background: var(--line-strong); margin: 6px 4px; }
+  .filters { margin: 12px 0; font-size: 0.92rem; }
+  .filters summary { cursor: pointer; color: var(--muted); }
+  .filters form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+  .count { color: var(--muted); } .count b { color: var(--text); font-size: 1.3rem; }
+  .pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 20px; }
+  .pager > :last-child { justify-self: end; } .pager > :first-child { justify-self: start; }
 </style>

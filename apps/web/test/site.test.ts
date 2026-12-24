@@ -8,6 +8,7 @@ describe('robots.txt', () => {
     expect(robotsTxt('development', 'https://x.invalid')).toContain('Disallow: /\n');
     const p = robotsTxt('production', 'https://ejemplo.invalid');
     expect(p).toContain('Disallow: /admin');
+    expect(p).toContain('Disallow: /tarjeta/');
     expect(p).toContain('Sitemap: https://ejemplo.invalid/sitemap.xml');
     expect(p).not.toMatch(/Disallow: \/\n/);
   });

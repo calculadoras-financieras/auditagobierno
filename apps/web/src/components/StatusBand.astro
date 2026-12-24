@@ -1,0 +1,15 @@
+---
+// Banda de estado: lo primero que se ve de una promesa. Color + icono + palabra (el color nunca va solo).
+import { bandColor, simpleIcon, simpleLabel } from '../lib/simple-status.ts';
+interface Props { status: string; governing: boolean; size?: 'sm' | 'xl'; label?: string }
+const { status, governing, size = 'sm', label } = Astro.props;
+---
+<span class:list={['band', size]} style={`--b: ${bandColor(status)}`}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={simpleIcon(status, governing)} />
+  <span>{label ?? simpleLabel(status, governing)}</span>
+</span>
+<style>
+  .band { display: flex; align-items: center; gap: 8px; background: var(--b); color: #fff; font-weight: 700; padding: 8px 14px; font-size: 1rem; line-height: 1.2; }
+  .band svg { width: 1.3em; height: 1.3em; flex: none; }
+  .xl { font-size: clamp(1.7rem, 7vw, 3rem); padding: 16px 22px; border-radius: 14px; gap: 14px; text-transform: uppercase; letter-spacing: 0.01em; }
+</style>

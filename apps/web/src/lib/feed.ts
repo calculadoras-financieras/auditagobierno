@@ -39,13 +39,14 @@ ${entries.join('\n')}
 }
 
 export async function loadFeedItems(db: D1Database): Promise<FeedItem[]> {
-  const [ev, co, ind, hit] = await db.batch([
+  const [ev, co, ind, hit, news] = await db.batch([
     db.prepare(`SELECT e.id, c.public_code, e.status, e.justification, e.approved_at
                   FROM v_public_evaluations e JOIN v_public_commitments c ON c.id = e.commitment_id
                  ORDER BY e.approved_at DESC LIMIT 50`),
     db.prepare(`SELECT id, public_code, corrected_at, reason FROM v_public_corrections ORDER BY corrected_at DESC LIMIT 50`),
     db.prepare(`SELECT id, name, organism, published_at FROM v_public_indicators ORDER BY published_at DESC LIMIT 50`),
     db.prepare(`SELECT id, kind, event_date, status, description, approved_at FROM v_public_legislature_events ORDER BY approved_at DESC LIMIT 20`),
+    db.prepare(`SELECT id, headline, source_name, source_url, public_code, approved_at FROM v_public_news ORDER BY approved_at DESC LIMIT 30`),
   ]);
   const rows = <T,>(r: unknown) => ((r as { results?: T[] })?.results ?? []);
   const items: FeedItem[] = [];
@@ -72,6 +73,9 @@ export async function loadFeedItems(db: D1Database): Promise<FeedItem[]> {
       title: `${EVENT_LABEL[r.kind] ?? r.kind}${r.status === 'previsto' ? ' (prevista)' : ''}: ${r.event_date.split('-').reverse().join('-')}`,
       path: '/', date: r.approved_at, description: r.description, guid: `hito-${r.id}`,
     });
+  }
+  for (const r of rows<{ id: string; headline: string; source_name: string; source_url: string; public_code: string | null; approved_at: string }>(news)) {
+    items.push({ title: r.headline, path: r.public_code ? `/compromisos/${r.public_code}` : '/noticias', date: r.approved_at, description: `Fuente: ${r.source_name} (${r.source_url}).`, guid: `noticia-${r.id}` });
   }
   return items;
 }

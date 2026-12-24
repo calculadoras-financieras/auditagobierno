@@ -1,0 +1,34 @@
+---
+// Marcador de un partido: cuántas promesas, el muro de cuadraditos, las cifras y los botones de ver y compartir.
+import ShareButton from './ShareButton.astro';
+import StatusBand from './StatusBand.astro';
+import StatusTiles from './StatusTiles.astro';
+import Wall from './Wall.astro';
+import { partyName, partyThe } from '../lib/simple-status.ts';
+import { partySlug } from '../lib/overview.ts';
+interface Props { party: string; counts: { status: string; n: number }[]; governing: boolean; level?: 2 | 3; cta?: boolean; cols?: number }
+const { party, counts, governing, level = 2, cta = true, cols } = Astro.props;
+const total = counts.reduce((s, c) => s + c.n, 0);
+const H = `h${level}` as 'h2';
+const slug = partySlug(party);
+---
+<article class="panel sb">
+  <header><H>{partyName(party)}</H><p><b>{total}</b> promesas</p></header>
+  <Wall counts={counts} governing={governing} label={`Promesas de ${partyName(party)}`} cols={cols} />
+  {governing
+    ? <StatusTiles counts={counts} href={(s) => `/partidos/${slug}#${s}`} />
+    : <div class="pre"><StatusBand status="no_evaluable" governing={false} label="El contador empieza cuando haya Gobierno" /></div>}
+  <footer>
+    {cta && <a class="btn" href={`/partidos/${slug}`}>Ver las promesas</a>}
+    <ShareButton card={`partido/${slug}`} url={`/partidos/${slug}`} text={`¿Cumple ${partyThe(party)} lo que prometió? ${total} promesas, una a una.`} />
+  </footer>
+</article>
+<style>
+  .sb { display: flex; flex-direction: column; gap: 14px; }
+  .sb header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sb :is(h2, h3) { margin: 0; font-family: var(--sans); font-weight: 800; font-size: 2rem; }
+  .sb header p { margin: 0; color: var(--muted); }
+  .sb header b { font-size: 2rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .pre { border-radius: 10px; overflow: hidden; margin-top: auto; }
+  .sb footer { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

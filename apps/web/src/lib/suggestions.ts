@@ -20,15 +20,30 @@ export interface SuggestionInput {
   email: string | null;
 }
 
+/**
+ * Motivos de rechazo del formulario. En la dirección de la página solo viaja la CLAVE («motivo=corto»), nunca el texto:
+ * si viajara el texto, cualquiera podría fabricar un enlace que mostrase un mensaje falso dentro de nuestra web.
+ */
+export const VALIDATION_ERRORS: Record<string, string> = {
+  rechazado: 'No se ha podido enviar.',
+  tipo: 'Elija qué quiere enviarnos.',
+  corto: 'Explíquelo un poco más (al menos 20 caracteres).',
+  largo: 'El texto es demasiado largo (máximo 3.000 caracteres).',
+  fuente: 'El enlace a la fuente no es válido (debe empezar por https://).',
+  correo: 'El correo no es válido.',
+  acepto: 'Para dejar su correo debe aceptar que lo usemos solo para responderle.',
+};
+const fail = (code: string) => ({ ok: false as const, code, message: VALIDATION_ERRORS[code]! });
+
 /** Valida el formulario. Devuelve los datos limpios o el motivo, en lenguaje claro. */
-export function validateSuggestion(form: (k: string) => string): { ok: true; data: SuggestionInput } | { ok: false; message: string } {
+export function validateSuggestion(form: (k: string) => string): { ok: true; data: SuggestionInput } | { ok: false; code: string; message: string } {
   // Campo trampa: invisible para las personas; si viene relleno, es un programa automático.
-  if (form('web').trim() !== '') return { ok: false, message: 'No se ha podido enviar.' };
+  if (form('web').trim() !== '') return fail('rechazado');
   const kind = form('tipo');
-  if (!SUGGESTION_KINDS[kind]) return { ok: false, message: 'Elija qué quiere enviarnos.' };
+  if (!SUGGESTION_KINDS[kind]) return fail('tipo');
   const body = form('texto').trim().replace(/\r\n/g, '\n');
-  if (body.length < 20) return { ok: false, message: 'Explíquelo un poco más (al menos 20 caracteres).' };
-  if (body.length > 3000) return { ok: false, message: 'El texto es demasiado largo (máximo 3.000 caracteres).' };
+  if (body.length < 20) return fail('corto');
+  if (body.length > 3000) return fail('largo');
   const rawUrl = form('fuente').trim();
   let sourceUrl: string | null = null;
   if (rawUrl) {
@@ -37,13 +52,13 @@ export function validateSuggestion(form: (k: string) => string): { ok: true; dat
       if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('protocolo');
       sourceUrl = u.toString().slice(0, 2000);
     } catch {
-      return { ok: false, message: 'El enlace a la fuente no es válido (debe empezar por https://).' };
+      return fail('fuente');
     }
   }
   const email = form('correo').trim().toLowerCase();
   if (email) {
-    if (!EMAIL.test(email) || email.length > 254) return { ok: false, message: 'El correo no es válido.' };
-    if (form('acepto') !== 'si') return { ok: false, message: 'Para dejar su correo debe aceptar que lo usemos solo para responderle.' };
+    if (!EMAIL.test(email) || email.length > 254) return fail('correo');
+    if (form('acepto') !== 'si') return fail('acepto');
   }
   return { ok: true, data: { kind, body, sourceUrl, email: email || null } };
 }

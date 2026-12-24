@@ -34,3 +34,32 @@ export function edgeCache(): Cache | null {
   const c = (globalThis as unknown as { caches?: { default?: Cache } }).caches;
   return c?.default ?? null;
 }
+
+// ── Direcciones canónicas ──
+// Sin esto, cualquiera podía saltarse la caché añadiendo parámetros inventados (/?x=1, /?x=2…): cada variante obligaba a
+// leer miles de filas de la base de datos, y unos cientos de visitas así agotaban el cupo gratuito del día (auditoría del
+// 23-12-2026). Ahora solo se admiten los parámetros que cada página usa de verdad; con cualquier otro se redirige a la
+// dirección limpia SIN tocar la base de datos. De paso se quitan los rastreadores de las redes (fbclid, utm_source…).
+const ID = /^[a-z][a-z0-9_-]{0,39}$/;
+const ALLOWED: { path: RegExp; params: Record<string, RegExp> }[] = [
+  { path: /^\/compromisos\/?$/, params: { partido: ID, categoria: ID, estado: ID, tipo: ID, q: /^[\p{L}\p{N} .,%€-]{2,60}$/u, pagina: /^[1-9]\d?$/ } },
+  { path: /^\/indicadores\/[a-z0-9-]+\/?$/, params: { desde: /^(5|2)$/ } },
+  { path: /^\/tarjeta\//, params: { f: /^ancha$/ } },
+];
+
+/** Parámetros válidos de una dirección pública, en orden fijo; null si ya es canónica. */
+export function canonicalSearch(path: string, search: string): string | null {
+  if (search === '' || search === '?') return search === '?' ? '' : null;
+  const rules = ALLOWED.find((a) => a.path.test(path))?.params ?? {};
+  const given = new URLSearchParams(search);
+  const clean = new URLSearchParams();
+  for (const [k, re] of Object.entries(rules)) {
+    const v = given.get(k)?.trim() ?? '';
+    if (re.test(v)) clean.set(k, v);
+  }
+  const out = clean.size ? `?${clean}` : '';
+  return out === search ? null : out;
+}
+
+/** ¿Hay que comprobar la dirección? Todo lo público salvo el buzón (sus avisos viajan en la dirección). */
+export const usesCanonicalSearch = (method: string, path: string) => (method === 'GET' || method === 'HEAD') && !NEVER.some((re) => re.test(path));

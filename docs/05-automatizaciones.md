@@ -59,3 +59,12 @@ El control se copia en la tabla `indicator_refresh` en cada ejecución y el pane
 - Si un flujo falla, GitHub envía un correo al propietario.
 - Secretos: `CLOUDFLARE_API_TOKEN` (permiso único D1:Edit) y `CLOUDFLARE_ACCOUNT_ID`, guardados como secretos del repositorio (guía 02).
 - Copias de seguridad: Time Travel de D1 (comprobado); la copia externa periódica queda pendiente de decisión del propietario.
+
+## Noticias de la portada (23-12-2026)
+`npm run news-daily -w @ag/commitments -- --target staging`, cada día dentro de «Datos diarios». Lee los canales RSS de La Moncloa y Europa
+Press (Nacional) y los nombramientos ya detectados en el BOE; filtra con reglas fijas (`packages/connectors/src/news.ts`) y deja borradores
+**pendientes** en `news_items`. El propietario los publica o descarta en el panel › Noticias (también es una tarea del panel). Con
+`--file data/noticias/AAAA-MM-DD.json` carga noticias preparadas a mano, también como pendientes.
+- Los «avances en promesas» no se detectan solos: se preparan al aprobar una evaluación o una alerta del BOE.
+- La base de datos impide publicar un avance anterior a la toma de posesión.
+- Condiciones: titular propio, enlace y nombre del medio; nunca el texto. No se usan el Congreso ni EFE (rechazan programas), RTVE (canal sin actualizar) ni el Senado (limita horarios).

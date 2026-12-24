@@ -1,57 +1,43 @@
 ---
-// Panel de un compromiso: dibujo del área de fondo, partido(s), texto breve, minigráfica oficial (si hay) y estado.
+// Tarjeta de una promesa: quién, qué y, abajo del todo y en grande, cómo va. Toda la tarjeta lleva a la ficha.
 import Illustration from './Illustration.astro';
-import StatusBadge from './StatusBadge.astro';
+import ShareButton from './ShareButton.astro';
+import StatusBand from './StatusBand.astro';
 import type { CommitmentListItem } from '../lib/commitments.ts';
-import type { SparkInfo } from '../lib/panels.ts';
+import { partyName, whoPromised } from '../lib/simple-status.ts';
+import { partiesOf } from '../lib/overview.ts';
 
 interface Props {
   item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'> & { pending_review?: number };
-  spark?: SparkInfo | undefined;
+  governing: boolean;
+  /** Dato grande arriba (p. ej. «100 días»). */
+  big?: string;
 }
-const { item: c, spark } = Astro.props;
-const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean);
+const { item: c, governing, big } = Astro.props;
 ---
-<a class="ccard" href={`/compromisos/${c.public_code}`}>
-  <Illustration category={c.category_id} class="ccard-illus" size={128} />
-  <span class="ccard-top">
-    <span class="kicker">{c.category_name}</span>
-    <span class="ccard-parties">{parties.map((p) => <span class="chip">{p}</span>)}</span>
-  </span>
-  <h3 class="ccard-title">{c.normalized_text}</h3>
-  {spark ? (
-    <span class="ccard-data">
-      <Fragment set:html={spark.svg} />
-      <span class="ccard-val"><strong>{spark.value}</strong><span>{spark.name} · {spark.period}</span></span>
-    </span>
-  ) : (
-    c.deadline_text && <span class="ccard-meta">Plazo: {c.deadline_text}</span>
-  )}
-  <span class="ccard-foot"><StatusBadge status={c.evaluation_status} />{c.pending_review ? <span class="ccard-pending" title="Publicada con autorización del responsable, pendiente de su revisión">Pendiente de revisión</span> : null}<span class="ccard-code">{c.public_code}</span></span>
-</a>
-
+<article class="ccard">
+  <Illustration category={c.category_id} class="ccard-illus" size={110} />
+  <p class="ccard-top">{partiesOf(c).map((p) => <span class="chip">{partyName(p)}</span>)} <span class="ccard-cat">{c.category_name}</span></p>
+  {big && <p class="ccard-big">{big}</p>}
+  <h3><a href={`/compromisos/${c.public_code}`}>{c.normalized_text}</a></h3>
+  {!big && c.deadline_text && <p class="ccard-meta">Plazo: {c.deadline_text}</p>}
+  {c.pending_review ? <p class="ccard-meta" title="Publicada con autorización del responsable, pendiente de su revisión">Pendiente de revisión</p> : null}
+  <div class="ccard-foot">
+    <StatusBand status={c.evaluation_status} governing={governing} />
+    <ShareButton size="icon" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${whoPromised(c.parties)}: ${c.normalized_text}`} />
+  </div>
+</article>
 <style>
-  .ccard {
-    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 190px; box-sizing: border-box;
-    padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none;
-    transition: border-color 0.15s;
-  }
-  .ccard:hover, .ccard:focus-visible { border-color: var(--line-strong); color: var(--text); }
-  .ccard > :global(.ccard-illus) { position: absolute; right: -14px; bottom: -18px; color: var(--illus); pointer-events: none; }
-  .ccard > :not(:global(.ccard-illus)) { position: relative; }
-  .ccard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .ccard-parties { display: flex; gap: 4px; }
-  .ccard-title { font-family: var(--serif); font-size: 1.12rem; line-height: 1.3; }
-  .ccard-data { display: flex; align-items: center; gap: 10px; }
-  .ccard-data :global(.spark) { width: 110px; height: auto; flex: none; }
-  .ccard-val { display: flex; flex-direction: column; min-width: 0; }
-  .ccard-val strong { font-size: 1.15rem; }
-  .ccard-val span { font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .ccard-meta { font-size: 0.85rem; color: var(--muted); }
-  .ccard-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  @media (max-width: 560px) { .ccard { min-height: 0; } }
-  .ccard-code { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-  .ccard-pending { font-size: 0.72rem; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
-  .ccard-foot { flex-wrap: wrap; }
-  .ccard-code { white-space: nowrap; }
+  .ccard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+  .ccard:hover, .ccard:focus-within { border-color: var(--line-strong); }
+  .ccard > :global(.ccard-illus) { position: absolute; right: -14px; top: -10px; color: var(--illus); pointer-events: none; }
+  .ccard-top { position: relative; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+  .ccard-big { position: relative; margin: 0; font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+  .ccard h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.35; letter-spacing: 0; }
+  .ccard h3 a { color: var(--text); text-decoration: none; }
+  .ccard h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .ccard-meta { margin: 0; font-size: 0.82rem; color: var(--muted); }
+  .ccard-foot { position: relative; margin: auto -14px 0; display: flex; align-items: stretch; }
+  .ccard-foot :global(.band) { flex: 1; min-height: 28px; }
+  .ccard-foot :global(.share.icon) { border-radius: 0; border-width: 0; width: 52px; min-height: 44px; }
 </style>

@@ -1,0 +1,55 @@
+---
+// Un tema: cuánto preocupa (CIS), qué se prometió y qué dicen los datos oficiales.
+import { env } from 'cloudflare:workers';
+import { CAUSALITY_NOTICE } from '@ag/core';
+import Base from '../../layouts/Base.astro';
+import CommitmentCard from '../../components/CommitmentCard.astro';
+import ConcernBlock from '../../components/ConcernBlock.astro';
+import IndicatorCard from '../../components/IndicatorCard.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import StatusTiles from '../../components/StatusTiles.astro';
+import Wall from '../../components/Wall.astro';
+import { cachedCommitments, cachedSparks, isGoverning, loadClock, ofParty, partyNames } from '../../lib/overview.ts';
+import { currentBarometer } from '../../lib/portada.ts';
+import { partyName } from '../../lib/simple-status.ts';
+import { countByStatus } from '../../lib/status-style.ts';
+
+const id = Astro.params.tema ?? '';
+const [all, sparks, clock] = await Promise.all([cachedCommitments(env.DB), cachedSparks(env.DB), loadClock(env.DB)]);
+const items = all.filter((i) => i.category_id === id);
+if (items.length === 0) return new Response('Tema no encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+const governing = isGoverning(clock);
+const name = items[0]!.category_name;
+const data = [...sparks.values()].filter((s) => s.categoryId === id);
+const barometer = currentBarometer(import.meta.env.DEV);
+const area = barometer?.data.areas.find((a) => a.categoria === id) ?? null;
+const SHOWN = 12;
+---
+<Base title={`${name}: qué prometieron · AuditaGobierno`} current="temas" description={`${items.length} promesas sobre ${name.toLowerCase()} y cómo va cada una.`}>
+  <nav class="crumbs" aria-label="Ruta"><a href="/temas">Temas</a> › {name}</nav>
+  <h1>{name}</h1>
+  <section class="panel top">
+    <p class="who">{partyNames(items).map((p) => <span><b>{ofParty(items, p).length}</b> promesas {partyName(p) === 'PP' ? 'del' : 'de'} {partyName(p)}</span>)}</p>
+    <Wall counts={countByStatus(items)} governing={governing} label={`Promesas de ${name}`} cols={Math.max(12, Math.min(40, items.length))} />
+    {governing && <StatusTiles counts={countByStatus(items)} href={(s) => `/compromisos?categoria=${id}&estado=${s}`} />}
+    <ShareButton card={`tema/${id}`} url={`/temas/${id}`} text={`${name}: ${items.length} promesas. ¿Se cumplen?`} />
+  </section>
+  {area && barometer && <ConcernBlock categoryId={id} area={area} ageGroups={barometer.data.grupos_edad} ageScaleMax={Math.max(...barometer.data.areas.flatMap((a) => a.personal_por_edad.map((v) => v ?? 0)))} source={barometer.data} />}
+  <h2>Qué prometieron</h2>
+  <div class="grid wide">{items.slice(0, SHOWN).map((c) => <CommitmentCard item={c} governing={governing} />)}</div>
+  {items.length > SHOWN && <p><a class="btn" href={`/compromisos?categoria=${id}`}>Ver las {items.length} promesas</a></p>}
+  {data.length > 0 && (
+    <>
+      <h2>Qué dicen los datos</h2>
+      <p class="small muted">{governing ? CAUSALITY_NOTICE : 'Datos anteriores al nuevo Gobierno: son el punto de partida.'}</p>
+      <div class="grid wide">{data.map((s) => <IndicatorCard spark={s} />)}</div>
+    </>
+  )}
+</Base>
+<style>
+  .crumbs { font-size: 0.88rem; color: var(--muted); margin-top: 20px; }
+  .top { display: grid; gap: 14px; justify-items: start; }
+  .top > :global(.tiles) { width: 100%; }
+  .who { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; color: var(--muted); }
+  .who b { font-size: 2rem; color: var(--text); }
+</style>

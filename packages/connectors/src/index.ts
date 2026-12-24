@@ -102,3 +102,4 @@ export * from './pensiones.ts';
 export * from './visados.ts';
 export * from './interior.ts';
 export * from './moncloa.ts';
+export * from './news.ts';

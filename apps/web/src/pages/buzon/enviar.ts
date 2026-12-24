@@ -12,16 +12,22 @@ export const POST: APIRoute = async ({ request }) => {
   const secret = vars['TURNSTILE_SECRET'];
   if (!secret || !vars['TURNSTILE_SITE_KEY']) return back('error=no_disponible');
   if (!sameOrigin(request)) return new Response('Origen no permitido', { status: 403 });
-  const len = Number(request.headers.get('content-length') ?? 0);
-  if (len > 20_000) return back('error=datos');
+  // Sin tamaño declarado (envío por partes) o demasiado grande: se rechaza antes de leer nada.
+  const len = Number(request.headers.get('content-length') ?? Number.NaN);
+  if (!(len > 0 && len <= 20_000)) return back('error=datos');
 
-  const form = await request.formData();
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return back('error=datos'); // formulario mal formado
+  }
   const get = (k: string) => String(form.get(k) ?? '').slice(0, 4000);
   const ip = request.headers.get('cf-connecting-ip');
   if (!(await verifyTurnstile(get('cf-turnstile-response'), secret, ip, fetch, new URL(request.url).hostname))) return back('error=humano');
 
   const v = validateSuggestion(get);
-  if (!v.ok) return back(`error=datos&motivo=${encodeURIComponent(v.message)}`);
+  if (!v.ok) return back(`error=datos&motivo=${v.code}`);
   const hash = await connectionHash(ip ?? 'sin-ip', secret, new Date().toISOString().slice(0, 10));
   if ((await sentToday(env.DB, hash)) >= MAX_PER_DAY) return back('error=limite');
   try {

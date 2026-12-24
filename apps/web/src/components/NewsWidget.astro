@@ -1,0 +1,23 @@
+---
+// Noticias en la portada. «Avances en promesas» solo sale si hay alguno en los últimos 7 días.
+import NewsCard from './NewsCard.astro';
+import { frontNews, type NewsItem } from '../lib/news.ts';
+interface Props { items: NewsItem[]; today: string }
+const { items, today } = Astro.props;
+const { progress, government } = frontNews(items, today);
+---
+{(progress.length > 0 || government.length > 0) && (
+  <section class="wrapn" aria-labelledby="noticias">
+    <div class="sec-head"><h2 id="noticias">Noticias</h2><a href="/noticias">Ver todas</a></div>
+    <div class:list={['cols', { both: progress.length > 0 && government.length > 0 }]}>
+      {progress.length > 0 && <div class="panel prog"><h3 class="t">Avances en las promesas</h3>{progress.map((n) => <NewsCard item={n} today={today} />)}</div>}
+      {government.length > 0 && <div class="panel"><h3 class="t">Gobierno</h3>{government.map((n) => <NewsCard item={n} today={today} />)}</div>}
+    </div>
+  </section>
+)}
+<style>
+  .cols { display: grid; gap: 14px; }
+  .t { font-family: var(--sans); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 10px; }
+  .prog { border-color: var(--accent); }
+  @media (min-width: 820px) { .both { grid-template-columns: 1fr 1fr; } }
+</style>

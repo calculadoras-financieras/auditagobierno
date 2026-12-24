@@ -1,0 +1,26 @@
+[
+  {
+    "seccion": "gobierno", "fecha": "2026-12-23",
+    "titular": "Cayetana Álvarez de Toledo (PP), elegida presidenta del Congreso con 186 votos",
+    "medio": "Qué!", "url": "https://www.que.es/2026/12/23/alvarez-toledo-presidenta-congreso/", "tipo_fuente": "prensa",
+    "titular_original": "Cayetana Álvarez de Toledo, presidenta del Congreso con 186 votos: PP y Vox controlan la Mesa"
+  },
+  {
+    "seccion": "gobierno", "fecha": "2026-12-23",
+    "titular": "Pedro Rollán (PP), reelegido presidente del Senado con 156 votos",
+    "medio": "Infobae (EFE)", "url": "https://www.infobae.com/espana/agencias/2026/12/23/pedro-rollan-reelegido-presidente-del-senado-con-la-mayoria-absoluta-del-pp-y-el-apoyo-de-vox/", "tipo_fuente": "prensa",
+    "titular_original": "Pedro Rollán, reelegido presidente del Senado con la mayoría absoluta del PP y el apoyo de Vox"
+  },
+  {
+    "seccion": "gobierno", "fecha": "2026-12-23",
+    "titular": "El Rey recibirá a los partidos el 28 y el 29 de diciembre antes de proponer candidato a la investidura",
+    "medio": "El Español", "url": "https://www.elespanol.com/espana/politica/20261223/felipe-vi-celebrara-lunes-martes-diciembre-ronda-consultas-partidos-cara-investidura/1003744506034_0.html", "tipo_fuente": "prensa",
+    "titular_original": "Felipe VI celebrará el lunes y martes, 28 y 29 de diciembre, la ronda de consultas con los partidos de cara a la investidura"
+  },
+  {
+    "seccion": "gobierno", "fecha": "2026-12-22",
+    "titular": "PP y Vox pactan las Mesas del Congreso y del Senado; todavía no hay acuerdo de Gobierno",
+    "medio": "Infobae (EFE)", "url": "https://www.infobae.com/espana/agencias/2026/12/22/feijoo-sera-investido-con-el-apoyo-de-vox-que-mantiene-la-incognita-sobre-la-coalicion/", "tipo_fuente": "prensa",
+    "titular_original": "Feijóo será investido con el apoyo de Vox que mantiene la incógnita sobre la coalición"
+  }
+]

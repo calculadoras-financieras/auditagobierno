@@ -108,8 +108,19 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .stat-label { display: block; font-size: 0.8rem; color: var(--muted); }
-.stat-value { display: block; font-family: var(--serif); font-size: 1.9rem; line-height: 1.15; }
+.stat-value { display: block; font-weight: 800; font-size: 1.9rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat-sub { display: block; font-size: 0.78rem; color: var(--muted); }
+
+/* Cabecera de sección con enlace a la derecha */
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 34px 0 12px; }
+.sec-head h2 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 1.9rem); }
+.sec-head a { font-weight: 600; }
+
+/* Explicación larga, plegada: quien quiera profundizar la abre */
+.more { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 14px 0; }
+.more > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; font-size: 1.05rem; }
+.more > summary:hover { color: var(--accent); }
+.more > .more-body { padding: 0 18px 16px; }
 
 /* Minigráficas */
 .spark { display: block; overflow: visible; }
@@ -119,6 +130,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
 /* Formularios */
 select, input[type='text'], input[type='email'], button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
 button { cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 600; font-size: 0.92rem; color: var(--text); text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
 .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
 @media print {

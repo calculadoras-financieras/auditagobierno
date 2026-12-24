@@ -1,7 +1,13 @@
 # Estado del proyecto
 
-**Última actualización:** 22-12-2026
+**Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
+
+## Rediseño, imágenes para compartir, noticias y seguridad (24-12-2026) — SOLO EN LOCAL, sin publicar ni subir
+**Terminado y probado en local:** vista sencilla de todas las páginas públicas; botón «Compartir» con imagen en promesas, partidos, temas, datos y noticias; noticias en la portada y en `/noticias`, con panel para publicarlas; correcciones de seguridad (docs/06).
+Pruebas: 411 correctas, tipos sin errores, compilación correcta, `npm audit` 0; recorrido de la web compilada (722 páginas y 540 descargas) y del panel (400 pantallas y 1.916 formularios) sin problemas; contraste y ancho comprobados en 9 páginas en móvil, claro y oscuro.
+**Parcial:** la búsqueda diaria de noticias funciona en local; falta comprobarla desde GitHub. Los avances en promesas no se detectan solos. El menú «Compartir» del móvil no se ha probado en un teléfono real.
+**Para publicar en pruebas (con autorización):** migración 0025, despliegue, cargar `data/noticias/2026-12-23.json`, confirmar cambios y subir a GitHub.
 
 ## Cifras en la web de pruebas (02-12-2026)
 - 438 promesas publicadas (PP, VOX y compartidas), todas con cita literal, página del programa y metodología aprobada. 328 publicadas por delegación (M-028) siguen pendientes de la revisión del propietario (19 añadidas el 02-12-2026 tras repasar los programas completos).
@@ -22,8 +28,8 @@
 - **Textos legales (02-12-2026)**: aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón y pie con enlaces. Borrador a falta de los datos del titular, la licencia del código y la revisión profesional.
 
 ## 22-12-2026
-- Proyecto recuperado en el PC nuevo. Datos de la web de pruebas al día; lector de afiliación arreglado y probado en vivo, **sin subir a GitHub**: la tarea diaria seguirá fallando en esas 3 estadísticas hasta que se suba.
-- Sesión de GitHub (`gh`) caducada: el propietario debe volver a entrar.
+- Proyecto recuperado en el PC nuevo. Datos de la web de pruebas al día; lector de afiliación arreglado y probado en vivo, subido a GitHub el 23-12; «Datos diarios» lanzada a mano: correcta. «Comprobaciones» falla por un aviso alto en `domutils`.
+- Sesión de GitHub (`gh`) renovada el 23-12.
 - Dependencias actualizadas en local (ver CHANGELOG).
 
 ## Parcial

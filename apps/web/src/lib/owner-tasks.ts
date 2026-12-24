@@ -24,6 +24,8 @@ export interface TaskContext {
   pendingEvaluations: number;
   /** Promesas con un plazo propio ya vencido que aún no tienen un estado final (M-031: un plazo vencido no cambia el estado solo). */
   expiredDeadlines: string[];
+  /** Noticias encontradas que esperan a que una persona las publique o descarte. */
+  pendingNews?: number;
   /** Barómetro del CIS que toca buscar: el mes siguiente al último aprobado y desde qué día (el 10 de ese mes). */
   cisNext?: { month: string; from: string } | null;
 }
@@ -393,6 +395,20 @@ export const OWNER_TASKS: OwnerTask[] = [
     count: (c) => c.doubtfulCandidates,
   },
   {
+    id: 'noticias-por-publicar',
+    title: 'Publicar o descartar las noticias del día',
+    everyDays: 1,
+    why: 'La búsqueda diaria deja aquí las noticias que encuentra. Ninguna sale en la portada hasta que usted la publica.',
+    steps: () => [
+      'Pulse el botón de abajo para abrir las noticias por publicar.',
+      'En cada una, pulse «Abrir la noticia» y compruebe que el titular dice lo mismo que el medio, sin opiniones.',
+      'Si hace falta, retoque el titular en la casilla (corto y neutral). Después pulse «Publicar». Si no interesa, pulse «Descartar».',
+    ],
+    link: { href: '/admin/noticias', label: 'Abrir las noticias' },
+    active: (c) => (c.pendingNews ?? 0) > 0,
+    count: (c) => c.pendingNews ?? 0,
+  },
+  {
     id: 'alertas-boe',
     title: 'Revisar las alertas del BOE y del Consejo de Ministros',
     everyDays: 7,
@@ -490,7 +506,7 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
 export const needsAttention = (v: TaskView[]) => v.filter((t) => t.status !== 'proxima').length;
 
 export async function loadTaskContext(db: D1Database, dataProblems: number): Promise<TaskContext> {
-  const [r, a, d, i, w, ins, pl, pe] = await db.batch([
+  const [r, a, d, i, w, ins, pl, pe, nw] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_review'),
     db.prepare(`SELECT (SELECT COUNT(*) FROM boe_alerts WHERE status = 'pendiente') + (SELECT COUNT(*) FROM cm_alerts WHERE status = 'pendiente') AS n`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente' AND triage = 'dudosa'`),
@@ -502,6 +518,7 @@ export async function loadTaskContext(db: D1Database, dataProblems: number): Pro
     db.prepare(`SELECT c.public_code, c.evaluation_status, m.formula_json FROM v_public_methodologies m JOIN commitments c ON c.id = m.commitment_id
                  WHERE m.formula_json LIKE '%"plazos"%' AND c.evaluation_status NOT IN ('cumplido', 'incumplido', 'suspendido_retirado')`),
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_evaluations'),
+    db.prepare(`SELECT COUNT(*) AS n FROM news_items WHERE status = 'pendiente'`),
   ]);
   const n = (x: unknown) => ((x as { results?: { n: number }[] })?.results?.[0]?.n ?? 0);
   const inauguration = ((ins as { results?: { d: string }[] })?.results?.[0]?.d ?? null);
@@ -518,6 +535,7 @@ export async function loadTaskContext(db: D1Database, dataProblems: number): Pro
   return {
     expiredDeadlines,
     pendingEvaluations: n(pe),
+    pendingNews: n(nw),
     pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: n(i) > 0, dataProblems,
     waitingListLatest: ((w as { results?: { p: string | null }[] })?.results?.[0]?.p ?? null),
     cisNext: nextBarometer(barometerMonth(allBarometers().find(isApproved)?.titulo ?? null)),

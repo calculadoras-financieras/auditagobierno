@@ -5,35 +5,34 @@ import { CAUSALITY_NOTICE } from '@ag/core';
 import Base from '../../layouts/Base.astro';
 import IndicatorCard from '../../components/IndicatorCard.astro';
 import { listIndicators } from '../../lib/indicators.ts';
-import { loadIndicatorSparks } from '../../lib/panels.ts';
-import { isProvisional } from '../../lib/format.ts';
+import { memo } from '../../lib/memo.ts';
+import { cachedSparks, isGoverning, loadClock } from '../../lib/overview.ts';
 
-const [indicators, sparks] = await Promise.all([listIndicators(env.DB), loadIndicatorSparks(env.DB)]);
+const [indicators, sparks, clock] = await Promise.all([memo('indicators', import.meta.env.DEV ? 0 : 60_000, () => listIndicators(env.DB)), cachedSparks(env.DB), loadClock(env.DB)]);
+const governing = isGoverning(clock);
+const anchor = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const groups = new Map<string, typeof indicators>();
 for (const i of indicators) {
   const k = i.category_name ?? 'Otros asuntos';
   groups.set(k, [...(groups.get(k) ?? []), i]);
 }
 ---
-<Base title="Indicadores oficiales · AuditaGobierno" current="indicadores">
-  <div class="head">
-    <p class="kicker">Datos oficiales</p>
-    <h1>Cómo evoluciona España</h1>
-    <p class="lead">Estadísticas del INE y de Eurostat, actualizadas automáticamente. Cada panel lleva a su ficha: qué mide, cómo se elabora y sus límites.</p>
-  </div>
-  <p class="notice">{CAUSALITY_NOTICE}</p>
+<Base title="Cómo va España: datos oficiales · AuditaGobierno" current="indicadores">
+  <h1>Cómo va España</h1>
+  <p class="lead">{governing ? CAUSALITY_NOTICE : 'Datos oficiales anteriores al nuevo Gobierno: el punto de partida.'}</p>
+  <nav class="jump" aria-label="Temas">{[...groups.keys()].map((cat) => <a href={`#${anchor(cat)}`}>{cat}</a>)}</nav>
 
   {indicators.length === 0 ? (
     <p class="empty">Todavía no hay indicadores publicados. Un indicador se publica cuando una persona ha revisado y aprobado su ficha metodológica.</p>
   ) : (
     [...groups].map(([cat, list]) => (
-      <section>
+      <section id={anchor(cat)}>
         <h2>{cat}</h2>
-        <div class="grid">
+        <div class="grid wide">
           {list.map((i) => {
             const s = sparks.get(i.id);
             return s ? (
-              <IndicatorCard spark={s} provisional={isProvisional(i.last_status ?? '')} />
+              <IndicatorCard spark={s} />
             ) : (
               <a class="panel nodata" href={`/indicadores/${i.id}`}><span class="kicker">{i.organism}</span><h3>{i.name}</h3><span class="muted small">Sin datos capturados todavía</span></a>
             );
@@ -45,7 +44,8 @@ for (const i of indicators) {
 </Base>
 
 <style>
-  .head { padding: 24px 0 4px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .jump a { padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: var(--text); font-size: 0.9rem; }
   .lead { color: var(--muted); margin: 0; max-width: 70ch; }
   .nodata { display: flex; flex-direction: column; gap: 6px; color: var(--text); text-decoration: none; }
 </style>

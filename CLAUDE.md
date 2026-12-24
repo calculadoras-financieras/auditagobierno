@@ -2,6 +2,16 @@
 
 Plataforma independiente de auditoría de compromisos políticos en España. Lema: "Promesas. Datos. Resultados."
 
+## Objetivo de la web (propietario, 23-12-2026) — manda sobre cualquier decisión de diseño
+La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy explícita**, si los partidos que gobiernan cumplen lo que prometieron.
+1. **A nadie le gusta leer.** La vista principal de cada página se entiende en cinco segundos: dibujos, colores, cifras grandes y pocas palabras. Lo primero, siempre, cómo va la promesa.
+2. **No se pierde contenido.** El detalle (citas, metodología, historial, pruebas) sigue estando, un toque más abajo o plegado, para quien quiera profundizar.
+3. **Sirve igual a quien defiende y a quien critica.** El mismo dato, con la misma claridad, tanto si se ha cumplido como si no. Sin suavizar ni exagerar.
+4. **Todo se comparte.** Cada promesa, partido, tema, dato y noticia tiene su imagen para redes con un botón «Compartir». Toda página o contenido nuevo debe llevarlo. Las imágenes llevan siempre fecha, fuente, total («12 de 329») y aviso de independencia.
+5. **Nada anterior a la toma de posesión es atribuible al nuevo Gobierno**: esos datos son el «punto de partida».
+6. **Noticias diarias**: avances en promesas (solo si los hay en los últimos 7 días) y hechos relevantes del Gobierno (nombramientos, ceses, aprobaciones). Nunca peleas entre partidos. Las publica siempre una persona.
+7. Antes de dar por buena una pantalla, mirarla en móvil y ordenador, en claro y oscuro, y preguntarse: ¿se entiende sin leer?
+
 ## Al empezar cada sesión
 1. Leer `PROJECT_STATUS.md`, `TODO.md` y `ROADMAP.md`.
 2. Consultar `DECISIONS.md` antes de cambiar arquitectura o metodología.
@@ -45,7 +55,7 @@ Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar 
 Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron Triggers · Cloudflare Access · Turnstile · GitHub Actions para tareas pesadas · Zod · Vitest. Monorepo npm workspaces: `apps/web`, `packages/{core,db,connectors,research,ai}`, `workers/jobs`, `scripts`, `tests`, `config`.
 
 ## Comandos (desde la raíz)
-`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo) · `npm run smoke -w @ag/connectors` (prueba en vivo de conectores).
+`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo) · `npm run smoke -w @ag/connectors` (prueba en vivo de conectores) · `npm run news-daily -w @ag/commitments -- --target local` (buscar noticias) · `node apps/web/scripts/og-images.ts` (rehacer las imágenes de vista previa de enlaces).
 Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación

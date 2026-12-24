@@ -16,6 +16,9 @@ Documento derivado del encargo del propietario ("Prompt maestro"). Las prioridad
 ### M1 · Portal público (MVP)
 - RF-1.1 Inicio con: descripción, estado de la auditoría, nº de compromisos (total y por partido), indicadores monitorizados, fecha de última actualización de datos y de última revisión de fuentes, áreas temáticas, accesos a comparador, metodología y fuentes.
 - RF-1.2 Todas las cifras del inicio se calculan desde la base de datos; **si no hay datos se muestra un estado vacío explicativo**, nunca cifras de relleno.
+- RF-1.4 (23-12-2026) La vista principal de cada página se entiende sin leer; el detalle va plegado o un paso más allá. Ver «Objetivo de la web» en `CLAUDE.md`.
+- RF-1.5 (23-12-2026) Cada contenido se comparte como imagen (cuadrada u horizontal) con un botón.
+- RF-1.6 (23-12-2026) Noticias en la portada: avances en promesas (últimos 7 días) y Gobierno, con aprobación humana.
 - RF-1.3 Diseño adaptable a móvil, accesible (WCAG 2.1 AA como objetivo).
 
 ### M2 · Compromisos (MVP)

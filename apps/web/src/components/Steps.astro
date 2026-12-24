@@ -1,0 +1,74 @@
+---
+// ¿En qué punto estamos? Pasos hasta que haya Gobierno; después, el contador de la legislatura.
+import { daysBetween, type Clock, type EventKind } from '../lib/legislature.ts';
+import { formatPeriod } from '../lib/format.ts';
+interface Props { clock: Clock; today: string }
+const { clock, today } = Astro.props;
+const all = [...clock.past, ...clock.upcoming];
+const ev = (k: EventKind) => all.find((e) => e.kind === k);
+const STEPS: [EventKind, string][] = [['elecciones', 'Elecciones'], ['constitucion_cortes', 'Nuevo Congreso y Senado'], ['investidura', 'Investidura'], ['toma_posesion', 'Toma de posesión']];
+const steps = STEPS.map(([k, label]) => { const e = ev(k); return { label, date: e?.event_date ?? null, done: !!e && e.event_date <= today }; });
+const next = steps.findIndex((s) => !s.done);
+const short = (d: string) => formatPeriod(d).replace(/ de \d{4}$/, '');
+const start = clock.inauguration;
+const end = clock.dissolution?.event_date ?? clock.naturalEnd;
+const pct = start && end ? Math.max(1, Math.min(100, (daysBetween(start, today) / daysBetween(start, end)) * 100)) : 0;
+const sources = [...new Map(all.map((e) => [e.source_url, e])).values()];
+---
+<section class="panel steps" aria-labelledby="punto">
+  {start ? (
+    <>
+      <h2 id="punto">Día {clock.dayOfGovernment!.toLocaleString('es-ES')} de Gobierno</h2>
+      <div class="bar" role="img" aria-label={`Ha pasado el ${Math.round(pct)} % de la legislatura`}><span style={`width: ${pct}%`}></span></div>
+      <p class="ends"><span>{formatPeriod(start)}</span>{clock.daysToEnd !== null && <b>Quedan {clock.daysToEnd.toLocaleString('es-ES')} días</b>}<span>{end && formatPeriod(end)}</span></p>
+    </>
+  ) : (
+    <>
+      <h2 id="punto">Todavía no hay Gobierno</h2>
+      <ol>
+        {steps.map((s, i) => (
+          <li class:list={[{ done: s.done, next: i === next }]}>
+            <span class="dot" aria-hidden="true">{s.done ? '✓' : i + 1}</span>
+            <span class="lab">{s.label}</span>
+            <span class="when">{s.date ? short(s.date) : 'Sin fecha oficial'}</span>
+          </li>
+        ))}
+        <li><span class="dot go" aria-hidden="true">▶</span><span class="lab">Empieza el contador</span><span class="when">Las promesas se empiezan a evaluar</span></li>
+      </ol>
+      <p class="warn"><b>Nada de lo ocurrido hasta ahora es atribuible al nuevo Gobierno.</b></p>
+    </>
+  )}
+  <details>
+    <summary>Fechas y fuentes oficiales</summary>
+    <p class="small muted">
+      {!start && <>Sigue en funciones el Gobierno saliente (art. 101.2 de la Constitución). Los plazos de las promesas empiezan a contar con la toma de posesión publicada en el BOE. </>}
+      {end && <>Fin natural de la legislatura: {formatPeriod(end)} (cuatro años, art. 68.4 de la Constitución), salvo disolución anticipada. </>}
+      Fuentes: {sources.map((e, i) => <>{i > 0 && ' · '}<a href={e.source_url} rel="noopener" target="_blank">{e.source_ref ?? e.source_title}</a></>)}.
+    </p>
+  </details>
+</section>
+<style>
+  .steps h2 { margin: 0 0 14px; font-family: var(--sans); font-weight: 800; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 0 4px; }
+  li + li::before { content: ''; position: absolute; top: 19px; right: 50%; width: 100%; height: 3px; background: var(--line-strong); }
+  li.done + li::before { background: var(--accent); }
+  .dot { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 3px solid var(--line-strong); font-weight: 800; }
+  .done .dot { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .next .dot { border-color: var(--accent); }
+  .lab { font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
+  .when { font-size: 0.8rem; color: var(--muted); }
+  .warn { margin: 16px 0 6px; text-align: center; }
+  .bar { height: 18px; border-radius: 9px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 6px 0; font-size: 0.85rem; color: var(--muted); }
+  .ends b { color: var(--text); }
+  summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 680px) {
+    ol { grid-template-columns: 1fr; gap: 12px; }
+    li { display: grid; grid-template-columns: 40px 1fr auto; text-align: left; align-items: center; gap: 12px; }
+    li + li::before { top: -14px; left: 18.5px; right: auto; width: 3px; height: 16px; }
+    .when { text-align: right; max-width: 14ch; }
+    .warn { text-align: left; }
+  }
+</style>

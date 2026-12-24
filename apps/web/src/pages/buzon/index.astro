@@ -2,7 +2,7 @@
 // Buzón ciudadano (Fase 15, M-023): sugerir una promesa, otra declaración, una fuente o avisar de un error.
 import { env } from 'cloudflare:workers';
 import Base from '../../layouts/Base.astro';
-import { SUGGESTION_KINDS } from '../../lib/suggestions.ts';
+import { SUGGESTION_KINDS, VALIDATION_ERRORS } from '../../lib/suggestions.ts';
 
 const vars = env as unknown as Record<string, string | undefined>;
 const siteKey = vars['TURNSTILE_SITE_KEY'];
@@ -16,7 +16,7 @@ const ERRORS: Record<string, string> = {
 };
 const sent = q.get('enviado') === '1';
 const errorCode = q.get('error') ?? '';
-const error = errorCode === 'datos' ? (q.get('motivo') ?? 'Revise los datos del formulario.').slice(0, 200) : ERRORS[errorCode];
+const error = errorCode === 'datos' ? (VALIDATION_ERRORS[q.get('motivo') ?? ''] ?? 'Revise los datos del formulario.') : ERRORS[errorCode];
 ---
 <Base title="Buzón ciudadano · AuditaGobierno" current="buzon" description="Envíe una promesa que falta, otra declaración, una fuente o un error que haya que corregir.">
   <div class="head">

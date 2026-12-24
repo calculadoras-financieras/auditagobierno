@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const base = (args[args.indexOf('--url') + 1] ?? 'http://localhost:4322').replace(/\/$/, '');
-const START = ['/', '/compromisos', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos'];
+const START = ['/', '/compromisos', '/partidos', '/temas', '/noticias', '/comparador', '/indicadores', '/metodologia', '/fuentes', '/correcciones', '/datos'];
 const REQUIRED = ['x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'strict-transport-security'];
 // Con --admin se usa el servidor de desarrollo, donde Astro no aplica su CSP de scripts (solo existe al compilar).
 const withAdmin = args.includes('--admin');
@@ -27,19 +27,16 @@ const queue = [...START];
 let pages = 0;
 let files = 0;
 
-while (queue.length) {
-  const path = queue.shift()!;
-  if (seen.has(path)) continue;
-  seen.add(path);
+async function visit(path: string): Promise<void> {
   const res = await fetch(base + path, { redirect: 'manual' });
   const type = res.headers.get('content-type') ?? '';
-  if (res.status !== 200) { problems.push(`${path}: estado ${res.status}`); continue; }
+  if (res.status !== 200) { problems.push(`${path}: estado ${res.status}`); return; }
   const csp = res.headers.get('content-security-policy') ?? '';
   if (!(withAdmin && PUBLIC_FILES.has(path))) {
     for (const h of REQUIRED) if (!res.headers.get(h)) problems.push(`${path}: falta la cabecera ${h}`);
     if (!/frame-ancestors 'none'/.test(csp)) problems.push(`${path}: la CSP no prohíbe los marcos`);
   }
-  if (!type.includes('text/html')) { files++; continue; }
+  if (!type.includes('text/html')) { files++; return; }
   pages++;
   if (!withAdmin && !/script-src 'self'/.test(csp)) problems.push(`${path}: falta la CSP de scripts`);
   const html = await res.text();
@@ -52,6 +49,16 @@ while (queue.length) {
     const clean = href.replace(/&amp;/g, '&');
     if (!seen.has(clean)) queue.push(clean);
   }
+}
+
+// Ocho páginas a la vez: la web tiene más de mil direcciones contando las imágenes para compartir.
+while (queue.length) {
+  const batch: string[] = [];
+  while (queue.length && batch.length < 8) {
+    const p = queue.shift()!;
+    if (!seen.has(p)) { seen.add(p); batch.push(p); }
+  }
+  await Promise.all(batch.map((p) => visit(p).catch((e) => problems.push(`${p}: ${(e as Error).message}`))));
 }
 
 const admin = await fetch(`${base}/admin`, { redirect: 'manual' });

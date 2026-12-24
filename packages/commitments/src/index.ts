@@ -7,3 +7,4 @@ export * from './boe-watch.ts';
 export * from './candidates.ts';
 export * from './evaluation.ts';
 export * from './cm-watch.ts';
+export * from './news-watch.ts';

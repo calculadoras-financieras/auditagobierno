@@ -5,6 +5,7 @@ import { CAUSALITY_NOTICE } from '@ag/core';
 import Base from '../../layouts/Base.astro';
 import LineChart from '../../components/LineChart.astro';
 import Illustration from '../../components/Illustration.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import { getIndicator, getRelations, getSeries, getVerifiedLegislatureStart, type ObservationPoint } from '../../lib/indicators.ts';
 import { fmtNumber, midDate, type ChartPoint } from '../../lib/chart.ts';
 import { formatDate, formatPeriod, isProvisional, PERIODICITY_LABEL, statusLabel } from '../../lib/format.ts';
@@ -38,6 +39,9 @@ const toPoints = (rows: ObservationPoint[]): ChartPoint[] =>
     .map((r) => ({ date: midDate(r.period_start, r.period_end), period: r.period, value: r.value_numeric, provisional: isProvisional(r.data_status), periodStart: r.period_start, periodEnd: r.period_end }));
 
 const last = [...series].reverse().find((r) => r.value_numeric !== null);
+// Mismo periodo del año anterior, si está publicado.
+const ago = last && series.find((r) => r.period === `${Number(last.period.slice(0, 4)) - 1}${last.period.slice(4)}` && r.value_numeric !== null);
+const unitText = indicator.unit.startsWith('%') ? '' : ` ${indicator.unit}`;
 const marker = legislature ? { date: legislature.start_date, label: 'Inicio del Gobierno' } : undefined;
 const revised = series.filter((r) => r.revision_count > 1).length;
 
@@ -55,26 +59,17 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
 <Base title={`${indicator.name} · AuditaGobierno`} description={indicator.definition} current="indicadores">
   <section class="hero">
     <Illustration category={indicator.category_id} class="hero-illus" size={240} />
-    <nav class="crumbs" aria-label="Ruta"><a href="/indicadores">Indicadores</a> › {indicator.category_name}</nav>
-    <p class="kicker">{indicator.organism} · {PERIODICITY_LABEL[indicator.periodicity] ?? indicator.periodicity}</p>
+    <nav class="crumbs" aria-label="Ruta"><a href="/indicadores">Datos</a> › {indicator.category_name}</nav>
     <h1>{indicator.name}</h1>
-    <p class="definition">{indicator.definition}</p>
-  </section>
-
-  <div class="stats">
     {last ? (
-      <div class="stat latest">
-        <span class="stat-label">Último dato · {formatPeriod(last.period)}</span>
-        <span class="latest-value">{fmtNumber(last.value_numeric!)}{short}</span>
-        <span class="stat-sub">Dato {statusLabel(last.data_status)} · capturado el {formatDate(last.captured_at)}</span>
+      <div class="now">
+        <p class="latest-value">{fmtNumber(last.value_numeric!)}{short}<small>{unitText}</small></p>
+        <p class="when">{formatPeriod(last.period)}{isProvisional(last.data_status) && ' · provisional'} · {indicator.organism}</p>
+        {ago && <p class="ago">Un año antes: <b>{fmtNumber(ago.value_numeric!)}{short}</b></p>}
+        <ShareButton size="lg" card={`dato/${indicator.id}`} url={`/indicadores/${indicator.id}`} text={`${indicator.name}: ${fmtNumber(last.value_numeric!)}${short}${unitText} (${formatPeriod(last.period)}). Fuente: ${indicator.organism}.`} label="Compartir este dato" />
       </div>
-    ) : (
-      <div class="stat"><span class="stat-label">Último dato</span><span class="empty">Todavía no hay datos capturados.</span></div>
-    )}
-    <div class="stat"><span class="stat-label">Unidad</span><span class="stat-text">{indicator.unit}</span></div>
-    <div class="stat"><span class="stat-label">Ámbito</span><span class="stat-text">{indicator.territorial_coverage}</span></div>
-    <div class="stat"><span class="stat-label">Organismo</span><span class="stat-text">{indicator.organism}</span></div>
-  </div>
+    ) : <p class="empty">Todavía no hay datos capturados.</p>}
+  </section>
 
   <h2>Evolución</h2>
   <nav class="ranges" aria-label="Periodo de la gráfica">
@@ -85,7 +80,7 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
   <LineChart title={indicator.name} unit={indicator.unit} series={[{ key: 'series-1', label: `${indicator.organism}`, points: toPoints(series) }]} marker={marker} />
   <p class="notice">{CAUSALITY_NOTICE}</p>
   {!legislature && (
-    <p class="note">La fecha de inicio del nuevo Gobierno se marcará en la gráfica cuando se publique oficialmente en el BOE.</p>
+    <p class="note">Datos anteriores al nuevo Gobierno: son el punto de partida. Su inicio se marcará en la gráfica cuando lo publique el BOE.</p>
   )}
 
   {comparisons.map((c) => (
@@ -105,9 +100,15 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
     </section>
   ))}
 
-  <section class="panel">
-  <h2>Ficha metodológica</h2>
+  <details class="more">
+  <summary>Qué mide, fuente y metodología</summary>
+  <div class="more-body">
   <dl class="ficha">
+    <dt>Qué mide</dt>
+    <dd>{indicator.definition}</dd>
+    <dt>Unidad y ámbito</dt>
+    <dd>{indicator.unit} · {indicator.territorial_coverage} · {PERIODICITY_LABEL[indicator.periodicity] ?? indicator.periodicity}</dd>
+    {last && <><dt>Último dato</dt><dd>{formatPeriod(last.period)}: {statusLabel(last.data_status)}, capturado el {formatDate(last.captured_at)}</dd></>}
     <dt>Cómo se elabora y limitaciones</dt>
     <dd>{indicator.methodology_text}</dd>
     <dt>Organismo</dt>
@@ -125,7 +126,8 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
     <dt>Ficha aprobada</dt>
     <dd>{formatDate(indicator.approved_at) ?? '—'}, tras revisión humana.</dd>
   </dl>
-  </section>
+  </div>
+  </details>
 </Base>
 
 <style>
@@ -135,11 +137,10 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
   @media (max-width: 560px) { .hero :global(.hero-illus) { width: 150px; height: 150px; right: -16px; } }
   .crumbs { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
   .hero h1 { max-width: 24ch; }
-  .definition { font-size: 1.05rem; color: var(--muted); max-width: 70ch; margin: 0; }
-  .latest { grid-column: span 2; }
-  @media (max-width: 560px) { .latest { grid-column: auto; } }
-  .latest-value { display: block; font-family: var(--serif); font-size: 3rem; line-height: 1.1; }
-  .stat-text { display: block; font-family: var(--serif); font-size: 1.1rem; line-height: 1.3; margin-top: 4px; }
+  .latest-value { margin: 0; font-weight: 800; font-size: clamp(2.8rem, 12vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .latest-value small { font-size: 1.1rem; font-weight: 400; color: var(--muted); }
+  .when { margin: 8px 0 0; color: var(--muted); }
+  .ago { margin: 2px 0 16px; font-size: 1.15rem; }
   .ranges { display: flex; flex-wrap: wrap; gap: 8px; }
   .ranges a { padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; font-size: 0.88rem; color: var(--muted); }
   .ranges a[aria-current='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }

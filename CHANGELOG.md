@@ -1,6 +1,15 @@
 # Registro de cambios
 
-## 22-12-2026 — PC nuevo, afiliación a la Seguridad Social, datos al día y dependencias (sin subir a GitHub)
+## 24-12-2026 — Web más gráfica, imágenes para compartir, noticias y auditoría de seguridad (solo en local, sin publicar)
+- **Objetivo de la web** escrito en `CLAUDE.md` (sencilla, gráfica, sin leer, todo se comparte) y en `docs/01`.
+- **Rediseño**: portada, promesas, partidos y temas (páginas nuevas), datos, comparador y fichas. La portada baja de 6.648 a unas 600 palabras; el detalle sigue en las fichas, plegado.
+- **Compartir**: cada promesa, partido, tema, dato y noticia genera su imagen (cuadrada u horizontal) con un botón.
+- **Noticias**: búsqueda diaria, panel › Noticias para publicar o descartar, bloque en la portada y página propia (migración 0025). Cuatro noticias comprobadas preparadas.
+- **Seguridad**: corregido un fallo que permitía agotar el cupo gratuito de la base de datos y otro que mostraba texto ajeno en el buzón; 0 vulnerabilidades en dependencias. Detalle en `docs/06-seguridad.md`.
+- **Datos**: captura completa sin errores en local. CIS: sin barómetro nuevo (los estudios 3589 y 3591 son de otros temas).
+- `check-site` recorre ocho páginas a la vez y comprueba también las imágenes.
+
+## 22-12-2026 — PC nuevo, afiliación a la Seguridad Social, datos al día y dependencias (subido a GitHub el 23-12)
 - **PC formateado:** reinstaladas las dependencias; los dos ficheros de claves de recuperación de la carpeta quedan ignorados por Git (`.git/info/exclude`).
 - **Afiliación (3 estadísticas):** fallaba desde el 11-12 (casi todos los días) porque el enlace de «consulta guardada» PX-Web da 404 (el catálogo de datos.gob.es aún apunta a él). Ahora `pxweb.ts` pide la misma tabla oficial con su formulario y descarga el CSV. Octubre coincide con lo ya guardado (22.624.165 afiliados; 3.501.598 autónomos).
 - **Datos (web de pruebas):** captura completa sin errores; BOE (15 a 22-12) y Consejo de Ministros revisados: 1 alerta del BOE y 3 del Consejo pendientes de revisión humana. CIS: el último barómetro sigue siendo el de noviembre (3587).

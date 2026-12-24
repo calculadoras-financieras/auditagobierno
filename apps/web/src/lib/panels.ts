@@ -2,7 +2,7 @@
 // Solo vistas públicas. Ninguna cifra se calcula con IA: son las series oficiales tal como se capturaron.
 import { renderSparkline } from './sparkline.ts';
 import { fmtNumber, midDate } from './chart.ts';
-import { formatPeriod } from './format.ts';
+import { formatPeriod, isProvisional } from './format.ts';
 
 export interface SparkInfo {
   indicatorId: string;
@@ -14,6 +14,15 @@ export interface SparkInfo {
   value: string; // último valor con unidad corta
   period: string; // periodo del último valor, en español
   periodicity: string;
+  unit: string;
+  /** Mismo periodo del año anterior, para comparar sin trampas de temporada; null si no está publicado. */
+  yearAgo: { value: string; period: string } | null;
+  /** 1 = más alto que hace un año, −1 = más bajo, 0 = igual. No dice si eso es bueno o malo. */
+  trend: 1 | 0 | -1 | null;
+  points: { t: string; v: number }[]; // últimos 5 años (imágenes para compartir)
+  provisional: boolean;
+  /** Fin del periodo del último dato (AAAA-MM-DD). */
+  lastEnd: string;
 }
 
 const unitShort = (u: string) => (u.startsWith('%') ? ' %' : '');
@@ -24,13 +33,13 @@ export async function loadIndicatorSparks(db: D1Database): Promise<Map<string, S
     db.prepare('SELECT id, name, organism, unit, periodicity, category_id FROM v_public_indicators'),
     db.prepare(
       // Solo hacen falta los últimos 5 años de cada serie: se piden 7 de margen (el corte exacto se aplica abajo).
-      `SELECT indicator_id, period, period_start, period_end, value_numeric
+      `SELECT indicator_id, period, period_start, period_end, value_numeric, data_status
          FROM v_observations_current
         WHERE value_numeric IS NOT NULL AND period_end >= date('now', '-7 years')
         ORDER BY indicator_id, period_start`,
     ),
   ]);
-  const rows = (obs?.results ?? []) as { indicator_id: string; period: string; period_start: string; period_end: string; value_numeric: number }[];
+  const rows = (obs?.results ?? []) as { indicator_id: string; period: string; period_start: string; period_end: string; value_numeric: number; data_status: string }[];
   // Agrupar una sola vez por indicador (antes se recorría la lista completa para cada indicador).
   const byIndicator = new Map<string, typeof rows>();
   for (const r of rows) {
@@ -48,6 +57,9 @@ export async function loadIndicatorSparks(db: D1Database): Promise<Map<string, S
     const period = formatPeriod(last.period);
     const points = recent.map((r) => ({ t: midDate(r.period_start, r.period_end), v: r.value_numeric }));
     const label = `${i.name} (${i.organism}), últimos 5 años. Último dato: ${value}, ${period}.`;
+    // «Hace un año» = el periodo con la misma etiqueta del año anterior (2026-11 → 2025-11; 2026-Q3 → 2025-Q3).
+    const prevPeriod = `${Number(last.period.slice(0, 4)) - 1}${last.period.slice(4)}`;
+    const prev = /^\d{4}/.test(last.period) ? series.find((r) => r.period === prevPeriod) : undefined;
     out.set(i.id, {
       indicatorId: i.id,
       name: i.name,
@@ -58,6 +70,12 @@ export async function loadIndicatorSparks(db: D1Database): Promise<Map<string, S
       value,
       period,
       periodicity: i.periodicity,
+      unit: i.unit,
+      yearAgo: prev ? { value: `${fmtNumber(prev.value_numeric)}${unitShort(i.unit)}`, period: formatPeriod(prev.period) } : null,
+      trend: prev ? (Math.sign(last.value_numeric - prev.value_numeric) as 1 | 0 | -1) : null,
+      points,
+      provisional: isProvisional(last.data_status),
+      lastEnd: last.period_end,
     });
   }
   return out;

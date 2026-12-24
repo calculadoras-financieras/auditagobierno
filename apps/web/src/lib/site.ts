@@ -14,5 +14,5 @@ export const isPublicSite = () => siteStage() === 'production';
 /** robots.txt según el entorno. En producción se excluyen el panel y la API interna. */
 export function robotsTxt(stage: SiteStage, origin: string): string {
   if (stage !== 'production') return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+  return `User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /tarjeta/\n\nSitemap: ${origin}/sitemap.xml\n`;
 }

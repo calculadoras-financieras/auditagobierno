@@ -6,7 +6,11 @@ import { CAUSALITY_NOTICE, EVALUATION_STATUS_INFO } from '@ag/core';
 import Base from '../../layouts/Base.astro';
 import Illustration from '../../components/Illustration.astro';
 import LineChart from '../../components/LineChart.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import StatusBand from '../../components/StatusBand.astro';
+import { simpleIcon, simpleLabel, whoPromised } from '../../lib/simple-status.ts';
+import { ogFor } from '../../lib/og.ts';
 import {
   ADMIN_LABEL, changedFields, EVIDENCE_KIND_LABEL, getCommitment, isPromise, pagesLabel, ORIGIN_LABEL, RESPONSIBILITY_LABEL, TYPE_LABEL,
 } from '../../lib/commitments.ts';
@@ -26,7 +30,6 @@ const status = EVALUATION_STATUS_INFO[c.evaluation_status as keyof typeof EVALUA
 const changes = history
   .map((h) => ({ date: h.changed_at, fields: changedFields(h.snapshot_before, h.snapshot_after) }))
   .filter((h) => h.fields.length > 0);
-const parties = (c.parties ?? '').split(',').map((p) => p.trim()).filter(Boolean);
 
 // Gráfica del indicador principal (relación directa primero): últimos 5 años.
 const main = indicators.find((i) => i.relation === 'directa') ?? indicators[0];
@@ -54,24 +57,34 @@ const marker = legislature ? { date: legislature.start_date, label: 'Inicio del 
 const promises = statements.filter((s) => isPromise(s.statement_kind));
 const related = statements.filter((s) => !isPromise(s.statement_kind));
 const firstSource = promises[0] ?? statements[0];
+const governing = !!inauguration;
+const who = whoPromised(c.parties);
+// Camino de una promesa: de «por empezar» a su resultado. Se marca el punto en el que está.
+const PATH = ['no_evaluable', 'sin_avances_acreditados', 'en_ejecucion', 'parcialmente_cumplido', 'cumplido'];
+const at = PATH.indexOf(c.evaluation_status);
 const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_date) : 'Final de la legislatura');
 ---
-<Base title={`${c.public_code} · ${c.normalized_text} · AuditaGobierno`} description={c.normalized_text} current="compromisos">
+<Base title={`${who}: ${c.normalized_text}`} description={`Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}. Cita, fuente y datos en AuditaGobierno.`} current="compromisos" ogImage={ogFor.promise(c.parties, c.evaluation_status, governing)} ogAlt={`${who}. Estado: ${simpleLabel(c.evaluation_status, governing).toLowerCase()}.`}>
   <section class="hero">
     <Illustration category={c.category_id} class="hero-illus" size={280} />
-    <nav class="crumbs" aria-label="Ruta"><a href="/compromisos">Compromisos</a> › <a href={`/compromisos?categoria=${c.category_id}`}>{c.category_name}</a></nav>
-    <p class="hero-meta">{parties.map((p) => <span class="chip">{p}</span>)} <span class="code">{c.public_code}</span> · {ORIGIN_LABEL[c.origin]}</p>
+    <nav class="crumbs" aria-label="Ruta"><a href="/compromisos">Promesas</a> › <a href={`/temas/${c.category_id}`}>{c.category_name}</a></nav>
+    <p class="who">{who}</p>
     <h1>{c.normalized_text}</h1>
-    <div class="hero-status">
-      <StatusBadge status={c.evaluation_status} size="lg" />
-      <p>
-        {evaluation
-          ? <>Evaluado el {formatDate(evaluation.evaluated_at)}. {evaluation.justification}</>
-          : c.evaluation_status === 'no_evaluable'
-            ? 'Aún no se puede evaluar: la evaluación empieza con la toma de posesión del nuevo Gobierno (BOE) y exige datos oficiales. No significa incumplido.'
-            : status?.description}
-      </p>
-    </div>
+    <StatusBand status={c.evaluation_status} governing={governing} size="xl" />
+    <p class="why">
+      {evaluation
+        ? <>{evaluation.justification} <span class="muted">({formatDate(evaluation.evaluated_at)})</span></>
+        : governing ? 'Todavía sin evaluación aprobada.' : 'Todavía no hay Gobierno: el plazo empieza con su toma de posesión.'}
+    </p>
+    <ol class="path" aria-label="Camino de la promesa">
+      {PATH.map((s, i) => (
+        <li class:list={[{ on: i === at, past: at >= 0 && i < at }]} aria-current={i === at ? 'step' : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={simpleIcon(s, governing)} />
+          <span>{simpleLabel(s, governing)}</span>
+        </li>
+      ))}
+    </ol>
+    <ShareButton size="lg" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${who}: ${c.normalized_text}`} label="Compartir esta promesa" />
     {c.pending_review ? (
       <p class="pending-review">Ficha preparada por el asistente de AuditaGobierno y publicada con autorización del responsable de la web, <strong>pendiente de su revisión</strong>. La cita y la página se han comprobado automáticamente en el documento original.</p>
     ) : null}
@@ -92,7 +105,6 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
         <span class="countdown">Fin natural de la legislatura: {fmtDay(legEnd)}{clock?.daysToEnd != null && ` · quedan ${clock.daysToEnd.toLocaleString('es-ES')} días`}</span>
       )}
     </div>
-    <div class="stat"><span class="stat-label">Tipo de compromiso</span><span class="stat-text">{TYPE_LABEL[c.commitment_type]}</span></div>
     <div class="stat"><span class="stat-label">Quién debe hacerlo</span><span class="stat-text">{ADMIN_LABEL[c.competent_administration]}</span></div>
     {firstSource && (
       <div class="stat"><span class="stat-label">Fuente</span><span class="stat-text">{EVIDENCE_KIND_LABEL[firstSource.ev_kind]}{firstSource.page_number ? `, ${pagesLabel(firstSource.page_number, firstSource.page_end, true)}` : ''}</span></div>
@@ -125,7 +137,10 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     )}
   </div>
 
-  <h2 class="section-title">Explicación completa</h2>
+  <details class="more">
+  <summary>Explicación completa: cómo se evalúa, pruebas e historial</summary>
+  <div class="more-body">
+  <p class="small muted">Ficha <code>{c.public_code}</code> · {ORIGIN_LABEL[c.origin]}. Estado oficial: <StatusBadge status={c.evaluation_status} /></p>
 
   <section class="panel block">
     <h3>Qué se comprometió</h3>
@@ -246,6 +261,8 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
       {changes.filter((h) => !(h.fields.length === 1 && h.fields[0] === 'estado de publicación')).map((h) => <li>{formatDate(h.date)}: cambio de {h.fields.join(', ')}.</li>)}
     </ul>
   </section>
+  </div>
+  </details>
 </Base>
 
 <style>
@@ -254,13 +271,16 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   .hero > :not(:global(.hero-illus)) { position: relative; z-index: 1; }
   @media (max-width: 560px) { .hero :global(.hero-illus) { width: 150px; height: 150px; right: -16px; } }
   .crumbs { font-size: 0.88rem; color: var(--muted); }
-  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
-  .code { font-family: var(--mono); font-size: 0.82rem; }
-  .hero h1 { max-width: 26ch; }
-  .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-  .hero-status p { margin: 0; color: var(--muted); max-width: 60ch; font-size: 0.95rem; }
+  .who { margin: 14px 0 0; font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+  .hero h1 { max-width: 28ch; margin-top: 4px; }
+  .why { margin: 10px 0 14px; max-width: 65ch; }
+  .path { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .path li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; border-top: 4px solid var(--line-strong); color: var(--muted); font-size: 0.78rem; text-align: center; }
+  .path svg { width: 22px; height: 22px; }
+  .path .past { border-color: var(--accent); }
+  .path .on { border-color: var(--text); color: var(--text); font-weight: 700; }
   .corrected { padding: 8px 12px; border-left: 3px solid var(--accent); border-radius: 0; }
-  .stat-text { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; margin-top: 4px; }
+  .stat-text { display: block; font-weight: 700; font-size: 1.1rem; line-height: 1.3; margin-top: 4px; }
   .countdown { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
   .countdown.expired { color: var(--err); }
   .evals { margin: 0; padding-left: 18px; }
@@ -274,7 +294,6 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   .related { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
   .related summary { cursor: pointer; font-weight: 600; }
   .related :global(.statement blockquote) { font-size: 1.05rem; }
-  .section-title { margin-top: 2em; }
   .block { margin: 12px 0; }
   .block h3 { font-size: 1.15rem; margin-bottom: 10px; }
   .ficha { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }

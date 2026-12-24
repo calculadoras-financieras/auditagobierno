@@ -1,7 +1,17 @@
 # Tareas pendientes
 
+## Pendiente a 24-12-2026
+- [ ] Propietario: autorizar la publicación del rediseño en la web de pruebas (migración 0025, despliegue, noticias y subida a GitHub).
+- [ ] Propietario: validar las palabras sencillas (M-036) y las fuentes de noticias (M-037).
+- [ ] Propietario: cada día, panel › Noticias: publicar o descartar.
+- [ ] Propietario: verificación en dos pasos en GitHub y Cloudflare; proteger la rama `main`.
+- [ ] Propietario: descargar el informe de Interior a 15-12-2026 (según la prensa ya está publicado) y aprobar las dos fichas de llegadas irregulares.
+- [ ] Asistente: tras publicar, comprobar «Comprobaciones» y «Datos diarios» en GitHub y que La Moncloa y Europa Press responden desde allí.
+- [ ] Asistente: quitar `LegislatureClock.astro` si nadie lo usa (la portada ya no lo usa).
+
 ## Pendiente a 22-12-2026
-- [ ] Propietario: volver a entrar en GitHub (`gh auth login`) y autorizar subir los cambios del 22-12.
+- [x] Propietario: volver a entrar en GitHub y autorizar subir los cambios del 22-12 (23-12).
+- [ ] Asistente: «Comprobaciones» de GitHub falla por vulnerabilidad alta en `domutils`: corregido en local (0 avisos); falta subirlo y volver a comprobar.
 - [ ] Propietario: revisar en el panel › Alertas 1 alerta del BOE y 3 del Consejo de Ministros.
 - [ ] Propietario: mover fuera de la carpeta del proyecto las claves de recuperación.
 - [ ] Propietario: si Interior ha publicado el informe de fin de noviembre o posterior, descargarlo.

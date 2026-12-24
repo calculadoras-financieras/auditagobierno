@@ -45,5 +45,16 @@ Leyenda de verificación: ✅ probado en vivo (30-11-2026) · 📄 documentado o
 | Webs de partidos | Contenido protegido: **enlace + cita breve**, no reproducción íntegra. |
 | YouTube | Enlace o inserción oficial; no descarga. |
 
+## 3 bis. Noticias de la portada (23-12-2026)
+Solo para la página «Noticias»; nunca para evaluar promesas ni para estadísticas. Titular propio, enlace y nombre del medio; no se copia el texto.
+
+| Canal | Tipo | Uso |
+|---|---|---|
+| La Moncloa (RSS) | Oficial | Búsqueda diaria |
+| Europa Press, Nacional (RSS) | Prensa | Búsqueda diaria |
+| BOE, nombramientos y ceses | Oficial | Se aprovechan las alertas ya detectadas |
+
+Direcciones exactas y reglas: `packages/connectors/src/news.ts`. Descartados: Congreso y EFE (rechazan programas), RTVE (canal sin actualizar), Senado (limita horarios).
+
 ## 4. Catálogo vigilado (implementado 01-12-2026)
 El catálogo de fuentes que consultan las tareas automáticas está en `packages/indicators/src/sources.ts`, se sincroniza con la tabla `sources` y se publica en la web (`/fuentes`) con su última comprobación y resultado: API del INE, API de Eurostat, sumario del BOE, legislación consolidada del BOE y los programas electorales 2026 de PP (pp.es) y VOX (votasentidocomun.es). En uso también: API de legislación consolidada del BOE para comprobar derogaciones (Ley 12/2023, LO 1/2024).

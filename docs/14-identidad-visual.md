@@ -5,7 +5,7 @@ Decidido por el propietario el 01-12-2026 a partir de tres propuestas (editorial
 ## Principios
 - **Muy gráfica y de un vistazo**: paneles con dibujo del tema, minigráfica oficial y estado; poco texto en los paneles; la explicación completa dentro de cada ficha.
 - **Modo oscuro por defecto** y botón «Modo claro» (la elección se guarda solo en el navegador de cada persona; sin JavaScript se ve en oscuro).
-- **Letra**: títulos y cifras en serif (Georgia, ya instalada en los ordenadores); texto en la letra del sistema. Sin fuentes externas, por privacidad.
+- **Letra**: títulos de página en serif (Georgia, ya instalada en los ordenadores); cifras (en negrita) y texto en la letra del sistema. Sin fuentes externas, por privacidad.
 - **Neutralidad**: ningún color de partido como identidad; acento gris pizarra (`#a9bfd4` en oscuro, `#34495e` en claro). Las siglas de los partidos aparecen en etiquetas iguales para todos, sin color.
 - Sin escudos ni aspecto institucional; aviso de independencia en la cabecera y en el pie (M-012).
 
@@ -19,6 +19,20 @@ Decidido por el propietario el 01-12-2026 a partir de tres propuestas (editorial
 | Minigráficas | `lib/sparkline.ts`, `lib/panels.ts` | Últimos 5 años de la serie oficial; el valor y el periodo siempre en texto |
 | Paneles | `components/CommitmentCard.astro`, `components/IndicatorCard.astro` | Panel de compromiso y de indicador |
 | Portada | `pages/index.astro`, `lib/portada.ts`, `data/portada/` | Estado global, «Lo que más preocupa» (CIS), todos los temas, indicadores |
+
+## Vista sencilla e imágenes para compartir (23-12-2026)
+| Pieza | Archivo | Qué hace |
+|---|---|---|
+| Palabras sencillas y color de banda | `lib/simple-status.ts` | «Cumplida», «En marcha», «Por empezar»…; solo presentación, los estados oficiales no cambian |
+| Muro y marcador | `components/Wall.astro`, `Scoreboard.astro`, `StatusTiles.astro`, `StatusBand.astro` | Un cuadrado por promesa; cuatro cifras grandes; banda de estado |
+| Pasos hasta el Gobierno | `components/Steps.astro` | Antes: elecciones → toma de posesión. Después: día N de Gobierno (sustituye al reloj) |
+| Imágenes | `lib/share-card.ts` (dibujo), `lib/share-data.ts` (datos), `pages/tarjeta/` | SVG de 1080×1080 o 1200×630 hecho con lo publicado |
+| Botón y ventana | `components/ShareButton.astro`, `ShareDialog.astro` | El navegador crea el PNG; sin programas de las redes sociales |
+| Vista previa de enlaces | `public/og/`, `scripts/og-images.ts`, `lib/og.ts` | Una imagen por partido y estado |
+
+- Las cuatro cifras (cumplidas, en marcha, sin avances, incumplidas) salen siempre, aunque sean 0. El resto va debajo.
+- Datos de la portada (`KEY_INDICATORS` en `lib/overview.ts`), lista fija: precio de la vivienda, IPC, paro, lista de espera quirúrgica, salario medio y deuda pública. Las flechas indican sube o baja, sin color de «bueno» o «malo».
+- «Promesas con fecha o cifra»: las que tienen plazo o meta en su metodología aprobada, por orden de vencimiento. No se eligen a mano.
 
 ## Estados de cumplimiento
 El color nunca va solo: siempre icono (círculo con signo) y nombre del estado. Contraste comprobado por las pruebas

@@ -1,0 +1,40 @@
+---
+// Noticias de la portada: lo que encuentra la búsqueda diaria espera aquí a que una persona lo publique o lo descarte.
+import { env } from 'cloudflare:workers';
+import Admin from '../../layouts/Admin.astro';
+import { adminNews, fmt } from '../../lib/admin-queries.ts';
+const STATUS: Record<string, string> = { pendiente: 'Por publicar', publicada: 'Publicadas', descartada: 'Descartadas', retirada: 'Retiradas' };
+const q = Astro.url.searchParams.get('estado') ?? '';
+const status = STATUS[q] ? q : 'pendiente';
+const list = await adminNews(env.DB, status);
+const BY: Record<string, string> = { regla: 'búsqueda automática', asistente: 'el asistente', persona: 'una persona' };
+---
+<Admin title="Noticias" section="noticias">
+  <p class="muted">Cada día se buscan noticias sobre la formación del Gobierno, nombramientos y aprobaciones. Nada sale en la web hasta que usted pulsa «Publicar». Compruebe el enlace y, si hace falta, retoque el titular: corto, neutral y solo con hechos.</p>
+  <p>Ver: {Object.entries(STATUS).map(([k, l], i) => <>{i > 0 && ' · '}<a href={`/admin/noticias?estado=${k}`} aria-current={k === status ? 'true' : undefined}>{l}</a></>)}</p>
+  {list.length === 0 ? <p>No hay noticias en este apartado.</p> : list.map((n) => (
+    <article class="card" style="margin-bottom:10px">
+      <span class="muted">{n.section === 'promesa' ? 'Avance en una promesa' : 'Gobierno'} · {n.news_date.split('-').reverse().join('-')} · {n.source_name} ({n.source_kind === 'oficial' ? 'fuente oficial' : 'prensa'}) · encontrada por {BY[n.detected_by] ?? n.detected_by}{n.public_code && <> · promesa <a href={`/admin/compromisos/${n.public_code}`}>{n.public_code}</a></>}</span>
+      <p class="news-title">{n.headline}</p>
+      {n.original_title && n.original_title !== n.headline && <p class="muted">Titular del medio: {n.original_title}</p>}
+      <p><a href={n.source_url} rel="noopener" target="_blank">Abrir la noticia</a></p>
+      {n.status === 'pendiente' ? (
+        <form class="stack" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+          <input type="hidden" name="objetivo" value={n.id} /><input type="hidden" name="volver" value="/admin/noticias" />
+          <label>Titular que se publicará <input type="text" name="titular" value={n.headline} minlength="10" maxlength="200" /></label>
+          <span><button name="accion" value="publicar_noticia">Publicar</button> <button name="accion" value="descartar_noticia" class="secondary">Descartar</button></span>
+        </form>
+      ) : n.status === 'publicada' ? (
+        <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
+          <input type="hidden" name="objetivo" value={n.id} /><input type="hidden" name="volver" value="/admin/noticias?estado=publicada" />
+          <input type="text" name="nota" placeholder="Por qué se retira" size="40" />
+          <button name="accion" value="retirar_noticia" class="secondary">Retirar de la web</button>
+        </form>
+      ) : <p class="muted">{STATUS[n.status]} el {fmt(n.approved_at)}{n.decision_note && ` · ${n.decision_note}`}</p>}
+    </article>
+  ))}
+</Admin>
+
+<style>
+  .news-title { font-weight: 600; font-size: 1rem; line-height: 1.4; margin: 6px 0; }
+</style>

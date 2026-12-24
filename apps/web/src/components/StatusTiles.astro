@@ -1,0 +1,32 @@
+---
+// Cuatro cifras grandes (cumplidas, en marcha, sin avances, incumplidas) y, debajo, el resto de estados.
+import { bandColor, HEADLINE_STATUSES, simpleIcon, simplePlural } from '../lib/simple-status.ts';
+interface Props { counts: { status: string; n: number }[]; /** Enlace de cada cifra; recibe el estado. */ href?: (status: string) => string }
+const { counts, href } = Astro.props;
+const get = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+const rest = counts.filter((c) => c.n > 0 && !(HEADLINE_STATUSES as string[]).includes(c.status));
+---
+<div class="tiles">
+  {HEADLINE_STATUSES.map((s) => {
+    const Tag = href && get(s) > 0 ? 'a' : 'div';
+    return (
+      <Tag class="tile" style={`--b: ${bandColor(s)}`} href={href && get(s) > 0 ? href(s) : undefined}>
+        <b>{get(s)}</b>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={simpleIcon(s, true)} />{simplePlural(s, true)}</span>
+      </Tag>
+    );
+  })}
+</div>
+{rest.length > 0 && (
+  <p class="rest">Y además: {rest.map((c, i) => <>{i > 0 && ' · '}{href ? <a href={href(c.status)}>{c.n} {simplePlural(c.status, true)}</a> : <>{c.n} {simplePlural(c.status, true)}</>}</>)}</p>
+)}
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tile { background: var(--b); color: #fff; border-radius: 12px; padding: 10px 8px; text-align: center; text-decoration: none; min-width: 0; }
+  a.tile:hover { color: #fff; outline: 2px solid var(--text); }
+  .tile b { display: block; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile span { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+  .tile svg { width: 15px; height: 15px; flex: none; }
+  .rest { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -23,6 +23,8 @@ export interface Filters {
   categoria?: string | undefined;
   estado?: string | undefined;
   tipo?: string | undefined;
+  /** Texto buscado (sin distinguir tildes ni mayúsculas). */
+  q?: string | undefined;
 }
 
 const SAFE = /^[a-z0-9_-]{1,40}$/;
@@ -31,7 +33,19 @@ export function cleanFilters(params: URLSearchParams): Filters {
     const v = params.get(k);
     return v && SAFE.test(v) ? v : undefined;
   };
-  return { partido: pick('partido'), categoria: pick('categoria'), estado: pick('estado'), tipo: pick('tipo') };
+  return { partido: pick('partido'), categoria: pick('categoria'), estado: pick('estado'), tipo: pick('tipo'), q: (params.get('q') ?? '').trim().slice(0, 60) || undefined };
+}
+
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** Filtra la lista ya cargada (así cada combinación de filtros no cuesta otra consulta a la base de datos). */
+export function filterCommitments(items: CommitmentListItem[], f: Filters): CommitmentListItem[] {
+  const words = plain(f.q ?? '').split(/\s+/).filter(Boolean);
+  return items.filter((c) =>
+    (!f.partido || c.parties.toLowerCase().split(', ').includes(f.partido))
+    && (!f.categoria || c.category_id === f.categoria)
+    && (!f.estado || c.evaluation_status === f.estado)
+    && (!f.tipo || c.commitment_type === f.tipo)
+    && words.every((w) => plain(`${c.normalized_text} ${c.category_name} ${c.public_code}`).includes(w)));
 }
 
 export async function listCommitments(db: D1Database, f: Filters): Promise<CommitmentListItem[]> {

@@ -1,0 +1,23 @@
+---
+// Noticias publicadas, por día. Titular propio y enlace al medio; nada sale sin que una persona lo apruebe.
+import { env } from 'cloudflare:workers';
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { loadNews } from '../lib/news.ts';
+import { todayMadrid } from '../lib/legislature.ts';
+const today = todayMadrid();
+const items = await loadNews(env.DB, 100);
+const progress = items.filter((n) => n.section === 'promesa');
+const government = items.filter((n) => n.section === 'gobierno');
+---
+<Base title="Noticias · AuditaGobierno" current="noticias" description="Avances en las promesas y noticias relevantes del Gobierno, con su fuente.">
+  <h1>Noticias</h1>
+  <p class="muted">Solo hechos: qué se aprueba y quién gobierna. Sin peleas entre partidos.</p>
+  {items.length === 0 && <p class="empty">Todavía no hay noticias publicadas.</p>}
+  <div class:list={['cols', { both: progress.length > 0 && government.length > 0 }]}>
+    {progress.length > 0 && <section class="panel"><h2>Avances en las promesas</h2>{progress.map((n) => <NewsCard item={n} today={today} />)}</section>}
+    {government.length > 0 && <section class="panel"><h2>Gobierno</h2>{government.map((n) => <NewsCard item={n} today={today} />)}</section>}
+  </div>
+  <p class="small muted">Las encuentra cada día una búsqueda automática y las aprueba una persona. El titular es nuestro; la noticia completa está en el medio enlazado. También por <a href="/novedades.xml">RSS</a>.</p>
+</Base>
+<style>.cols { display: grid; gap: 14px; margin: 16px 0; } @media (min-width: 820px) { .both { grid-template-columns: 1fr 1fr; } }</style>

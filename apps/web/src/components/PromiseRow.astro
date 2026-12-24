@@ -1,0 +1,19 @@
+---
+// Una promesa en una sola línea (páginas de partido): el texto y el botón de compartir.
+import ShareButton from './ShareButton.astro';
+import { simpleIcon, whoPromised } from '../lib/simple-status.ts';
+import { statusColor } from '../lib/status-style.ts';
+interface Props { item: { public_code: string; normalized_text: string; parties: string; evaluation_status: string; category_name: string }; governing: boolean }
+const { item: c, governing } = Astro.props;
+---
+<li class="row">
+  <svg viewBox="0 0 24 24" style={`color: ${statusColor(c.evaluation_status)}`} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={simpleIcon(c.evaluation_status, governing)} />
+  <a class="txt" href={`/compromisos/${c.public_code}`}>{c.normalized_text}</a>
+  <ShareButton size="icon" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${whoPromised(c.parties)}: ${c.normalized_text}`} />
+</li>
+<style>
+  .row { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  svg { width: 24px; height: 24px; }
+  .txt { color: var(--text); text-decoration: none; line-height: 1.35; padding: 6px 0; }
+  .txt:hover { text-decoration: underline; }
+</style>
