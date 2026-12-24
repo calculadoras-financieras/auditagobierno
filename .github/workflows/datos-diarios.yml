@@ -1,5 +1,5 @@
 # Actualización diaria de datos oficiales y vigilancia del BOE (base de datos de PRUEBAS).
-# Funciona aunque el ordenador del propietario esté apagado. Nunca publica ni evalúa nada por sí misma:
+# Funciona aunque el ordenador del propietario esté apagado. Solo publica datos claros (M-040) y nunca evalúa promesas:
 # los indicadores solo se capturan si su ficha está aprobada y el BOE solo genera alertas para revisión humana.
 name: Datos diarios
 
@@ -45,7 +45,7 @@ jobs:
       - name: Vigilancia del Consejo de Ministros (La Moncloa)
         if: always()
         run: npm run cm-daily -w @ag/commitments -- --target staging
-      - name: Noticias de la portada (deja borradores; solo una persona los publica)
+      - name: Noticias de la portada (publica solo lo claro; lo dudoso queda pendiente)
         if: always()
         run: npm run news-daily -w @ag/commitments -- --target staging
       - name: Borrado de datos personales caducados del buzón (180 días)
