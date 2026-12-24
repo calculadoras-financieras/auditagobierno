@@ -1,6 +1,6 @@
 # Plazos y cifras de las promesas: lista para aprobar
 
-> Preparada el 24-12-2026. **Propuesta: no se ha cambiado ninguna ficha.** Revisadas las 438 promesas publicadas (cita literal, ficha y criterios de evaluación); 99 llevan en su cita o en su texto alguna cifra, plazo o palabra de tiempo.
+> Preparada el 24-12-2026. **Aprobada por el propietario y aplicada el 24-12-2026 (M-043).** El texto siguiente es la propuesta tal como se aprobó. Revisadas las 438 promesas publicadas (cita literal, ficha y criterios de evaluación); 99 llevan en su cita o en su texto alguna cifra, plazo o palabra de tiempo.
 
 ## Resumen
 
@@ -69,6 +69,7 @@ VOX-SAN-0007 promete indicadores «periódicos» sin decir cada cuánto, así qu
 ### PP-JUS-0025 · Transparencia del Tribunal Constitucional
 - **Cita (PP, p. 31):** «El Tribunal aprobará en seis meses un código ético que proteja el secreto de sus deliberaciones y fije consecuencias para las filtraciones.»
 - **Hoy:** los criterios solo hablan de publicar los asuntos pendientes, las normas de reparto y los votos.
+- **Dato que faltaba en esta lista:** la versión 1, ya aprobada, dejaba el código fuera a propósito, como contexto, porque depende del propio Tribunal. La versión 2 mantiene esa explicación y solo exige lo que depende de la ley.
 - **Propuesta:** para «cumplido», exigir también que la norma obligue al Tribunal a aprobar ese código en seis meses. Sin cuenta atrás, porque el programa no dice desde cuándo se cuentan y el plazo es del Tribunal, no del Gobierno.
 
 ## Revisadas y sin cambios

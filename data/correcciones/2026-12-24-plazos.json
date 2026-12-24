@@ -1,0 +1,104 @@
+{
+  "descripcion": "Rótulos de plazo (24-12-2026, M-043): 15 fichas decían «No se fijó plazo» aunque la promesa lo da. En PP-ECO-0003 se añade la frase del programa que lo dice.",
+  "correcciones": [
+    {
+      "codigo": "PP-ECO-0003",
+      "cita_nueva": "d2",
+      "partido": "pp",
+      "pagina": 13,
+      "pagina_fin": 14,
+      "valor": "Cada año, antes de aprobar el presupuesto, se evaluará con criterios independientes un conjunto de programas de gasto, con un calendario que cubra todo el presupuesto a lo largo de la legislatura.",
+      "motivo": "Se añade la frase del programa que dice que la evaluación es cada año; faltaba en la ficha."
+    },
+    {
+      "codigo": "PP-ADM-0011",
+      "campo": "plazo",
+      "valor": "Cada año completo de legislatura",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-ECO-0003",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-ECO-0004",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-ECO-0005",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-IGU-0001",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-INM-0020",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-JUS-0030",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-VIV-0007",
+      "campo": "plazo",
+      "valor": "Cada año",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-EMP-0012",
+      "campo": "plazo",
+      "valor": "Cada mes",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-JUS-0017",
+      "campo": "plazo",
+      "valor": "Cada trimestre (plazas cubiertas)",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-EXT-0002",
+      "campo": "plazo",
+      "valor": "Al inicio de la legislatura",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-TER-0010",
+      "campo": "plazo",
+      "valor": "Al inicio de la legislatura (convocatoria de la Conferencia de Presidentes)",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-ADM-0019",
+      "campo": "plazo",
+      "valor": "Al arrancar la legislatura (la auditoría)",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "PP-INM-0024",
+      "campo": "plazo",
+      "valor": "Desde el primer Consejo de Ministros",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    },
+    {
+      "codigo": "VOX-SEG-0004",
+      "campo": "plazo",
+      "valor": "Inmediato",
+      "motivo": "El programa sí da un plazo; la ficha decía por error que no lo fijaba."
+    }
+  ]
+}

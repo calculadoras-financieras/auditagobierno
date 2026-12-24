@@ -2,7 +2,7 @@
 import { CAUSALITY_NOTICE } from '@ag/core';
 import { pagesLabel } from './commitments.ts';
 import { formatPeriod } from './format.ts';
-import { deadlineState, termProgress, todayMadrid } from './legislature.ts';
+import { deadlineNote, deadlineState, termProgress, todayMadrid } from './legislature.ts';
 import { getNews, SECTION_LABEL } from './news.ts';
 import { cachedCommitments, cachedSparks, isGoverning, loadClock, loadDatedPromises, ofParty, partyBySlug, partyNames } from './overview.ts';
 import { dataCard, listCard, newsCard, promiseCard, scoreCard, type Shape } from './share-card.ts';
@@ -82,7 +82,7 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
     note = [
       term ? `Día ${term.day.toLocaleString('es-ES')} de Gobierno.` : '',
       ev ? `Última revisión: ${dmy(ev.evaluated_at.slice(0, 10))}.` : 'Aún sin evaluación aprobada.',
-      d?.due ? (d.expired ? `El plazo venció el ${formatPeriod(d.due)}.` : `Plazo: ${formatPeriod(d.due)} (quedan ${d.daysLeft} días).`) : c.deadline_text ? `Plazo: ${c.deadline_text}.` : 'Plazo: final de la legislatura.',
+      (d && deadlineNote(d)) ? deadlineNote(d)! : c.deadline_text ? `Plazo: ${c.deadline_text}.` : 'Plazo: final de la legislatura.',
     ].filter(Boolean).join(' ');
   }
   const where = st?.kind === 'programa_electoral' ? `programa electoral ${joinY(c.parties.split(', ').map(ofPartyName))}` : 'declaración pública';

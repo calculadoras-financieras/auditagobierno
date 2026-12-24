@@ -61,10 +61,12 @@ const firstSource = promises[0] ?? statements[0];
 // plazos de la metodología sin vencer o, si la promesa no fijó ninguno, el final de la legislatura.
 const term = termProgress(clock);
 const open = ['no_evaluable', 'sin_avances_acreditados', 'en_ejecucion'].includes(c.evaluation_status);
-const nextDue = deadlines.filter((d) => d.due && !d.expired).map((d) => d.due!).sort()[0] ?? null;
-const inTime = deadlines.length > 0
-  ? deadlines.every((d) => !d.expired) && nextDue ? `Aún en plazo: hasta el ${formatPeriod(nextDue)}.` : null
-  : !c.deadline_text && !c.deadline_date && legEnd ? `Aún en plazo: hasta el final de la legislatura (${formatPeriod(legEnd)}).` : null;
+// Un plazo que dio solo uno de los partidos no se aplica a la promesa entera.
+const shared = deadlines.filter((d) => !d.only);
+const nextDue = shared.filter((d) => d.due && !d.expired).map((d) => d.due!).sort()[0] ?? null;
+const inTime = shared.length > 0
+  ? shared.every((d) => !d.expired) && nextDue ? `Aún en plazo: hasta el ${formatPeriod(nextDue)}.` : null
+  : (deadlines.length > 0 || (!c.deadline_text && !c.deadline_date)) && legEnd ? `Aún en plazo: hasta el final de la legislatura (${formatPeriod(legEnd)}).` : null;
 const governing = !!inauguration;
 const who = whoPromised(c.parties);
 // Camino de una promesa: de «por empezar» a su resultado. Se marca el punto en el que está.
@@ -112,11 +114,12 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
     <div class="stat"><span class="stat-label">Plazo</span><span class="stat-text">{deadline}</span>
       {deadlines.length > 0 ? deadlines.map((d) => (
         <span class:list={['countdown', { expired: d.expired }]}>
-          {d.expired ? <>Venció el {fmtDay(d.due!)}: el estado se revisará con las fuentes oficiales</>
+          {d.only && <strong>{d.only}: </strong>}{d.expired ? <>Venció el {fmtDay(d.due!)}: el estado se revisará con las fuentes oficiales</>
             : d.due ? <>Vence el {fmtDay(d.due)} · {d.daysLeft === 0 ? 'hoy' : `quedan ${d.daysLeft!.toLocaleString('es-ES')} días`}</>
             : <>Empezará a contar con la toma de posesión del Gobierno (BOE)</>}
         </span>
-      )) : legEnd && (
+      )) : null}
+      {shared.length === 0 && legEnd && (
         <span class="countdown">Fin natural de la legislatura: {fmtDay(legEnd)}{clock?.daysToEnd != null && ` · quedan ${clock.daysToEnd.toLocaleString('es-ES')} días`}</span>
       )}
     </div>
@@ -182,7 +185,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
             <dd>Desde la toma de posesión del nuevo Gobierno (fecha oficial del BOE) {methodology.detail.periodo.fin === 'plazo_propio' ? `hasta ${methodology.detail.periodo.plazo_propio_texto}` : 'hasta el final de la legislatura'}.</dd>
             {deadlines.length > 0 && (<>
               <dt>Plazo que se aplica</dt>
-              <dd>{deadlines.map((d, i) => <>{i > 0 && '; '}{d.que}: {d.rule}{d.due && ` (vence el ${fmtDay(d.due)})`}</>)}.</dd>
+              <dd>{deadlines.map((d, i) => <>{i > 0 && '; '}{d.only && `${d.only}. `}{d.que}: {d.rule}{d.due && ` (vence el ${fmtDay(d.due)})`}</>)}.</dd>
             </>)}
             {methodology.detail.objetivo && (<>
               <dt>Meta numérica</dt>

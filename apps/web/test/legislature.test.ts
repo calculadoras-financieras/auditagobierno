@@ -1,6 +1,6 @@
 // Reloj de la legislatura, plazos y ritmo. Datos FICTICIOS (fechas y cifras inventadas solo para la prueba).
 import { describe, expect, test } from 'vitest';
-import { addMonths, addYears, deadlineState, legislatureClock, paceState, type LegislatureEvent, type MonthlyPoint } from '../src/lib/legislature.ts';
+import { addMonths, addYears, deadlineNote, deadlineState, legislatureClock, paceState, type LegislatureEvent, type MonthlyPoint } from '../src/lib/legislature.ts';
 
 const ev = (kind: LegislatureEvent['kind'], event_date: string, status: LegislatureEvent['status'] = 'previsto'): LegislatureEvent => ({
   id: kind, legislature_id: 'L', kind, event_date, status, description: 'x', source_title: 'x', source_url: 'https://example.invalid', source_ref: null,
@@ -47,6 +47,14 @@ describe('plazos', () => {
     expect(deadlineState(p, '2031-05-01', '2031-05-11')).toMatchObject({ due: '2031-08-09', daysLeft: 90, expired: false });
     expect(deadlineState(p, '2031-05-01', '2031-08-10')).toMatchObject({ expired: true, daysLeft: null });
     expect(deadlineState({ que: 'Y', desde: 'toma_de_posesion', meses: 6 }, '2031-05-01', '2031-05-01').due).toBe('2031-11-01');
+  });
+  test('plazo que solo dio un partido de una promesa compartida: se dice siempre de quién es', () => {
+    const p = { que: 'Tramitar X', desde: 'toma_de_posesion' as const, dias: 100, partido: 'pp' as const };
+    expect(deadlineState(p, null, '2031-04-01').only).toBe('Solo PP');
+    expect(deadlineNote(deadlineState(p, null, '2031-04-01'))).toBeNull();
+    expect(deadlineNote(deadlineState(p, '2031-05-01', '2031-05-11'))).toMatch(/^Solo PP, plazo: .*quedan 90 días/);
+    expect(deadlineNote(deadlineState(p, '2031-05-01', '2031-09-01'))).toMatch(/^Solo PP, el plazo venció/);
+    expect(deadlineNote(deadlineState({ ...p, partido: undefined }, '2031-05-01', '2031-05-11'))).toMatch(/^Plazo: /);
   });
   test('fecha fija', () => expect(deadlineState({ que: 'Z', fecha: '2032-12-31' }, null, '2032-12-01')).toMatchObject({ due: '2032-12-31', daysLeft: 30 }));
 });

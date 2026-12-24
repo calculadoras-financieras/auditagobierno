@@ -1,6 +1,12 @@
 // Pruebas del buscador de candidatos por reglas (Fase 13). Frases FICTICIAS, solo aquí.
 import { describe, expect, test } from 'vitest';
-import { classify, cleanText, detectCandidates, extractCondition, extractDeadline, extractTarget, findDuplicate, fragments, guessCategory, repeatLinks, sameRepeatedPromise, sentences, splitPages } from '../src/candidates.ts';
+import { classify, cleanText, detectCandidates, extractCondition, extractDeadline, extractTarget, findDuplicate, fragments, guessCategory, joinPages, repeatLinks, sameRepeatedPromise, sentences, splitPages } from '../src/candidates.ts';
+
+test('unir páginas: quita el número impreso y rehace la palabra cortada', () => {
+  expect(joinPages(['un conjunto de pro-', '14 gramas de gasto'])).toBe('un conjunto de programas de gasto');
+  expect(joinPages(['subirán', '43 cada año'])).toBe('subirán cada año');
+  expect(joinPages(['una sola página'])).toBe('una sola página');
+});
 
 describe('repeticiones de la misma promesa (Fase 14)', () => {
   const q = 'Construiremos cien mil viviendas públicas de alquiler asequible para jóvenes';

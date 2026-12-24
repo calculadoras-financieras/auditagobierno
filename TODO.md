@@ -2,7 +2,8 @@
 
 
 ## Pendiente a 24-12-2026
-- [ ] Propietario: decidir sobre la lista `docs/revision/plazos-y-cifras.md` (20 promesas; bloques A a D). Nada cambiado todavía. Después, el asistente aplica lo aprobado con metodologías v2 y correcciones de rótulo.
+- [x] Lista de plazos y cifras aprobada y aplicada en pruebas (24-12, M-043).
+- [ ] Asistente: rehacer la base local para que `sync --target local` funcione (PP-VIV-0001 v2 distinta solo en local).
 - [ ] Propietario: comprar revisandopromesas.es y .com y reservar @revisapromesas en redes (guía 09).
 - [ ] Asistente, **antes de abrir al público**: tras publicar una versión nueva, la copia de 5 minutos de cada página puede pedir los estilos de la versión anterior y verse sin diseño (visto en local el 24-12; en la web de pruebas no hay copia). Solución prevista: que la copia dependa de la versión publicada (`lib/page-cache.ts`).
 - [x] Publicación del rediseño en la web de pruebas autorizada y hecha (24-12).

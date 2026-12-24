@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 24-12-2026 — Plazos de las promesas (M-043)
+- «Inmediato» y «al inicio de la legislatura» se miden como el primer año, igual para todos los partidos; explicado en la metodología y en cada ficha.
+- Cuenta atrás en PP-ADM-0021 y PPVOX-ENE-0001. Los plazos que dio un solo partido se rotulan «Solo PP» o «Solo Vox», también en la imagen para compartir.
+- 15 fichas que decían «No se fijó plazo» muestran el del programa, con corrección pública. Cita añadida en PP-ECO-0003.
+- `apply-corrections` admite rótulos de plazo y citas nuevas; el verificador de citas une las palabras cortadas entre dos páginas.
+
 ## 24-12-2026 — Portada: tres promesas de cada partido (M-042)
 - «Promesas con fecha o cifra» muestra tres del PP y tres de Vox, alternadas y elegidas con la misma regla fija; antes salían seis del PP y ninguna de Vox.
 - La regla se explica en la página de metodología. 22 pruebas nuevas.

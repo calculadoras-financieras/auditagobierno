@@ -44,7 +44,7 @@ const even = perParty.every((n) => n === 3);
 /** Dato grande: lo que dice la promesa o, con Gobierno, los días que quedan si su ficha tiene plazo aprobado. */
 function big(c: Featured<(typeof items)[number]>): string {
   const plazo = governing ? dated.find((d) => d.code === c.item.public_code)?.plazo : null;
-  if (!plazo) return c.figure.big;
+  if (!plazo || plazo.partido) return c.figure.big;
   const st = deadlineState(plazo, clock?.inauguration ?? null, today);
   if (st.expired) return 'Plazo vencido';
   return st.daysLeft === null ? c.figure.big : `Quedan ${st.daysLeft.toLocaleString('es-ES')} días`;

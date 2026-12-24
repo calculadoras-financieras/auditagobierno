@@ -350,3 +350,14 @@ export function repeatLinks(rows: { id: string; party: string; key: string; quot
   }
   return links;
 }
+
+/**
+ * Une el texto de páginas seguidas: quita el número impreso al principio de la siguiente («43 cada año…») y rehace la
+ * palabra cortada con guion al final de la anterior («pro-» + «gramas»).
+ */
+export function joinPages(texts: string[]): string {
+  return texts.map((t) => t.trim()).reduce((a, t) => {
+    const next = t.replace(/^\d{1,3}\s+/, '');
+    return /\p{L}-$/u.test(a) && /^\p{Ll}/u.test(next) ? a.slice(0, -1) + next : `${a} ${next}`;
+  });
+}

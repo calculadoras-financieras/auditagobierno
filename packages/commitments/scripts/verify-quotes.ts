@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanText, splitPages } from '../src/candidates.ts';
+import { cleanText, joinPages, splitPages } from '../src/candidates.ts';
 import { loadData } from '../src/load.ts';
 import { ROOT } from './common.ts';
 
@@ -55,8 +55,7 @@ for (const c of d.commitments) {
     for (let p = s.pagina; p <= last; p++) { const t = pageText(prog.party, p); if (t !== null) texts.push(t); }
     if (texts.length === 0) { skipped++; continue; }
     checked++;
-    // Al unir dos páginas, se quita el número de página que el PDF imprime al principio de la siguiente («43 cada año…»).
-    const joined = texts.map((t, i) => (i > 0 ? t.replace(/^\s*\d{1,3}\s+/, '') : t)).join(' ');
+    const joined = joinPages(texts);
     if (!joined.includes(norm(cleanText(s.cita)))) {
       problems++;
       console.log(`✘ ${c.data.codigo} (${s.id}): la cita no aparece literalmente en la página ${s.pagina}${last !== s.pagina ? `–${last}` : ''}: «${s.cita.slice(0, 70)}…»`);

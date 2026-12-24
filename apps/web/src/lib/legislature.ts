@@ -9,6 +9,7 @@
 //    a los días que quedan de ese mes. La referencia lineal es la parte de la meta que correspondería al último mes
 //    publicado si el avance fuese constante. No es una predicción.
 
+import { partyName } from './simple-status.ts';
 import { formatPeriod } from './format.ts';
 
 export type EventKind = 'convocatoria' | 'elecciones' | 'constitucion_cortes' | 'investidura' | 'toma_posesion' | 'disolucion';
@@ -108,13 +109,16 @@ export function termProgress(clock: Clock | null): Term | null {
 }
 
 // ── Plazos ──
-export type Plazo =
+/** `partido`: en una promesa compartida, el único partido que dio ese plazo (nunca se atribuye al otro). */
+export type Plazo = { partido?: 'pp' | 'vox' } & (
   | { que: string; desde: 'toma_de_posesion'; dias: number }
   | { que: string; desde: 'toma_de_posesion'; meses: number }
-  | { que: string; fecha: string };
+  | { que: string; fecha: string });
 
 export interface DeadlineState {
   que: string;
+  /** «Solo PP» o «Solo Vox» si el plazo lo dio solo uno de los partidos de una promesa compartida. */
+  only: string | null;
   /** Texto del plazo tal como se aplica ("100 días desde la toma de posesión"). */
   rule: string;
   /** Fecha de vencimiento; null mientras no haya toma de posesión (si el plazo cuenta desde ella). */
@@ -135,11 +139,19 @@ export function deadlineState(p: Plazo, inauguration: string | null, today: stri
   else if (inauguration) due = 'dias' in p ? addDays(inauguration, p.dias) : addMonths(inauguration, p.meses);
   return {
     que: p.que,
+    only: p.partido ? `Solo ${partyName(p.partido.toUpperCase())}` : null,
     rule: plazoRule(p),
     due,
     daysLeft: due && due >= today ? daysBetween(today, due) : null,
     expired: !!due && due < today,
   };
+}
+
+/** Frase del plazo para la imagen de compartir; null si aún no hay fecha de vencimiento. */
+export function deadlineNote(d: DeadlineState): string | null {
+  if (!d.due) return null;
+  const text = d.expired ? `el plazo venció el ${formatPeriod(d.due)}.` : `plazo: ${formatPeriod(d.due)} (quedan ${d.daysLeft} días).`;
+  return d.only ? `${d.only}, ${text}` : text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 // ── Ritmo hacia una meta numérica ──

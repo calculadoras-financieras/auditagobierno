@@ -9,7 +9,7 @@
   "tipo": "administrativo",
   "objetivo": "Evaluaciones independientes anuales de programas de gasto publicadas con el proyecto de Presupuestos",
   "plazo_fecha": null,
-  "plazo_texto": null,
+  "plazo_texto": "Cada año",
   "ambito_territorial": "España",
   "administracion_competente": "estatal",
   "responsabilidad": "electoral",
@@ -32,6 +32,24 @@
       "verificacion": "verificado",
       "extraido_por": "regla",
       "confianza": 0.6
+    },
+    {
+      "id": "d2",
+      "partido": "pp",
+      "persona": null,
+      "cita": "Cada año, antes de aprobar el presupuesto, se evaluará con criterios independientes un conjunto de programas de gasto, con un calendario que cubra todo el presupuesto a lo largo de la legislatura.",
+      "tipo": "promesa_explicita",
+      "condicion": null,
+      "fecha": "2026-11-10",
+      "lugar": null,
+      "contexto": "Programa electoral para las elecciones generales del 29-11-2026",
+      "evidencia": "pp-programa-generales-2026",
+      "pagina": 13,
+      "segundo_inicio": null,
+      "verificacion": "verificado",
+      "extraido_por": "humano",
+      "confianza": null,
+      "pagina_fin": 14
     }
   ],
   "indicadores": [],

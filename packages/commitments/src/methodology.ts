@@ -27,11 +27,12 @@ export const MethodologyFileSchema = z.object({
   }).strict()),
   indicadores: z.array(z.object({ id: z.string(), uso: text(10) }).strict()),
   hitos: z.array(text(10)),
-  /** Plazos con fecha calculable (opcional): días o meses desde la toma de posesión, o una fecha fija. */
+  /** Plazos con fecha calculable (opcional): días o meses desde la toma de posesión, o una fecha fija.
+   *  `partido`: solo en promesas compartidas, si el plazo lo dio uno de los partidos. */
   plazos: z.array(z.union([
-    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), dias: z.number().int().min(1).max(1500) }).strict(),
-    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), meses: z.number().int().min(1).max(60) }).strict(),
-    z.object({ que: text(5), fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
+    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), dias: z.number().int().min(1).max(1500), partido: z.enum(['pp', 'vox']).optional() }).strict(),
+    z.object({ que: text(5), desde: z.literal('toma_de_posesion'), meses: z.number().int().min(1).max(60), partido: z.enum(['pp', 'vox']).optional() }).strict(),
+    z.object({ que: text(5), fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), partido: z.enum(['pp', 'vox']).optional() }).strict(),
   ])).optional(),
   /** Meta numérica (opcional) para la barra de ritmo: suma del indicador desde la toma de posesión. */
   objetivo: z.object({

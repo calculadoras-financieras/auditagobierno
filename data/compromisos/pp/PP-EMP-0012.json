@@ -9,7 +9,7 @@
   "tipo": "administrativo",
   "objetivo": "Dato mensual oficial de fijos discontinuos sin trabajar junto al paro registrado",
   "plazo_fecha": null,
-  "plazo_texto": null,
+  "plazo_texto": "Cada mes",
   "ambito_territorial": "España",
   "administracion_competente": "estatal",
   "responsabilidad": "electoral",

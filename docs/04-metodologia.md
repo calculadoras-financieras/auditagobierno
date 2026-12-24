@@ -76,6 +76,8 @@ Estado inicial de todo compromiso aprobado: **"Sin avances acreditados"** o **"N
 
 Compromisos **sin plazo** (decidido 30-11-2026, M-005): se evalúan respecto al final de la legislatura. Durante el mandato pueden estar "En ejecución" o "Sin avances acreditados", pero solo pueden pasar a "Incumplido" cuando la legislatura termina.
 
+**«Inmediato» o «al inicio de la legislatura»** (decidido 24-12-2026, M-043): cuando el programa usa esas palabras sin dar una fecha, se mide como **el primer año desde la toma de posesión**, igual para todos los partidos. Si se hace después, «Parcialmente cumplido»; si termina la legislatura sin hacerse, «Incumplido». Es un criterio propio: la ficha lo dice y no muestra cuenta atrás. «Con urgencia» o «plan urgente» indican prioridad, no un momento, y no entran en esta regla. En una promesa compartida, el plazo que dio solo un partido se rotula «Solo PP» o «Solo Vox».
+
 ## 6. Verificación de una declaración
 
 1. Localizar la **fuente original** (vídeo completo, documento, diario de sesiones), no un recorte.

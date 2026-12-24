@@ -3,6 +3,10 @@
 **Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
+## Plazos de las promesas (24-12-2026, M-043) — publicado en pruebas (versión f95ee6b7)
+9 metodologías v2, 15 rótulos de plazo corregidos y una cita añadida, aprobado por el propietario. 444 pruebas, tipos correctos, 711 citas literales comprobadas y 722 páginas y 540 descargas sin fallos. Mirado en local en móvil y ordenador, claro y oscuro; la cuenta atrás, sobre una copia desechable con una toma de posesión inventada (ya borrada). La web de pruebas no se ha mirado en pantalla (Access). Producción sin tocar.
+En la base local (solo ahí), la metodología PP-VIV-0001 v2 no coincide con su archivo y `sync --target local` se detiene; en pruebas coincide.
+
 ## Portada: tres promesas de cada partido (24-12-2026, M-042) — publicado en pruebas (versión e9c39f44)
 Corrige un desequilibrio: las seis tarjetas de «Promesas con fecha o cifra» eran del PP. Ahora salen tres de cada partido con una regla fija (`lib/figures.ts`), explicada en la metodología. Hoy Vox tiene exactamente tres promesas que la cumplen y el PP 29. 442 pruebas y tipos correctos; 722 páginas y 540 descargas sin fallos; mirado en local en ordenador (oscuro) y móvil (claro). La web de pruebas no se ha mirado en pantalla (está tras Access). Producción sin tocar.
 
