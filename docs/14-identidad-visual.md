@@ -32,7 +32,7 @@ Decidido por el propietario el 01-12-2026 a partir de tres propuestas (editorial
 
 - Las cuatro cifras (cumplidas, en marcha, sin avances, incumplidas) salen siempre, aunque sean 0. El resto va debajo.
 - Datos de la portada (`KEY_INDICATORS` en `lib/overview.ts`), lista fija: precio de la vivienda, IPC, paro, lista de espera quirúrgica, salario medio y deuda pública. Las flechas indican sube o baja, sin color de «bueno» o «malo».
-- «Promesas con fecha o cifra»: las que tienen plazo o meta en su metodología aprobada, por orden de vencimiento. No se eligen a mano.
+- «Promesas con fecha o cifra» (M-042): tres de cada partido, alternadas, con la regla fija de `lib/figures.ts`: el texto lleva un plazo o una cantidad (no edades ni cifras de contexto); primero los plazos más cortos y después las cantidades, por código; una por tema en cada partido. No se eligen a mano.
 
 ## Estados de cumplimiento
 El color nunca va solo: siempre icono (círculo con signo) y nombre del estado. Contraste comprobado por las pruebas

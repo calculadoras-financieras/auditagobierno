@@ -2,6 +2,7 @@
 
 
 ## Pendiente a 24-12-2026
+- [ ] Asistente: repasar los plazos y objetivos numéricos que faltan en las metodologías de los dos partidos (p. ej. PP-ADM-0021, PP-EDU-0004, VOX-VIV-0001) y enseñárselos al propietario antes de cambiar nada: afectan a la evaluación (M-042).
 - [ ] Propietario: comprar revisandopromesas.es y .com y reservar @revisapromesas en redes (guía 09).
 - [ ] Asistente, **antes de abrir al público**: tras publicar una versión nueva, la copia de 5 minutos de cada página puede pedir los estilos de la versión anterior y verse sin diseño (visto en local el 24-12; en la web de pruebas no hay copia). Solución prevista: que la copia dependa de la versión publicada (`lib/page-cache.ts`).
 - [x] Publicación del rediseño en la web de pruebas autorizada y hecha (24-12).

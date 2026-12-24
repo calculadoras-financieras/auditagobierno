@@ -13,11 +13,13 @@ import ShareButton from '../components/ShareButton.astro';
 import Steps from '../components/Steps.astro';
 import TopicCard from '../components/TopicCard.astro';
 import { loadNews } from '../lib/news.ts';
-import { cachedCommitments, cachedSparks, isGoverning, KEY_INDICATORS, loadClock, loadDatedPromises, ofParty, partyNames, SHORT_NAME, type DatedPromise } from '../lib/overview.ts';
+import { cachedCommitments, cachedSparks, isGoverning, KEY_INDICATORS, loadClock, loadDatedPromises, ofParty, partyNames, SHORT_NAME } from '../lib/overview.ts';
+import { featured, type Featured } from '../lib/figures.ts';
 import { concernBlocks, currentBarometer } from '../lib/portada.ts';
 import { deadlineState, termProgress, todayMadrid } from '../lib/legislature.ts';
 import { countByStatus } from '../lib/status-style.ts';
 import { formatDate } from '../lib/format.ts';
+import { partyName } from '../lib/simple-status.ts';
 
 const today = todayMadrid();
 let failed = false;
@@ -35,17 +37,18 @@ const topics = barometer
   : cats.slice(0, 8).map(([id]) => ({ id, concern: null, items: items.filter((i) => i.category_id === id) }));
 const key = KEY_INDICATORS.map((id) => sparks.get(id)).filter((s) => !!s);
 
-/** Dato grande de cada promesa con fecha o cifra. */
-function big(d: DatedPromise): string {
-  if (d.objetivo) return d.objetivo.valor === 1_000_000 ? '1 millón' : d.objetivo.valor.toLocaleString('es-ES');
-  const st = deadlineState(d.plazo!, clock?.inauguration ?? null, today);
-  if (governing && st.expired) return 'Plazo vencido';
-  if (governing && st.daysLeft !== null) return `Quedan ${st.daysLeft.toLocaleString('es-ES')} días`;
-  if ('dias' in d.plazo!) return `${d.plazo.dias} días`;
-  if ('meses' in d.plazo!) return `${d.plazo.meses} meses`;
-  return `Hasta ${d.plazo!.fecha.slice(0, 4)}`;
+/** Tres de cada partido con la misma regla fija (lib/figures.ts, M-042). */
+const cards = featured(parties.map((party) => ({ party, items: ofParty(items, party) })));
+const perParty = parties.map((p) => cards.filter((c) => c.party === p).length);
+const even = perParty.every((n) => n === 3);
+/** Dato grande: lo que dice la promesa o, con Gobierno, los días que quedan si su ficha tiene plazo aprobado. */
+function big(c: Featured<(typeof items)[number]>): string {
+  const plazo = governing ? dated.find((d) => d.code === c.item.public_code)?.plazo : null;
+  if (!plazo) return c.figure.big;
+  const st = deadlineState(plazo, clock?.inauguration ?? null, today);
+  if (st.expired) return 'Plazo vencido';
+  return st.daysLeft === null ? c.figure.big : `Quedan ${st.daysLeft.toLocaleString('es-ES')} días`;
 }
-const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.public_code === d.code)! }));
 ---
 <Base title="Revisando Promesas · ¿Cumplen lo que prometieron?" description={`${items.length || 'Las'} promesas electorales, una a una: cuáles se cumplen y cuáles no, con datos oficiales.`} current="inicio">
   {failed && <p role="alert" class="panel alert"><strong>No se han podido cargar todos los datos.</strong> Inténtelo más tarde.</p>}
@@ -58,10 +61,11 @@ const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.
 
   {items.length === 0 && <p class="empty" data-testid="empty-commitments">Todavía no hay promesas publicadas.</p>}
 
-  {datedCards.length > 0 && (
+  {cards.length > 0 && (
     <section aria-labelledby="fecha">
       <div class="sec-head"><h2 id="fecha">Promesas con fecha o cifra</h2><a href="/compromisos">Ver todas</a></div>
-      <div class="grid wide">{datedCards.map(({ d, item }) => <CommitmentCard item={item} governing={governing} big={big(d)} />)}</div>
+      <p class="src">{even ? 'Tres de cada partido' : parties.map((p, i) => `${partyName(p)}: ${perParty[i]}`).join(' · ')}, <a href="/metodologia#portada-cifras">con la misma regla</a>. Hay más en «Ver todas».</p>
+      <div class="grid wide">{cards.map((c) => <CommitmentCard item={c.item} governing={governing} big={big(c)} />)}</div>
     </section>
   )}
 

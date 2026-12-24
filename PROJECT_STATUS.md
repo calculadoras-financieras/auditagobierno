@@ -3,6 +3,9 @@
 **Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
+## Portada: tres promesas de cada partido (24-12-2026, M-042) — publicado en pruebas (versión e9c39f44)
+Corrige un desequilibrio: las seis tarjetas de «Promesas con fecha o cifra» eran del PP. Ahora salen tres de cada partido con una regla fija (`lib/figures.ts`), explicada en la metodología. Hoy Vox tiene exactamente tres promesas que la cumplen y el PP 29. 442 pruebas y tipos correctos; 722 páginas y 540 descargas sin fallos; mirado en local en ordenador (oscuro) y móvil (claro). La web de pruebas no se ha mirado en pantalla (está tras Access). Producción sin tocar.
+
 ## Portada de inicio de legislatura (24-12-2026, M-041) — publicado en pruebas
 El marcador de cumplidas e incumplidas baja al final de la portada; arriba, promesas con fecha o cifra y lo que más preocupa. Mirado en local en ordenador y móvil, claro y oscuro. Pendiente del propietario: pedir que vuelva arriba cuando la legislatura avance.
 

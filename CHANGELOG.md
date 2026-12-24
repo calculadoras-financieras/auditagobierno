@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 24-12-2026 — Portada: tres promesas de cada partido (M-042)
+- «Promesas con fecha o cifra» muestra tres del PP y tres de Vox, alternadas y elegidas con la misma regla fija; antes salían seis del PP y ninguna de Vox.
+- La regla se explica en la página de metodología. 22 pruebas nuevas.
+
 ## 24-12-2026 — Portada de inicio de legislatura (M-041)
 - El marcador de cumplidas e incumplidas pasa al final; arriba, promesas con fecha o cifra y lo que más preocupa.
 
