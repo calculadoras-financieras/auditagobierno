@@ -1,5 +1,7 @@
 ---
-// Portada: se entiende en cinco segundos y casi sin leer. Un cuadradito por promesa y su color dice cómo va.
+// Portada: se entiende en cinco segundos y casi sin leer.
+// Mientras la legislatura empieza, arriba van las promesas con fecha o cifra y lo que más preocupa; el marcador
+// de cumplimiento (un cuadradito por promesa) va abajo hasta que el propietario decida subirlo (M-041).
 // Todo el detalle (cifras del CIS, todos los indicadores, metodología) está a un toque, en Temas, Datos y Metodología.
 import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
@@ -50,18 +52,11 @@ const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.
 
   <section class="hero">
     <h1>¿Cumplen lo que prometieron?</h1>
-    <p>Un cuadrado, una promesa. {governing ? 'El color dice cómo va.' : 'Se irán coloreando cuando haya Gobierno.'}</p>
+    <p>{governing ? 'Todavía es pronto para juzgarlo.' : 'Todavía no hay Gobierno.'} Esto es lo que hay que vigilar.</p>
+    {items.length > 0 && <p class="jump"><a href="#marcador">Ver el marcador de cada partido ↓</a></p>}
   </section>
 
-  {items.length === 0 ? (
-    <p class="empty" data-testid="empty-commitments">Todavía no hay promesas publicadas.</p>
-  ) : (
-    <div class="boards">{parties.map((p) => <Scoreboard party={p} counts={countByStatus(ofParty(items, p))} governing={governing} term={termProgress(clock)} />)}</div>
-  )}
-
-  {clock && <Steps clock={clock} today={today} />}
-
-  <NewsWidget items={news} today={today} />
+  {items.length === 0 && <p class="empty" data-testid="empty-commitments">Todavía no hay promesas publicadas.</p>}
 
   {datedCards.length > 0 && (
     <section aria-labelledby="fecha">
@@ -78,11 +73,23 @@ const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.
     </section>
   )}
 
+  <NewsWidget items={news} today={today} />
+
+  {clock && <Steps clock={clock} today={today} />}
+
   {key.length > 0 && (
     <section aria-labelledby="datos">
       <div class="sec-head"><h2 id="datos">{governing ? 'Cómo va España' : 'El punto de partida'}</h2><a href="/indicadores">Todos los datos</a></div>
       <p class="src">{governing ? 'Que un dato suba o baje no demuestra por sí solo que sea por el Gobierno.' : 'Así está España antes del nuevo Gobierno: estos datos no son mérito ni culpa suya.'}</p>
       <div class="grid wide">{key.map((s) => <IndicatorCard spark={s} name={SHORT_NAME[s.indicatorId]} />)}</div>
+    </section>
+  )}
+
+  {items.length > 0 && (
+    <section id="marcador" aria-labelledby="marcador-titulo">
+      <div class="sec-head"><h2 id="marcador-titulo">¿Cuántas se han cumplido?</h2><a href="/partidos">Por partido</a></div>
+      <p class="src">Un cuadrado, una promesa. {governing ? 'El color dice cómo va.' : 'Se irán coloreando cuando haya Gobierno.'}</p>
+      <div class="boards">{parties.map((p) => <Scoreboard party={p} level={3} counts={countByStatus(ofParty(items, p))} governing={governing} term={termProgress(clock)} />)}</div>
     </section>
   )}
 
@@ -103,7 +110,9 @@ const datedCards = dated.slice(0, 6).map((d) => ({ d, item: items.find((i) => i.
   .hero { padding: 26px 0 16px; }
   .hero h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0; }
   .hero p { margin: 6px 0 0; font-size: 1.1rem; color: var(--muted); }
-  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin-bottom: 14px; }
+  .jump { font-size: 0.95rem !important; }
+  #marcador { scroll-margin-top: 80px; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
   .topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
   @media (min-width: 900px) { .topics { grid-template-columns: repeat(4, 1fr); } }
   .src { font-size: 0.85rem; color: var(--muted); margin: 10px 0; }

@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 24-12-2026 — Portada de inicio de legislatura (M-041)
+- El marcador de cumplidas e incumplidas pasa al final; arriba, promesas con fecha o cifra y lo que más preocupa.
+
 ## 24-12-2026 · Publicación automática de lo claro (M-040)
 - Las noticias de fuente oficial sin valoraciones se publican solas; la prensa y las dudosas esperan (opcional).
 - Migración 0026: usuario «Publicación automática». `news-daily --file … --publicar` para hechos comprobados por el asistente.

@@ -6,7 +6,7 @@ Plataforma independiente de auditoría de compromisos políticos en España. Lem
 
 ## Objetivo de la web (propietario, 23-12-2026) — manda sobre cualquier decisión de diseño
 La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy explícita**, si los partidos que gobiernan cumplen lo que prometieron.
-1. **A nadie le gusta leer.** La vista principal de cada página se entiende en cinco segundos: dibujos, colores, cifras grandes y pocas palabras. Lo primero, siempre, cómo va la promesa.
+1. **A nadie le gusta leer.** La vista principal de cada página se entiende en cinco segundos: dibujos, colores, cifras grandes y pocas palabras. Lo primero, siempre, cómo va la promesa. **Excepción temporal en la portada (M-041, 24-12-2026):** arriba las promesas con fecha o cifra y lo que más preocupa; el marcador de cumplidas e incumplidas, abajo hasta que el propietario pida subirlo.
 2. **No se pierde contenido.** El detalle (citas, metodología, historial, pruebas) sigue estando, un toque más abajo o plegado, para quien quiera profundizar.
 3. **Sirve igual a quien defiende y a quien critica.** El mismo dato, con la misma claridad, tanto si se ha cumplido como si no. Sin suavizar ni exagerar.
 4. **Todo se comparte.** Cada promesa, partido, tema, dato y noticia tiene su imagen para redes con un botón «Compartir». Toda página o contenido nuevo debe llevarlo. Las imágenes llevan siempre fecha, fuente, total («12 de 329») y aviso de independencia.

@@ -3,6 +3,9 @@
 **Última actualización:** 24-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
+## Portada de inicio de legislatura (24-12-2026, M-041) — publicado en pruebas
+El marcador de cumplidas e incumplidas baja al final de la portada; arriba, promesas con fecha o cifra y lo que más preocupa. Mirado en local en ordenador y móvil, claro y oscuro. Pendiente del propietario: pedir que vuelva arriba cuando la legislatura avance.
+
 ## Publicación automática de lo claro (24-12-2026, M-040) — publicado en pruebas (versión facbbaca)
 El propietario pide participar solo cuando sea imprescindible. Las cifras oficiales y las noticias de fuente oficial sin valoraciones se publican solas (firmadas «Publicación automática», migración 0026). Prensa, opiniones, metodologías y evaluaciones siguen necesitando una persona. 420 pruebas y tipos correctos.
 En pruebas: publicadas 5 noticias (2 repetidas descartadas, 1 previsión de fecha pendiente) y las dos fichas de llegadas irregulares con sus datos. Van en la misma versión el cambio de nombre (M-038) y «El tiempo cuenta» (M-039). La web de pruebas no se ha mirado en pantalla tras publicar (está tras Access). Producción sin tocar.
