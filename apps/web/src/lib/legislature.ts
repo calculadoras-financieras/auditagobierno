@@ -9,8 +9,11 @@
 //    a los días que quedan de ese mes. La referencia lineal es la parte de la meta que correspondería al último mes
 //    publicado si el avance fuese constante. No es una predicción.
 
+import { addDays, addYears, daysBetween, isExpired, plazoDue, type Plazo } from '@ag/core/deadlines';
 import { partyName } from './simple-status.ts';
 import { formatPeriod } from './format.ts';
+
+export { addDays, addMonths, addYears, daysBetween, todayMadrid, type Plazo } from '@ag/core/deadlines';
 
 export type EventKind = 'convocatoria' | 'elecciones' | 'constitucion_cortes' | 'investidura' | 'toma_posesion' | 'disolucion';
 export interface LegislatureEvent {
@@ -33,29 +36,6 @@ export const EVENT_LABEL: Record<EventKind, string> = {
   toma_posesion: 'Toma de posesión del Gobierno',
   disolucion: 'Disolución de las Cortes',
 };
-
-const DAY = 86_400_000;
-const utc = (d: string) => Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)));
-const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-/** Días naturales de a a b (b − a). */
-export const daysBetween = (a: string, b: string) => Math.round((utc(b) - utc(a)) / DAY);
-export const addDays = (d: string, n: number) => iso(utc(d) + n * DAY);
-/** Suma meses de calendario; si el día no existe en el mes de llegada, se usa el último día de ese mes. */
-export function addMonths(d: string, n: number): string {
-  const y = Number(d.slice(0, 4));
-  const m = Number(d.slice(5, 7)) - 1 + n;
-  const day = Number(d.slice(8, 10));
-  const ty = y + Math.floor(m / 12);
-  const tm = ((m % 12) + 12) % 12;
-  const last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
-  return iso(Date.UTC(ty, tm, Math.min(day, last)));
-}
-export const addYears = (d: string, n: number) => addMonths(d, 12 * n);
-
-/** Fecha de hoy en Madrid (AAAA-MM-DD). */
-export function todayMadrid(now = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
-}
 
 export interface Clock {
   legislatureId: string;
@@ -109,12 +89,6 @@ export function termProgress(clock: Clock | null): Term | null {
 }
 
 // ── Plazos ──
-/** `partido`: en una promesa compartida, el único partido que dio ese plazo (nunca se atribuye al otro). */
-export type Plazo = { partido?: 'pp' | 'vox' } & (
-  | { que: string; desde: 'toma_de_posesion'; dias: number }
-  | { que: string; desde: 'toma_de_posesion'; meses: number }
-  | { que: string; fecha: string });
-
 export interface DeadlineState {
   que: string;
   /** «Solo PP» o «Solo Vox» si el plazo lo dio solo uno de los partidos de una promesa compartida. */
@@ -134,16 +108,14 @@ export function plazoRule(p: Plazo): string {
 }
 
 export function deadlineState(p: Plazo, inauguration: string | null, today: string): DeadlineState {
-  let due: string | null = null;
-  if ('fecha' in p) due = p.fecha;
-  else if (inauguration) due = 'dias' in p ? addDays(inauguration, p.dias) : addMonths(inauguration, p.meses);
+  const due = plazoDue(p, inauguration);
   return {
     que: p.que,
     only: p.partido ? `Solo ${partyName(p.partido.toUpperCase())}` : null,
     rule: plazoRule(p),
     due,
     daysLeft: due && due >= today ? daysBetween(today, due) : null,
-    expired: !!due && due < today,
+    expired: isExpired(due, today),
   };
 }
 

@@ -1,5 +1,6 @@
 // Carga las propuestas de evaluación de data/evaluaciones/ SIN aprobar (se aprueban o rechazan en el panel › Evaluaciones).
-// Uso: npm run evaluations-load -w @ag/commitments -- --target local|staging [--write]
+// Uso: npm run evaluations-load -w @ag/commitments -- --target local|staging [--id <id de la propuesta>] [--write]
+// --id: solo esa propuesta (la revisión diaria carga una a una las que el verificador da por correctas).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { EvaluationFileSchema, planEvaluations, type EvaluationFile } from '../src/evaluation.ts';
@@ -22,7 +23,12 @@ const walk = (d: string) => {
   }
 };
 walk(dir);
-console.log(`Propuestas en data/evaluaciones: ${files.length}`);
+const only = args.get('id');
+if (only) {
+  files.splice(0, files.length, ...files.filter((x) => x.id === only));
+  if (!files.length) throw new Error(`No hay ninguna propuesta con el id ${only} en data/evaluaciones`);
+}
+console.log(`Propuestas en data/evaluaciones${only ? ` con el id ${only}` : ''}: ${files.length}`);
 const db = dbFrom(args);
 const { statements, report } = await planEvaluations(db, files, new Date().toISOString().slice(0, 10));
 for (const id of report.created) console.log(`+ ${id}`);

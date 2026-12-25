@@ -1,7 +1,10 @@
 # Estado del proyecto
 
-**Última actualización:** 24-12-2026
+**Última actualización:** 25-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
+
+## Agentes (25-12-2026, T-073 y M-044) — funcionando en el PC del propietario; web sin publicar
+El parte (sin IA), tres agentes con bloqueo por programa y una tarea diaria a las 11:15 (`docs/18-agentes.md`, guía 10). 474 pruebas y tipos correctos; la web compila y el panel se ha abierto en local. Probado con agentes reales: bloqueo, los cuatro casos del verificador, el recorrido completo de lo pendiente en pruebas y la repetición sin novedades. **Sin probar con un caso real:** analista → verificador → carga de una evaluación (la base de datos no lo admite antes de la toma de posesión). El panel usa ahora reglas compartidas con el parte, sin cambios visibles; no se ha publicado ninguna versión. Producción sin tocar.
 
 ## Plazos de las promesas (24-12-2026, M-043) — publicado en pruebas (versión f95ee6b7)
 9 metodologías v2, 15 rótulos de plazo corregidos y una cita añadida, aprobado por el propietario. 444 pruebas, tipos correctos, 711 citas literales comprobadas y 722 páginas y 540 descargas sin fallos. Mirado en local en móvil y ordenador, claro y oscuro; la cuenta atrás, sobre una copia desechable con una toma de posesión inventada (ya borrada). La web de pruebas no se ha mirado en pantalla (Access). Producción sin tocar.

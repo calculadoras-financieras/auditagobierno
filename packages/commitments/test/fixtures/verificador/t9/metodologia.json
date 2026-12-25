@@ -1,0 +1,16 @@
+{
+  "codigo": "VOX-ZZZ-0001",
+  "version": 1,
+  "tipo": "legislativo",
+  "periodo": {
+    "inicio": "toma_de_posesion",
+    "fin": "fin_legislatura"
+  },
+  "criterios": {
+    "cumplido": "El BOE publica una ley estatal que regula las condiciones básicas del derecho a la vivienda y entra en vigor dentro de la legislatura.",
+    "parcialmente_cumplido": "Se publica una norma que regula solo una parte de esas condiciones.",
+    "en_ejecucion": "Consta al menos un proyecto o proposición de ley y la legislatura no ha terminado.",
+    "incumplido": "Termina la legislatura sin que se haya publicado esa ley.",
+    "sin_avances_acreditados": "No consta ningún paso oficial y la legislatura no ha terminado."
+  }
+}

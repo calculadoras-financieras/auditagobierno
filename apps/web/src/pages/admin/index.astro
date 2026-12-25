@@ -2,12 +2,12 @@
 import { env } from 'cloudflare:workers';
 import Admin from '../../layouts/Admin.astro';
 import { dashboard, fmt, WORKFLOW_LABEL } from '../../lib/admin-queries.ts';
-import { assessRefresh, loadRefreshStatus } from '../../lib/data-refresh.ts';
+import { assessRefresh, isDataProblem, loadRefreshStatus } from '../../lib/data-refresh.ts';
 import { loadLastDone, loadTaskContext, needsAttention, planTasks } from '../../lib/owner-tasks.ts';
 const d = await dashboard(env.DB);
 const now = new Date();
 const refresh = (await loadRefreshStatus(env.DB)).map((r) => assessRefresh(r, now));
-const dataProblems = refresh.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const dataProblems = refresh.filter(isDataProblem).length;
 const [taskCtx, lastDone] = await Promise.all([loadTaskContext(env.DB, dataProblems), loadLastDone(env.DB)]);
 const tasksNow = needsAttention(planTasks(taskCtx, lastDone, now));
 const enRevision = (d.commitments['en_revision'] ?? 0) + (d.commitments['candidato'] ?? 0);

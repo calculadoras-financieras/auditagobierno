@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 25-12-2026 — Agentes (T-073, M-044)
+- El parte: `npm run parte -w @ag/commitments -- --target staging` dice qué hay nuevo que mirar. Si no puede leer algo, nunca da OK.
+- `npm run parecidas`: las promesas más parecidas a una norma o alerta, 10 como máximo.
+- Agentes `rp-analista`, `rp-verificador` y `rp-director`, con bloqueo por programa. Tarea diaria a las 11:15.
+- `evaluations-load --id` carga una sola propuesta. El panel y el parte comparten umbrales y consultas.
+
 ## 24-12-2026 — Plazos de las promesas (M-043)
 - «Inmediato» y «al inicio de la legislatura» se miden como el primer año, igual para todos los partidos; explicado en la metodología y en cada ficha.
 - Cuenta atrás en PP-ADM-0021 y PPVOX-ENE-0001. Los plazos que dio un solo partido se rotulan «Solo PP» o «Solo Vox», también en la imagen para compartir.

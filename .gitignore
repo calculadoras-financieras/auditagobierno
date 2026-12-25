@@ -28,3 +28,6 @@ Thumbs.db
 data/raw/
 *.sqlite
 *.sqlite3
+
+# Agentes: memoria del parte, informes y propuestas sin cargar (el repositorio es público)
+.agentes/

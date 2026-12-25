@@ -4,12 +4,12 @@ import { env } from 'cloudflare:workers';
 import Admin from '../../layouts/Admin.astro';
 import { fmt } from '../../lib/admin-queries.ts';
 import { formatPeriod } from '../../lib/format.ts';
-import { assessRefresh, loadRefreshStatus } from '../../lib/data-refresh.ts';
+import { assessRefresh, isDataProblem, loadRefreshStatus } from '../../lib/data-refresh.ts';
 import { loadLastDone, loadTaskContext, loadTaskHistory, OWNER_TASKS, planTasks } from '../../lib/owner-tasks.ts';
 
 const now = new Date();
 const refresh = (await loadRefreshStatus(env.DB)).map((r) => assessRefresh(r, now));
-const problems = refresh.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const problems = refresh.filter(isDataProblem).length;
 const [ctx, lastDone, history] = await Promise.all([loadTaskContext(env.DB, problems), loadLastDone(env.DB), loadTaskHistory(env.DB)]);
 const tasks = planTasks(ctx, lastDone, now);
 const user = Astro.locals.adminUser!;

@@ -61,6 +61,14 @@ export class WranglerDb implements Db {
     return json[0]?.results ?? [];
   }
 
+  /** Varias consultas de lectura en una sola llamada (cada llamada a Wrangler tarda unos segundos), en el mismo orden. */
+  async queryAll(sqls: string[]): Promise<unknown[][]> {
+    for (const s of sqls) if (!/^\s*SELECT\b/i.test(s) || s.includes(';')) throw new Error('queryAll solo admite consultas SELECT sueltas');
+    const json = this.run(['--command', `${sqls.join(';\n')};`]) as Array<{ results?: unknown[]; success?: boolean }>;
+    if (json.length !== sqls.length || json.some((r) => r.success === false || !Array.isArray(r.results))) throw new Error(`Respuesta incompleta de ${this.label}`);
+    return json.map((r) => r.results!);
+  }
+
   async exec(statements: string[]): Promise<void> {
     if (statements.length === 0) return;
     const dir = mkdtempSync(join(tmpdir(), 'ag-sql-'));

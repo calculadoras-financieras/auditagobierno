@@ -6,7 +6,7 @@ import Admin from '../../layouts/Admin.astro';
 import { fmt } from '../../lib/admin-queries.ts';
 import { formatPeriod } from '../../lib/format.ts';
 import {
-  assessRefresh, CHECK_LABEL, lastIndicatorRun, loadRefreshStatus, schedulerHealth, SCHEDULER_ALERT_HOURS, sortAssessments, STATE_LABEL,
+  assessRefresh, CHECK_LABEL, isDataProblem, lastIndicatorRun, loadRefreshStatus, schedulerHealth, SCHEDULER_ALERT_HOURS, sortAssessments, STATE_LABEL,
 } from '../../lib/data-refresh.ts';
 import { OWNER_TASKS } from '../../lib/owner-tasks.ts';
 
@@ -14,7 +14,7 @@ const now = new Date();
 const [rows, lastRun] = await Promise.all([loadRefreshStatus(env.DB), lastIndicatorRun(env.DB)]);
 const list = sortAssessments(rows.map((r) => assessRefresh(r, now)));
 const health = schedulerHealth(lastRun, now);
-const problems = list.filter((r) => r.state === 'error' || r.state === 'retraso').length;
+const problems = list.filter(isDataProblem).length;
 const taskTitle = (id: string | null) => (id ? OWNER_TASKS.find((t) => t.id === id)?.title ?? id : null);
 const counts = Object.fromEntries(Object.keys(STATE_LABEL).map((k) => [k, list.filter((r) => r.state === k).length]));
 ---

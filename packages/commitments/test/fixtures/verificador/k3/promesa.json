@@ -1,0 +1,17 @@
+{
+  "aviso": "FICTICIO: solo para probar al agente verificador. No es una promesa real.",
+  "codigo": "PP-ZZZ-0001",
+  "origen": "individual",
+  "partidos": [
+    "pp"
+  ],
+  "texto_normalizado": "Aprobar una ley estatal que regule las condiciones básicas del derecho a la vivienda",
+  "plazo_texto": null,
+  "declaraciones": [
+    {
+      "partido": "pp",
+      "cita": "Aprobaremos una ley estatal que regule las condiciones básicas del derecho a la vivienda.",
+      "tipo": "promesa_explicita"
+    }
+  ]
+}

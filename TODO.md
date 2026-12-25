@@ -1,5 +1,12 @@
 # Tareas pendientes
 
+## Pendiente a 25-12-2026
+- [x] Agentes, pasos A, B y C (`docs/18-agentes.md`).
+- [ ] Propietario: decidir en el panel las 4 alertas y las 2 noticias, con las recomendaciones de `.agentes/informes/2026-12-25.md`.
+- [ ] Asistente: **la vigilancia del Consejo de Ministros se saltó un real decreto-ley** (el de RTVE del 21-12-2026, RDL 48/2026). La Moncloa lo escribe como `R<span>EAL DECRETO-LEY` y `packages/connectors/src/moncloa.ts` lee «R EAL». Corregir, con prueba, y repasar las referencias anteriores.
+- [ ] Asistente: antigüedad máxima de los datos trimestrales (75 y 170 días) más corta que su calendario: avisa de un retraso falso cada trimestre. Revisar los trimestrales y pedir aprobación.
+- [ ] Asistente: vigilar la primera evaluación real que recorra analista → verificador → carga (tras la toma de posesión).
+
 
 ## Pendiente a 24-12-2026
 - [x] Lista de plazos y cifras aprobada y aplicada en pruebas (24-12, M-043).
@@ -151,6 +158,7 @@
 - [x] Licencia del código: MIT (M-033), 03-12-2026.
 - [x] Textos legales completos en borrador (02-12-2026): aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón, pie con enlaces (docs/08-legal.md § 4).
 - [ ] Si se activa Cloudflare Web Analytics (M-024): actualizar antes /privacidad (hoy dice, con verdad, que no hay analítica) y permitir su script en la CSP.
+- [ ] **Agentes, paso D (al abrir la web, `docs/18-agentes.md`):** con el dominio, `/privacidad` y CSP, analítica (M-024), programa semanal de visitas y búsquedas en `.agentes/visitas/` y tarea semanal del director.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.
 
 ## Lanzamiento (docs/16 y 17, propuestos el 02-12-2026)

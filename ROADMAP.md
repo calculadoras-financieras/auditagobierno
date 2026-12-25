@@ -27,3 +27,4 @@ Detalle de dependencias, riesgos y costes: `docs/09-plan-desarrollo.md`.
 | — | Vista sencilla, imágenes para compartir y noticias (T-067, T-068, M-037) | 🔶 Publicado en pruebas (24-12-2026); falta que el propietario lo valide |
 | 18 | Despliegue público | ⏳ Pendiente (requiere autorización, dominio y datos legales del propietario) · plan de lanzamiento a coste cero y kit de marca propuestos (docs/16 y 17, 02-12-2026); caché, icono, vista previa, RSS, prensa y preguntas frecuentes hechos en local |
 | 19 | Monitorización y mantenimiento | ✅ Registro de datos, tareas del propietario, avisos en el panel y guía 07 de avisos por correo (el propietario solo tiene que activarlos) |
+| 20 | Agentes (parte, analista, verificador, director) | ✅ Pasos A–C construidos y probados (25-12-2026, T-073); el paso D, al abrir la web |

@@ -24,6 +24,8 @@ Claude puede comprobar en cualquier momento qué falta con `npm run preflight-pr
 4. Cargar en producción las promesas, metodologías, estadísticas e hitos; registrar de nuevo las aprobaciones **a su
    nombre** (usted las autoriza en el chat).
 5. Desplegar la web de producción y comprobarla página por página.
+6. Con el dominio funcionando (paso D de `docs/18-agentes.md`): actualizar la página de privacidad, activar la medición de
+   visitas sin cookies, preparar un resumen semanal de visitas y búsquedas y programar el repaso semanal del director.
 
 ## C. Lo que tendrá que hacer usted en Cloudflare (con instrucciones paso a paso en ese momento)
 1. **Proteger el panel** del dominio nuevo con Cloudflare Access, solo la ruta `/admin` (como en la guía 03).

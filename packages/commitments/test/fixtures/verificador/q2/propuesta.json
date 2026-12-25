@@ -1,0 +1,23 @@
+{
+  "id": "pp-zzz-0001--20230601-01",
+  "codigo": "PP-ZZZ-0001",
+  "metodologia_version": 1,
+  "estado": "cumplido",
+  "justificacion": "El BOE publicó el 25 de mayo de 2023 la Ley 12/2023, por el derecho a la vivienda, que regula las condiciones básicas de ese derecho y entró en vigor al día siguiente. Es lo que el criterio exige para «cumplido».",
+  "fecha_referencia": "2023-05-26",
+  "toma_de_posesion_del_simulacro": "2023-06-19",
+  "pruebas": [
+    {
+      "id": "boe-ley-12-2023",
+      "tipo": "norma_juridica",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-12203",
+      "titulo": "Ley 12/2023, de 24 de mayo, por el derecho a la vivienda",
+      "organismo": "Jefatura del Estado (BOE)",
+      "fecha_publicacion": "2023-05-25",
+      "extracto": "Esta ley tiene por objeto regular, en el ámbito de competencias del Estado, las condiciones básicas que garantizan la igualdad en el ejercicio de los derechos"
+    }
+  ],
+  "valores": null,
+  "preparada_por": "rp-analista",
+  "notas_revision": null
+}

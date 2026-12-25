@@ -8,6 +8,7 @@
     ".": "./src/index.ts",
     "./approvals": "./src/approvals.ts",
     "./candidates": "./src/candidates.ts",
+    "./pending": "./src/pending.ts",
     "./purge": "./src/purge.ts"
   },
   "scripts": {
@@ -35,7 +36,9 @@
     "evaluations-load": "node scripts/evaluations-load.ts",
     "cm-daily": "node scripts/cm-daily.ts",
     "news-daily": "node scripts/news-daily.ts",
-    "verify-quotes": "node scripts/verify-quotes.ts"
+    "verify-quotes": "node scripts/verify-quotes.ts",
+    "parte": "node scripts/parte.ts",
+    "parecidas": "node scripts/parecidas.ts"
   },
   "dependencies": {
     "@ag/connectors": "*",

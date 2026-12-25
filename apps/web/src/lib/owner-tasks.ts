@@ -1,5 +1,6 @@
 import { formatPeriod } from './format.ts';
-import { deadlineState, todayMadrid, type Plazo } from './legislature.ts';
+import { DEADLINES_SQL, expiredDeadlines as findExpired, INAUGURATION_SQL, PENDING_FROM, type DeadlineRow } from '@ag/commitments/pending';
+import { todayMadrid } from './legislature.ts';
 import { allBarometers, isApproved } from './portada.ts';
 
 // Tareas periódicas del propietario (petición del 02-12-2026): todo lo que necesita su participación de forma regular
@@ -506,37 +507,24 @@ export function planTasks(ctx: TaskContext, lastDone: Map<string, string>, now: 
 export const needsAttention = (v: TaskView[]) => v.filter((t) => t.status !== 'proxima').length;
 
 export async function loadTaskContext(db: D1Database, dataProblems: number): Promise<TaskContext> {
-  const [r, a, d, i, w, ins, pl, pe, nw] = await db.batch([
+  const [r, a, d, w, ins, pl, pe, nw] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM v_pending_review'),
-    db.prepare(`SELECT (SELECT COUNT(*) FROM boe_alerts WHERE status = 'pendiente') + (SELECT COUNT(*) FROM cm_alerts WHERE status = 'pendiente') AS n`),
+    db.prepare(`SELECT (SELECT COUNT(*) FROM ${PENDING_FROM.boe}) + (SELECT COUNT(*) FROM ${PENDING_FROM.cm}) AS n`),
     db.prepare(`SELECT COUNT(*) AS n FROM candidates WHERE status = 'pendiente' AND triage = 'dudosa'`),
-    db.prepare(`SELECT COUNT(*) AS n FROM v_public_legislature_events e WHERE e.kind = 'toma_posesion' AND e.status = 'ocurrido'
-                  AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),
     db.prepare(`SELECT MAX(period_end) AS p FROM v_observations_current WHERE indicator_id = 'sanidad-lista-espera-quirurgica'`),
-    db.prepare(`SELECT e.event_date AS d FROM v_public_legislature_events e WHERE e.kind = 'toma_posesion' AND e.status = 'ocurrido'
-                  AND e.legislature_id = (SELECT value FROM settings WHERE key = 'legislatura_referencia')`),
-    db.prepare(`SELECT c.public_code, c.evaluation_status, m.formula_json FROM v_public_methodologies m JOIN commitments c ON c.id = m.commitment_id
-                 WHERE m.formula_json LIKE '%"plazos"%' AND c.evaluation_status NOT IN ('cumplido', 'incumplido', 'suspendido_retirado')`),
-    db.prepare('SELECT COUNT(*) AS n FROM v_pending_evaluations'),
-    db.prepare(`SELECT COUNT(*) AS n FROM news_items WHERE status = 'pendiente'`),
+    db.prepare(INAUGURATION_SQL),
+    db.prepare(DEADLINES_SQL),
+    db.prepare(`SELECT COUNT(*) AS n FROM ${PENDING_FROM.evaluations}`),
+    db.prepare(`SELECT COUNT(*) AS n FROM ${PENDING_FROM.news}`),
   ]);
   const n = (x: unknown) => ((x as { results?: { n: number }[] })?.results?.[0]?.n ?? 0);
   const inauguration = ((ins as { results?: { d: string }[] })?.results?.[0]?.d ?? null);
-  const today = todayMadrid();
-  const expiredDeadlines = ((pl as { results?: { public_code: string; formula_json: string }[] })?.results ?? [])
-    .filter((row) => {
-      try {
-        const plazos = (JSON.parse(row.formula_json) as { plazos?: Plazo[] }).plazos ?? [];
-        return plazos.some((p) => deadlineState(p, inauguration, today).expired);
-      } catch { return false; }
-    })
-    .map((row) => row.public_code)
-    .sort();
+  const expired = findExpired((pl as { results?: DeadlineRow[] })?.results ?? [], inauguration, todayMadrid());
   return {
-    expiredDeadlines,
+    expiredDeadlines: [...new Set(expired.map((e) => e.code))],
     pendingEvaluations: n(pe),
     pendingNews: n(nw),
-    pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: n(i) > 0, dataProblems,
+    pendingReview: n(r), pendingAlerts: n(a), doubtfulCandidates: n(d), hasInauguration: inauguration !== null, dataProblems,
     waitingListLatest: ((w as { results?: { p: string | null }[] })?.results?.[0]?.p ?? null),
     cisNext: nextBarometer(barometerMonth(allBarometers().find(isApproved)?.titulo ?? null)),
   };

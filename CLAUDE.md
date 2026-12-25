@@ -15,6 +15,7 @@ La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy 
 7. Antes de dar por buena una pantalla, mirarla en móvil y ordenador, en claro y oscuro, y preguntarse: ¿se entiende sin leer?
 
 ## Al empezar cada sesión
+**Excepción:** las tareas programadas y los agentes `rp-*` no leen los documentos de estado ni los actualizan (`docs/18-agentes.md`).
 1. Leer `PROJECT_STATUS.md`, `TODO.md` y `ROADMAP.md`.
 2. Consultar `DECISIONS.md` antes de cambiar arquitectura o metodología.
 3. Al terminar: actualizar `PROJECT_STATUS.md`, `TODO.md`, `CHANGELOG.md` (y `DECISIONS.md` si se decidió algo).
@@ -58,11 +59,11 @@ Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar 
 Astro + TypeScript · Cloudflare Workers (estáticos + SSR) · D1 · R2 · Cron Triggers · Cloudflare Access · Turnstile · GitHub Actions para tareas pesadas · Zod · Vitest. Monorepo npm workspaces: `apps/web`, `packages/{core,db,connectors,research,ai}`, `workers/jobs`, `scripts`, `tests`, `config`.
 
 ## Comandos (desde la raíz)
-`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo) · `npm run smoke -w @ag/connectors` (prueba en vivo de conectores) · `npm run news-daily -w @ag/commitments -- --target local` (buscar noticias) · `node apps/web/scripts/og-images.ts` (rehacer las imágenes de vista previa de enlaces).
+`npm run dev` (web local en http://localhost:4321) · `npm test` · `npm run typecheck` · `npm run build` · `npm run db:migrate:local` · `npm run check` (todo) · `npm run smoke -w @ag/connectors` (prueba en vivo de conectores) · `npm run news-daily -w @ag/commitments -- --target local` (buscar noticias) · `npm run parte -w @ag/commitments -- --target staging` (qué hay nuevo que mirar) · `npm run parecidas -w @ag/commitments -- --target staging --texto "…"` (promesas parecidas) · `node apps/web/scripts/og-images.ts` (rehacer las imágenes de vista previa de enlaces).
 Versiones exactas y publicadas hace ≥ 2 semanas. TypeScript 6 (no 7) por compatibilidad con `astro check`.
 
 ## Documentación
-`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `16-plan-lanzamiento.md` · `17-marca-y-comunicacion.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo, 08 abrir la web al público, 09 comprar el dominio y reservar nombres) · `SOURCES.md` (raíz).
+`docs/00-auditoria-entorno.md` · `01-requisitos.md` · `02-arquitectura.md` · `03-modelo-datos.md` · `04-metodologia.md` · `05-automatizaciones.md` · `06-seguridad.md` · `07-despliegue-y-mantenimiento.md` · `08-legal.md` · `09-plan-desarrollo.md` · `10-conectores.md` · `11-motor-indicadores.md` · `12-graficas.md` · `13-compromisos-evidencias.md` · `14-identidad-visual.md` · `15-buscador-candidatos.md` · `16-plan-lanzamiento.md` · `17-marca-y-comunicacion.md` · `18-agentes.md` · `fichas/` · `guias/` (01 cuentas, 02 clave de Cloudflare, 03 Access, 04 copias de seguridad, 05 activar el buzón, 06 informes de llegadas irregulares, 07 avisos por correo, 08 abrir la web al público, 09 comprar el dominio y reservar nombres, 10 agentes) · `SOURCES.md` (raíz).
 
 ## Contexto político
 Elecciones generales del 29-11-2026 según prensa; resultados oficiales, investidura y composición del Gobierno **no verificados**. Hipótesis de trabajo: Gobierno PP (principal) + Vox (socio). Guardar fechas con estado `hipótesis` hasta su publicación en el BOE.
