@@ -7,9 +7,9 @@ Lo dudoso lo decide siempre usted.
 | Ayudante | Qué hace | Cuándo trabaja |
 |---|---|---|
 | **El parte** (un programa, sin gasto propio) | Mira si hay algo nuevo: tareas de GitHub, estadísticas, alertas, noticias, plazos | Cada día |
-| **Analista** (`rp-analista`) | Abre las fuentes de lo nuevo y recomienda qué hacer | Solo si el parte encuentra algo nuevo |
-| **Verificador** (`rp-verificador`) | Busca errores en cada propuesta de evaluación antes de que le llegue a usted | Solo si hay una propuesta |
-| **Director** (`rp-director`) | Le da la visión de conjunto y tres prioridades | Cuando usted pregunte |
+| **Analista** (`audit-rp-analista`) | Abre las fuentes de lo nuevo y recomienda qué hacer | Solo si el parte encuentra algo nuevo |
+| **Verificador** (`audit-rp-verificador`) | Busca errores en cada propuesta de evaluación antes de que le llegue a usted | Solo si hay una propuesta |
+| **Director** (`audit-rp-director`) | Le da la visión de conjunto y tres prioridades | Cuando usted pregunte |
 
 ## Cada día
 Hacia las **11:15**, si la aplicación de Claude está abierta, se ejecuta sola la tarea «Revisión diaria de Revisando Promesas».
@@ -18,9 +18,9 @@ Si estaba cerrada, se hace una vez al volver a abrirla. No tiene que hacer nada:
 ## Qué frases decir
 Abra una sesión de Claude en la carpeta del proyecto y escriba:
 - **«¿Qué falta?»**: le resume lo pendiente.
-- **«Pregunta al rp-director cómo vamos»**: prioridades y una decisión para usted.
-- **«Pasa el rp-analista a esto: …»**: analiza una noticia o una norma que usted haya visto.
-- **«Que lo revise el rp-verificador»**: busca fallos en una propuesta.
+- **«Pregunta al audit-rp-director cómo vamos»**: prioridades y una decisión para usted.
+- **«Pasa el audit-rp-analista a esto: …»**: analiza una noticia o una norma que usted haya visto.
+- **«Que lo revise el audit-rp-verificador»**: busca fallos en una propuesta.
 
 Los agentes sin `rp-` delante son los de sus canales de YouTube: no tienen nada que ver.
 

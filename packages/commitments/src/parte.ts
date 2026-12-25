@@ -4,7 +4,7 @@ import { assessRefresh, isDataProblem, REFRESH_SQL, SCHEDULER_ALERT_HOURS, STATE
 import { DEADLINES_SQL, expiredDeadlines, INAUGURATION_SQL, PENDING_FROM, type DeadlineRow } from './pending.ts';
 
 /** Quién firma las evaluaciones que prepara el agente: ya pasaron por el verificador y no vuelven a despertar a nadie. */
-export const ANALYST_SIGNATURE = 'rp-analista';
+export const ANALYST_SIGNATURE = 'audit-rp-analista';
 
 // ── Tareas programadas de GitHub ──
 export interface WorkflowSpec { file: string; name: string; maxHours: number; maxFails: number }

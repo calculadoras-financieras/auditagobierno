@@ -1,5 +1,5 @@
 // BLOQUEO DE LOS AGENTES DE REVISANDO PROMESAS (docs/18-agentes.md). Claude Code lo llama antes de cada herramienta de los
-// agentes rp-* (campo «hooks» de .claude/agents/rp-*.md). Salida 2 = bloqueado, con el motivo.
+// agentes audit-rp-* (campo «hooks» de .claude/agents/audit-rp-*.md). Salida 2 = bloqueado, con el motivo.
 // Funciona por lista de PERMITIDOS: lo que no está aquí, no se puede. Pruebas: packages/commitments/test/agentes.test.ts
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,9 +16,9 @@ const COMPROBAR = npm('evaluations-load', '--target (?:staging|local)');
 const INFORME = /^\.agentes\/informes\/[\w-]+\.md$/;
 const BORRADOR = /^data\/evaluaciones\/(?:pp|vox|ppvox|coal|gob)-[a-z]{3}-\d{4}\/[a-z0-9-]+\.json$/;
 export const AGENTES = {
-  'rp-analista': { comandos: [PARTE, PARECIDAS, COMPROBAR, /^gh run view \d+ --log-failed$/], escribe: [INFORME, BORRADOR] },
-  'rp-verificador': { comandos: [], escribe: [] },
-  'rp-director': { comandos: [PARTE, /^git log(?: --oneline)?(?: -n? ?\d{1,2})?$/, /^gh run list(?: --limit \d{1,2})?$/], escribe: [INFORME] },
+  'audit-rp-analista': { comandos: [PARTE, PARECIDAS, COMPROBAR, /^gh run view \d+ --log-failed$/], escribe: [INFORME, BORRADOR] },
+  'audit-rp-verificador': { comandos: [], escribe: [] },
+  'audit-rp-director': { comandos: [PARTE, /^git log(?: --oneline)?(?: -n? ?\d{1,2})?$/, /^gh run list(?: --limit \d{1,2})?$/], escribe: [INFORME] },
 };
 
 const CLAVES = /(?:^|\/)(?:\.env[^/]*|\.dev\.vars[^/]*|[^/]*\.(?:pem|key|pfx)|[^/]*(?:credential|token|client_secret)[^/]*\.(?:json|txt|toml)|secrets|\.wrangler|\.ssh|\.git)(?:\/|$)/;

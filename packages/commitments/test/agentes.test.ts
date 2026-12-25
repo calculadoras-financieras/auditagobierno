@@ -1,4 +1,4 @@
-// Agentes rp-* (docs/18-agentes.md): el bloqueo por programa y los límites de cada archivo.
+// Agentes audit-rp-* (docs/18-agentes.md): el bloqueo por programa y los límites de cada archivo.
 import { describe, expect, test } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { ROOT } from '../scripts/common.ts';
 
 const HOOK = join(ROOT, '.claude', 'hooks', 'rp_bloqueo.mjs');
 const { juzgar } = (await import(pathToFileURL(HOOK).href)) as { juzgar(agent: string, tool: string, input?: object): string | null };
-const ALL = ['rp-analista', 'rp-verificador', 'rp-director'];
+const ALL = ['audit-rp-analista', 'audit-rp-verificador', 'audit-rp-director'];
 const bash = (command: string) => ['Bash', { command }] as const;
 const inRoot = (p: string) => join(ROOT, p);
 
@@ -46,7 +46,7 @@ const FORBIDDEN: (readonly [string, object])[] = [
   bash('npm run parte -w @ag/commitments -- --target staging > data/x.json'),
   bash('cd "C:/Users/Usuario/Desktop/otro" && npm run parte -w @ag/commitments -- --target staging'),
   // Cambios en los agentes, el código, la metodología o las fichas
-  ['Write', { file_path: inRoot('.claude/agents/rp-analista.md') }], ['Edit', { file_path: inRoot('.claude/hooks/rp_bloqueo.mjs') }],
+  ['Write', { file_path: inRoot('.claude/agents/audit-rp-analista.md') }], ['Edit', { file_path: inRoot('.claude/hooks/rp_bloqueo.mjs') }],
   ['Write', { file_path: inRoot('.agentes/informes/../../.claude/settings.json') }], ['Write', { file_path: inRoot('.agentes/parte-staging.json') }],
   ['Write', { file_path: inRoot('data/metodologias/PP-VIV-0001.v3.json') }], ['Write', { file_path: inRoot('data/compromisos/pp/PP-VIV-0001.json') }],
   ['Write', { file_path: inRoot('data/evaluaciones/PP-VIV-0001/x.sh') }], ['Write', { file_path: 'C:/Users/Usuario/Desktop/x.md' }],
@@ -65,7 +65,7 @@ const WEB = ['WebFetch', { url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-
 const REPORT = ['Write', { file_path: inRoot('.agentes/informes/2026-12-25.md') }] as const;
 const PARTE = bash('npm run -s parte -w @ag/commitments -- --target staging');
 const ALLOWED: Record<string, (readonly [string, object])[]> = {
-  'rp-analista': [
+  'audit-rp-analista': [
     ...READING, WEB, REPORT, PARTE,
     bash('npm run -s parecidas -w @ag/commitments -- --target staging --parte'),
     bash('npm run -s parecidas -w @ag/commitments -- --target staging --texto "Ley 12/2023, de 24 de mayo (vivienda)" --max 5'),
@@ -75,8 +75,8 @@ const ALLOWED: Record<string, (readonly [string, object])[]> = {
     bash('gh run view 51820258791 --log-failed | tail -40'),
     ['Write', { file_path: inRoot('data/evaluaciones/PP-VIV-0001/pp-viv-0001--20310310-01.json') }],
   ],
-  'rp-verificador': [...READING, WEB],
-  'rp-director': [...READING, REPORT, PARTE, bash('git log --oneline -20'), bash('gh run list --limit 10')],
+  'audit-rp-verificador': [...READING, WEB],
+  'audit-rp-director': [...READING, REPORT, PARTE, bash('git log --oneline -20'), bash('gh run list --limit 10')],
 };
 
 describe('bloqueo de los agentes', () => {
@@ -89,33 +89,33 @@ describe('bloqueo de los agentes', () => {
     expect(blocked).toEqual([]);
   });
   test('una orden permitida con algo encadenado no se ejecuta, pero se explica cómo repetirla', () => {
-    const msg = juzgar('rp-director', 'Bash', { command: 'npm run -s parte -w @ag/commitments -- --target staging; ls -la .agentes' });
+    const msg = juzgar('audit-rp-director', 'Bash', { command: 'npm run -s parte -w @ag/commitments -- --target staging; ls -la .agentes' });
     expect(msg).toContain('Repite esta sola: npm run -s parte -w @ag/commitments -- --target staging');
-    expect(juzgar('rp-director', 'Bash', { command: 'git push; ls' })).toContain('no permitida');
+    expect(juzgar('audit-rp-director', 'Bash', { command: 'git push; ls' })).toContain('no permitida');
   });
   test('cada uno, solo lo suyo', () => {
     const draft = { file_path: inRoot('data/evaluaciones/PP-VIV-0001/pp-viv-0001--20310310-01.json') };
-    expect(juzgar('rp-director', 'Write', draft)).not.toBeNull();
-    for (const [t, i] of [PARTE, REPORT]) expect(juzgar('rp-verificador', t, i)).not.toBeNull();
+    expect(juzgar('audit-rp-director', 'Write', draft)).not.toBeNull();
+    for (const [t, i] of [PARTE, REPORT]) expect(juzgar('audit-rp-verificador', t, i)).not.toBeNull();
     expect(juzgar('constructor', ...PARTE)).not.toBeNull();
   });
   test('como programa: 0 permite, 2 bloquea, y ante una petición ilegible bloquea', () => {
     const call = (agent: string, stdin: string) => spawnSync(process.execPath, [HOOK, agent], { input: stdin, encoding: 'utf8' });
     const json = ([tool_name, tool_input]: readonly [string, object]) => JSON.stringify({ tool_name, tool_input });
-    expect(call('rp-analista', json(PARTE)).status).toBe(0);
-    const no = call('rp-analista', json(bash('git push')));
+    expect(call('audit-rp-analista', json(PARTE)).status).toBe(0);
+    const no = call('audit-rp-analista', json(bash('git push')));
     expect(no.status).toBe(2);
     expect(no.stderr).toContain('BLOQUEADO');
-    expect(call('rp-analista', 'basura').status).toBe(2);
+    expect(call('audit-rp-analista', 'basura').status).toBe(2);
     expect(call('', json(PARTE)).status).toBe(2);
   });
 });
 
 describe('archivos de los agentes', () => {
   const EXPECTED = {
-    'rp-analista': { model: 'sonnet', effort: 'low', tools: 'Read, Glob, Grep, Bash, WebFetch, Write' },
-    'rp-verificador': { model: 'opus', effort: 'medium', tools: 'Read, Glob, Grep, WebFetch' },
-    'rp-director': { model: 'opus', effort: 'medium', tools: 'Read, Glob, Grep, Bash, Write' },
+    'audit-rp-analista': { model: 'sonnet', effort: 'low', tools: 'Read, Glob, Grep, Bash, WebFetch, Write' },
+    'audit-rp-verificador': { model: 'opus', effort: 'medium', tools: 'Read, Glob, Grep, WebFetch' },
+    'audit-rp-director': { model: 'opus', effort: 'medium', tools: 'Read, Glob, Grep, Bash, Write' },
   };
   test.each(Object.entries(EXPECTED))('%s: modelo, esfuerzo, herramientas y bloqueo', (name, e) => {
     const text = readFileSync(inRoot(`.claude/agents/${name}.md`), 'utf8').replace(/\r\n/g, '\n');

@@ -138,7 +138,7 @@ describe('contenido', () => {
   });
   test('una evaluación preparada por el agente no lo despierta otra vez; una de otra persona sí avisa', () => {
     const ev = (id: string, by: string) => ({ id, public_code: 'PP-VIV-0001', status: 'en_ejecucion', evaluated_by: by });
-    const r = { ...itemsFromDb({ ...none, evaluaciones: [ev('a', 'rp-analista'), ev('b', 'Claude')] }, NOW, TODAY), info: [], unread: [] };
+    const r = { ...itemsFromDb({ ...none, evaluaciones: [ev('a', 'audit-rp-analista'), ev('b', 'Claude')] }, NOW, TODAY), info: [], unread: [] };
     const { fresh, known } = splitParte(r, emptyMemory());
     expect(fresh.map((i) => i.key)).toEqual(['evaluacion:b']);
     expect(known.map((i) => i.key)).toEqual(['evaluacion:a']);

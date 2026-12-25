@@ -19,7 +19,7 @@ gasta uso del plan. Un programa normal hace siempre lo mismo y no gasta nada. De
 
 ## 2. Los tres agentes
 
-| | `rp-analista` | `rp-verificador` | `rp-director` |
+| | `audit-rp-analista` | `audit-rp-verificador` | `audit-rp-director` |
 |---|---|---|---|
 | Qué hace | Mira lo nuevo del día: noticias dudosas, alertas del BOE y del Consejo de Ministros, plazos vencidos y datos con error. Dice a qué promesa afecta y prepara la propuesta | Intenta demostrar que la propuesta está mal: abre la fuente, compara la cita, aplica la metodología y comprueba el trato igual entre partidos | Visión global: qué funciona, qué falla, qué interesa a la gente y las tres prioridades siguientes |
 | Cuándo | Cada día, **solo si el parte dice que hay algo nuevo** | Solo cuando hay una propuesta de evaluación o un avance en una promesa | Cuando el propietario pregunte. Una vez por semana desde que la web esté abierta |
@@ -43,7 +43,7 @@ partidos y explicada en la metodología (como M-042).
 1. GitHub ejecuta los programas (previsto a las 10:20 UTC, pero en diciembre ha llegado a retrasarse más de nueve horas).
 2. A la mañana siguiente, hacia las 11:15, la aplicación de Claude abre una tarea que ejecuta el parte.
    - `ESTADO: OK` → una línea y se acaba.
-   - `ESTADO: ATENCION` → lo nuevo pasa a `rp-analista`; si prepara una evaluación, pasa después por `rp-verificador`.
+   - `ESTADO: ATENCION` → lo nuevo pasa a `audit-rp-analista`; si prepara una evaluación, pasa después por `audit-rp-verificador`.
 3. El resultado queda guardado. No hay correos ni avisos de rutina (T-072). El propietario pregunta «¿qué falta?» cuando quiera.
 
 **Con el PC apagado:** los programas de GitHub siguen. La tarea de Claude necesita la aplicación abierta; si se pierde, se hace una
@@ -85,7 +85,7 @@ director) y la técnica (arquitectura de agentes) con el siguiente número libre
 - Pruebas automáticas de ambos en la línea de las que ya existen.
 
 ### Paso B · Los agentes
-- Archivos `.claude/agents/rp-analista.md`, `rp-verificador.md` y `rp-director.md`, con modelo y esfuerzo del § 2, herramientas
+- Archivos `.claude/agents/audit-rp-analista.md`, `audit-rp-verificador.md` y `audit-rp-director.md`, con modelo y esfuerzo del § 2, herramientas
   mínimas, `maxTurns` ajustado, `omitClaudeMd: true` y sin memoria propia. Comprobar los campos en la documentación oficial.
 - Cada uno, una página como máximo: encargo, método, límites, formato de respuesta. Incluir las reglas inquebrantables de
   `CLAUDE.md` que le afecten (no inventar; promesa ≠ resultado; nada anterior a la toma de posesión es atribuible; partidos por
@@ -100,7 +100,7 @@ director) y la técnica (arquitectura de agentes) con el siguiente número libre
 - Bloqueo por programa (hook `PreToolUse`) para los tres: producción, despliegues, `git push`, aprobar o publicar
   (`approve`, `approve-methodology`, `publish-delegated`, `--publicar`), escritura directa en D1, claves, borrados y cambios en
   `.claude/`. Hay un ejemplo que funciona, con sus pruebas, en `~/.claude/hooks/yt_bloqueo.js` (otro proyecto: no modificarlo).
-- Los nombres llevan `rp-` porque existen agentes de YouTube del usuario (`director-general`, `operaciones`…) visibles en todos los
+- Los nombres llevan `audit-rp-` porque existen agentes de YouTube del usuario (`director-general`, `operaciones`…) visibles en todos los
   proyectos. No usarlos ni tocarlos.
 - El repositorio es público: ni datos privados ni mensajes del buzón en los archivos de agentes. Los informes van a una carpeta local
   excluida de Git.
@@ -142,14 +142,14 @@ Git en local y pedir permiso para subirlos. Cerrar con los documentos de estado 
 | El parte | `packages/commitments/src/parte.ts`, `scripts/parte.ts` (`--contado` da por contado lo mostrado) |
 | Promesas parecidas | `packages/commitments/src/similar.ts`, `scripts/parecidas.ts` (`--parte` o `--texto`) |
 | Reglas compartidas con el panel | `packages/core/src/refresh.ts` y `deadlines.ts`, `packages/commitments/src/pending.ts` |
-| Agentes y bloqueo | `.claude/agents/rp-*.md`, `.claude/hooks/rp_bloqueo.mjs` (lista de permitidos; si falla, bloquea) |
+| Agentes y bloqueo | `.claude/agents/audit-rp-*.md`, `.claude/hooks/rp_bloqueo.mjs` (lista de permitidos; si falla, bloquea) |
 | Memoria del parte e informes | `.agentes/` (fuera de Git) |
 | Tarea diaria | «Revisión diaria de Revisando Promesas», en la aplicación de escritorio, 11:15, Sonnet, esfuerzo bajo |
 
 **Precisiones sobre el § 4:**
 - La tarea mensual de GitHub avisa al primer fallo (la siguiente ejecución es un mes después) o si pasan 35 días.
 - El analista solo comprueba el borrador; lo carga la sesión de la tarea, y solo con «DICTAMEN: correcta» (`evaluations-load --id`).
-- Una evaluación firmada por `rp-analista` no vuelve a despertar al analista al día siguiente.
+- Una evaluación firmada por `audit-rp-analista` no vuelve a despertar al analista al día siguiente.
 
 **Verificador, cuatro casos inventados** (`packages/commitments/test/fixtures/verificador/`; repetir si se cambia el agente):
 

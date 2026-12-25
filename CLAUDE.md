@@ -15,7 +15,7 @@ La web dice, de forma **meramente informativa, muy sencilla, muy gráfica y muy 
 7. Antes de dar por buena una pantalla, mirarla en móvil y ordenador, en claro y oscuro, y preguntarse: ¿se entiende sin leer?
 
 ## Al empezar cada sesión
-**Excepción:** las tareas programadas y los agentes `rp-*` no leen los documentos de estado ni los actualizan (`docs/18-agentes.md`).
+**Excepción:** las tareas programadas y los agentes `audit-rp-*` no leen los documentos de estado ni los actualizan (`docs/18-agentes.md`).
 1. Leer `PROJECT_STATUS.md`, `TODO.md` y `ROADMAP.md`.
 2. Consultar `DECISIONS.md` antes de cambiar arquitectura o metodología.
 3. Al terminar: actualizar `PROJECT_STATUS.md`, `TODO.md`, `CHANGELOG.md` (y `DECISIONS.md` si se decidió algo).
