@@ -159,6 +159,7 @@
 - [x] Textos legales completos en borrador (02-12-2026): aviso legal y condiciones de uso, privacidad y cookies, primera capa en el buzón, pie con enlaces (docs/08-legal.md § 4).
 - [ ] Si se activa Cloudflare Web Analytics (M-024): actualizar antes /privacidad (hoy dice, con verdad, que no hay analítica) y permitir su script en la CSP.
 - [ ] **Agentes, paso D (al abrir la web, `docs/18-agentes.md`):** con el dominio, `/privacidad` y CSP, analítica (M-024), programa semanal de visitas y búsquedas en `.agentes/visitas/` y tarea semanal del director.
+- [ ] **Agentes, al abrir la web:** el parte, los tres agentes, su bloqueo y la tarea diaria miran solo la base de pruebas. Decidir con el propietario cómo vigilan también la pública (solo lectura) y probarlo antes de abrir.
 - [ ] Dominio propio (M-021, más adelante) y, con él, Cloudflare Web Analytics sin cookies (M-024) y Access solo en `/admin`.
 
 ## Lanzamiento (docs/16 y 17, propuestos el 02-12-2026)
