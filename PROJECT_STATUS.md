@@ -3,6 +3,10 @@
 **Última actualización:** 25-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
+## Vigilancia del Consejo de Ministros corregida (25-12-2026) — en local y guardada en Git; **sin subir a GitHub**
+La tarea diaria de GitHub usa la versión subida: sigue con el fallo hasta que el propietario autorice la subida. 481 pruebas y tipos correctos.
+Comparados el lector viejo y el nuevo, solo lectura, en las cuatro referencias desde el 29-11-2026 (1, 9, 15 y 21 de diciembre): la única norma perdida era el Real Decreto-ley 48/2026 (RTVE); también faltaba un acuerdo del día 9, que no genera alerta, y otro del 15 estaba mal clasificado. En 43 referencias de 2026, el nuevo lee 2.406 asuntos y el viejo 1.972, sin perder ninguno. En la base de pruebas hay ahora 4 alertas del Consejo de Ministros pendientes (antes 3), sin duplicados. Producción sin tocar.
+
 ## Agentes (25-12-2026, T-073 y M-044) — funcionando en el PC del propietario; web sin publicar
 El parte (sin IA), tres agentes con bloqueo por programa y una tarea diaria a las 11:15 (`docs/18-agentes.md`, guía 10). 474 pruebas y tipos correctos; la web compila y el panel se ha abierto en local. Probado con agentes reales: bloqueo, los cuatro casos del verificador, el recorrido completo de lo pendiente en pruebas y la repetición sin novedades. **Sin probar con un caso real:** analista → verificador → carga de una evaluación (la base de datos no lo admite antes de la toma de posesión). El panel usa ahora reglas compartidas con el parte, sin cambios visibles; no se ha publicado ninguna versión. Producción sin tocar.
 

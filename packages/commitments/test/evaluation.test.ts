@@ -89,4 +89,20 @@ describe('vigilancia del Consejo de Ministros', () => {
     const r = await watchCmReferences(db, [ref], { norms });
     expect(r.pending).toBe(2);
   });
+  test('una alerta guardada con espacios de más no se duplica al corregir su título', async () => {
+    const db = new SqliteDb(); seed(db, false);
+    const con = (title: string) => ({ ...ref, items: [{ ministry: 'Hacienda', type: 'real_decreto_ley' as const, title }] });
+    await watchCmReferences(db, [con("REAL DECRETO-LEY ficticio sobre l'Oriente .")], { norms });
+    expect((await watchCmReferences(db, [con("REAL DECRETO-LEY ficticio sobre l'Oriente.")], { norms })).pending).toBe(1);
+    expect((await watchCmReferences(db, [con('REAL DECRETO-LEY ficticio distinto.')], { norms })).pending).toBe(2);
+  });
+  test('una norma no reconocida deja alerta para que la mire una persona, aunque su título sea larguísimo', async () => {
+    const title = `PROYECTO de reforma del artículo 43 ${'ficticio '.repeat(300)}`;
+    const rara = { ...ref, items: [{ ministry: 'Presidencia', type: 'otro' as const, title }, { ministry: 'Exteriores', type: 'otro' as const, title: 'BALANCE ficticio.' }] };
+    const [a, ...more] = matchCmReference(rara, norms);
+    expect([a!.rule, a!.type, more.length]).toEqual(['iniciativa_legislativa', 'otro', 0]);
+    expect(a!.detail).toMatch(/no reconoce/);
+    const db = new SqliteDb(); seed(db, false);
+    expect((await watchCmReferences(db, [rara], { norms })).pending).toBe(1);
+  });
 });

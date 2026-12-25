@@ -1,9 +1,10 @@
 // Vigilancia de las referencias del Consejo de Ministros (Fase 13). Solo genera ALERTAS para revisión humana.
 //  · iniciativa_legislativa: todo proyecto o anteproyecto de ley y todo real decreto-ley (un primer paso de muchas
 //    promesas legislativas); una persona decide si corresponde a alguna promesa.
+//    También lo que parece una norma y no se reconoce: que lo mire una persona antes que perderlo en silencio.
 //  · norma_afectada: el título cita una norma afectada por un compromiso con metodología aprobada (mismas normas que
 //    vigila el BOE).
-import type { CmReference } from '@ag/connectors';
+import { cmLooksLikeNorm, type CmReference } from '@ag/connectors';
 import { sqlValue } from '@ag/indicators/sql';
 import type { Db } from '@ag/indicators';
 import { watchedNorms, type WatchedNorm } from './boe-watch.ts';
@@ -29,6 +30,9 @@ export function matchCmReference(ref: CmReference, norms: WatchedNorm[]): CmAler
     if (LEGISLATIVE.has(it.type)) {
       out.push({ ...base, rule: 'iniciativa_legislativa', commitmentId: null,
         detail: `${TYPE_LABEL[it.type]} aprobado por el Consejo de Ministros: revisar si corresponde a alguna promesa (posible «en ejecución»).` });
+    } else if (cmLooksLikeNorm(it)) {
+      out.push({ ...base, rule: 'iniciativa_legislativa', commitmentId: null,
+        detail: 'El título parece el de una norma, pero el programa no reconoce de qué tipo es. Abrir la referencia y comprobarlo.' });
     }
     for (const n of norms) {
       if (it.title.includes(n.shortName)) {
@@ -40,10 +44,13 @@ export function matchCmReference(ref: CmReference, norms: WatchedNorm[]): CmAler
   return out;
 }
 
+/** No repite una alerta ya guardada aunque su título solo cambie en los espacios (el lector anterior ponía de más). */
 export function insertCmAlertSql(a: CmAlertDraft, runId: string | null): string {
-  return `INSERT OR IGNORE INTO cm_alerts (id, rule, cm_date, ministry, item_type, title, url, commitment_id, detail, fetch_run_id) VALUES (${[
-    crypto.randomUUID(), a.rule, a.date, a.ministry, a.type, a.title, a.url, a.commitmentId, a.detail, runId,
-  ].map(sqlValue).join(', ')});`;
+  const title = a.title.slice(0, 2000); // límite de la tabla: con «OR IGNORE», uno más largo se perdería sin aviso
+  return `INSERT OR IGNORE INTO cm_alerts (id, rule, cm_date, ministry, item_type, title, url, commitment_id, detail, fetch_run_id) SELECT ${[
+    crypto.randomUUID(), a.rule, a.date, a.ministry, a.type, title, a.url, a.commitmentId, a.detail, runId,
+  ].map(sqlValue).join(', ')} WHERE NOT EXISTS (SELECT 1 FROM cm_alerts WHERE cm_date = ${sqlValue(a.date)} AND rule = ${sqlValue(a.rule)}`
+    + ` AND IFNULL(commitment_id, '') = ${sqlValue(a.commitmentId ?? '')} AND REPLACE(title, ' ', '') = ${sqlValue(title.replaceAll(' ', ''))});`;
 }
 
 /** Revisa las referencias dadas y deja las alertas (repetirlo no duplica nada). */

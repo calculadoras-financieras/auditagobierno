@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 25-12-2026 — La vigilancia del Consejo de Ministros ya no se salta normas por el formato
+- Se leen enteras las palabras que La Moncloa parte con etiquetas («R|EAL DECRETO-LEY»). También se lee el sumario si su rótulo viene partido, si un ministerio lleva un rótulo equivocado o si un asunto está fuera de la lista.
+- Lo que parece una norma y no se reconoce deja una alerta para que la mire una persona.
+- Corregir los espacios de un título no duplica las alertas ya guardadas.
+- Añadida en pruebas la alerta que faltaba: Real Decreto-ley 48/2026 (RTVE).
+
 ## 25-12-2026 — Agentes (T-073, M-044)
 - El parte: `npm run parte -w @ag/commitments -- --target staging` dice qué hay nuevo que mirar. Si no puede leer algo, nunca da OK.
 - `npm run parecidas`: las promesas más parecidas a una norma o alerta, 10 como máximo.

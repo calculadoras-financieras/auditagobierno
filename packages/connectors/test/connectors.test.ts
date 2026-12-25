@@ -271,7 +271,7 @@ describe('Visados de obra', () => {
 });
 
 // ── Referencias del Consejo de Ministros (HTML FICTICIO con la estructura real) ──
-import { cmItemType, htmlText, parseCmIndex, parseCmReference } from '../src/moncloa.ts';
+import { cmItemType, cmLooksLikeNorm, htmlText, parseCmIndex, parseCmReference } from '../src/moncloa.ts';
 describe('La Moncloa: referencias', () => {
   const url = 'https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2031/20310114-referencia-rueda-de-prensa-ministros.aspx';
   const html = `<html><section><h2>SUMARIO</h2><h3>Vivienda y Agenda Urbana</h3><div><ul>
@@ -291,6 +291,46 @@ describe('La Moncloa: referencias', () => {
     expect(htmlText('Econom&iacute;a &amp; m&aacute;s&nbsp;<b>x</b>')).toBe('Economía & más x');
     expect(parseCmIndex('<a href="/consejodeministros/referencias/Paginas/2031/20310107-referencia-rueda-de-prensa-ministros.aspx">a</a><a href="/consejodeministros/referencias/Paginas/2031/20310114-referencia-rueda-de-prensa-ministros.aspx">b</a>'))
       .toEqual([url, url.replace('20310114', '20310107')]);
+  });
+  // Fragmentos reales de las referencias de 2026 (títulos oficiales): la página parte palabras con etiquetas.
+  test('una palabra partida por etiquetas en línea se lee entera (RDL 48/2026, 21-12-2026)', () => {
+    const real = `<h2>SUMARIO</h2><h3>Presidencia, Justicia y Relaciones con las Cortes</h3><ul><li><span>REAL DECRETO-LEY de <a href="#URGENTES">medidas urgentes en materia econ&oacute;mica y empresarial.</a></span></li><li>R<span>EAL DECRETO-LEY para garantizar la <a href="#RTVE">prestaci&oacute;n del servicio p&uacute;blico encomendado a la Corporaci&oacute;n Radio Televisi&oacute;n Espa&ntilde;ola, S.A., S.M.E.</a></span></li><li>ACUERDO de personal.<br /></li></ul>`;
+    expect(parseCmReference(real, url).items.map((i) => [i.type, i.title])).toEqual([
+      ['real_decreto_ley', 'REAL DECRETO-LEY de medidas urgentes en materia económica y empresarial.'],
+      ['real_decreto_ley', 'REAL DECRETO-LEY para garantizar la prestación del servicio público encomendado a la Corporación Radio Televisión Española, S.A., S.M.E.'],
+      ['acuerdo', 'ACUERDO de personal.'],
+    ]);
+  });
+  test('las etiquetas en línea no separan; las de bloque y los cambios de mayúsculas, sí', () => {
+    expect(htmlText('REAL D<span>ECRETO</span> por el que s<a href="#x">e modifica</a>')).toBe('REAL DECRETO por el que se modifica');
+    expect(htmlText('AC</span><span>UERDO · A</span><span>cuerdo · Espa</span>&ntilde;a')).toBe('ACUERDO · Acuerdo · España');
+    expect(htmlText('<span>REAL</span> <span>DECRETO</span>por el que')).toBe('REAL DECRETO por el que');
+    expect(htmlText('de la<a href="#x">Ley 4/2023</a>')).toBe('de la Ley 4/2023');
+    expect(htmlText('<p>uno</p><p>dos</p>tres<br/>cuatro<div>cinco</div>')).toBe('uno dos tres cuatro cinco');
+    expect(htmlText('31.972 euros&#8236;.')).toBe('31.972 euros.');
+  });
+  test('el tipo no depende de espacios, tildes ni guiones, ni del prefijo del Plan de Recuperación', () => {
+    expect(cmItemType('R EAL DECRETO–LEY ficticio')).toBe('real_decreto_ley');
+    expect(cmItemType('P ROYECTO DE LEY ORGÁNICA ficticia')).toBe('proyecto_ley');
+    expect(cmItemType('AC UERDO ficticio')).toBe('acuerdo');
+    expect(cmItemType('Compromisos del Plan de Recuperación, Transformación y Resiliencia (C11, R1). REAL DECRETO-LEY ficticio')).toBe('real_decreto_ley');
+    expect(cmItemType('REAL DECRETO LEGISLATIVO ficticio')).toBe('real_decreto');
+  });
+  test('lo que parece una norma y no se reconoce queda señalado', () => {
+    const looks = (title: string) => cmLooksLikeNorm({ title, type: cmItemType(title) });
+    expect(looks('PROYECTO de reforma del artículo 43 de la Constitución Española.')).toBe(true); // real, 07-04-2026
+    expect(looks('REAL DERCETO-LEY con errata ficticia')).toBe(true);
+    expect(looks('INFORME sobre el Anteproyecto de Ley ficticio')).toBe(true);
+    expect(looks('BALANCE sobre actividad consular 2025.')).toBe(false);
+    expect(looks('INFORME sobre la aplicación del Real Decreto-ley 6/2024')).toBe(false);
+    expect(looks('ACUERDO por el que se modifica algo ficticio')).toBe(false);
+  });
+  test('«SUMARIO» partido, ministerio con el rótulo equivocado y asunto fuera de la lista', () => {
+    const items = (h: string) => parseCmReference(h, url).items.map((i) => [i.ministry, i.type]);
+    expect(items('<section><p><span>S</span><span>UMARI</span><span>O</span></p><h3>Hacienda</h3><ul><li>ACUERDO uno.</li></ul></section>')).toEqual([['Hacienda', 'acuerdo']]);
+    expect(items(`<h2><span>SUMARI</span><span>O</span></h2><h3>Presidencia del Gobierno</h3><div><ul><li>INFORME uno.</li></ul></div><h2>Hacienda</h2><div><ul><li>REAL DECRETO-LEY dos.</li></ul></div>
+      <h3>Cultura</h3><div><p>PROYECTO DE LEY tres.</p><p>ACUERDO cuatro.</p></div><h2>AMPLIACIÓN DE CONTENIDOS</h2><p>No debe leerse</p>`))
+      .toEqual([['Presidencia del Gobierno', 'informe'], ['Hacienda', 'real_decreto_ley'], ['Cultura', 'proyecto_ley'], ['Cultura', 'acuerdo']]);
   });
   test('rechaza páginas sin sumario', () => {
     expect(() => parseCmReference('<html>nada</html>', url)).toThrow(/SUMARIO/);
