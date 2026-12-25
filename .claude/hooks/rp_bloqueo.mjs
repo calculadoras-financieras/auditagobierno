@@ -25,6 +25,8 @@ const CLAVES = /(?:^|\/)(?:\.env[^/]*|\.dev\.vars[^/]*|[^/]*\.(?:pem|key|pfx)|[^
 const FIN = 'No busques otro camino: termina y dilo en tu respuesta.';
 
 function dentro(p) {
+  // Fuera de Windows (pruebas en GitHub), «C:/…» parecería una carpeta de este proyecto.
+  if (process.platform !== 'win32' && /^[a-z]:/i.test(String(p))) return null;
   const abs = norm(resolve(ROOT, String(p)));
   const root = norm(ROOT);
   if (abs === root) return '';
