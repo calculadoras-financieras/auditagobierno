@@ -4,7 +4,8 @@
 - [x] Agentes, pasos A, B y C (`docs/18-agentes.md`).
 - [ ] Propietario: decidir en el panel las 4 alertas y las 2 noticias, con las recomendaciones de `.agentes/informes/2026-12-25.md`.
 - [x] Asistente: la vigilancia del Consejo de Ministros se saltó un real decreto-ley (RTVE, 21-12-2026, RDL 48/2026). Corregido, con pruebas, y repasadas las referencias desde el 29-11-2026.
-- [ ] Propietario: autorizar la subida a GitHub de esa corrección. **Hasta entonces la tarea diaria sigue con el fallo.**
+- [x] Corrección subida a GitHub (25-12, 23:21).
+- [ ] Asistente: comprobar la primera «Datos diarios» de GitHub con el lector nuevo (26-12).
 - [ ] Propietario: decidir en el panel la alerta nueva de RTVE (Real Decreto-ley 48/2026); el informe del 25-12 no la analiza.
 - [ ] Asistente: antigüedad máxima de los datos trimestrales (75 y 170 días) más corta que su calendario: avisa de un retraso falso cada trimestre. Revisar los trimestrales y pedir aprobación.
 - [ ] Asistente: vigilar la primera evaluación real que recorra analista → verificador → carga (tras la toma de posesión).

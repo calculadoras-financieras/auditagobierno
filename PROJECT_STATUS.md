@@ -3,8 +3,8 @@
 **Última actualización:** 25-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
 
-## Vigilancia del Consejo de Ministros corregida (25-12-2026) — en local y guardada en Git; **sin subir a GitHub**
-La tarea diaria de GitHub usa la versión subida: sigue con el fallo hasta que el propietario autorice la subida. 481 pruebas y tipos correctos.
+## Vigilancia del Consejo de Ministros corregida (25-12-2026) — subida a GitHub
+Subida el 25-12 a las 23:21; «Comprobaciones» en verde. La tarea diaria aún no se ha ejecutado con el lector nuevo (la última, el 25-12 por la tarde, fue anterior). 481 pruebas y tipos correctos.
 Comparados el lector viejo y el nuevo, solo lectura, en las cuatro referencias desde el 29-11-2026 (1, 9, 15 y 21 de diciembre): la única norma perdida era el Real Decreto-ley 48/2026 (RTVE); también faltaba un acuerdo del día 9, que no genera alerta, y otro del 15 estaba mal clasificado. En 43 referencias de 2026, el nuevo lee 2.406 asuntos y el viejo 1.972, sin perder ninguno. En la base de pruebas hay ahora 4 alertas del Consejo de Ministros pendientes (antes 3), sin duplicados. Producción sin tocar.
 
 ## Agentes (25-12-2026, T-073 y M-044) — funcionando en el PC del propietario; web sin publicar
