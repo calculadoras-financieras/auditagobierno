@@ -8,7 +8,6 @@ import { filled, OWNER } from '../lib/legal.ts';
 import { getAuditStatus } from '../lib/status.ts';
 
 const status = await getAuditStatus(env.DB);
-const pending = await env.DB.prepare('SELECT COUNT(*) AS n FROM v_pending_review').first<{ n: number }>().catch(() => null);
 const fmt = (n: number) => n.toLocaleString('es-ES');
 const byParty = [...status.countsByParty.reduce((m, p) => m.set(p.acronym, (m.get(p.acronym) ?? 0) + p.total), new Map<string, number>())];
 const today = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
@@ -37,7 +36,6 @@ const FILES = [
     <ul class="figures">
       <li><strong>{fmt(status.commitmentsPublished)}</strong> promesas publicadas, cada una con su cita literal y su fuente{byParty.length > 0 && <> ({byParty.map(([a, n]) => `${a}: ${fmt(n)}`).join(' · ')}; las compartidas cuentan para los dos)</>}.</li>
       <li><strong>{fmt(status.indicatorsPublished)}</strong> estadísticas oficiales con su organismo, su fecha y su histórico.</li>
-      {pending && pending.n > 0 && <li><strong>{fmt(pending.n)}</strong> fichas llevan el aviso «pendiente de revisión»: están publicadas, pero aún no las ha revisado por última vez el responsable de la web.</li>}
     </ul>
     <p class="muted">Las cifras se leen de la base de datos en el momento de abrir esta página.</p>
 

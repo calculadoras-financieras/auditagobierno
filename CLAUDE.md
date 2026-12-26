@@ -41,7 +41,7 @@ Reglas: no marcar ninguna tarea como completada sin haberla probado; no avanzar 
 ## Reglas inquebrantables
 1. No inventar datos, citas, fechas, minutos, enlaces, cifras ni fuentes. Si algo no se puede verificar, decirlo.
 2. Ninguna estadística sin fuente, fecha de referencia y organismo.
-3. Lo claro (dato objetivo de fuente oficial, sin interpretar) se publica solo y queda firmado como «Publicación automática» o por delegación; lo dudoso o interpretativo que detecte la automatización o la IA espera aprobación humana (`approved_by`, `approved_at`). Nunca registrar como revisado por una persona lo que no ha visto.
+3. Lo claro (dato objetivo de fuente oficial, sin interpretar) se publica solo y queda firmado como «Publicación automática» o por delegación; lo dudoso o interpretativo que detecte la automatización o la IA espera aprobación humana (`approved_by`, `approved_at`). Nunca registrar como revisado por una persona lo que no ha visto. **La web pública no dice quién ha aprobado nada** (M-045): ni nombres ni «pendiente de revisión»; queda solo en la base de datos.
 4. Históricos inmutables: las revisiones crean registros nuevos (`revision_of`), nunca UPDATE/DELETE.
 5. No mezclar metodologías ni series con distinta base sin enlace documentado.
 6. No confundir promesa con resultado, ni intención con promesa. Ante la duda: no es compromiso / "No evaluable".

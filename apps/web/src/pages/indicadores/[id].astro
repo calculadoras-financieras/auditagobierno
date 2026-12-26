@@ -123,8 +123,8 @@ const withOrganism = (name: string, organism: string) => (name.includes(organism
         ? 'Ningún dato ha sido corregido por el organismo desde que Revisando Promesas empezó a capturarlo.'
         : `${revised} periodo(s) corregido(s) por el organismo; Revisando Promesas conserva todas las versiones.`}
     </dd>
-    <dt>Ficha aprobada</dt>
-    <dd>{formatDate(indicator.approved_at) ?? '—'}, tras revisión humana.</dd>
+    <dt>Ficha publicada desde</dt>
+    <dd>{formatDate(indicator.approved_at) ?? '—'}.</dd>
   </dl>
   </div>
   </details>

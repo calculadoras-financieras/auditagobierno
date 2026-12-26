@@ -23,7 +23,7 @@ const pendingReview = wf === 'publicado' && !!(await env.DB.prepare('SELECT 1 AS
   <p class="muted">Objetivo: {c['objective'] ?? '—'} · Plazo: {c['deadline_text'] ?? 'sin plazo'} · Administración: {c['competent_administration']}</p>
 
   {pendingReview && (
-    <div class="flag">Publicada por el asistente con tu autorización (M-028): en la web aparece «pendiente de revisión».
+    <div class="flag">Publicada por el asistente con tu autorización (M-028): falta su revisión (en la web no se indica).
       {approver && (
         <form class="inline" method="post" action="/admin/accion"><button type="submit" class="no-enter" disabled hidden aria-hidden="true" tabindex="-1"></button>
           <input type="hidden" name="objetivo" value={code} /><input type="hidden" name="volver" value={back} />

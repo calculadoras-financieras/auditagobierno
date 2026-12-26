@@ -81,7 +81,6 @@ export const DATASETS: Dataset[] = [
       { key: 'estado', label: 'Estado de cumplimiento' },
       { key: 'ultima_evaluacion', label: 'Fecha de la última evaluación aprobada' },
       { key: 'publicado', label: 'Fecha de publicación en Revisando Promesas' },
-      { key: 'pendiente_revision', label: 'sí = publicada por el asistente con autorización del responsable y aún sin su revisión' },
       { key: 'url', label: 'Ficha pública' },
     ],
     load: async (db, site) => {
@@ -94,8 +93,7 @@ export const DATASETS: Dataset[] = [
                   c.territorial_scope AS ambito_territorial, c.competent_administration AS administracion_competente,
                   c.responsibility AS responsabilidad, c.evaluation_status AS estado,
                   (SELECT MAX(e.evaluated_at) FROM v_public_evaluations e WHERE e.commitment_id = c.id) AS ultima_evaluacion,
-                  c.published_at AS publicado,
-                  CASE WHEN EXISTS (SELECT 1 FROM v_pending_review v WHERE v.commitment_id = c.id) THEN 'sí' ELSE 'no' END AS pendiente_revision
+                  c.published_at AS publicado
              FROM v_public_commitments c JOIN categories cat ON cat.id = c.category_id
             ORDER BY c.public_code`,
         )
@@ -119,7 +117,6 @@ export const DATASETS: Dataset[] = [
       { key: 'pagina_fin', label: 'Página final, si la cita continúa en otra página' },
       { key: 'segundo_inicio', label: 'Segundo de inicio (vídeo o audio)' },
       { key: 'verificacion', label: 'verificado o fuente_secundaria' },
-      { key: 'localizada_por', label: 'humano, regla o ia (siempre revisada por una persona)' },
       { key: 'documento_tipo', label: 'Tipo de documento' },
       { key: 'documento_titulo', label: 'Título del documento' },
       { key: 'documento_autor', label: 'Autor del documento' },
@@ -134,7 +131,7 @@ export const DATASETS: Dataset[] = [
         .prepare(
           `SELECT c.public_code AS codigo_compromiso, p.acronym AS partido, s.quote_text AS cita, s.statement_kind AS tipo_declaracion,
                   s.statement_date AS fecha, s.context AS contexto, s.page_number AS pagina, s.page_end AS pagina_fin, s.time_start_seconds AS segundo_inicio,
-                  s.verification_status AS verificacion, s.extracted_by AS localizada_por,
+                  s.verification_status AS verificacion,
                   e.kind AS documento_tipo, e.title AS documento_titulo, e.author AS documento_autor, e.original_url AS documento_url,
                   e.published_date AS documento_publicado, e.accessed_at AS documento_consultado, e.sha256 AS documento_sha256,
                   e.archived_copy_url AS copia_archivada

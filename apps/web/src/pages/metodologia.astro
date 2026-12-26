@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
   <nav class="toc" aria-label="Contenido">
     <a href="#compromiso">Qué es un compromiso</a> · <a href="#no-compromiso">Qué no lo es</a> · <a href="#atribucion">Atribución</a> ·
     <a href="#verificacion">Verificación</a> · <a href="#medicion">Cómo se mide</a> · <a href="#estados">Estados</a> ·
-    <a href="#indicadores">Indicadores</a> · <a href="#revision">Revisión humana</a> · <a href="#actualizacion">Actualización</a> ·
+    <a href="#indicadores">Indicadores</a> · <a href="#revision">Revisión</a> · <a href="#actualizacion">Actualización</a> ·
     <a href="#errores">Errores</a> · <a href="#ia">Inteligencia artificial</a> · <a href="#portada">Orden de la portada</a> · <a href="#limitaciones">Limitaciones</a>
   </nav>
 
@@ -48,7 +48,7 @@ import Base from '../layouts/Base.astro';
     <li>Se registra la cita literal y breve, la fecha, el autor, el contexto y la página o el minuto.</li>
     <li>Se comprueba que la cita coincide palabra por palabra con la fuente.</li>
     <li>Se calcula la huella digital (SHA-256) del documento y se enlaza una copia archivada cuando existe.</li>
-    <li>Una persona revisa la ficha y un editor aprueba su publicación.</li>
+    <li>La ficha se comprueba antes de publicarse.</li>
   </ol>
   <p>Una noticia de prensa sirve para localizar una declaración, pero no se publica sin la fuente original salvo aprobación expresa, y entonces se indica «fuente secundaria».</p>
 
@@ -81,9 +81,8 @@ import Base from '../layouts/Base.astro';
     <li>{CAUSALITY_NOTICE}</li>
   </ul>
 
-  <h2 id="revision">Cómo funciona la revisión humana</h2>
-  <p>Los datos objetivos se publican sin esperar a nadie: las cifras de las estadísticas oficiales y las noticias de fuentes oficiales que solo cuentan hechos. Lo que exige interpretar (una metodología, una evaluación de cumplimiento, una noticia de prensa o cualquier caso dudoso) no se publica sin la decisión de una persona. Cada publicación queda registrada con su fecha y con quién la hizo, o con la indicación de que fue automática.</p>
-  <p>Excepción para las fichas de los programas electorales de 2026: por decisión del responsable de la web, las preparadas por el asistente de Revisando Promesas (con la cita y la página comprobadas automáticamente en el documento original) se publican con su autorización y él las revisa después. Mientras no lo haga, cada una lo indica con el aviso «pendiente de revisión». Las evaluaciones de cumplimiento no tienen esta excepción: siempre las aprueba una persona antes de publicarse.</p>
+  <h2 id="revision">Cómo se revisa lo que se publica</h2>
+  <p>Los datos objetivos se publican sin esperar a nadie: las cifras de las estadísticas oficiales y las noticias de fuentes oficiales que solo cuentan hechos. Lo que exige interpretar (una metodología, una evaluación de cumplimiento, una noticia de prensa o cualquier caso dudoso) no se publica de forma automática. Cada publicación queda registrada con su fecha.</p>
 
   <h2 id="actualizacion">Cómo se actualizan los datos</h2>
   <ul>
@@ -97,7 +96,7 @@ import Base from '../layouts/Base.astro';
   <p>Los errores se corrigen de forma visible: la ficha afectada lo indica y la corrección aparece en el <a href="/correcciones">historial público de correcciones</a> (qué decía, qué dice ahora y por qué). La información publicada nunca se borra: se archiva y se explica.</p>
 
   <h2 id="ia">Uso de inteligencia artificial</h2>
-  <p>La inteligencia artificial puede ayudar a localizar posibles compromisos en documentos largos, pero <strong>solo propone</strong>: una persona comprueba cada cita en la fuente original y aprueba la ficha. Los cálculos estadísticos se hacen siempre con fórmulas fijas, nunca con inteligencia artificial. Cada ficha indica si la cita la localizó una persona o un asistente automático.</p>
+  <p>La inteligencia artificial puede ayudar a localizar posibles compromisos en documentos largos, pero <strong>solo propone</strong>: cada cita se comprueba en el documento original antes de publicar la ficha. Los cálculos estadísticos se hacen siempre con fórmulas fijas, nunca con inteligencia artificial.</p>
 
   <h2 id="portada-cifras">Cómo se eligen las «Promesas con fecha o cifra»</h2>
   <p>La portada enseña tres de cada partido, alternadas. Las elige un programa con la misma regla para todos, no una persona:</p>
@@ -115,7 +114,7 @@ import Base from '../layouts/Base.astro';
     (hasta tres respuestas cada una). La página de cada tema muestra las dos cifras y el desglose por edad que publica el propio CIS.
   </p>
   <ul>
-    <li>Se usa el último barómetro publicado y aprobado por una persona; los anteriores se conservan en el historial.</li>
+    <li>Se usa el último barómetro publicado; los anteriores se conservan en el historial.</li>
     <li>
       Cada tema de Revisando Promesas se relaciona con <strong>una sola</strong> categoría del CIS, sin sumar categorías (las respuestas
       se solapan). Este criterio es propio: vivienda → «La vivienda»; economía → «La crisis económica, los problemas de índole

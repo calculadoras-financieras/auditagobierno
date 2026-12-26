@@ -8,7 +8,7 @@ import { partyName, whoPromised } from '../lib/simple-status.ts';
 import { partiesOf } from '../lib/overview.ts';
 
 interface Props {
-  item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'> & { pending_review?: number };
+  item: Pick<CommitmentListItem, 'public_code' | 'normalized_text' | 'category_id' | 'category_name' | 'parties' | 'evaluation_status' | 'deadline_text'>;
   governing: boolean;
   /** Dato grande arriba (p. ej. «100 días»). */
   big?: string;
@@ -21,7 +21,6 @@ const { item: c, governing, big } = Astro.props;
   {big && <p class="ccard-big">{big}</p>}
   <h3><a href={`/compromisos/${c.public_code}`}>{c.normalized_text}</a></h3>
   {!big && c.deadline_text && <p class="ccard-meta">Plazo: {c.deadline_text}</p>}
-  {c.pending_review ? <p class="ccard-meta" title="Publicada con autorización del responsable, pendiente de su revisión">Pendiente de revisión</p> : null}
   <div class="ccard-foot">
     <StatusBand status={c.evaluation_status} governing={governing} />
     <ShareButton size="icon" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${whoPromised(c.parties)}: ${c.normalized_text}`} />

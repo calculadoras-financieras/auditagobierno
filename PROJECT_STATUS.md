@@ -1,7 +1,10 @@
 # Estado del proyecto
 
-**Última actualización:** 25-12-2026
+**Última actualización:** 26-12-2026
 **Situación:** web de pruebas completa y funcionando (https://auditagobierno-staging.ag-web.workers.dev, protegida con Cloudflare Access). Falta la publicación abierta (Fase 18) y lo que depende de la toma de posesión del Gobierno.
+
+## La web no dice quién aprueba (26-12-2026, M-045)
+Desplegado en pruebas. 541 pruebas y tipos correctos. Comprobado en la web local (textos de las páginas y descargas); la de pruebas pide identificación y no se ha abierto. Los registros internos de quién aprobó no cambian.
 
 ## Vigilancia del Consejo de Ministros corregida (25-12-2026) — subida a GitHub
 Subida el 25-12 a las 23:21; «Comprobaciones» en verde. La tarea diaria aún no se ha ejecutado con el lector nuevo (la última, el 25-12 por la tarde, fue anterior). 481 pruebas y tipos correctos.

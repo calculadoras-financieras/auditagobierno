@@ -23,7 +23,7 @@ for (const i of indicators) {
   <nav class="jump" aria-label="Temas">{[...groups.keys()].map((cat) => <a href={`#${anchor(cat)}`}>{cat}</a>)}</nav>
 
   {indicators.length === 0 ? (
-    <p class="empty">Todavía no hay indicadores publicados. Un indicador se publica cuando una persona ha revisado y aprobado su ficha metodológica.</p>
+    <p class="empty">Todavía no hay indicadores publicados. Un indicador se publica cuando su ficha metodológica está completa.</p>
   ) : (
     [...groups].map(([cat, list]) => (
       <section id={anchor(cat)}>

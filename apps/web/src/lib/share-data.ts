@@ -29,7 +29,7 @@ export async function buildCard(db: D1Database, route: string, shape: Shape, hos
 
   if (kind === 'noticia') {
     const n = /^[0-9a-f-]{36}$/.test(id) ? await getNews(db, id) : null;
-    return n && newsCard({ kicker: SECTION_LABEL[n.section], headline: n.headline, day: dmy(n.news_date), source: n.source_name, foot: foot('Noticia publicada tras revisión humana', '/noticias') }, shape);
+    return n && newsCard({ kicker: SECTION_LABEL[n.section], headline: n.headline, day: dmy(n.news_date), source: n.source_name, foot: foot('Noticia publicada en Revisando Promesas', '/noticias') }, shape);
   }
   if (kind === 'dato') {
     const s = (await cachedSparks(db)).get(id);

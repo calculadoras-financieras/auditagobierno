@@ -230,13 +230,13 @@ export const OWNER_TASKS: OwnerTask[] = [
   },
   {
     id: 'decidir-fichas-apertura',
-    title: 'Decidir si se abre la web con fichas «pendientes de revisión»',
+    title: 'Decidir si se abre la web con fichas que aún no ha revisado',
     everyDays: null,
     doneOnce: true,
-    why: 'Muchas fichas se publicaron por delegación (M-028) con el aviso «pendiente de revisión». Es transparente, pero usted decide si abrir con ellas o revisarlas antes.',
+    why: 'Muchas fichas se publicaron por delegación (M-028) y usted aún no las ha revisado. La web no lo indica: responde de ellas el responsable. Usted decide si abrir con ellas o revisarlas antes.',
     steps: () => [
       'Mire en el panel (Compromisos › «Publicadas pendientes de tu revisión») cuántas quedan.',
-      'Escriba a Claude una de estas dos frases: «Abrimos con las fichas pendientes y su aviso» o «Quiero revisarlas antes de abrir».',
+      'Escriba a Claude una de estas dos frases: «Abrimos con las fichas pendientes» o «Quiero revisarlas antes de abrir».',
       'Pulse «Hecho» aquí.',
     ],
     link: { href: '/admin/compromisos', label: 'Ir a Compromisos' },
@@ -372,7 +372,7 @@ export const OWNER_TASKS: OwnerTask[] = [
     id: 'revisar-fichas',
     title: 'Revisar las fichas publicadas pendientes de su revisión',
     everyDays: 7,
-    why: 'Las fichas publicadas por delegación (M-028) muestran «pendiente de revisión» hasta que usted las revisa.',
+    why: 'Las fichas publicadas por delegación (M-028) siguen en esta lista hasta que usted las revisa.',
     steps: () => [
       'En el panel, entre en «Compromisos».',
       'En «Publicadas pendientes de tu revisión», lea cada ficha (puede hacerlo por áreas, poco a poco).',

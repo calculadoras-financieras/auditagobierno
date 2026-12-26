@@ -102,9 +102,6 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
       ))}
     </ol>
     <ShareButton size="lg" card={`promesa/${c.public_code}`} url={`/compromisos/${c.public_code}`} text={`${who}: ${c.normalized_text}`} label="Compartir esta promesa" />
-    {c.pending_review ? (
-      <p class="pending-review">Ficha preparada por el asistente de Revisando Promesas y publicada con autorización del responsable de la web, <strong>pendiente de su revisión</strong>. La cita y la página se han comprobado automáticamente en el documento original.</p>
-    ) : null}
     {corrections.length > 0 && (
       <p class="corrected">Corregido el {formatDate(corrections[0])}. <a href="/correcciones">Ver el historial de correcciones</a>.</p>
     )}
@@ -224,7 +221,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   <section class="panel block" id="evaluaciones">
     <h3>Historial de evaluaciones</h3>
     {evaluations.length === 0 ? (
-      <p class="note">Todavía no hay ninguna evaluación aprobada. La evaluación empieza con la toma de posesión del Gobierno y cada cambio de estado necesita pruebas oficiales y la aprobación de una persona.</p>
+      <p class="note">Todavía no hay ninguna evaluación aprobada. La evaluación empieza con la toma de posesión del Gobierno y cada cambio de estado necesita pruebas oficiales.</p>
     ) : (
       <ol class="evals">
         {evaluations.map((e) => (
@@ -252,9 +249,8 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
           {s.condition_text && <><br />Condición: {s.condition_text}</>}
         </p>
         <ul class="small muted">
-          <li>Verificación: {s.verification_status === 'verificado' ? 'cita comprobada en la fuente original' : 'fuente secundaria (aprobada expresamente por el editor)'}</li>
+          <li>Verificación: {s.verification_status === 'verificado' ? 'cita comprobada en la fuente original' : 'fuente secundaria'}</li>
           <li>Consultado el {formatDate(s.ev_accessed)}{s.ev_sha256 && <> · huella SHA-256 del documento: <code>{s.ev_sha256}</code></>}</li>
-          <li>Localizada por: {s.extracted_by === 'ia' ? 'asistente de IA, revisada y aprobada por una persona' : s.extracted_by === 'regla' ? 'búsqueda automática, revisada y aprobada por una persona' : 'una persona'}</li>
           {s.ev_license && <li>Uso de la cita: {s.ev_license}</li>}
           {s.ev_archived && s.ev_link_status !== 'no_disponible' && <li><a href={s.ev_archived} rel="noopener" target="_blank">Copia archivada del documento</a></li>}
         </ul>
@@ -275,7 +271,7 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   <section class="panel block">
     <h3>Historial</h3>
     <ul class="history">
-      <li>Publicado el {formatDate(c.published_at)} tras revisión humana (aprobado el {formatDate(c.approved_at)}).</li>
+      <li>Publicado el {formatDate(c.published_at)}.</li>
       {changes.filter((h) => !(h.fields.length === 1 && h.fields[0] === 'estado de publicación')).map((h) => <li>{formatDate(h.date)}: cambio de {h.fields.join(', ')}.</li>)}
     </ul>
   </section>
@@ -331,5 +327,4 @@ const deadline = c.deadline_text ?? (c.deadline_date ? formatDate(c.deadline_dat
   .criteria dt { font-weight: 600; margin-top: 8px; }
   .criteria dd { margin: 2px 0 0; }
   .method ol { margin: 0; padding-left: 20px; }
-  .pending-review { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--line-strong); background: var(--surface); font-size: 0.9rem; color: var(--muted); }
 </style>

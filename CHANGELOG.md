@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 26-12-2026 — La web no dice quién aprueba (M-045)
+- Quitados «pendiente de revisión», «aprobada por una persona», «publicada con autorización» y «localizada por» de fichas, textos, descargas e imágenes para compartir.
+- Prueba nueva (`sin-firmas.test.ts`) para que no vuelvan.
+
 ## 25-12-2026 — Agentes con el prefijo «audit»
 - Ahora se llaman `audit-rp-analista`, `audit-rp-verificador` y `audit-rp-director`, para distinguirlos de los de otros proyectos.
 
