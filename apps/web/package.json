@@ -18,7 +18,7 @@
     "@ag/commitments": "*",
     "@ag/core": "*",
     "@ag/indicators": "*",
-    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/cloudflare": "15.0.0",
     "astro": "7.4.14",
     "zod": "4.6.7"
   },
